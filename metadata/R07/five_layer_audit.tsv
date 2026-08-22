@@ -1,0 +1,34 @@
+Artifact_ID	Layer	Indicator	Status	Evidence	Verified_By_Execution	Notes
+R07	L1_CODE_IDENTITY	Repository_available	PRESENT	Local repository available at ~/nckh_artifacts/R07_emg2pose	YES	Repository successfully used for environment reconstruction
+R07	L1_CODE_IDENTITY	Exact_commit_identified	PRESENT	5f6f62b1a0a08426adffe55900842e75a8adb38c	YES	Commit recorded in R07-A00
+R07	L1_CODE_IDENTITY	License_available	PRESENT	License identified during initial artifact audit	NO	Documentation-level evidence
+R07	L1_CODE_IDENTITY	Release_or_tag	ABSENT	No release/tag identified during initial audit	NO	May affect long-term code identity
+R07	L1_CODE_IDENTITY	Persistent_archive_identifier	ABSENT	No DOI/SWHID/archive identifier identified	NO	Also relevant to L5
+
+R07	L2_EXECUTION_ENVIRONMENT	Environment_specification	PRESENT	environment.yml	YES	Used directly by conda env create
+R07	L2_EXECUTION_ENVIRONMENT	Python_version	PRESENT	Python 3.10 specified by project environment	YES	Environment emg2pose created successfully
+R07	L2_EXECUTION_ENVIRONMENT	Framework_dependencies	PRESENT	PyTorch/Lightning and project dependencies defined in environment.yml	YES	Conda dependency resolution succeeded
+R07	L2_EXECUTION_ENVIRONMENT	CUDA_runtime_documented	PARTIAL	NVIDIA/CUDA dependencies present but complete runtime requirement not fully documented	NO	Hardware/runtime portability remains to be tested
+R07	L2_EXECUTION_ENVIRONMENT	Environment_reconstructable	PRESENT	conda env create -f environment.yml completed with EXIT_CODE=0 after ToS intervention	YES	R07-A00 failed; R07-A01 succeeded
+R07	L2_EXECUTION_ENVIRONMENT	Environment_drift_observed	PRESENT	CONDA_CHANNEL_TOS_POLICY_CHANGE	YES	Policy/tooling drift rather than scientific-code failure
+
+R07	L3_DATA_MODEL_PROVENANCE	Dataset_identified	PRESENT	emg2pose dataset documented by artifact	NO	Data execution not yet tested
+R07	L3_DATA_MODEL_PROVENANCE	Dataset_size_documented	PRESENT	Full dataset approximately 431 GiB; mini dataset approximately 600 MiB	NO	Documentation evidence
+R07	L3_DATA_MODEL_PROVENANCE	Data_split_documented	PRESENT	Dataset split information identified during audit	NO	Needs runtime validation
+R07	L3_DATA_MODEL_PROVENANCE	Dataset_accessible	UNKNOWN	Not yet tested in reproduction run	NO	Test in next phase
+R07	L3_DATA_MODEL_PROVENANCE	Model_checkpoint_identified	PRESENT	Checkpoint/model artifacts referenced by project	NO	Accessibility still needs testing
+R07	L3_DATA_MODEL_PROVENANCE	Model_checkpoint_accessible	UNKNOWN	Not yet tested	NO	Test before experiment execution
+
+R07	L4_EXPERIMENT_EXECUTION	Training_command	PRESENT	Training workflow/command identified in project documentation	NO	Not yet executed
+R07	L4_EXPERIMENT_EXECUTION	Evaluation_command	PRESENT	Evaluation workflow/command identified in project documentation	NO	Not yet executed
+R07	L4_EXPERIMENT_EXECUTION	Configuration_system	PRESENT	Hydra configuration files available	NO	Not yet executed
+R07	L4_EXPERIMENT_EXECUTION	Random_seed	PRESENT	Seed 42 identified in artifact configuration/documentation	NO	Needs runtime verification
+R07	L4_EXPERIMENT_EXECUTION	Hyperparameters_documented	PRESENT	Experiment hyperparameters/configuration identified	NO	Needs runtime verification
+R07	L4_EXPERIMENT_EXECUTION	Experiment_executes	UNKNOWN	No training/evaluation run completed yet	NO	Main L4 test pending
+R07	L4_EXPERIMENT_EXECUTION	Reported_result_reproduced	UNKNOWN	No reproduced metric available yet	NO	Required before final A/B/C/D classification
+
+R07	L5_PRESERVATION_VERIFICATION	Repository_still_available	PRESENT	Repository accessible during 2026 audit	YES	Current availability confirmed operationally
+R07	L5_PRESERVATION_VERIFICATION	Continuous_integration	PRESENT	GitHub Actions CI identified	NO	Existence observed; historical reproducibility role to be assessed
+R07	L5_PRESERVATION_VERIFICATION	Formal_release	ABSENT	No formal release identified	NO	Preservation gap
+R07	L5_PRESERVATION_VERIFICATION	Persistent_identifier	ABSENT	No DOI/SWHID identified	NO	Preservation gap
+R07	L5_PRESERVATION_VERIFICATION	Automated_reproduction_test	UNKNOWN	Not yet established whether CI reproduces reported experiment	NO	CI alone does not imply computational reproducibility
