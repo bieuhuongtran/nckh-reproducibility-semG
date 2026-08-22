@@ -1,0 +1,11 @@
+===== R08 IMPORT VERIFICATION =====
+TIME: 2026-08-23T00:10:02+07:00
+
+python: 3.12.7
+torch: 2.4.1
+generic_neuromotor_interface: SUCCESS
+module: /home/bieuhuong/nckh_artifacts/R08_generic_neuromotor_interface/generic_neuromotor_interface/__init__.py
+pytorch_lightning: FAILURE
+ModuleNotFoundError: No module named 'pkg_resources'
+
+No broken requirements found.

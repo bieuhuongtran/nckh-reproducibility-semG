@@ -1,0 +1,74 @@
+===== R08 DISCRETE GESTURES MODEL VERIFICATION =====
+TIME: 2026-08-23T00:24:43+07:00
+
+===== SHA256 =====
+17ef2ca0c849a59e0a03bfeb5405d1fa6f11cd5de34751d3d770d7809abb2369  /home/bieuhuong/emg_models/discrete_gestures/model_checkpoint.ckpt
+8bbe1a2bf2367a6691829ec4468a3a22452a638c829372af2b4f1baccb740379  /home/bieuhuong/emg_models/discrete_gestures/model_config.yaml
+
+===== MODEL CONFIG =====
+callbacks:
+-   _target_: pytorch_lightning.callbacks.LearningRateMonitor
+-   _target_: pytorch_lightning.callbacks.ModelCheckpoint
+    mode: max
+    monitor: val_accuracy
+    save_last: true
+    verbose: true
+data_location: ~/emg_data
+data_module:
+    _target_: generic_neuromotor_interface.data_module.WindowedEmgDataModule
+    batch_size: 64
+    data_location: ~/emg_data
+    data_split:
+        _target_: generic_neuromotor_interface.data.DataSplit.from_csv
+        csv_filename: ~/emg_data/discrete_gestures_corpus.csv
+        pool_test_partitions: true
+    emg_augmentation:
+        _target_: generic_neuromotor_interface.augmentation.RotationAugmentation
+        rotation: 2
+    num_workers: 0
+    stride: 16000
+    transform:
+        _target_: generic_neuromotor_interface.transforms.DiscreteGesturesTransform
+        pulse_window:
+        - 0.08
+        - 0.12
+    window_length: 16000
+download_subset: false
+eval: false
+lightning_module:
+    _target_: generic_neuromotor_interface.lightning.DiscreteGesturesModule
+    gradient_clip_val: 0.5
+    learning_rate: 0.0005
+    lr_scheduler_factor: 0.5
+    lr_scheduler_milestones:
+    - 25
+    network:
+        _target_: generic_neuromotor_interface.networks.DiscreteGesturesArchitecture
+        output_channels: 9
+    optimizer:
+        _partial_: true
+        _target_: torch.optim.Adam
+        lr: 0.0001
+    warmup_end_factor: 1
+    warmup_start_factor: 0.001
+    warmup_total_epochs: 5
+local: false
+monitor_metric: val_accuracy
+monitor_mode: max
+name: discrete-gestures-train-dag
+num_nodes: 1
+seed: 0
+task: discrete_gestures
+train: true
+trainer:
+    accelerator: auto
+    max_epochs: 250
+    strategy: ddp
+
+===== CHECKPOINT LOAD =====
+<stdin>:5: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+load: SUCCESS
+type: dict
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 20
+hyper_parameters: PRESENT

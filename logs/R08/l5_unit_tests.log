@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.6.0
+rootdir: /home/bieuhuong/nckh_artifacts/R08_generic_neuromotor_interface
+configfile: pytest.ini
+plugins: hypothesis-6.124.7, anyio-4.10.0, hydra-core-1.3.2
+collected 82 items / 72 deselected / 10 selected
+
+generic_neuromotor_interface/tests/test_lightning.py ..                  [ 20%]
+generic_neuromotor_interface/tests/test_mock_datasets.py ....            [ 60%]
+generic_neuromotor_interface/tests/test_networks.py ....                 [100%]
+
+=============================== warnings summary ===============================
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/__init__.py:29
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    __import__("pkg_resources").declare_namespace(__name__)
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/__init__.py:29
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/__init__.py:29: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('lightning_lite')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_mathtext.py:45
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+../../miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/__init__.py:45
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/__init__.py:45: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('pytorch_lightning')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    __import__("pkg_resources").declare_namespace(__name__)
+
+generic_neuromotor_interface/tests/test_lightning.py::TestWristModule::test_forward
+generic_neuromotor_interface/tests/test_lightning.py::TestWristModule::test_step
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/utilities/parsing.py:262: UserWarning: Attribute 'network' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['network'])`.
+    rank_zero_warn(
+
+generic_neuromotor_interface/tests/test_lightning.py::TestWristModule::test_step
+  /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/core/module.py:377: UserWarning: You are trying to `self.log()` but the `self.trainer` reference is not registered on the model yet. This is most likely because the model hasn't been passed to the `Trainer`
+    rank_zero_warn(
+
+generic_neuromotor_interface/tests/test_mock_datasets.py::test_mock_discrete_gestures_dataset
+generic_neuromotor_interface/tests/test_mock_datasets.py::test_create_mock_dataset_utility
+  /home/bieuhuong/nckh_artifacts/R08_generic_neuromotor_interface/generic_neuromotor_interface/tests/mock_datasets.py:300: FutureWarning: Starting with pandas version 3.0 all arguments of to_hdf except for the argument 'path_or_buf' will be keyword-only.
+    self.prompts_df.to_hdf(h5file.filename, "prompts", mode="a")
+
+generic_neuromotor_interface/tests/test_mock_datasets.py::test_mock_handwriting_dataset
+generic_neuromotor_interface/tests/test_mock_datasets.py::test_create_mock_dataset_utility
+  /home/bieuhuong/nckh_artifacts/R08_generic_neuromotor_interface/generic_neuromotor_interface/tests/mock_datasets.py:410: FutureWarning: Starting with pandas version 3.0 all arguments of to_hdf except for the argument 'path_or_buf' will be keyword-only.
+    self.prompts_df.to_hdf(h5file.filename, "prompts", mode="a")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 10 passed, 72 deselected, 24 warnings in 6.35s ================
+EXIT_CODE=0

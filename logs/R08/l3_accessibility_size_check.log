@@ -1,0 +1,24 @@
+===== R08 L3 ACCESSIBILITY / SIZE CHECK =====
+TIME: 2026-08-23T00:14:48+07:00
+
+===== DISCRETE_GESTURES_SMALL_SUBSET =====
+HTTP/1.1 206 Partial Content
+Content-Length: 1
+Content-Range: bytes 0-0/1096949760
+Content-Type: application/x-tar
+
+===== DISCRETE_GESTURES_CORPUS =====
+HTTP/1.1 206 Partial Content
+Content-Length: 1
+Content-Range: bytes 0-0/107987
+Content-Type: text/csv
+
+===== DISCRETE_GESTURES_MODEL =====
+HTTP/1.1 206 Partial Content
+Content-Range: bytes 0-0/77834240
+Content-Type: application/x-tar
+Content-Length: 1
+
+===== CURRENT DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   34G  3.9G  90% /

@@ -1,0 +1,272 @@
+===== R08 OFFICIAL EVAL DATA REQUIREMENT =====
+TIME: 2026-08-23T00:32:17+07:00
+
+===== DATAMODULE =====
+35-    """
+36-
+37-    elem = batch[0]
+38-    result = {}
+39-
+40-    for key in elem:
+41-        if isinstance(elem[key], pd.DataFrame):
+42-            result[key] = [d[key] for d in batch]
+43-        elif isinstance(elem[key], np.ndarray) and key == "timestamps":
+44-            result[key] = [d[key] for d in batch]
+45-        else:
+46-            try:
+47-                result[key] = default_collate([d[key] for d in batch])
+48-            except TypeError:
+49-                # Fallback for any other types that can't be collated
+50-                result[key] = [d[key] for d in batch]
+51-
+52-    return result
+53-
+54-
+55:class WindowedEmgDataModule(pl.LightningDataModule):
+56-    """A PyTorch LightningDataModule for constructing dataloaders to
+57-    assemble batches of strided windows of contiguous sEMG
+58-
+59-    Automatically takes care of applying random jitter to the windows
+60-    used by the train dataloader, but not the validation and test dataloaders.
+61-
+62-    The test dataloader is also enforced to return data over the full test set
+63-    partitions, rather than over short windows within each partition. This is
+64-    to emulate online application of these models, where inference is applied
+65-    over the long timescale of an HCI task.
+66-
+67-    Parameters
+68-    ----------
+69-    window_length : int
+70-        Number of contiguous samples in each sample in the batch.
+71-    stride : int | None
+72-        Stride between consecutive windows from the same recording.
+73-        Specify None to set this to window_length, in which case
+74-        there will be no overlap between consecutive windows.
+75-    batch_size : int
+76-        The number of samples per batch.
+77-    num_workers : int
+78-        The number of subprocesses to use for data loading.
+79-    data_split : DataSplit
+80-        A dataclass containing a dictionary of datasets and
+81-        corresponding partitions for the train, val, and test
+82-        splits.
+83-    transform : Transform
+84-        A callable that takes a window/slice of `EmgRecording` in the
+85-        form of a numpy structured array and a pandas DataFrame with
+86-        prompt labels and times, and returns a `torch.Tensor` instance.
+87-    data_location : str
+88-        Path to where the dataset files are stored.
+89-    emg_augmentation : Callable[[torch.Tensor], torch.Tensor], optional
+90-        An optional function that takes an EMG tensor and returns
+91-        an augmented EMG tensor. See augmentation.py.
+92-    """
+93-
+94-    def __init__(
+95-        self,
+96-        window_length: int,
+97-        stride: int | None,
+98-        batch_size: int,
+99-        num_workers: int,
+100-        data_split: DataSplit,
+101-        transform: Transform,
+102-        data_location: str,
+103-        emg_augmentation: Callable[[torch.Tensor], torch.Tensor] | None = None,
+104-    ) -> None:
+105-        super().__init__()
+106-
+107-        self.window_length = window_length
+108-        self.stride = stride
+109-        self.data_split = data_split
+110-
+111-        self.batch_size = batch_size
+112-        self.transform = transform
+113-        self.emg_augmentation = emg_augmentation
+114-        self.num_workers = num_workers
+115-        self.data_location = data_location
+116-
+117-    def setup(self, stage: str | None = None) -> None:
+118-        if stage == "fit" or stage is None:
+119-            self.train_dataset = make_dataset(
+120-                data_location=self.data_location,
+121-                transform=self.transform,
+122-                partition_dict=self.data_split.train,
+123-                window_length=self.window_length,
+124-                stride=self.stride,
+125-                jitter=True,
+126-                emg_augmentation=self.emg_augmentation,
+127-                split_label="train",
+128-            )
+129-        if stage == "fit" or stage == "validate" or stage is None:
+130-            self.val_dataset = make_dataset(
+131-                data_location=self.data_location,
+132-                transform=self.transform,
+133-                partition_dict=self.data_split.val,
+134-                window_length=self.window_length,
+135-                stride=self.stride,
+136-                jitter=False,
+137-                emg_augmentation=None,
+138-                split_label="val",
+139-            )
+140-        if stage == "test" or stage is None:
+141-            self.test_dataset = make_dataset(
+142-                data_location=self.data_location,
+143-                transform=self.transform,
+144-                partition_dict=self.data_split.test,
+145-                # At test time, we feed in the entire partition in one
+146-                # window to be more consistent with real-time deployment.
+147-                window_length=None,
+148-                stride=None,
+149-                jitter=False,
+150-                emg_augmentation=None,
+151-                split_label="test",
+152-            )
+153-
+154-    def train_dataloader(self) -> DataLoader:
+155-        return DataLoader(
+156-            self.train_dataset,
+157-            batch_size=self.batch_size,
+158-            num_workers=self.num_workers,
+159-            pin_memory=True,
+160-            shuffle=True,
+161-        )
+162-
+163-    def val_dataloader(self) -> DataLoader:
+164-        return DataLoader(
+165-            self.val_dataset,
+166-            batch_size=self.batch_size,
+167-            num_workers=self.num_workers,
+168-            pin_memory=True,
+169-            shuffle=False,
+170-        )
+171-
+172-    def test_dataloader(self) -> DataLoader:
+173-        # Test dataset does not involve windowing and entire partitions are
+174-        # fed at once. Limit batch size to 1 to fit within GPU memory.
+175-        return DataLoader(
+176-            self.test_dataset,
+177-            batch_size=1,
+178-            num_workers=self.num_workers,
+179-            pin_memory=True,
+180-            shuffle=False,
+181-            collate_fn=custom_collate_fn,
+182-        )
+183-
+184-
+185-class HandwritingEmgDataModule(pl.LightningDataModule):
+186-    """A PyTorch LightningDataModule for constructing dataloaders to
+187-    assemble batches of handwriting EMG data.
+188-
+189-    Automatically takes care of applying random jitter to the windows
+190-    used by the train dataloader, but not to the validation and test dataloaders.
+191-
+192-    The test dataloader is also enforced to return data over single partitions,
+193-    rather than the longer windows (created during prompt concatenation) that
+194-    are created when `concatenate_prompts=True`.
+195-
+196-    Parameters
+197-    ----------
+198-    batch_size : int
+199-        The number of samples per batch.
+200-    padding : tuple[int, int]
+201-        Zero-padding to apply to the beginning and end of the EMG data.
+202-        This is dependent on the model architecture and should be used
+203-        to ensure that the output of the model has the same length, no
+204-        matter the input length. In other words it is used to account
+205-        for the kernel size of the convolutional layers of the model.
+206-    num_workers : int
+207-        The number of subprocesses to use for data loading.
+208-    data_split : DataSplit
+209-        A dataclass containing a dictionary of datasets and
+210-        corresponding partitions for the train, val, and test
+211-        splits.
+212-    transform : HandwritingTransform
+213-        A callable that takes a window/slice of `EmgRecording` in the
+214-        form of a numpy structured array and a prompt string, and
+215-        returns a dictionary with "emg" and "prompts" keys.
+216-    data_location : str
+217-        Path to where the dataset files are stored.
+218-    emg_augmentation : Callable[[torch.Tensor], torch.Tensor] | None
+219-        An optional function that takes an EMG tensor and returns
+220-        an augmented EMG tensor.
+221-    concatenate_prompts : bool
+222-        Whether to perform concatenation of multiple prompt samples
+223-        up to `min_duration_s` seconds. This is useful to improve
+224-        model performance and training stability.
+225-    min_duration_s : float
+226-        Minimum duration of the EMG recording in seconds when using
+227-        `concatenate_prompts=True`. Ignored otherwise.
+228-    """
+229-
+230-    def __init__(
+231-        self,
+232-        batch_size: int,
+233-        padding: tuple[int, int],
+234-        num_workers: int,
+235-        data_split: DataSplit,
+
+===== EVAL NOTEBOOK RELEVANT CELLS =====
+
+===== CELL 1 =====
+import os
+import torch
+from pytorch_lightning import Trainer
+from hydra import initialize, compose
+from hydra.utils import instantiate
+from omegaconf import OmegaConf
+from matplotlib import pyplot as plt
+import seaborn as sns
+
+from generic_neuromotor_interface.cler import GestureType, compute_cler
+from generic_neuromotor_interface.data import make_dataset
+
+TASK_NAME = "discrete_gestures"
+EMG_DATA_DIR = "~/emg_data"  # path to EMG data
+MODELS_DIR = "~/emg_models"  # path to model files
+
+===== CELL 6 =====
+"""Load model config"""
+
+config_path = os.path.join(os.path.expanduser(MODELS_DIR), TASK_NAME, "model_config.yaml")
+config = OmegaConf.load(config_path)
+
+===== CELL 8 =====
+"""Load model checkpoint"""
+
+model_ckpt_path = os.path.join(
+    os.path.expanduser(MODELS_DIR),
+    TASK_NAME,
+    "model_checkpoint.ckpt"
+)
+model = instantiate(config.lightning_module)
+model = model.load_from_checkpoint(
+    model_ckpt_path,
+    map_location=torch.device("cpu"),
+)
+
+===== CELL 10 =====
+"""Assemble the data module"""
+
+# Update DataModule config with data path
+config["data_module"]["data_location"] = os.path.expanduser(EMG_DATA_DIR)
+if "from_csv" in config["data_module"]["data_split"]["_target_"]:
+    config["data_module"]["data_split"]["csv_filename"] = os.path.join(
+        os.path.expanduser(EMG_DATA_DIR),
+        f"{TASK_NAME}_corpus.csv"
+    )
+
+datamodule = instantiate(config["data_module"])
+
+===== CELL 12 =====
+"""Grab one test dataset"""
+
+test_dataset = make_dataset(
+    datamodule.data_location,
+    partition_dict={"discrete_gestures_user_002_dataset_000": None},  # from discrete_gestures_mini_split.yaml
+    transform=datamodule.transform,
+    emg_augmentation=None,
+    window_length=None,
+    stride=None,
+    jitter=False,
+)
+
+sample = test_dataset[0]

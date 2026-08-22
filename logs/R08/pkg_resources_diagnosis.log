@@ -1,0 +1,33 @@
+===== R08 PKG_RESOURCES DIAGNOSIS =====
+TIME: 2026-08-23T00:10:46+07:00
+
+===== ENVIRONMENT SPEC =====
+36:      - pytorch-lightning==1.8.6
+
+===== SETUPTOOLS =====
+Name: setuptools
+Version: 84.0.0
+Summary: Most extensible Python build backend with support for C/C++ extension modules
+Home-page: 
+Author: 
+Author-email: Python Packaging Authority <distutils-sig@python.org>
+License-Expression: MIT
+Location: /home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages
+Requires: 
+Required-by: jupyterlab, torch
+
+===== IMPORT TEST =====
+setuptools_import: SUCCESS
+setuptools_version: 84.0.0
+pkg_resources_import: FAILURE
+ModuleNotFoundError: No module named 'pkg_resources'
+
+===== CONDA LIST =====
+# packages in environment at /home/bieuhuong/miniconda3/envs/neuromotor:
+#
+# Name                     Version          Build            Channel
+setuptools                 84.0.0           pyh332efcf_0     conda-forge
+# packages in environment at /home/bieuhuong/miniconda3/envs/neuromotor:
+#
+# Name                     Version          Build            Channel
+pytorch-lightning          1.8.6            pypi_0           pypi

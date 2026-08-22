@@ -1,0 +1,358 @@
+===== R08 L3 DOWNLOAD CONFIG INSPECTION =====
+TIME: 2026-08-23T00:13:54+07:00
+
+===== PIP CHECK =====
+No broken requirements found.
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   34G  3.9G  90% /
+
+===== README DATASET DETAILS =====
+We also provide interactive notebooks to run model evaluation on any given trained model. Please see the evaluation notebooks:
+
+```bash
+jupyter lab notebooks
+
+# see:
+# notebooks/discrete_gestures_eval.ipynb
+# notebooks/handwriting_eval.ipynb
+# notebooks/wrist_eval.ipynb
+```
+These notebooks also provide some visualizations of the model outputs.
+
+## Dataset details
+
+<div align="center">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Quantity</th>
+          <th colspan="3">Discrete Gestures</th>
+          <th colspan="3">Handwriting</th>
+          <th colspan="3">Wrist</th>
+        </tr>
+        <tr>
+          <th>Train</th>
+          <th>Val</th>
+          <th>Test</th>
+          <th>Train</th>
+          <th>Val</th>
+          <th>Test</th>
+          <th>Train</th>
+          <th>Val</th>
+          <th>Test</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Number of Users</td>
+          <td>80</td>
+          <td>10</td>
+          <td>10</td>
+          <td>80</td>
+          <td>10</td>
+          <td>10</td>
+          <td>80</td>
+          <td>10</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Number of Datasets</td>
+          <td>80</td>
+          <td>10</td>
+          <td>10</td>
+          <td>618</td>
+          <td>135</td>
+          <td>54</td>
+          <td>142</td>
+          <td>20</td>
+          <td>20</td>
+        </tr>
+        <tr>
+          <td>Hours</td>
+          <td>51.4</td>
+          <td>6.2</td>
+          <td>6.4</td>
+          <td>98.8</td>
+          <td>31.5</td>
+          <td>10.4</td>
+          <td>60.2</td>
+          <td>8.7</td>
+          <td>8.3</td>
+        </tr>
+        <tr>
+          <td>Datasets Per User</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>1.0</td>
+          <td>7.7</td>
+          <td>13.5</td>
+          <td>5.4</td>
+          <td>1.8</td>
+          <td>2.0</td>
+          <td>2.0</td>
+        </tr>
+        <tr>
+          <td>Hours Per User</td>
+          <td>0.6</td>
+          <td>0.6</td>
+          <td>0.6</td>
+          <td>1.2</td>
+          <td>3.2</td>
+          <td>1.0</td>
+          <td>0.8</td>
+          <td>0.9</td>
+          <td>0.8</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+We are releasing data from 100 data collection participants for each task: 80 train, 10 validation, and 10 test participants. Train participants correspond to those from the 80 participant data point in Figures 2e-g (except for Handwriting, where we randomly selected 80 participants from the 100 participant data point). The 10 validation and train participants were randomly selected from the full set of validation and test participants.
+
+Evaluation metrics may deviate slightly from the published results due to subsampling of the test participants (as there is considerable variability across participants) and variability across model seeds.
+
+Each recording is stored in an `.hdf5` file, and there can be multiple recordings per participant. There is also a `.csv` file for each task (`${TASK_NAME}_corpus.csv`) documenting the recordings included for each participant, start and end times for each relevant "stage" from the experimental protocol (see below), and their assignment to the train / val / test splits. This `.csv` file is downloaded alongside the data by the download script described above.
+
+sEMG is recorded at 2 kHz and is high pass filtered at 40 Hz. Timestamps are expressed in seconds. A `stages` dataframe is included in each dataset that encodes the time of each stage of the experiment (see `explore_data.ipynb` for more details). Specifics for each task are as follows:
+
+### Discrete gestures
+
+Datasets include the `name` of each gesture and the `time` at which it occurred. Stage names include the types of gestures performed in each stage, as well as the posture (e.g. `static_arm_in_front`, `static_arm_in_lap`, ...)
+
+### Handwriting
+
+Handwriting datasets include the `start` and `end` time of each prompt. `start` is the time the prompt appears, and `end` is the time at which participants marked as having finished writing the prompt. Stage names describe the types of prompts in each stage (e.g. `words_with_backspace`, `three_digit_numbers`, ...).
+
+### Wrist
+
+Wrist angle datasets also include wrist angle measurements, which are upsampled to match the 2 kHz EMG sampling rate. Stage names include information about the type of task and movement in each stage (e.g. `cursor_to_target_task_horizontal_low_gain_screen_4`, `smooth_pursuit_task_high_gain_1`, ...).
+
+## License
+
+The dataset and the code are CC-BY-NC-4.0 licensed, as found in the LICENSE file.
+
+## Citation
+
+```
+@article{generic_neuromotor_interface_2025,
+  title = {A generic non-invasive neuromotor interface for human-computer interaction},
+  author = {Kaifosh, Patrick and Reardon, Thomas R. and CTRL-labs at Reality Labs},
+  journal = {Nature},
+
+===== DOWNLOAD DATA SCRIPT =====
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+from datetime import datetime
+from pathlib import Path
+
+import click
+
+from generic_neuromotor_interface.download_utils import (
+    download_file,
+    ensure_dir,
+    extract_tar,
+)
+
+
+def download_data(
+    task_name: str,
+    dataset: str,
+    emg_data_dir: str,
+    cleanup: bool = True,
+) -> Path:
+    """
+    Download data for a specific task and dataset.
+
+    Args:
+        task_name (str): Name of the task (handwriting, discrete_gestures, or wrist)
+        dataset (str): Dataset type (full_data or small_subset)
+        emg_data_dir (str): Directory where the data will be stored
+        cleanup (bool): If True, remove the downloaded tar file after extraction
+
+    Returns:
+        Path: Path to the directory where data was downloaded
+    """
+    base_url = "https://fb-ctrl-oss.s3.amazonaws.com/neuromotor-data"
+
+    print(f"Downloading the {dataset} data for {task_name}...")
+
+    # Create directory
+    data_dir = ensure_dir(Path(emg_data_dir).expanduser())
+
+    # Check flag file (has data already been downloaded?)
+    flag_file = Path(data_dir / f".data_downloaded_{dataset}_{task_name}")
+    if flag_file.exists():
+        modification_timestamp = flag_file.stat().st_mtime
+        last_modified_datetime = datetime.fromtimestamp(modification_timestamp)
+        print(
+            f"Found data downloaded for {task_name=}, {dataset=} at {data_dir=}. "
+            f"Last modified: {last_modified_datetime}. "
+            "Assuming data already downloaded!"
+        )
+        return data_dir
+
+    # Download the tar file
+    tar_filename = f"{task_name}_{dataset}.tar"
+    tar_path = data_dir / tar_filename
+    data_url = f"{base_url}/data/{task_name}/{dataset}.tar"
+    download_file(data_url, tar_path, f"Downloading {dataset} data for {task_name}")
+
+    # Extract the tar file
+    extract_tar(tar_path, data_dir, "Unzipping the data")
+
+    # Remove the tar file if cleanup is requested
+    if cleanup:
+        print(f"Deleting the tar file after extraction: {tar_path.name}")
+        tar_path.unlink()
+
+    # Download the corpus CSV
+    print("Downloading the corpus CSV file...")
+    corpus_filename = f"{task_name}_corpus.csv"
+    corpus_path = data_dir / corpus_filename
+    corpus_url = f"{base_url}/data/{task_name}/{corpus_filename}"
+    download_file(corpus_url, corpus_path, f"Downloading {task_name} corpus CSV file")
+
+    # Touch the flag file to signal data was downloaded
+    flag_file.touch()
+
+    print(
+        f"Data for {task_name} ({dataset}) downloaded and "
+        f"extracted to {data_dir.absolute()}"
+    )
+
+    return data_dir
+
+
+@click.command(help="Download data for neuromotor interface tasks.")
+@click.option(
+    "--small-subset",
+    is_flag=True,
+    default=False,
+    help=(
+        "Download only the small subset of data (for testing/exploration)."
+        "Default is full data."
+    ),
+)
+@click.option(
+    "--task",
+    "task_name",
+    type=click.Choice(["handwriting", "discrete_gestures", "wrist"]),
+    required=True,
+    help="Name of the task to download data for.",
+)
+@click.option(
+    "--output-dir",
+    "output_dir",
+    type=click.Path(),
+    required=True,
+    help="Directory where the downloaded data will be stored.",
+)
+@click.option(
+    "--cleanup/--no-cleanup",
+    is_flag=True,
+    default=True,
+    help="If true, remove the downloaded tar file after extraction.",
+)
+def main(task_name, small_subset, output_dir, cleanup):
+    """
+    Download data for neuromotor interface tasks.
+    """
+    dataset_type = "small_subset" if small_subset else "full_data"
+    download_data(task_name, dataset_type, output_dir, cleanup)
+
+
+if __name__ == "__main__":
+    main()
+
+===== DOWNLOAD MODEL SCRIPT =====
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+from pathlib import Path
+
+import click
+
+from generic_neuromotor_interface.download_utils import (
+    download_file,
+    ensure_dir,
+    extract_tar,
+)
+
+
+def download_models(task_name, model_dir):
+    """
+    Download pretrained models for a specific task.
+
+    Args:
+        task_name (str): Name of the task (handwriting, discrete_gestures, or wrist)
+        model_dir (str): Directory where the model will be stored
+    """
+    base_url = "https://fb-ctrl-oss.s3.amazonaws.com/neuromotor-data"
+
+    print(f"Downloading the pretrained model for {task_name}...")
+
+    # Create directories
+    task_dir = ensure_dir((Path(model_dir) / task_name).expanduser())
+
+    # Download the tar file
+    tar_path = task_dir / f"{task_name}.tar"
+    model_url = f"{base_url}/checkpoints/{task_name}/{task_name}.tar"
+    download_file(model_url, tar_path, f"Downloading {task_name} model")
+
+    # Extract the tar file
+    extract_tar(tar_path, task_dir, "Extracting model files")
+
+    print(f"Model for {task_name} downloaded and extracted to {task_dir.absolute()}")
+    return task_dir
+
+
+@click.command(help="Download pretrained models for neuromotor interface tasks.")
+@click.option(
+    "--task",
+    "task_name",
+    type=click.Choice(["handwriting", "discrete_gestures", "wrist"]),
+    required=True,
+    help="Name of the task to download models for.",
+)
+@click.option(
+    "--output-dir",
+    "output_dir",
+    type=click.Path(),
+    required=True,
+    help="Directory where the model will be stored.",
+)
+def main(task_name, output_dir):
+    """
+    Download pretrained models for neuromotor interface tasks.
+    """
+    download_models(task_name, output_dir)
+
+
+if __name__ == "__main__":
+    main()
+
+===== DISCRETE GESTURES MINI SPLIT =====
+# One dataset each for train, val, and test
+# Useful for quick testing
+
+_target_: generic_neuromotor_interface.data.DataSplit
+
+train:
+  discrete_gestures_user_000_dataset_000:
+    - [1633017385.77766, 1633017566.046355]
+val:
+  discrete_gestures_user_001_dataset_000:
+    - [1649270219.168156, 1649270399.179029]
+test:
+  discrete_gestures_user_002_dataset_000:
+    # note: pooled partition
+    - [1634051788.822377, 1634052128.179899]

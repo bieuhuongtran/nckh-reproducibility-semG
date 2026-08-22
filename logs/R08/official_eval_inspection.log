@@ -1,0 +1,57 @@
+===== R08 OFFICIAL EVALUATION INSPECTION =====
+TIME: 2026-08-23T00:29:46+07:00
+
+===== FULL DISCRETE GESTURES SPLIT =====
+_target_: generic_neuromotor_interface.data.DataSplit.from_csv
+csv_filename: ${data_location}/discrete_gestures_corpus.csv
+pool_test_partitions: True
+
+===== TRAIN.PY CHECKPOINT / EVAL LOGIC =====
+71:        logger.info("Running trainer.fit...")
+72:        trainer.fit(module, datamodule)
+73:        logger.info("trainer.fit completed!")
+77:        module_and_results = _load_and_report_best_checkpoint(
+86:    if config.eval:
+88:        # Validate and test run on 1 device only (i.e. no distributed data parallelism)
+98:            logger.info("Re-instantiating LightningDataModule for evaluation...")
+101:            results = _run_validate_and_test(
+115:def evaluate_from_checkpoint(
+117:    checkpoint_path: str,
+119:    evaluate_validation_set: bool = True,
+120:    evaluate_test_set: bool = True,
+133:    logger.info(f"Loading checkpoint from {checkpoint_path=}...")
+134:    module = _untrained_module.__class__.load_from_checkpoint(checkpoint_path)
+142:    results["checkpoint_path"] = checkpoint_path
+144:    results = _run_validate_and_test(
+151:        evaluate_validation_set=evaluate_validation_set,
+152:        evaluate_test_set=evaluate_test_set,
+159:def _load_and_report_best_checkpoint(
+162:    logger.info("Loading best checkpoint...")
+164:    checkpoint_callback = trainer.checkpoint_callback
+165:    if checkpoint_callback is None:
+166:        raise RuntimeError("No checkpoint callback found in trainer")
+168:    best_checkpoint_path = checkpoint_callback.best_model_path
+169:    best_checkpoint_score = checkpoint_callback.best_model_score
+172:        f"Loading best checkpoint from {best_checkpoint_path=} "
+173:        f"with {best_checkpoint_score=}..."
+175:    module = module.__class__.load_from_checkpoint(best_checkpoint_path)
+177:    results["best_checkpoint_path"] = best_checkpoint_path
+178:    results["best_checkpoint_score"] = best_checkpoint_score.cpu().item()
+184:def _run_validate_and_test(
+191:    evaluate_validation_set=True,
+192:    evaluate_test_set=True,
+199:    if evaluate_validation_set:
+200:        # Run evaluation on the val set
+202:        val_results = trainer.validate(model=module, datamodule=datamodule)
+207:    if evaluate_test_set:
+212:                f"Running test-set evaluation for {task=} on cpu due to CUDNN "
+220:        # Run evaluation on the test set
+221:        logger.info("Running test...")
+222:        test_results = trainer.test(model=module, datamodule=datamodule)
+223:        logger.info(f"Test completed! {test_results=}")
+225:        results["test_metrics"] = test_results
+
+===== DISCRETE GESTURES EVAL NOTEBOOK CODE =====
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'notebooks/discrete_gestures_eval.ipynb'

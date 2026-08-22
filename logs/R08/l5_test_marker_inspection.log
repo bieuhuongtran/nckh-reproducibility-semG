@@ -1,0 +1,172 @@
+===== PYTEST CONFIG =====
+[pytest]
+# By default, exclude tests marked as integration and other resource-intensive tests
+addopts = -m "not integration and not real_data and not full_data and not cuda and not real_checkpoints"
+markers =
+    integration: marks tests as integration tests (run with '-m integration')
+    real_data: marks tests that use real data instead of mock data (run with '-m real_data')
+    full_data: marks tests that use full datasets instead of small subsets (run with '-m full_data')
+    cuda: marks tests that use CUDA/GPU acceleration (run with '-m cuda')
+    real_checkpoints: marks tests that use real model checkpoints (run with '-m real_checkpoints')
+
+===== INTEGRATION TEST MARKERS =====
+10:These tests are marked with @pytest.mark.integration and are excluded by default.
+13:    pytest -m integration
+43:# Define fixtures for integration tests
+45:def create_temp_dir(use_persistent_temp_dir, use_real_data):
+47:    if use_persistent_temp_dir and use_real_data:
+56:def get_mock_datasets(task_name, temp_data_dir):
+57:    print(f"Creating mock datasets for {task_name} in {temp_data_dir}")
+62:            config_name=task_name,
+63:            overrides=[f"data_module/data_split={task_name}_mini_split"],
+74:                    task_name=task_name,
+88:                    task_name=task_name,
+105:def task_dataset_dir_fixture(task_name, use_real_data, use_full_data, create_temp_dir):
+106:    """Create a sample dataset for integration tests."""
+110:    if use_full_data and not use_real_data:
+112:            f"Invalid configuration: use_full_data={use_full_data} but "
+113:            f"use_real_data={use_real_data}. "
+114:            "use_full_data should only be used with use_real_data=True"
+117:    if use_real_data:
+118:        dataset_subset = "small_subset" if not use_full_data else "full_data"
+119:        downloaded_dir = download_data(task_name, dataset_subset, temp_data_dir)
+123:        downloaded_dir = get_mock_datasets(task_name, temp_data_dir)
+127:        "task_name": task_name,
+132:def get_mock_checkpoint_dir(task_name, temp_model_dir):
+133:    print(f"Creating mock checkpoint for {task_name} in {temp_model_dir}")
+135:    model_dir = temp_model_dir / task_name
+143:            config_name=task_name,
+168:def task_model_fixture(task_name, use_real_checkpoints, create_temp_dir):
+170:    Fixture that provides task-specific model data for evaluation tests.
+174:    if use_real_checkpoints:
+176:        model_dir = download_models(task_name, temp_model_dir)
+178:        model_dir = get_mock_checkpoint_dir(task_name, temp_model_dir)
+185:        "task_name": task_name,
+190:@pytest.mark.integration
+191:@pytest.mark.parametrize(
+192:    "use_real_data",
+195:        pytest.param(True, marks=pytest.mark.real_data),
+197:    ids=lambda val: f"real_data={val}",
+199:@pytest.mark.parametrize(
+200:    "use_full_data",
+203:        pytest.param(True, marks=pytest.mark.full_data),
+205:    ids=lambda val: f"full_data={val}",
+207:@pytest.mark.parametrize(
+214:@pytest.mark.parametrize(
+215:    "use_real_checkpoints",
+218:        pytest.param(True, marks=pytest.mark.real_checkpoints),
+220:    ids=lambda val: f"real_checkpoints={val}",
+222:@pytest.mark.parametrize(
+223:    "use_cuda",
+226:        pytest.param(True, marks=pytest.mark.cuda),
+228:    ids=lambda val: f"cuda={val}",
+230:@pytest.mark.parametrize(
+231:    "task_name",
+237:    ids=lambda val: f"task={val}",
+239:def test_task_evaluate_from_checkpoint(
+240:    use_real_data,
+241:    use_full_data,
+243:    use_real_checkpoints,
+244:    use_cuda,
+245:    task_name,
+246:    task_model_fixture,
+247:    task_dataset_dir_fixture,
+250:    Test task evaluation using direct parameterization.
+253:    if use_full_data and not use_real_data:
+254:        pytest.skip("use_full_data=True requires use_real_data=True")
+256:    if use_real_data and not use_real_checkpoints:
+259:    model_dir = task_model_fixture["model_dir"]
+260:    dataset_dir = task_dataset_dir_fixture["dataset_dir"]
+263:        f"Using configuration: use_real_data={use_real_data} "
+264:        f"use_full_data={use_full_data} "
+265:        f"use_real_checkpoints={use_real_checkpoints} "
+266:        f"use_cuda={use_cuda}"
+269:    if use_cuda:
+271:        torch.cuda.empty_cache()
+273:    _test_task_evaluate_mini_subset_cpu(
+274:        task_name,
+277:        use_full_data=use_full_data,
+278:        use_cuda=use_cuda,
+279:        use_real_checkpoints=use_real_checkpoints,
+280:        use_real_data=use_real_data,
+283:    if use_cuda:
+285:        torch.cuda.empty_cache()
+288:@pytest.mark.integration
+289:@pytest.mark.parametrize(
+290:    "use_real_data",
+293:        pytest.param(True, marks=pytest.mark.real_data),
+295:    ids=lambda val: f"real_data={val}",
+297:@pytest.mark.parametrize(
+298:    "use_full_data",
+301:        pytest.param(True, marks=pytest.mark.full_data),
+303:    ids=lambda val: f"full_data={val}",
+305:@pytest.mark.parametrize(
+312:@pytest.mark.parametrize(
+313:    "use_cuda",
+316:        pytest.param(True, marks=pytest.mark.cuda),
+318:    ids=lambda val: f"cuda={val}",
+320:@pytest.mark.parametrize(
+321:    "task_name",
+327:    ids=lambda val: f"task={val}",
+329:def test_task_training_loop(
+330:    use_real_data,
+331:    use_full_data,
+333:    use_cuda,
+334:    task_name,
+335:    task_dataset_dir_fixture,
+338:    Test task training using direct parameterization.
+341:    if use_full_data and not use_real_data:
+342:        pytest.skip("use_full_data=True requires use_real_data=True")
+344:    data_dir = task_dataset_dir_fixture["dataset_dir"]
+347:        f"Using configuration: use_real_data={use_real_data} "
+348:        f"use_full_data={use_full_data} "
+349:        f"use_cuda={use_cuda}"
+352:    if use_cuda:
+354:        torch.cuda.empty_cache()
+356:    _test_task_train_mini_subset_cpu(
+357:        task_name,
+359:        use_full_data=use_full_data,
+360:        use_cuda=use_cuda,
+363:    if use_cuda:
+365:        torch.cuda.empty_cache()
+368:def _test_task_train_mini_subset_cpu(
+369:    task_name, dataset_dir, use_full_data=False, use_cuda=False
+371:    """Test the model training pipeline for a specific task."""
+373:        f"Running training test for {task_name=} {dataset_dir=} "
+374:        f"{use_full_data=} {use_cuda=}"
+381:            config_name=task_name,
+385:                f"trainer.accelerator={'cpu' if not use_cuda else 'cuda'}",
+388:                [f"data_module/data_split={task_name}_mini_split"]
+389:                if not use_full_data
+394:        # Reduce batch size for tasks to accommodate GitHub CI GPU runners
+395:        if use_cuda:
+396:            if task_name == "wrist":
+398:            elif task_name == "handwriting":
+421:    task_name: str,
+423:    use_full_data=False,
+424:    use_real_checkpoints=False,
+425:    use_real_data=False,
+428:    if not use_real_checkpoints or not use_real_data:
+432:    data_size = "full_data" if use_full_data else "small_subset"
+434:    if task_name not in EXPECTED_TEST_VALUES:
+435:        raise ValueError(f"Unrecognized {task_name=}")
+437:    if data_size not in EXPECTED_TEST_VALUES[task_name]:
+441:    for metric_name, expectation in EXPECTED_TEST_VALUES[task_name][data_size].items():
+445:            metric_name=f"{task_name}:{metric_name}",
+450:def _test_task_evaluate_mini_subset_cpu(
+451:    task_name,
+454:    use_full_data=False,
+455:    use_cuda=False,
+456:    use_real_checkpoints=False,
+457:    use_real_data=False,
+463:    assert task_name in {"discrete_gestures", "handwriting", "wrist"}
+465:        f"Running evaluation test for {task_name=} {dataset_dir=} "
+466:        f"{checkpoint_dir=} {use_full_data=} {use_cuda=} {use_real_checkpoints=}"
+473:            config_name=task_name,
+476:                f"trainer.accelerator={'cpu' if not use_cuda else 'cuda'}",
+479:                [f"data_module/data_split={task_name}_mini_split"]
+480:                if not use_full_data
+514:            task_name=task_name,
+516:            use_full_data=use_full_data,
+517:            use_real_checkpoints=use_real_checkpoints,
+518:            use_real_data=use_real_data,

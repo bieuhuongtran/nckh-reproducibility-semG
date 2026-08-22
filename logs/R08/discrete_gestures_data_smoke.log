@@ -1,0 +1,28 @@
+===== R08 DISCRETE GESTURES DATA SMOKE =====
+TIME: 2026-08-23T00:21:16+07:00
+
+hdf5_count: 3
+
+FILE: discrete_gestures_user_000_dataset_000.hdf5
+open: SUCCESS
+keys: ['data', 'prompts', 'stages']
+
+FILE: discrete_gestures_user_001_dataset_000.hdf5
+open: SUCCESS
+keys: ['data', 'prompts', 'stages']
+
+FILE: discrete_gestures_user_002_dataset_000.hdf5
+open: SUCCESS
+keys: ['data', 'prompts', 'stages']
+
+CORPUS:
+rows: 1192
+columns: ['start', 'end', 'split', 'dataset_number', 'user_number', 'dataset']
+          start  ...                                      dataset
+0  1.632778e+09  ...  discrete_gestures_user_017_dataset_000.hdf5
+1  1.632777e+09  ...  discrete_gestures_user_017_dataset_000.hdf5
+2  1.632778e+09  ...  discrete_gestures_user_017_dataset_000.hdf5
+3  1.632776e+09  ...  discrete_gestures_user_017_dataset_000.hdf5
+4  1.632776e+09  ...  discrete_gestures_user_017_dataset_000.hdf5
+
+[5 rows x 6 columns]

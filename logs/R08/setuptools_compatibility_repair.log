@@ -1,0 +1,19 @@
+===== R08 SETUPTOOLS COMPATIBILITY REPAIR =====
+TIME: 2026-08-23T00:11:38+07:00
+BEFORE: setuptools 84.0.0
+TARGET: setuptools 81.0.0
+REASON: restore pkg_resources required by pytorch-lightning 1.8.6
+
+Collecting setuptools==81.0.0
+  Using cached setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+Using cached setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+Installing collected packages: setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.0.0
+    Uninstalling setuptools-84.0.0:
+      Successfully uninstalled setuptools-84.0.0
+Successfully installed setuptools-81.0.0
+setuptools: 81.0.0
+pkg_resources: SUCCESS
+pytorch_lightning: SUCCESS
+pytorch_lightning_version: 1.8.6

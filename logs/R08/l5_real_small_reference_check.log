@@ -1,0 +1,109 @@
+===== R08 REAL SMALL-SUBSET REFERENCE CHECK =====
+TIME: 2026-08-23T00:38:52+07:00
+TASK: discrete_gestures
+REAL_DATA: YES
+REAL_CHECKPOINT: YES
+FULL_DATA: NO
+CUDA: NO
+EXPECTED_test_cler: 0.0131
+ATOL: 0.001
+
+/home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+Global seed set to 0
+/home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/utilities/parsing.py:262: UserWarning: Attribute 'network' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['network'])`.
+  rank_zero_warn(
+/home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/lightning_lite/utilities/cloud_io.py:48: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=map_location)
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Missing logger folder: /home/bieuhuong/nckh_artifacts/R08_generic_neuromotor_interface/lightning_logs
+Running evaluation test for task_name='discrete_gestures' dataset_dir=PosixPath('/home/bieuhuong/emg_data') checkpoint_dir=PosixPath('/home/bieuhuong/emg_models/discrete_gestures') use_full_data=False use_cuda=False use_real_checkpoints=True
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  mode: max
+  monitor: val_accuracy
+  save_last: true
+  verbose: true
+data_location: /home/bieuhuong/emg_data
+data_module:
+  _target_: generic_neuromotor_interface.data_module.WindowedEmgDataModule
+  batch_size: 64
+  data_location: /home/bieuhuong/emg_data
+  data_split:
+    _target_: generic_neuromotor_interface.data.DataSplit
+    train:
+      discrete_gestures_user_000_dataset_000:
+      - - 1633017385.77766
+        - 1633017566.046355
+    val:
+      discrete_gestures_user_001_dataset_000:
+      - - 1649270219.168156
+        - 1649270399.179029
+    test:
+      discrete_gestures_user_002_dataset_000:
+      - - 1634051788.822377
+        - 1634052128.179899
+  emg_augmentation:
+    _target_: generic_neuromotor_interface.augmentation.RotationAugmentation
+    rotation: 2
+  num_workers: 0
+  stride: 16000
+  transform:
+    _target_: generic_neuromotor_interface.transforms.DiscreteGesturesTransform
+    pulse_window:
+    - 0.08
+    - 0.12
+  window_length: 16000
+download_subset: false
+eval: false
+lightning_module:
+  _target_: generic_neuromotor_interface.lightning.DiscreteGesturesModule
+  gradient_clip_val: 0.5
+  learning_rate: 0.0005
+  lr_scheduler_factor: 0.5
+  lr_scheduler_milestones:
+  - 25
+  network:
+    _target_: generic_neuromotor_interface.networks.DiscreteGesturesArchitecture
+    output_channels: 9
+  optimizer:
+    _partial_: true
+    _target_: torch.optim.Adam
+    lr: 0.0001
+  warmup_end_factor: 1
+  warmup_start_factor: 0.001
+  warmup_total_epochs: 5
+local: false
+monitor_metric: val_accuracy
+monitor_mode: max
+name: discrete-gestures-train-dag
+num_nodes: 1
+seed: 0
+task: discrete_gestures
+train: true
+trainer:
+  accelerator: cpu
+  max_epochs: 250
+  strategy: ddp
+
+[setup] Loading datasets for split test:   0%|          | 0/1 [00:00<?, ?it/s][setup] Loading datasets for split test: 100%|██████████| 1/1 [00:00<00:00,  2.88it/s][setup] Loading datasets for split test: 100%|██████████| 1/1 [00:00<00:00,  2.88it/s]
+Testing: 0it [00:00, ?it/s]Testing:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/bieuhuong/miniconda3/envs/neuromotor/lib/python3.12/site-packages/pytorch_lightning/utilities/data.py:85: UserWarning: Trying to infer the `batch_size` from an ambiguous collection. The batch size we found is 1. To avoid any miscalculations, use `self.log(..., batch_size=batch_size)`.
+  warning_cache.warn(
+Testing DataLoader 0: 100%|██████████| 1/1 [00:14<00:00, 14.83s/it]Testing DataLoader 0: 100%|██████████| 1/1 [00:14<00:00, 14.83s/it]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Runningstage.testing metric      DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+        test_cler           0.01310534868389368
+        test_loss          0.019127728417515755
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[discrete_gestures:test_cler] Got actual=0.01310534868389368. Expected expected=0.0131. Delta delta=5.34868389368004e-06
+REFERENCE_CHECK: PASS
+EXIT_CODE=0

@@ -1,0 +1,139 @@
+===== R08 L3 DATA / MODEL DOCUMENTATION =====
+TIME: 2026-08-23T00:12:58+07:00
+COMMIT: b6bf250e2be5a67b23488104335373cdb87a15c9
+
+===== README =====
+## Setup
+
+First, clone this repository and navigate to the root directory.
+
+```bash
+git clone https://github.com/facebookresearch/generic-neuromotor-interface.git
+cd generic-neuromotor-interface
+```
+
+Now setup the conda environment and install the local package.
+
+```bash
+# Setup and activate the environment
+conda env create -f environment.yml
+conda activate neuromotor
+
+# Install this repository as a package
+pip install -e .
+```
+
+## Download the data and models
+
+To download the full dataset to `~/emg_data` for a given task, run:
+
+```bash
+python -m generic_neuromotor_interface.scripts.download_data \
+    --task $TASK_NAME \
+    --output-dir ~/emg_data
+```
+
+where `$TASK_NAME`  is one of {`discrete_gestures, handwriting, wrist`}.
+
+Alternatively, you can download and extract a smaller version of the dataset with only 3 participants per task to quickly get started:
+
+```bash
+# NOTE: `--small-subset` downloads only 3 users per task
+python -m generic_neuromotor_interface.scripts.download_data \
+    --task $TASK_NAME \
+    --output-dir ~/emg_data \
+    --small-subset
+```
+
+To download pretrained checkpoints for a task, run:
+
+```bash
+python -m generic_neuromotor_interface.scripts.download_models \
+    --task $TASK_NAME \
+    --output-dir ~/emg_models
+```
+
+The extracted output contains a `.ckpt` file and a `model_config.yaml` file.
+
+## Explore the data in a notebook
+
+Use the `explore_data.ipynb` notebook to see how data can be loaded and plotted:
+
+```bash
+jupyter lab notebooks/explore_data.ipynb
+```
+
+## Train a model
+
+Train a model via:
+
+```bash
+python -m generic_neuromotor_interface.train \
+    --config-name=$TASK_NAME
+```
+
+Note that this requires downloading the `full_data` dataset as described earlier.
+
+You can also launch a small test run (1 epoch on the `small_subset` dataset) via:
+
+```bash
+python -m generic_neuromotor_interface.train \
+    --config-name=$TASK_NAME \
+    trainer.max_epochs=1 \
+    trainer.accelerator=cpu \
+    data_module/data_split=${TASK_NAME}_mini_split
+```
+
+After training, the model checkpoint will be available at `./logs/<DATE>/<TIME>/lightning_logs/<VERSION>/checkpoints/`, and the model config will be available at `./logs/<DATE>/<TIME>/hydra_configs/config.yaml`.
+
+## Evaluate a model
+
+Model evaluation on the validation and test sets is automatically performed in the training script after training is complete.
+
+We also provide interactive notebooks to run model evaluation on any given trained model. Please see the evaluation notebooks:
+
+```bash
+jupyter lab notebooks
+
+# see:
+# notebooks/discrete_gestures_eval.ipynb
+# notebooks/handwriting_eval.ipynb
+# notebooks/wrist_eval.ipynb
+```
+These notebooks also provide some visualizations of the model outputs.
+
+## Dataset details
+
+<div align="center">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Quantity</th>
+          <th colspan="3">Discrete Gestures</th>
+          <th colspan="3">Handwriting</th>
+          <th colspan="3">Wrist</th>
+        </tr>
+        <tr>
+          <th>Train</th>
+          <th>Val</th>
+
+===== DOWNLOAD SCRIPTS =====
+generic_neuromotor_interface/scripts/download_data.py
+generic_neuromotor_interface/scripts/download_models.py
+
+===== CONFIG FILES =====
+config/data_module/data_split/discrete_gestures_mini_split.yaml
+config/data_module/data_split/discrete_gestures_split.yaml
+config/data_module/data_split/handwriting_mini_split.yaml
+config/data_module/data_split/handwriting_split.yaml
+config/data_module/data_split/wrist_mini_split.yaml
+config/data_module/data_split/wrist_split.yaml
+config/data_module/discrete_gestures_data_module.yaml
+config/data_module/handwriting_data_module.yaml
+config/data_module/wrist_data_module.yaml
+config/discrete_gestures.yaml
+config/handwriting.yaml
+config/lightning_module/discrete_gestures_module.yaml
+config/lightning_module/handwriting_module.yaml
+config/lightning_module/wrist_module.yaml
+config/wrist.yaml
