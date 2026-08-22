@@ -1,0 +1,82 @@
+===== R07 IMPORT VERIFICATION =====
+TIME: 2026-08-22T23:08:23+07:00
+PWD: /home/bieuhuong/nckh_artifacts/R07_emg2pose
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+
+===== REPOSITORY TOP LEVEL =====
+total 92
+drwxrwxr-x 9 bieuhuong bieuhuong  4096 Aug 22 23:01 .
+drwxrwxr-x 3 bieuhuong bieuhuong  4096 Aug 22 22:40 ..
+-rw-rw-r-- 1 bieuhuong bieuhuong  3537 Aug 22 22:40 CODE_OF_CONDUCT.md
+drwxrwxr-x 9 bieuhuong bieuhuong  4096 Aug 22 22:40 config
+-rw-rw-r-- 1 bieuhuong bieuhuong   600 Aug 22 22:40 CONTRIBUTING.md
+drwxrwxr-x 4 bieuhuong bieuhuong  4096 Aug 22 22:40 emg2pose
+-rw-rw-r-- 1 bieuhuong bieuhuong   706 Aug 22 22:40 environment.yml
+drwxrwxr-x 8 bieuhuong bieuhuong  4096 Aug 22 22:40 .git
+drwxrwxr-x 3 bieuhuong bieuhuong  4096 Aug 22 22:40 .github
+-rw-rw-r-- 1 bieuhuong bieuhuong  3171 Aug 22 22:40 .gitignore
+drwxrwxr-x 2 bieuhuong bieuhuong  4096 Aug 22 22:40 images
+-rw-rw-r-- 1 bieuhuong bieuhuong 20851 Aug 22 22:40 LICENSE
+drwxrwxr-x 2 bieuhuong bieuhuong  4096 Aug 22 22:40 notebooks
+-rw-rw-r-- 1 bieuhuong bieuhuong  7447 Aug 22 22:40 README.md
+-rw-rw-r-- 1 bieuhuong bieuhuong   578 Aug 22 22:40 setup.cfg
+-rw-rw-r-- 1 bieuhuong bieuhuong   511 Aug 22 22:40 setup.py
+drwxrwxr-x 2 bieuhuong bieuhuong  4096 Aug 22 22:40 .vscode
+
+===== PYTHON PACKAGE CANDIDATES =====
+./emg2pose/__init__.py
+./setup.cfg
+./setup.py
+
+===== EMG2POSE IMPORT =====
+emg2pose_spec: ModuleSpec(name='emg2pose', loader=<_frozen_importlib_external.SourceFileLoader object at 0x73f407798280>, origin='/home/bieuhuong/nckh_artifacts/R07_emg2pose/emg2pose/__init__.py', submodule_search_locations=['/home/bieuhuong/nckh_artifacts/R07_emg2pose/emg2pose'])
+emg2pose_import: SUCCESS
+emg2pose_location: /home/bieuhuong/nckh_artifacts/R07_emg2pose/emg2pose/__init__.py
+
+===== UMETRACK REFERENCES =====
+README.md:52:# Install the UmeTrack package (for forward kinematics and mesh skinning)
+README.md:53:pip install -e emg2pose/UmeTrack
+README.md:190:UmeTrack is licensed under Attribution-NonCommercial 4.0 International, as found in the emg2pose/UmeTrack/LICENSE and [GitHub](https://github.com/facebookresearch/UmeTrack/blob/main/LICENSE).
+setup.cfg:3:exclude = emg2pose/UmeTrack
+./README.md:52:# Install the UmeTrack package (for forward kinematics and mesh skinning)
+./README.md:53:pip install -e emg2pose/UmeTrack
+./README.md:190:UmeTrack is licensed under Attribution-NonCommercial 4.0 International, as found in the emg2pose/UmeTrack/LICENSE and [GitHub](https://github.com/facebookresearch/UmeTrack/blob/main/LICENSE).
+./setup.cfg:3:exclude = emg2pose/UmeTrack
+./emg2pose/UmeTrack/README.md:1:# UmeTrack: Unified multi-view end-to-end hand tracking for VR
+./emg2pose/UmeTrack/README.md:4:This is the project page for the paper [UmeTrack: Unified multi-view end-to-end hand tracking for VR](https://research.facebook.com/publications/umetrack-unified-multi-view-end-to-end-hand-tracking-for-vr/). The *pre-trained inference model*, **sample code for running the inference model** and **the dataset** are all included in this project.
+./emg2pose/UmeTrack/README.md:8:conda create --name umetrack python=3.9.12
+./emg2pose/UmeTrack/README.md:9:conda activate umetrack
+./emg2pose/UmeTrack/README.md:14:## UmeTrack_data
+./emg2pose/UmeTrack/README.md:15:The data is stored in the submodule *UmeTrack_data*.
+./emg2pose/UmeTrack/README.md:104:@inproceedings{han2022umetrack,
+./emg2pose/UmeTrack/README.md:105:  title = {UmeTrack: Unified multi-view end-to-end hand tracking for {VR}},
+./emg2pose/UmeTrack/README.md:113:UmeTrack is licensed under the Creative Commons Attribution-NonCommerial 4.0 International License, as found in the LICENSE file.
+./emg2pose/UmeTrack/run_eval_known_skeleton.py:110:    input_dir = os.path.join(root, "UmeTrack_data", "raw_data", "real")
+./emg2pose/UmeTrack/CONTRIBUTING.md:1:# Contributing to UmeTrack
+./emg2pose/UmeTrack/CONTRIBUTING.md:30:By contributing to UmeTrack, you agree that your contributions will be licensed
+./emg2pose/UmeTrack/run_eval_unknown_skeleton.py:157:    input_dir = os.path.join(root, "UmeTrack_data", "raw_data", "real")
+./emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md:4:leverage the [UmeTrack](https://github.com/facebookresearch/umetrack) library.
+./emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md:8:(under `emg2pose.UmeTrack`) so that we can import and use the forward kinematics utilities.
+./emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md:11:using GitHub's submodule feature to symlink the repository and/or make a PR to `UmeTrack`
+./emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md:14:For now, we make a few minor modifications to the `UmeTrack` source code in order to make it work
+./emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md:24:* [UmeTrack](https://github.com/facebookresearch/umetrack)
+./emg2pose/UmeTrack/lib/models/umetrack_model.py:100:class UmeTrackModel(nn.Module):
+./emg2pose/UmeTrack/lib/models/model_loader.py:19:from .umetrack_model import UmeTrackModel
+./emg2pose/UmeTrack/lib/models/model_loader.py:77:    umetrack_model = UmeTrackModel(
+./emg2pose/UmeTrack/lib/models/model_loader.py:87:    umetrack_model.load_state_dict(model_state_dict)
+./emg2pose/UmeTrack/lib/models/model_loader.py:88:    return umetrack_model
+./emg2pose/UmeTrack/lib/tracker/tracker.py:19:from lib.models.umetrack_model import InputFrameData, InputFrameDesc, InputSkeletonData
+./emg2pose/UmeTrack/setup.py:10:    name="UmeTrack",
+./emg2pose/UmeTrack/run_inference_torch_data.py:31:from lib.models.umetrack_model import InputFrameData, InputFrameDesc, InputSkeletonData
+./emg2pose/UmeTrack/run_inference_torch_data.py:143:    datasets_all = [os.path.join(root, "UmeTrack_data", "torch_data", s) for s in dataset_names]
+./emg2pose/kinematics.py:15:from emg2pose.UmeTrack.lib.common.hand import HandModel
+./emg2pose/kinematics.py:16:from emg2pose.UmeTrack.lib.common.hand_skinning import skin_landmarks
+./emg2pose/kinematics.py:21:DEFAULT_HAND_MODEL_FILE_REL = "./UmeTrack/dataset/generic_hand_model.json"
+./emg2pose/kinematics.py:339:    Wrapper around UmeTrack `skin_landmarks` that respects batching.
+./emg2pose/kinematics.py:372:    # compatible with UmeTrack.
+./emg2pose/visualization.py:20:from emg2pose.UmeTrack.lib.tracker.video_pose_data import load_hand_model_from_dict
+./emg2pose/visualization.py:21:from emg2pose.UmeTrack.lib.common.hand import HandModel
+./emg2pose/visualization.py:22:from emg2pose.UmeTrack.lib.common.hand_skinning import _skin_points
+./emg2pose/visualization.py:37:    umetrack_dir = pathlib.Path(__file__).parent / "UmeTrack"
+./emg2pose/visualization.py:38:    default_hand_model_path = umetrack_dir / "dataset" / "generic_hand_model.json"
+./.github/workflows/main.yml:27:        pip install -e emg2pose/UmeTrack  # install UmeTrack package locally

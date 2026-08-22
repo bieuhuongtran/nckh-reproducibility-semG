@@ -1,0 +1,10100 @@
+===== R07-A01 =====
+TIME: 2026-08-22T22:55:20+07:00
+INTERVENTION: Accepted Conda channel Terms of Service
+COMMAND: conda env create -f environment.yml
+
+2 channel Terms of Service accepted
+Retrieving notices: - \ | / - \ | / - \ | done
+Channels:
+ - pytorch
+ - nvidia
+ - conda-forge
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / done
+Solving environment: \ | / - \ | done
+
+Downloading and Extracting Packages: ...working...pytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  |            |   0% [A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   0% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   0% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  |            |   0% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  |            |   0% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   |            |   0% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   |            |   0% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   0% [A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   0% [A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  |            |   0% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   0% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   0% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  |            |   0% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   0% [A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   0% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   0% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  |            |   0% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   0% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   0% [Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   1% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   0% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  |            |   1% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   1% [A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  |            |   1% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 1          |   1% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   1% [A
+
+torchtriton-2.3.1    | 177.3 MB  |            |   1% [A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  |            |   1% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 1          |   2% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 1          |   1% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 1          |   2% [A[A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+torchtriton-2.3.1    | 177.3 MB  | 1          |   2% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 2          |   2% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  |            |   1% [Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 1          |   2% [A[A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  | 1          |   2% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 2          |   3% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 1          |   2% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 2          |   3% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 1          |   2% [Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 3          |   3% [A[A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  | 2          |   2% [A
+
+torchtriton-2.3.1    | 177.3 MB  | 3          |   3% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 3          |   3% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 4          |   4% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 3          |   4% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 3          |   4% [A[A[A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  | 2          |   2% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 4          |   4% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 4          |   4% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 3          |   4% [A[Apytorch-2.3.1        | 1.37 GB   |            |   0% 
+libcublas-12.1.0.26  | 329.0 MB  | 2          |   3% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 4          |   5% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 4          |   5% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 4          |   4% [A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+libcublas-12.1.0.26  | 329.0 MB  | 2          |   3% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 4          |   5% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 5          |   5% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 4          |   5% [A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 5          |   5% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 3          |   3% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 5          |   6% [A[A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+torchtriton-2.3.1    | 177.3 MB  | 5          |   5% [A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 5          |   5% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | 3          |   3% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 5          |   6% [A[A[A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 6          |   6% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 6          |   6% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 6          |   6% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | 3          |   4% [Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 6          |   7% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 6          |   7% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 3          |   4% [A
+
+torchtriton-2.3.1    | 177.3 MB  | 6          |   6% [A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 7          |   7% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 3          |   4% [Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+torchtriton-2.3.1    | 177.3 MB  | 6          |   7% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 7          |   7% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 4          |   4% [Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 7          |   7% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 7          |   8% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 7          |   7% [A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+libcublas-12.1.0.26  | 329.0 MB  | 4          |   4% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 8          |   9% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 8          |   8% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 7          |   8% [A[A[A[Apytorch-2.3.1        | 1.37 GB   |            |   1% 
+libcublas-12.1.0.26  | 329.0 MB  | 4          |   5% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 9          |   9% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 9          |   9% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 8          |   8% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+libcublas-12.1.0.26  | 329.0 MB  | 5          |   5% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | 9          |  10% [A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 8          |   9% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | 9          |  10% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #          |  10% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 5          |   6% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 9          |   9% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+torchtriton-2.3.1    | 177.3 MB  | #          |  10% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #          |  11% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 5          |   6% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #          |  11% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 9          |   9% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #1         |  11% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 6          |   6% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #1         |  11% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | 9          |  10% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #1         |  12% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 6          |   6% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #1         |  12% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #          |  10% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #2         |  12% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 6          |   7% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #2         |  12% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #          |  10% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   1% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #2         |  13% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 6          |   7% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #2         |  13% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #          |  11% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #3         |  13% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 7          |   7% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #3         |  13% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #          |  11% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #3         |  14% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 7          |   7% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #3         |  14% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #1         |  11% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #4         |  14% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 7          |   8% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #4         |  14% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #1         |  12% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #4         |  14% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 7          |   8% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #4         |  15% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #1         |  12% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #4         |  15% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 8          |   8% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #5         |  15% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #2         |  12% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #5         |  15% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 8          |   8% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #5         |  16% [A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #2         |  12% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #5         |  16% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 8          |   9% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #6         |  16% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #2         |  13% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 1          |   2% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #6         |  16% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 8          |   9% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #6         |  17% [A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #3         |  13% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #6         |  17% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 9          |   9% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #7         |  17% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #3         |  13% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #7         |  17% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+libcublas-12.1.0.26  | 329.0 MB  | 9          |   9% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #3         |  14% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #7         |  18% [A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #7         |  18% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 9          |  10% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #3         |  14% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #8         |  18% [A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #8         |  18% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | 9          |  10% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #4         |  14% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #8         |  19% [A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #8         |  19% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #          |  10% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #4         |  14% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #9         |  19% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #8         |  19% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+libcublas-12.1.0.26  | 329.0 MB  | #          |  11% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #9         |  20% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #4         |  15% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #9         |  19% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+libcublas-12.1.0.26  | 329.0 MB  | #1         |  11% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #5         |  15% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #9         |  20% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##         |  20% [A[Apytorch-2.3.1        | 1.37 GB   | 2          |   2% 
+libcublas-12.1.0.26  | 329.0 MB  | #1         |  11% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##         |  21% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##1        |  21% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #5         |  16% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #5         |  16% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##1        |  21% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+torchtriton-2.3.1    | 177.3 MB  | ##1        |  22% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #2         |  12% [Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+torchtriton-2.3.1    | 177.3 MB  | ##2        |  22% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##1        |  22% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #6         |  16% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##2        |  23% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #2         |  13% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##2        |  23% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #6         |  17% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #3         |  13% [Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+torchtriton-2.3.1    | 177.3 MB  | ##3        |  23% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##3        |  23% [A[A[Apytorch-2.3.1        | 1.37 GB   | 2          |   3% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #7         |  17% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##3        |  24% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #7         |  18% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##3        |  24% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##4        |  25% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #4         |  14% [Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+
+torchtriton-2.3.1    | 177.3 MB  | ##5        |  25% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##4        |  25% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #7         |  18% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #4         |  15% [Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##5        |  25% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #8         |  18% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##5        |  26% [A[Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+libcublas-12.1.0.26  | 329.0 MB  | #5         |  15% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##5        |  25% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##6        |  26% [A[Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##5        |  26% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #5         |  16% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ##6        |  27% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #8         |  19% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##6        |  26% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##7        |  28% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #9         |  20% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 3          |   3% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##7        |  27% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ##8        |  28% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #6         |  16% [Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##         |  20% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##8        |  28% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #7         |  18% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ##9        |  29% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #8         |  18% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ##9        |  30% [A[Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##         |  20% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##8        |  29% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###        |  30% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##9        |  29% [A[A[Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+libcublas-12.1.0.26  | 329.0 MB  | #8         |  19% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##1        |  21% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ##9        |  30% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###        |  31% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###        |  31% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###1       |  32% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##1        |  21% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+libcublas-12.1.0.26  | 329.0 MB  | #9         |  19% [A
+libcublas-12.1.0.26  | 329.0 MB  | #9         |  20% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##1        |  22% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###1       |  31% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###2       |  32% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##         |  20% [Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##1        |  22% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###1       |  32% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###2       |  33% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##         |  20% [Apytorch-2.3.1        | 1.37 GB   | 3          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##2        |  22% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###2       |  32% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###3       |  33% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##         |  21% [Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##2        |  22% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###3       |  34% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###2       |  32% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##1        |  21% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##2        |  23% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###2       |  33% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###4       |  34% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##2        |  23% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###3       |  34% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##3        |  23% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###5       |  35% [A[Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+libcublas-12.1.0.26  | 329.0 MB  | ##1        |  21% [A
+libcublas-12.1.0.26  | 329.0 MB  | ##2        |  22% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ###6       |  36% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###4       |  34% [A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##3        |  24% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###6       |  37% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###5       |  35% [A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   4% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##4        |  24% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##2        |  23% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###5       |  36% [A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+libcublas-12.1.0.26  | 329.0 MB  | ##3        |  23% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###5       |  36% [A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+
+torchtriton-2.3.1    | 177.3 MB  | ###7       |  37% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##4        |  25% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##3        |  24% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###6       |  36% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###7       |  38% [A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##4        |  25% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###6       |  37% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##4        |  24% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ###8       |  39% [A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###7       |  37% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##5        |  25% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##4        |  25% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ###9       |  39% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###7       |  38% [A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##5        |  26% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ###9       |  40% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###8       |  38% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##6        |  26% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####       |  40% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###8       |  39% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##6        |  26% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##5        |  25% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###9       |  39% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####       |  41% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##6        |  27% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##5        |  26% [A
+libcublas-12.1.0.26  | 329.0 MB  | ##5        |  26% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ####1      |  41% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ###9       |  40% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##7        |  27% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 4          |   5% pytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##7        |  27% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####1      |  42% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####       |  40% [A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##7        |  28% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####       |  41% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####2      |  42% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##6        |  26% [A
+libcublas-12.1.0.26  | 329.0 MB  | ##6        |  27% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ####2      |  43% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##7        |  28% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####       |  41% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##7        |  27% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ####3      |  44% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##8        |  29% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####1      |  42% [A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+libcublas-12.1.0.26  | 329.0 MB  | ##7        |  27% [Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####4      |  44% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##9        |  29% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####1      |  42% [A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##9        |  29% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####2      |  42% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####4      |  45% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##9        |  30% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####2      |  43% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####5      |  45% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##7        |  28% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ##9        |  30% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   5% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####5      |  46% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##7        |  28% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###        |  30% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##8        |  29% [Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####6      |  46% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###        |  31% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##9        |  29% [Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####6      |  47% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###        |  31% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+torchtriton-2.3.1    | 177.3 MB  | ####7      |  47% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##9        |  30% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####3      |  44% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###1       |  31% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####7      |  48% [A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####4      |  44% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ##9        |  30% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###1       |  31% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####8      |  48% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####4      |  44% [A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###1       |  32% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####8      |  48% [A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####4      |  45% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###1       |  32% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####8      |  49% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###        |  30% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ####9      |  49% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###        |  30% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####5      |  45% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###1       |  32% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####9      |  49% [A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###        |  31% [Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###2       |  32% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####5      |  46% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####9      |  50% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###1       |  31% [Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####5      |  46% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###2       |  32% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ####9      |  50% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###1       |  32% [Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###2       |  33% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####6      |  46% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####      |  50% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###1       |  32% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###2       |  33% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####6      |  47% [A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+torchtriton-2.3.1    | 177.3 MB  | #####      |  51% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###2       |  32% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####6      |  47% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  33% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 5          |   6% 
+
+torchtriton-2.3.1    | 177.3 MB  | #####      |  51% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###2       |  32% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####7      |  47% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  33% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####1     |  51% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###2       |  33% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####7      |  47% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  33% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####1     |  52% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###2       |  33% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  34% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####7      |  48% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####1     |  52% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###3       |  33% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####7      |  48% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  34% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####2     |  52% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###3       |  33% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####8      |  48% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####2     |  52% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###3       |  34% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###3       |  33% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####8      |  48% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####2     |  53% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###4       |  34% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####8      |  49% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###3       |  34% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###4       |  34% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####3     |  53% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###3       |  34% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####8      |  49% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####3     |  53% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###4       |  35% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####9      |  49% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####3     |  54% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###4       |  35% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ####9      |  50% [A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+libcublas-12.1.0.26  | 329.0 MB  | ###4       |  34% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #####4     |  54% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###5       |  35% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####      |  50% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###4       |  35% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #####4     |  55% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###5       |  36% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####      |  51% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###5       |  35% [Apytorch-2.3.1        | 1.37 GB   | 6          |   6% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###5       |  36% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####      |  51% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####5     |  55% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###5       |  36% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###6       |  36% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####1     |  51% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####5     |  56% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###5       |  36% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####1     |  52% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####6     |  56% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###6       |  36% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###6       |  36% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####1     |  52% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####6     |  57% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###6       |  37% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###6       |  36% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####2     |  52% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###6       |  37% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###6       |  37% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####7     |  57% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####2     |  53% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###6       |  37% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###7       |  37% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####7     |  57% [A[Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####2     |  53% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###7       |  37% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+torchtriton-2.3.1    | 177.3 MB  | #####7     |  58% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###7       |  37% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####3     |  53% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###7       |  37% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###7       |  38% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####8     |  58% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####3     |  54% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###7       |  38% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###7       |  38% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####8     |  59% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####3     |  54% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###7       |  38% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###8       |  38% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####9     |  59% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####4     |  54% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###8       |  38% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###8       |  38% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####9     |  59% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####4     |  55% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###8       |  38% [Apytorch-2.3.1        | 1.37 GB   | 6          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###8       |  38% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####4     |  55% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #####9     |  60% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ###8       |  39% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###8       |  39% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######     |  60% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####5     |  55% [A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ###8       |  39% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###8       |  39% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######     |  61% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####5     |  55% [A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ###9       |  39% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###9       |  39% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######     |  61% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####5     |  56% [A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ###9       |  39% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###9       |  39% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######1    |  61% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###9       |  40% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####6     |  56% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ###9       |  40% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######1    |  62% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ###9       |  40% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ###9       |  40% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####6     |  56% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######1    |  62% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+libcublas-12.1.0.26  | 329.0 MB  | ####       |  40% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####6     |  57% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####       |  40% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######2    |  62% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####       |  40% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####       |  40% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####6     |  57% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######2    |  63% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####       |  40% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####       |  41% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####7     |  57% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######3    |  63% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####       |  41% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####       |  41% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####7     |  58% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######3    |  63% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####       |  41% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####7     |  58% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####1      |  41% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######3    |  64% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####1      |  41% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####1      |  41% [Apytorch-2.3.1        | 1.37 GB   | 7          |   7% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####8     |  58% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######4    |  64% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####1      |  41% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####1      |  41% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####8     |  58% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######4    |  65% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####1      |  42% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####1      |  42% [Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####8     |  59% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######5    |  65% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####9     |  59% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####1      |  42% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####1      |  42% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######5    |  65% [A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #####9     |  60% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####2      |  42% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######6    |  66% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######     |  60% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######6    |  66% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####2      |  43% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####2      |  43% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######     |  61% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######7    |  67% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####3      |  43% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####3      |  44% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######     |  61% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######7    |  67% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####3      |  43% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+
+torchtriton-2.3.1    | 177.3 MB  | ######7    |  68% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######1    |  61% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####3      |  44% [Apytorch-2.3.1        | 1.37 GB   | 7          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####3      |  44% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######1    |  61% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######8    |  68% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####4      |  44% [Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####3      |  44% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######1    |  62% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ######8    |  69% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####4      |  44% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######2    |  62% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####4      |  45% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######8    |  69% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####4      |  44% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######2    |  62% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####4      |  45% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######9    |  69% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######2    |  63% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####4      |  44% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####5      |  45% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######3    |  63% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####5      |  46% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######3    |  63% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####4      |  45% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####6      |  46% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######9    |  69% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######3    |  64% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####4      |  45% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####6      |  46% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ######9    |  70% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####5      |  45% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######4    |  64% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####6      |  47% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######    |  70% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######4    |  64% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####5      |  45% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+libcublas-12.1.0.26  | 329.0 MB  | ####7      |  47% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######    |  71% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######4    |  65% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####5      |  45% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####7      |  47% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######    |  71% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######5    |  65% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####5      |  46% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####7      |  48% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######1   |  71% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######5    |  66% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####5      |  46% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####8      |  48% [Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######5    |  66% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######1   |  72% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####6      |  46% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####8      |  48% [Apytorch-2.3.1        | 1.37 GB   | 8          |   8% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######1   |  72% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######6    |  66% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####6      |  46% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####8      |  49% [Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######6    |  66% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######2   |  72% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####6      |  47% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####9      |  49% [Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######6    |  67% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######2   |  73% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####9      |  49% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####6      |  47% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######7    |  67% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######2   |  73% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ####9      |  50% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####7      |  47% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######3   |  73% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######7    |  67% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####      |  50% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####7      |  47% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######3   |  73% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######7    |  68% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####7      |  47% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######3   |  74% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######7    |  68% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######4   |  74% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######8    |  68% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####7      |  48% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+libcublas-12.1.0.26  | 329.0 MB  | #####      |  50% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######4   |  74% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######8    |  69% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####8      |  48% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####1     |  52% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######4   |  75% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######9    |  69% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####8      |  48% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####2     |  52% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######5   |  75% [A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######9    |  69% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####8      |  49% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####2     |  52% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ######9    |  70% [A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######5   |  75% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####8      |  49% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 8          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######5   |  76% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######    |  70% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####8      |  49% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####2     |  53% [Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######6   |  77% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######    |  71% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####9      |  50% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####3     |  53% [Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ####9      |  50% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######6   |  77% [A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######7   |  77% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####      |  50% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####3     |  54% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######7   |  78% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####      |  50% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####4     |  55% [Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######7   |  78% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####      |  51% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####5     |  55% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######8   |  78% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####      |  51% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####5     |  56% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######8   |  79% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####1     |  51% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######1   |  71% [A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+libcublas-12.1.0.26  | 329.0 MB  | #####6     |  56% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #######9   |  79% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####1     |  51% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######1   |  72% [A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+torchtriton-2.3.1    | 177.3 MB  | #######9   |  79% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####1     |  52% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####6     |  57% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######1   |  72% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #######9   |  80% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####1     |  52% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######2   |  72% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########   |  80% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####2     |  52% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######2   |  73% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########   |  81% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####2     |  52% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |   9% 
+libcublas-12.1.0.26  | 329.0 MB  | #####6     |  57% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######2   |  73% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########1  |  81% [A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####2     |  53% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####7     |  57% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######3   |  73% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########1  |  82% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####3     |  53% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | #####7     |  58% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######3   |  74% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########1  |  82% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####3     |  54% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | #####7     |  58% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######3   |  74% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########2  |  82% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####8     |  58% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####3     |  54% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+torchtriton-2.3.1    | 177.3 MB  | ########2  |  83% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######4   |  74% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####8     |  58% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####4     |  54% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+torchtriton-2.3.1    | 177.3 MB  | ########3  |  83% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####8     |  59% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######4   |  75% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####4     |  54% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | #####8     |  59% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######4   |  75% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########3  |  84% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####4     |  55% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######5   |  75% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########3  |  84% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####4     |  55% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####9     |  59% [Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######5   |  76% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########4  |  85% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####5     |  55% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####9     |  60% [Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######6   |  76% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####5     |  56% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########5  |  85% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | #####9     |  60% [Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######6   |  76% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####6     |  57% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########6  |  86% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######     |  61% [Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######7   |  77% [A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######7   |  78% [A[A[Apytorch-2.3.1        | 1.37 GB   | 9          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####6     |  57% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########6  |  87% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######1    |  61% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######7   |  78% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####7     |  57% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########7  |  87% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######1    |  61% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######8   |  78% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####7     |  58% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########7  |  88% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######1    |  62% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######8   |  79% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####8     |  58% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########8  |  88% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######8   |  79% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####8     |  58% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######2    |  62% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ########8  |  89% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######9   |  79% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######2    |  62% [Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####8     |  59% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########9  |  89% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######2    |  63% [Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####8     |  59% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######9   |  80% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########9  |  89% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######2    |  63% [Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #######9   |  80% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####9     |  59% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########9  |  90% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######3    |  63% [Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########   |  80% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #####9     |  60% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######3    |  63% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #########  |  90% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########   |  80% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | ######3    |  64% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######     |  60% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########  |  90% [A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########   |  81% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######     |  60% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########   |  81% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########  |  91% [A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | ######3    |  64% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######     |  61% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########1  |  82% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########1 |  92% [A[Apytorch-2.3.1        | 1.37 GB   | #          |  10% 
+libcublas-12.1.0.26  | 329.0 MB  | ######4    |  64% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######1    |  61% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########1  |  82% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########2 |  92% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######4    |  65% [Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######1    |  62% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########2  |  82% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########2 |  93% [A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######2    |  62% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########2  |  83% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########2 |  93% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######5    |  65% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######2    |  63% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########3  |  83% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+torchtriton-2.3.1    | 177.3 MB  | #########3 |  94% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########3  |  84% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########4 |  94% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######2    |  63% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########4  |  84% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########4 |  95% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######3    |  64% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########4  |  84% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########5 |  95% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######5    |  66% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #########5 |  96% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########4  |  85% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######4    |  64% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########5  |  85% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########6 |  96% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######6    |  67% [Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######4    |  65% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########6 |  97% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######7    |  68% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########5  |  86% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######5    |  65% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########6 |  97% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########5  |  86% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | ######8    |  68% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######5    |  66% [A[A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########7 |  97% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########6  |  86% [A[A[Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######5    |  66% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########6  |  87% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########7 |  98% [A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######8    |  69% [Apytorch-2.3.1        | 1.37 GB   | #          |  11% 
+
+torchtriton-2.3.1    | 177.3 MB  | #########8 |  98% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########6  |  87% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######6    |  66% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+torchtriton-2.3.1    | 177.3 MB  | #########8 |  99% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######6    |  67% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######9    |  69% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########7  |  87% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########8 |  99% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########7  |  88% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######6    |  67% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | ######9    |  69% [A
+
+torchtriton-2.3.1    | 177.3 MB  | #########9 |  99% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########7  |  88% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######7    |  67% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ######9    |  70% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########8  |  88% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | #########9 | 100% [A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######7    |  68% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | ######9    |  70% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########8  |  88% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######7    |  68% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | #######    |  70% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########8  |  89% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######8    |  68% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | #######    |  70% [A
+
+torchtriton-2.3.1    | 177.3 MB  | ########## | 100% [A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########9  |  89% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######8    |  68% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########9  |  90% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########  |  90% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########  |  91% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######8    |  69% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+libcublas-12.1.0.26  | 329.0 MB  | #######    |  71% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########  |  91% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######    |  71% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######8    |  69% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########1 |  91% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######1   |  71% [Apytorch-2.3.1        | 1.37 GB   | #1         |  11% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######9    |  69% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########1 |  92% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######1   |  71% [Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ######9    |  70% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########2 |  92% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+libcublas-12.1.0.26  | 329.0 MB  | #######1   |  72% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######    |  70% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########2 |  92% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######    |  70% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######2   |  72% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+libcublas-12.1.0.26  | 329.0 MB  | #######2   |  72% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######    |  71% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########2 |  93% [A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######1   |  71% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########3 |  93% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######1   |  71% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######2   |  73% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########4 |  94% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   0% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######2   |  72% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######3   |  73% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########4 |  95% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######2   |  73% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########4 |  95% [A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######2   |  73% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######3   |  74% [Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######3   |  73% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######4   |  74% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########5 |  95% [A[A[Apytorch-2.3.1        | 1.37 GB   | #1         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######3   |  74% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########5 |  96% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######4   |  74% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######4   |  74% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######4   |  75% [A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########6 |  96% [A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######4   |  74% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########6 |  96% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######4   |  75% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######4   |  75% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########6 |  97% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######5   |  75% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######5   |  75% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########7 |  97% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######5   |  76% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  |            |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######5   |  76% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########7 |  98% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######5   |  76% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######6   |  76% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########7 |  98% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######6   |  76% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######6   |  76% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########8 |  98% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######6   |  77% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######6   |  77% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########8 |  99% [A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######6   |  77% [Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######7   |  77% [A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########9 |  99% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######7   |  77% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######7   |  77% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  12% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########9 |  99% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######7   |  77% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######7   |  78% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | #########9 | 100% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######7   |  78% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######8   |  78% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   1% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######7   |  78% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######8   |  79% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########## | 100% [A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######8   |  78% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######9   |  79% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  |            |   0% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######8   |  79% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######9   |  79% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  |            |   1% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######8   |  79% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #######9   |  80% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 1          |   1% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######9   |  79% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########   |  80% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 1          |   2% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######9   |  79% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########   |  81% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 2          |   2% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 1          |   2% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 2          |   3% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #2         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########   |  81% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #######9   |  80% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 3          |   3% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+libcublas-12.1.0.26  | 329.0 MB  | ########   |  81% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########2  |  82% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 4          |   5% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########2  |  83% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########1  |  81% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 5          |   5% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########3  |  83% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 5          |   6% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########1  |  82% [Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   2% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########3  |  83% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 6          |   7% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########1  |  82% [Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########3  |  84% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 7          |   7% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+libcublas-12.1.0.26  | 329.0 MB  | ########2  |  82% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########4  |  84% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 7          |   8% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+libcublas-12.1.0.26  | 329.0 MB  | ########2  |  83% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########4  |  85% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 8          |   8% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+libcublas-12.1.0.26  | 329.0 MB  | ########2  |  83% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########5  |  85% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########3  |  83% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 8          |   9% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 2          |   3% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  13% 
+libcublas-12.1.0.26  | 329.0 MB  | ########3  |  84% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########5  |  85% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | 9          |  10% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########6  |  86% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########3  |  84% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #          |  10% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########6  |  86% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########4  |  84% [Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #1         |  11% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########4  |  85% [Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########6  |  87% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########4  |  85% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #1         |  12% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########7  |  87% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+libcublas-12.1.0.26  | 329.0 MB  | ########5  |  85% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #2         |  12% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########7  |  88% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+libcublas-12.1.0.26  | 329.0 MB  | ########5  |  85% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #2         |  13% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   3% [A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########7  |  88% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+libcublas-12.1.0.26  | 329.0 MB  | ########5  |  86% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   4% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #3         |  13% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #3         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########8  |  88% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########6  |  86% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #4         |  14% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########8  |  89% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########6  |  86% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #4         |  15% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########9  |  89% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########6  |  87% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #5         |  15% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########9  |  90% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########7  |  87% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 3          |   4% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #5         |  16% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########9  |  90% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+libcublas-12.1.0.26  | 329.0 MB  | ########7  |  87% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #6         |  16% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########  |  90% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########7  |  88% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #6         |  17% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########  |  91% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########7  |  88% [Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   4% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #7         |  17% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########1 |  91% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########8  |  88% [Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #7         |  18% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########1 |  92% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   4% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########8  |  88% [Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #8         |  19% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########2 |  92% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########8  |  89% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   4% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  14% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #9         |  19% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########2 |  93% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########9  |  89% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   5% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##         |  20% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########3 |  93% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########9  |  89% [Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   5% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##         |  21% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########3 |  94% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   5% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########9  |  90% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##1        |  21% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########4 |  94% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########  |  90% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   5% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##1        |  22% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########4 |  94% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 4          |   5% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########  |  90% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########4 |  95% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##2        |  22% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########5 |  96% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##3        |  24% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##4        |  24% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########  |  91% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########6 |  96% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##5        |  25% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #4         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########2 |  92% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########6 |  97% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   5% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##5        |  26% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########2 |  93% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########7 |  97% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   6% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##6        |  27% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########3 |  93% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########7 |  98% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   6% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##7        |  27% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########8 |  98% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   6% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########3 |  94% [Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##7        |  28% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########8 |  99% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   6% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##8        |  29% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########4 |  94% [Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########9 |  99% [A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 5          |   6% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########9 |  99% [A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##9        |  29% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########4 |  95% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   6% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ##9        |  30% [A[A[A[A[A[A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | #########9 | 100% [A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########5 |  95% [Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   6% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###        |  30% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########5 |  96% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###        |  31% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   6% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########6 |  96% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   6% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###1       |  32% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  15% 
+libcublas-12.1.0.26  | 329.0 MB  | #########6 |  97% [A
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########## | 100% [A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   6% [A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########6 |  97% [A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   |            |   0% [A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########7 |  98% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   7% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###2       |  32% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   |            |   1% [A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########7 |  98% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###2       |  33% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   7% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 1          |   1% [A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########8 |  98% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###3       |  33% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 6          |   7% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 1          |   2% [A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########8 |  99% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###3       |  34% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   7% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 2          |   3% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###4       |  35% [A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########9 |  99% [A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   7% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 3          |   3% [A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | #########9 | 100% [A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###5       |  35% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 4          |   4% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   7% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###6       |  36% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #5         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 5          |   5% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   7% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###6       |  37% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 5          |   6% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###7       |  37% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 6          |   7% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###8       |  39% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 7          |   8% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ###9       |  39% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 8          |   8% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 7          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####       |  40% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | 9          |   9% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####1      |  41% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  16% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #          |  10% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####2      |  42% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #          |  11% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   8% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####3      |  43% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   9% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #1         |  12% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####4      |  44% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+libcublas-12.1.0.26  | 329.0 MB  | ########## | 100% [A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #2         |  13% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   9% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####5      |  45% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   |            |   0% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #3         |  14% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 8          |   9% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####6      |  46% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | 4          |   4% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #5         |  15% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |   9% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #6         |  17% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #5         |  16% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |   9% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  17% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #7         |  17% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####7      |  47% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |   9% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  17% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #8         |  18% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |  10% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ####9      |  50% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | 7          |   8% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  17% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |  10% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #9         |  19% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####      |  51% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #9         |  19% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  17% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | 9          |  10% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####1     |  52% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##         |  20% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  17% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  10% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##1        |  21% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####3     |  53% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ##5        |  26% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  10% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####4     |  54% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##2        |  22% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  11% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####5     |  56% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##3        |  23% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ###        |  31% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####6     |  57% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  11% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##4        |  24% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ###4       |  35% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####7     |  58% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  11% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##4        |  25% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ###8       |  39% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####8     |  59% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##5        |  26% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #          |  11% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #####9     |  60% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #7         |  18% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##6        |  26% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #1         |  11% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ####1      |  42% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######2    |  63% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  18% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##8        |  29% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ####5      |  45% [A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #1         |  12% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ####9      |  49% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######3    |  64% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #1         |  12% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  18% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ##9        |  30% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #####2     |  53% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######5    |  65% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #1         |  12% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  18% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #####6     |  57% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###        |  31% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######6    |  67% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  19% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ######2    |  62% [A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  12% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###1       |  32% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######7    |  68% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  19% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ######6    |  67% [A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  12% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###2       |  33% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ######9    |  69% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  12% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #######    |  71% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###3       |  34% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######    |  71% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  19% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #######4   |  74% [A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  13% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###4       |  35% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######1   |  72% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #8         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  13% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #######7   |  78% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###5       |  36% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######3   |  73% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  19% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###6       |  37% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #2         |  13% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ########1  |  81% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######4   |  74% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  13% [A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ########4  |  84% [A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######5   |  75% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###7       |  37% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  13% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######6   |  76% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ########7  |  88% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###8       |  39% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  13% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######8   |  78% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #########3 |  93% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ###9       |  40% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  19% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  14% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #######9   |  79% [A[A[A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | #########6 |  97% [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####       |  41% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  20% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  14% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########   |  80% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####1      |  41% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  20% 
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ########## | 100% [A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #3         |  14% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########1  |  82% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  20% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####2      |  42% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #4         |  14% [A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   |            |   0% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########2  |  83% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####3      |  43% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #9         |  20% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   |            |   1% [A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  20% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | 2          |   3% [A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #4         |  14% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########3  |  83% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####3      |  44% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  20% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | 8          |   9% [A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #4         |  15% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########4  |  85% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####5      |  46% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  20% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ##1        |  22% [A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  20% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########5  |  86% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####6      |  46% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #4         |  15% [A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ##8        |  28% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########6  |  87% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  20% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####7      |  47% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #4         |  15% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########7  |  87% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  21% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####8      |  49% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #5         |  15% [A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ###4       |  34% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########9  |  89% [A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  21% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ####9      |  49% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | #####      |  50% [A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #5         |  15% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########  |  90% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####      |  50% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##         |  21% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #5         |  16% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########3 |  93% [A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | #####8     |  59% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####2     |  52% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  21% 
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########4 |  95% [A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | #######1   |  72% [A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  21% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #5         |  16% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####3     |  54% [A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########6 |  96% [A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #6         |  16% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  21% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####4     |  55% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | #######9   |  80% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########8 |  98% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####6     |  56% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #6         |  16% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  22% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ########6  |  86% [A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  22% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #6         |  17% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | #########9 | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####7     |  57% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | #########1 |  92% [A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##1        |  22% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #6         |  17% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #####9     |  60% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  22% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #7         |  17% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######1    |  61% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   |            |   0% [A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  22% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #7         |  17% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######2    |  62% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | 7          |   7% [A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  22% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #7         |  18% [A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######3    |  64% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #7         |  18% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  23% 
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | #4         |  14% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######5    |  65% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #7         |  18% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  23% 
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ##8        |  29% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | 2          |   2% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #8         |  18% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #8         |  18% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | 2          |   3% [A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  23% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######6    |  66% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | #6         |  17% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ###3       |  34% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######7    |  67% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #8         |  18% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##2        |  23% 
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ##5        |  25% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | #####4     |  54% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #8         |  19% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##3        |  23% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######8    |  69% [A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ######9    |  70% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ###2       |  33% [A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##3        |  23% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #8         |  19% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######1   |  71% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | #####      |  51% [A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##3        |  23% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #9         |  19% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######2   |  72% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##3        |  24% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #9         |  20% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ######     |  60% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######4   |  74% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##3        |  24% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #9         |  20% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##4        |  24% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######5   |  76% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #9         |  20% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ######3    |  64% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######6   |  77% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##4        |  24% 
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | #######7   |  78% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##         |  20% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##         |  20% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######7   |  78% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ######8    |  68% [A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##4        |  24% 
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | #######7   |  78% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ########4  |  85% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##         |  21% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##4        |  24% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##1        |  21% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ########6  |  87% [A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##4        |  25% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######8   |  79% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##1        |  21% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  25% 
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #######9   |  80% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##1        |  22% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  25% 
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########   |  81% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##1        |  22% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  25% 
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | 7          |   7% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########1  |  82% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##2        |  22% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  26% 
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | #6         |  17% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########2  |  83% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##2        |  23% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ##5        |  25% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########3  |  84% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | 3          |   3% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ###3       |  34% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########4  |  85% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | 9          |  10% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ####2      |  42% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########5  |  86% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  26% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | #3         |  14% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########6  |  87% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ##8        |  29% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##2        |  23% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########7  |  87% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ####8      |  49% [A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##5        |  26% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ###9       |  40% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##3        |  23% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##6        |  26% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########9  |  89% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ######7    |  68% [A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##6        |  26% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ####7      |  47% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #########  |  90% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##3        |  24% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##6        |  26% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | #####2     |  53% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #########2 |  93% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##4        |  24% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##6        |  27% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ######9    |  70% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #########4 |  94% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##4        |  24% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | #######2   |  72% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #########6 |  96% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##4        |  25% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##7        |  27% pytorch-2.3.1        | 1.37 GB   | ##7        |  27% 
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | #######8   |  78% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##4        |  25% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ########7  |  87% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ########4  |  85% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | #########7 |  97% [A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##5        |  25% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##7        |  27% 
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | #########6 |  96% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | #########  |  91% [A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##7        |  28% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##5        |  26% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##7        |  28% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##5        |  26% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##8        |  28% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##6        |  26% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##8        |  28% 
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########## | 100% [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | 3          |   3% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##8        |  29% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | #4         |  14% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##6        |  26% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | 2          |   3% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##8        |  29% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #1         |  12% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##6        |  27% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##9        |  29% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ###5       |  35% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##9        |  29% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #6         |  17% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | 8          |   8% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##6        |  27% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ####2      |  42% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##7        |  27% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | #          |  11% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##9        |  30% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ####7      |  48% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ##         |  20% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ###1       |  31% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ######6    |  67% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ##5        |  26% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##7        |  28% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##9        |  30% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ###6       |  36% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ########9  |  89% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ###4       |  35% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##8        |  28% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ##9        |  30% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | #####8     |  58% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ####3      |  43% [A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###        |  30% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##8        |  29% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ######8    |  69% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###        |  30% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ####9      |  49% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##8        |  29% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | #######8   |  78% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###        |  31% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | #1         |  11% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###        |  31% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##9        |  29% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ########7  |  88% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #####4     |  55% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ##2        |  23% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###1       |  31% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ##9        |  30% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ######3    |  63% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ####4      |  45% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###1       |  31% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###        |  30% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ######8    |  69% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ######4    |  65% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###1       |  32% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###        |  31% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###1       |  32% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #######4   |  74% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ########   |  81% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###        |  31% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | #########6 |  97% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #######9   |  79% [A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###2       |  32% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    |            |   0% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ########4  |  84% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###1       |  31% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###2       |  32% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | 9          |  10% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###2       |  32% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###1       |  32% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | #8         |  18% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###1       |  32% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###2       |  33% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ########8  |  89% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###2       |  33% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ###4       |  35% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | #########9 |  99% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###2       |  33% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###3       |  33% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ####3      |  44% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###3       |  33% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###3       |  33% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###3       |  33% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | #####      |  50% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###3       |  33% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###3       |  34% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | #######9   |  79% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###4       |  34% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###3       |  34% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ########8  |  88% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###4       |  35% [A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###4       |  34% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###6       |  36% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###4       |  35% pytorch-2.3.1        | 1.37 GB   | ###4       |  35% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###6       |  37% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###5       |  35% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###7       |  37% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###5       |  35% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###7       |  38% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###5       |  36% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###8       |  38% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###5       |  36% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###8       |  39% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###6       |  36% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ###9       |  40% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###6       |  36% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####       |  40% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###6       |  37% pytorch-2.3.1        | 1.37 GB   | ###6       |  37% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####       |  41% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###7       |  37% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####1      |  41% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###7       |  37% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####1      |  42% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###7       |  38% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####2      |  42% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###7       |  38% pytorch-2.3.1        | 1.37 GB   | ###8       |  38% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####2      |  43% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###8       |  38% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####3      |  43% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###8       |  39% pytorch-2.3.1        | 1.37 GB   | ###8       |  39% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####3      |  44% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###9       |  39% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####3      |  44% [A[A[A[A[A
+
+
+libcusparse-12.0.2.5 | 163.0 MB  | ########## | 100% [A[A[A
+
+torchtriton-2.3.1    | 177.3 MB  | ########## | 100% [A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####4      |  44% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###9       |  39% pytorch-2.3.1        | 1.37 GB   | ###9       |  40% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####4      |  45% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ###9       |  40% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####5      |  46% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####       |  40% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####6      |  46% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####       |  40% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####6      |  47% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####       |  41% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####7      |  47% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####7      |  47% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####       |  41% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####8      |  48% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####1      |  41% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####8      |  49% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####1      |  41% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####9      |  49% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####1      |  42% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####9      |  50% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####1      |  42% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ####9      |  50% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####2      |  42% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####      |  50% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####2      |  43% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####      |  51% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####2      |  43% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####1     |  51% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####3      |  43% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####1     |  52% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####3      |  43% pytorch-2.3.1        | 1.37 GB   | ####3      |  43% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####2     |  52% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####3      |  44% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####2     |  52% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####3      |  44% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####3     |  53% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####4      |  44% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####3     |  53% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####4      |  44% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####3     |  54% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####4      |  45% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####4     |  54% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####4      |  45% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####4     |  55% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####5      |  45% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####5     |  55% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####5      |  45% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####5     |  56% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####5      |  46% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####6     |  56% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####6      |  46% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####6     |  57% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####6      |  46% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####7     |  58% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####6      |  46% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####8     |  58% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####6      |  47% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####8     |  59% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####7      |  47% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####9     |  59% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####7      |  47% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #####9     |  60% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####7      |  48% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######     |  61% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####8      |  48% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######1    |  61% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####8      |  48% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######1    |  62% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####8      |  49% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######2    |  62% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####8      |  49% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######2    |  63% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####9      |  49% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######3    |  63% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####9      |  49% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######3    |  64% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####9      |  50% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######4    |  64% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######5    |  65% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ####9      |  50% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######5    |  66% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####      |  50% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######6    |  66% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####      |  50% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######7    |  67% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####      |  51% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######8    |  68% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####      |  51% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######8    |  69% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####1     |  51% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ######9    |  70% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####1     |  51% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######    |  70% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####1     |  52% pytorch-2.3.1        | 1.37 GB   | #####1     |  52% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######1   |  71% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####2     |  52% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######1   |  72% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####2     |  52% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######2   |  73% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####2     |  53% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######3   |  73% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####2     |  53% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######4   |  74% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####3     |  53% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######4   |  75% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####3     |  53% pytorch-2.3.1        | 1.37 GB   | #####3     |  54% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######5   |  76% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####3     |  54% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######7   |  78% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####4     |  54% pytorch-2.3.1        | 1.37 GB   | #####4     |  55% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######8   |  79% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####4     |  55% pytorch-2.3.1        | 1.37 GB   | #####5     |  55% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #######9   |  80% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########   |  80% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####5     |  55% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########1  |  81% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####5     |  56% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########2  |  83% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####6     |  56% pytorch-2.3.1        | 1.37 GB   | #####6     |  56% pytorch-2.3.1        | 1.37 GB   | #####6     |  57% pytorch-2.3.1        | 1.37 GB   | #####7     |  57% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########3  |  84% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####7     |  57% pytorch-2.3.1        | 1.37 GB   | #####7     |  58% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########4  |  85% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####7     |  58% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########5  |  86% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####8     |  58% pytorch-2.3.1        | 1.37 GB   | #####8     |  59% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########6  |  87% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####8     |  59% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########8  |  88% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####9     |  59% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########  |  90% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | #####9     |  60% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########1 |  91% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######     |  60% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########2 |  92% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######     |  60% pytorch-2.3.1        | 1.37 GB   | ######     |  61% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########3 |  93% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######     |  61% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########6 |  96% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######1    |  61% pytorch-2.3.1        | 1.37 GB   | ######1    |  62% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | #########7 |  97% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######2    |  62% pytorch-2.3.1        | 1.37 GB   | ######2    |  63% pytorch-2.3.1        | 1.37 GB   | ######2    |  63% pytorch-2.3.1        | 1.37 GB   | ######3    |  63% pytorch-2.3.1        | 1.37 GB   | ######3    |  64% pytorch-2.3.1        | 1.37 GB   | ######4    |  64% 
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########## | 100% [A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########## | 100% [A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ######4    |  64% pytorch-2.3.1        | 1.37 GB   | ######4    |  65% pytorch-2.3.1        | 1.37 GB   | ######5    |  65% pytorch-2.3.1        | 1.37 GB   | ######5    |  66% pytorch-2.3.1        | 1.37 GB   | ######5    |  66% pytorch-2.3.1        | 1.37 GB   | ######6    |  66% pytorch-2.3.1        | 1.37 GB   | ######6    |  67% pytorch-2.3.1        | 1.37 GB   | ######7    |  67% pytorch-2.3.1        | 1.37 GB   | ######7    |  68% pytorch-2.3.1        | 1.37 GB   | ######7    |  68% pytorch-2.3.1        | 1.37 GB   | ######8    |  68% pytorch-2.3.1        | 1.37 GB   | ######8    |  68% pytorch-2.3.1        | 1.37 GB   | ######8    |  69% pytorch-2.3.1        | 1.37 GB   | ######8    |  69% pytorch-2.3.1        | 1.37 GB   | ######9    |  69% pytorch-2.3.1        | 1.37 GB   | ######9    |  70% pytorch-2.3.1        | 1.37 GB   | #######    |  70% pytorch-2.3.1        | 1.37 GB   | #######    |  70% pytorch-2.3.1        | 1.37 GB   | #######    |  71% pytorch-2.3.1        | 1.37 GB   | #######1   |  71% pytorch-2.3.1        | 1.37 GB   | #######1   |  71% pytorch-2.3.1        | 1.37 GB   | #######1   |  72% pytorch-2.3.1        | 1.37 GB   | #######2   |  72% pytorch-2.3.1        | 1.37 GB   | #######2   |  72% pytorch-2.3.1        | 1.37 GB   | #######2   |  73% pytorch-2.3.1        | 1.37 GB   | #######2   |  73% pytorch-2.3.1        | 1.37 GB   | #######3   |  73% pytorch-2.3.1        | 1.37 GB   | #######3   |  74% pytorch-2.3.1        | 1.37 GB   | #######3   |  74% pytorch-2.3.1        | 1.37 GB   | #######4   |  74% pytorch-2.3.1        | 1.37 GB   | #######4   |  74% pytorch-2.3.1        | 1.37 GB   | #######4   |  75% pytorch-2.3.1        | 1.37 GB   | #######4   |  75% pytorch-2.3.1        | 1.37 GB   | #######5   |  75% pytorch-2.3.1        | 1.37 GB   | #######5   |  75% pytorch-2.3.1        | 1.37 GB   | #######5   |  76% pytorch-2.3.1        | 1.37 GB   | #######5   |  76% pytorch-2.3.1        | 1.37 GB   | #######6   |  76% pytorch-2.3.1        | 1.37 GB   | #######6   |  77% pytorch-2.3.1        | 1.37 GB   | #######6   |  77% pytorch-2.3.1        | 1.37 GB   | #######7   |  77% pytorch-2.3.1        | 1.37 GB   | #######7   |  78% pytorch-2.3.1        | 1.37 GB   | #######7   |  78% pytorch-2.3.1        | 1.37 GB   | #######8   |  78% pytorch-2.3.1        | 1.37 GB   | #######8   |  79% pytorch-2.3.1        | 1.37 GB   | #######8   |  79% pytorch-2.3.1        | 1.37 GB   | #######9   |  79% pytorch-2.3.1        | 1.37 GB   | #######9   |  80% pytorch-2.3.1        | 1.37 GB   | #######9   |  80% pytorch-2.3.1        | 1.37 GB   | ########   |  80% pytorch-2.3.1        | 1.37 GB   | ########   |  81% pytorch-2.3.1        | 1.37 GB   | ########   |  81% pytorch-2.3.1        | 1.37 GB   | ########1  |  81% pytorch-2.3.1        | 1.37 GB   | ########1  |  82% pytorch-2.3.1        | 1.37 GB   | ########1  |  82% pytorch-2.3.1        | 1.37 GB   | ########2  |  82% pytorch-2.3.1        | 1.37 GB   | ########2  |  83% pytorch-2.3.1        | 1.37 GB   | ########2  |  83% pytorch-2.3.1        | 1.37 GB   | ########3  |  83% pytorch-2.3.1        | 1.37 GB   | ########3  |  84% pytorch-2.3.1        | 1.37 GB   | ########3  |  84% pytorch-2.3.1        | 1.37 GB   | ########4  |  84% pytorch-2.3.1        | 1.37 GB   | ########4  |  85% pytorch-2.3.1        | 1.37 GB   | ########5  |  85% pytorch-2.3.1        | 1.37 GB   | ########5  |  85% pytorch-2.3.1        | 1.37 GB   | ########5  |  86% pytorch-2.3.1        | 1.37 GB   | ########6  |  86% pytorch-2.3.1        | 1.37 GB   | ########6  |  87% pytorch-2.3.1        | 1.37 GB   | ########7  |  87% pytorch-2.3.1        | 1.37 GB   | ########7  |  88% pytorch-2.3.1        | 1.37 GB   | ########8  |  88% pytorch-2.3.1        | 1.37 GB   | ########8  |  88% pytorch-2.3.1        | 1.37 GB   | ########8  |  89% pytorch-2.3.1        | 1.37 GB   | ########9  |  89% pytorch-2.3.1        | 1.37 GB   | ########9  |  90% pytorch-2.3.1        | 1.37 GB   | #########  |  90% pytorch-2.3.1        | 1.37 GB   | #########  |  90% pytorch-2.3.1        | 1.37 GB   | #########  |  91% pytorch-2.3.1        | 1.37 GB   | #########1 |  91% pytorch-2.3.1        | 1.37 GB   | #########1 |  92% pytorch-2.3.1        | 1.37 GB   | #########1 |  92% pytorch-2.3.1        | 1.37 GB   | #########2 |  92% pytorch-2.3.1        | 1.37 GB   | #########2 |  93% pytorch-2.3.1        | 1.37 GB   | #########2 |  93% pytorch-2.3.1        | 1.37 GB   | #########3 |  93% pytorch-2.3.1        | 1.37 GB   | #########3 |  94% pytorch-2.3.1        | 1.37 GB   | #########3 |  94% pytorch-2.3.1        | 1.37 GB   | #########4 |  94% pytorch-2.3.1        | 1.37 GB   | #########4 |  95% pytorch-2.3.1        | 1.37 GB   | #########5 |  95% pytorch-2.3.1        | 1.37 GB   | #########5 |  96% pytorch-2.3.1        | 1.37 GB   | #########6 |  96% pytorch-2.3.1        | 1.37 GB   | #########6 |  97% pytorch-2.3.1        | 1.37 GB   | #########7 |  97% pytorch-2.3.1        | 1.37 GB   | #########7 |  97% pytorch-2.3.1        | 1.37 GB   | #########7 |  98% pytorch-2.3.1        | 1.37 GB   | #########8 |  98% pytorch-2.3.1        | 1.37 GB   | #########8 |  98% pytorch-2.3.1        | 1.37 GB   | #########8 |  99% pytorch-2.3.1        | 1.37 GB   | #########8 |  99% pytorch-2.3.1        | 1.37 GB   | #########9 |  99% pytorch-2.3.1        | 1.37 GB   | #########9 | 100% pytorch-2.3.1        | 1.37 GB   | #########9 | 100% 
+
+
+
+libnpp-12.0.2.50     | 139.8 MB  | ########## | 100% [A[A[A[A
+
+
+
+
+
+
+
+libcurand-10.4.3.29  | 41.8 MB   | ########## | 100% [A[A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ########## | 100% 
+
+
+
+
+
+
+
+
+python-3.10.13       | 24.5 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+libcufft-11.0.2.4    | 102.9 MB  | ########## | 100% [A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+libnvjitlink-12.1.10 | 16.9 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+cuda-nvrtc-12.1.105  | 19.7 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+scipy-1.13.1         | 15.7 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+mypy-1.10.0          | 16.6 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A
+libcublas-12.1.0.26  | 329.0 MB  | ########## | 100% [A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pandas-2.2.2         | 12.4 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+libopenvino-intel-cp | 11.8 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+icu-75.1             | 11.6 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+cuda-cupti-12.1.105  | 15.4 MB   | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ... (more hidden) ...[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ffmpeg-7.1.0         | 9.9 MB    | ########## | 100% [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+mkl-2022.1.0         | 129.7 MB  | ########## | 100% [A[A[A[A[A
+
+
+
+
+
+
+libcusolver-11.4.4.5 | 98.3 MB   | ########## | 100% [A[A[A[A[A[A[Apytorch-2.3.1        | 1.37 GB   | ########## | 100% 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A                                                     
+                                                     [A
+
+                                                     [A[A
+
+
+                                                     [A[A[A
+
+
+
+                                                     [A[A[A[A
+
+
+
+
+                                                     [A[A[A[A[A
+
+
+
+
+
+                                                     [A[A[A[A[A[A
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                     [A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A
+[A
+
+[A[A
+
+
+[A[A[A
+
+
+
+[A[A[A[A
+
+
+
+
+[A[A[A[A[A
+
+
+
+
+
+[A[A[A[A[A[A
+
+
+
+
+
+
+[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[A[A[A[A[A[A[A[A[A[A[A done
+Preparing transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | done
+Verifying transaction: - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ done
+Executing transaction: / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ 
+============================================================
+NOTICE: NVIDIA conda channel update
+============================================================
+These NVIDIA packages stop receiving updates on the `nvidia`
+channel after Aug 7, 2026:
+
+    cuda, cublasmp, cudnn, cudss, cuest, cufftmp, cuquantum,
+    cusolvermp, cusparselt, cutensor, nccl, nvpl, nvshmem,
+    cuda-python, numbast.
+
+Existing packages and environments keep working. Get future
+updates from Anaconda main (defaults) channel or conda-forge.
+
+Migration steps:
+    anaconda.com/guides/nvidia-channel-migration?utm_source=channel_notices
+============================================================
+
+
+| / - \ | / - \ | / - \ | / - \ | / - \ | 
+/ - \ | / - \ | / - \ | / - \ | / - \ | / 
+- \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - done
+Installing pip dependencies: | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | / - \ | Ran pip subprocess with arguments:
+['/home/bieuhuong/miniconda3/envs/emg2pose/bin/python', '-m', 'pip', 'install', '-U', '-r', '/home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt', '--exists-action=b']
+Pip subprocess output:
+Collecting plotly==5.24.1 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 1))
+  Downloading plotly-5.24.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting av==13.1.0 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 2))
+  Downloading av-13.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.4 kB)
+Collecting opencv-python==4.10.0.84 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 3))
+  Downloading opencv_python-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting pillow==11.0.0 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 4))
+  Downloading pillow-11.0.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting kaleido==0.2.1 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 5))
+  Downloading kaleido-0.2.1-py2.py3-none-manylinux1_x86_64.whl.metadata (15 kB)
+Collecting matplotlib==3.9.2 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting mediapy==1.2.2 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading mediapy-1.2.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting joblib==1.4.2 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 8))
+  Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting nbformat==5.10.4 (from -r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading nbformat-5.10.4-py3-none-any.whl.metadata (3.6 kB)
+Collecting tenacity>=6.2.0 (from plotly==5.24.1->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 1))
+  Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: packaging in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from plotly==5.24.1->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 1)) (26.3)
+Requirement already satisfied: numpy>=1.21.2 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from opencv-python==4.10.0.84->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 3)) (1.26.4)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Downloading fonttools-4.63.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (118 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.7/118.7 kB 1.7 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Downloading kiwisolver-1.5.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6))
+  Using cached pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Requirement already satisfied: python-dateutil>=2.7 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6)) (2.9.0.post0)
+Collecting ipython (from mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading ipython-8.39.0-py3-none-any.whl.metadata (5.1 kB)
+Collecting fastjsonschema>=2.15 (from nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading fastjsonschema-2.22.2-py3-none-any.whl.metadata (2.1 kB)
+Collecting jsonschema>=2.6 (from nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jupyter-core!=5.0.*,>=4.12 (from nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting traitlets>=5.1 (from nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: attrs>=22.2.0 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from jsonschema>=2.6->nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9)) (26.1.0)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9))
+  Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Requirement already satisfied: platformdirs>=2.5 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from jupyter-core!=5.0.*,>=4.12->nbformat==5.10.4->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 9)) (4.11.3)
+Requirement already satisfied: six>=1.5 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from python-dateutil>=2.7->matplotlib==3.9.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 6)) (1.17.0)
+Collecting decorator (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading decorator-5.3.1-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: exceptiongroup in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7)) (1.3.1)
+Collecting jedi>=0.16 (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading jedi-0.20.0-py2.py3-none-any.whl.metadata (23 kB)
+Collecting matplotlib-inline (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pexpect>4.3 (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Collecting pygments>=2.4.0 (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting stack_data (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: typing_extensions>=4.6 in /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages (from ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7)) (4.16.0)
+Collecting parso<0.9.0,>=0.8.6 (from jedi>=0.16->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading parso-0.8.7-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting ptyprocess>=0.5 (from pexpect>4.3->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading wcwidth-0.8.2-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 6.3 MB/s eta 0:00:00
+Collecting executing>=1.2.0 (from stack_data->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading executing-2.2.1-py2.py3-none-any.whl.metadata (8.9 kB)
+Collecting asttokens>=2.1.0 (from stack_data->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+Collecting pure-eval (from stack_data->ipython->mediapy==1.2.2->-r /home/bieuhuong/nckh_artifacts/R07_emg2pose/condaenv.vhpxgd1y.requirements.txt (line 7))
+  Downloading pure_eval-0.2.3-py3-none-any.whl.metadata (6.3 kB)
+Downloading plotly-5.24.1-py3-none-any.whl (19.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.1/19.1 MB 29.2 MB/s eta 0:00:00
+Downloading av-13.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (33.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 33.1/33.1 MB 31.5 MB/s eta 0:00:00
+Downloading opencv_python-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (62.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 MB 25.0 MB/s eta 0:00:00
+Downloading pillow-11.0.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 36.5 MB/s eta 0:00:00
+Downloading kaleido-0.2.1-py2.py3-none-manylinux1_x86_64.whl (79.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.9/79.9 MB 16.6 MB/s eta 0:00:00
+Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 23.8 MB/s eta 0:00:00
+Downloading mediapy-1.2.2-py3-none-any.whl (26 kB)
+Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 301.8/301.8 kB 29.9 MB/s eta 0:00:00
+Downloading nbformat-5.10.4-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 kB 10.6 MB/s eta 0:00:00
+Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 20.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fastjsonschema-2.22.2-py3-none-any.whl (27 kB)
+Downloading fonttools-4.63.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 24.1 MB/s eta 0:00:00
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 13.0 MB/s eta 0:00:00
+Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Downloading kiwisolver-1.5.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 27.5 MB/s eta 0:00:00
+Using cached pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 8.8 MB/s eta 0:00:00
+Downloading ipython-8.39.0-py3-none-any.whl (831 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 831.8/831.8 kB 36.6 MB/s eta 0:00:00
+Downloading jedi-0.20.0-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 15.0 MB/s eta 0:00:00
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 kB 10.9 MB/s eta 0:00:00
+Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.3/392.3 kB 36.6 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 27.7 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 390.5/390.5 kB 39.8 MB/s eta 0:00:00
+Downloading decorator-5.3.1-py3-none-any.whl (10 kB)
+Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Downloading executing-2.2.1-py2.py3-none-any.whl (28 kB)
+Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.0/107.0 kB 15.9 MB/s eta 0:00:00
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Downloading wcwidth-0.8.2-py3-none-any.whl (323 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━ 323.2/323.2 kB 32.3 MB/s eta 0:00:00
+Downloading pure_eval-0.2.3-py3-none-any.whl (11 kB)
+Installing collected packages: pure-eval, ptyprocess, kaleido, wcwidth, traitlets, tenacity, rpds-py, pyparsing, pygments, pillow, pexpect, parso, opencv-python, kiwisolver, joblib, fonttools, fastjsonschema, executing, decorator, cycler, contourpy, av, asttokens, stack_data, referencing, prompt_toolkit, plotly, matplotlib-inline, matplotlib, jupyter-core, jedi, jsonschema-specifications, ipython, mediapy, jsonschema, nbformat
+Successfully installed asttokens-3.0.2 av-13.1.0 contourpy-1.3.2 cycler-0.12.1 decorator-5.3.1 executing-2.2.1 fastjsonschema-2.22.2 fonttools-4.63.0 ipython-8.39.0 jedi-0.20.0 joblib-1.4.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 kaleido-0.2.1 kiwisolver-1.5.0 matplotlib-3.9.2 matplotlib-inline-0.2.2 mediapy-1.2.2 nbformat-5.10.4 opencv-python-4.10.0.84 parso-0.8.7 pexpect-4.9.0 pillow-11.0.0 plotly-5.24.1 prompt_toolkit-3.0.53 ptyprocess-0.7.0 pure-eval-0.2.3 pygments-2.21.0 pyparsing-3.3.2 referencing-0.37.0 rpds-py-0.30.0 stack_data-0.6.3 tenacity-9.1.4 traitlets-5.16.1 wcwidth-0.8.2
+
+done
+#
+# To activate this environment, use
+#
+#     $ conda activate emg2pose
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+
+Channel "defaults" has the following notices:
+  [info] -- Thu Aug  6 00:00:00 2026
+  main-x (Anaconda's new authenticated channel) is now generally available, with thousands of additional packages from our secure supply chain. Get started at: https://anaconda.com/docs/getting-started/main-x?utm_source=channel_notices
+
+EXIT_CODE=0
