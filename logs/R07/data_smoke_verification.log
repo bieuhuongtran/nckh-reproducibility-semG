@@ -1,0 +1,19 @@
+===== R07 DATA SMOKE VERIFICATION =====
+TIME: 2026-08-22T23:32:14+07:00
+
+===== FILE COUNT =====
+HDF5_COUNT=30
+
+===== METADATA =====
+-rw-r--r-- 1 bieuhuong bieuhuong 5.5M May 22  2024 /home/bieuhuong/emg2pose_dataset_mini/metadata.csv
+session,user,stage,start,end,side,filename,moving_hand,held_out_user,held_out_stage,split,generalization
+2022-04-07-1649318400-8125c-cv-emg-pose-train@2,29ddab35d7,ThumbsUpDownThumbRotationsCWCCWP,1649400089.0833333,1649400157.05,left,2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-1_left,both,True,False,val,user
+2022-04-07-1649318400-8125c-cv-emg-pose-train@2,29ddab35d7,ThumbsUpDownThumbRotationsCWCCWP,1649400089.0833333,1649400157.05,right,2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-1_right,both,True,False,val,user
+2022-04-07-1649318400-8125c-cv-emg-pose-train@2,29ddab35d7,HandClawGraspFlicks,1649400996.3833334,1649401079.9833333,left,2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-10_left,both,True,False,val,user
+2022-04-07-1649318400-8125c-cv-emg-pose-train@2,29ddab35d7,HandClawGraspFlicks,1649400996.3833334,1649401079.9833333,right,2022-04-07-1649318400-8125c-cv-emg-pose-train@2-recording-10_right,both,True,False,val,user
+
+===== HDF5 SMOKE TEST =====
+hdf5_files: 30
+test_file: /home/bieuhuong/emg2pose_dataset_mini/2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-10_left.hdf5
+open_hdf5: SUCCESS
+top_level_keys: ['emg2pose']

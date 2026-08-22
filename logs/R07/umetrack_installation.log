@@ -1,0 +1,14 @@
+===== R07 UMETRACK DOCUMENTED INSTALLATION =====
+TIME: 2026-08-22T23:19:38+07:00
+PWD: /home/bieuhuong/nckh_artifacts/R07_emg2pose
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+SOURCE: README.md documented installation step
+COMMAND: pip install -e emg2pose/UmeTrack
+
+Obtaining file:///home/bieuhuong/nckh_artifacts/R07_emg2pose/emg2pose/UmeTrack
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Installing collected packages: UmeTrack
+  Running setup.py develop for UmeTrack
+Successfully installed UmeTrack-0.1.0
+EXIT_CODE=0

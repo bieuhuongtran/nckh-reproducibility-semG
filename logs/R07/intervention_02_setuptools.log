@@ -1,0 +1,17 @@
+===== R07-I02 =====
+TIME: 2026-08-22T23:35:09+07:00
+INTERVENTION: setuptools 84.0.0 -> 81.0.0
+REASON: restore pkg_resources required by lightning_fabric
+
+Collecting setuptools==81.0.0
+  Downloading setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+Downloading setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 5.5 MB/s eta 0:00:00
+Installing collected packages: setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.0.0
+    Uninstalling setuptools-84.0.0:
+      Successfully uninstalled setuptools-84.0.0
+Successfully installed setuptools-81.0.0
+setuptools: 81.0.0
+pkg_resources_import: SUCCESS

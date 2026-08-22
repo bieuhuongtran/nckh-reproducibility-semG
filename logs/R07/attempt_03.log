@@ -1,0 +1,253 @@
+===== R07-A03 =====
+TIME: 2026-08-22T23:35:54+07:00
+PWD: /home/bieuhuong/nckh_artifacts/R07_emg2pose
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+TYPE: DOCUMENTED SANITY TRAIN/EVAL RETRY
+PREVIOUS_FAILURE: R07-A02 SETUPTOOLS_PKG_RESOURCES_REMOVAL
+INTERVENTION: setuptools 84.0.0 -> 81.0.0
+SOURCE_CODE_CHANGED: NO
+ENVIRONMENT_SPEC_CHANGED: NO
+RUNTIME_DEPENDENCY_CHANGED: YES
+DATA_CHANGED: NO
+SCIENTIFIC_COMMAND_CHANGED: NO
+
+===== COMMAND =====
+python -m emg2pose.train train=True eval=True experiment=tracking_vemg2pose trainer.max_epochs=5 data_split=mini_split data_location="${HOME}/emg2pose_dataset_mini"
+
+/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/lightning_fabric/__init__.py:41: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+[2026-08-22 23:35:56,598][__main__][INFO] - 
+Config:
+data_location: /home/bieuhuong/emg2pose_dataset_mini
+seed: 42
+batch_size: 64
+num_workers: 0
+train: true
+eval: true
+checkpoint: null
+monitor_metric: val_loss
+monitor_mode: min
+loss_weights:
+  mae: 1
+  fingertip_distance: 0.01
+trainer:
+  max_epochs: 5
+  gradient_clip_val: 1
+lr_scheduler: null
+callbacks:
+- _target_: pytorch_lightning.callbacks.LearningRateMonitor
+- _target_: pytorch_lightning.callbacks.ModelCheckpoint
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  save_last: true
+  verbose: true
+- _target_: pytorch_lightning.callbacks.EarlyStopping
+  monitor: ${monitor_metric}
+  mode: ${monitor_mode}
+  patience: 50
+  check_on_train_epoch_end: false
+  verbose: true
+datamodule:
+  _target_: emg2pose.lightning.WindowedEmgDataModule
+  window_length: 11790
+  val_test_window_length: 11790
+  padding:
+  - 0
+  - 0
+  skip_ik_failures: true
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 0.001
+data_split:
+  train:
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right
+  val:
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-2_left
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-2_right
+  test:
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-3_left
+  - 2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-3_right
+to_tensor:
+  _target_: emg2pose.transforms.ExtractToTensor
+  field: emg
+transforms:
+  train:
+  - ${to_tensor}
+  - _target_: emg2pose.transforms.RotationAugmentation
+  val:
+  - ${to_tensor}
+  test: ${transforms.val}
+pose_module:
+  _target_: emg2pose.pose_modules.StatePoseModule
+  predict_vel: true
+  state_condition: true
+  network: ${network}
+  decoder:
+    _target_: emg2pose.networks.SequentialLSTM
+    in_channels: 84
+    out_channels: 20
+    hidden_size: 512
+    num_layers: 2
+    scale: 0.01
+network:
+  _target_: emg2pose.networks.TdsNetwork
+  conv_blocks:
+  - _target_: emg2pose.networks.Conv1dBlock
+    in_channels: 16
+    out_channels: 256
+    kernel_size: 11
+    stride: 5
+  - _target_: emg2pose.networks.Conv1dBlock
+    in_channels: 256
+    out_channels: 256
+    kernel_size: 5
+    stride: 2
+  tds_stages:
+  - _target_: emg2pose.networks.TdsStage
+    in_channels: 256
+    in_conv_kernel_width: 17
+    in_conv_stride: 4
+    num_blocks: 2
+    channels: 16
+    feature_width: 16
+    kernel_width: 9
+  - _target_: emg2pose.networks.TdsStage
+    in_channels: 256
+    in_conv_kernel_width: 9
+    in_conv_stride: 2
+    num_blocks: 2
+    channels: 16
+    feature_width: 16
+    kernel_width: 5
+    out_channels: 64
+provide_initial_pos: true
+
+Seed set to 42
+[2026-08-22 23:35:56,604][__main__][INFO] - Instantiating LightningModule <class 'emg2pose.lightning.Emg2PoseModule'>
+[2026-08-22 23:35:56,654][__main__][INFO] - Instantiating LightningDataModule {'_target_': 'emg2pose.lightning.WindowedEmgDataModule', 'window_length': 11790, 'val_test_window_length': 11790, 'padding': [0, 0], 'skip_ik_failures': True}
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:75: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Missing logger folder: /home/bieuhuong/nckh_artifacts/R07_emg2pose/logs/2026-08-22/23-35-56/lightning_logs
+
+  | Name  | Type            | Params
+------------------------------------------
+0 | model | StatePoseModule | 6.0 M 
+------------------------------------------
+6.0 M     Trainable params
+0         Non-trainable params
+6.0 M     Total params
+23.880    Total estimated model params size (MB)
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]Sanity Checking:   0%|          | 0/1 [00:00<?, ?it/s]Sanity Checking DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Sanity Checking DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.75it/s]                                                                           /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py:298: The number of training batches (1) is smaller than the logging interval Trainer(log_every_n_steps=50). Set a lower value for log_every_n_steps if you want to see logs for the training epoch.
+Training: |          | 0/? [00:00<?, ?it/s]Training:   0%|          | 0/1 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/1 [00:00<?, ?it/s] Epoch 0: 100%|██████████| 1/1 [00:03<00:00,  0.31it/s]Epoch 0: 100%|██████████| 1/1 [00:03<00:00,  0.31it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.84it/s][AMetric val_loss improved. New best score: 0.992
+
+                                                                      [AEpoch 0: 100%|██████████| 1/1 [00:04<00:00,  0.22it/s, v_num=0]Epoch 0: 100%|██████████| 1/1 [00:04<00:00,  0.22it/s, v_num=0]Epoch 0, global step 1: 'val_loss' reached 0.99220 (best 0.99220), saving model to '/home/bieuhuong/nckh_artifacts/R07_emg2pose/logs/2026-08-22/23-35-56/lightning_logs/version_0/checkpoints/epoch=0-step=1.ckpt' as top 1
+Epoch 0:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]        Epoch 1:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]Epoch 1: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]Epoch 1: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.87it/s][AMetric val_loss improved by 0.005 >= min_delta = 0.0. New best score: 0.987
+
+                                                                      [AEpoch 1: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 1: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 1, global step 2: 'val_loss' reached 0.98735 (best 0.98735), saving model to '/home/bieuhuong/nckh_artifacts/R07_emg2pose/logs/2026-08-22/23-35-56/lightning_logs/version_0/checkpoints/epoch=1-step=2.ckpt' as top 1
+Epoch 1:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]        Epoch 2:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]Epoch 2: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]Epoch 2: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.89it/s][A
+                                                                      [AEpoch 2: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 2: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 2, global step 3: 'val_loss' was not in top 1
+Epoch 2:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]        Epoch 3:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]Epoch 3: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]Epoch 3: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.88it/s][A
+                                                                      [AEpoch 3: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 3: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 3, global step 4: 'val_loss' was not in top 1
+Epoch 3:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]        Epoch 4:   0%|          | 0/1 [00:00<?, ?it/s, v_num=0]Epoch 4: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]Epoch 4: 100%|██████████| 1/1 [00:02<00:00,  0.36it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A
+Validation:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s][A
+Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.89it/s][AMetric val_loss improved by 0.000 >= min_delta = 0.0. New best score: 0.987
+
+                                                                      [AEpoch 4: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 4: 100%|██████████| 1/1 [00:03<00:00,  0.25it/s, v_num=0]Epoch 4, global step 5: 'val_loss' reached 0.98701 (best 0.98701), saving model to '/home/bieuhuong/nckh_artifacts/R07_emg2pose/logs/2026-08-22/23-35-56/lightning_logs/version_0/checkpoints/epoch=4-step=5.ckpt' as top 1
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4: 100%|██████████| 1/1 [00:04<00:00,  0.24it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s]Validation:   0%|          | 0/1 [00:00<?, ?it/s]Validation DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.89it/s]Validation DataLoader 0: 100%|██████████| 1/1 [00:01<00:00,  0.89it/s]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+     Validate metric           DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+         val_acc           5.936877278145403e-05
+ val_fingertip_distance     55.206783294677734
+        val_jerk          0.00011087390157626942
+  val_landmark_distance      33.11333084106445
+        val_loss            0.9870060682296753
+         val_mae            0.4349382519721985
+     val_mae_distal         0.47902217507362366
+      val_mae_index         0.4056698977947235
+       val_mae_mid          0.6160992383956909
+     val_mae_middle         0.47053954005241394
+      val_mae_pinky         0.5209181904792786
+    val_mae_proximal        0.32231584191322327
+      val_mae_ring          0.5296730399131775
+      val_mae_thumb         0.2478906810283661
+         val_vel           0.007113457657396793
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Testing: |          | 0/? [00:00<?, ?it/s]Testing:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]Testing DataLoader 0: 100%|██████████| 1/1 [00:00<00:00,  1.12it/s]Testing DataLoader 0: 100%|██████████| 1/1 [00:00<00:00,  1.11it/s]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+       Test metric             DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+        test_acc           6.763936835341156e-05
+ test_fingertip_distance     34.9847297668457
+        test_jerk         0.00012751105532515794
+ test_landmark_distance     21.361804962158203
+        test_loss           0.5881644487380981
+        test_mae            0.23831716179847717
+     test_mae_distal        0.23404526710510254
+     test_mae_index         0.22808513045310974
+      test_mae_mid          0.25678032636642456
+     test_mae_middle        0.2389058619737625
+     test_mae_pinky         0.2626097500324249
+    test_mae_proximal       0.2312215268611908
+      test_mae_ring         0.2764078378677368
+     test_mae_thumb         0.18557721376419067
+        test_vel           0.007192480377852917
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+{'best_checkpoint': '/home/bieuhuong/nckh_artifacts/R07_emg2pose/logs/2026-08-22/23-35-56/lightning_logs/version_0/checkpoints/epoch=4-step=5.ckpt',
+ 'val_metrics': [{'val_mae': 0.4349382519721985,
+                  'val_vel': 0.007113457657396793,
+                  'val_acc': 5.936877278145403e-05,
+                  'val_jerk': 0.00011087390157626942,
+                  'val_mae_thumb': 0.2478906810283661,
+                  'val_mae_index': 0.4056698977947235,
+                  'val_mae_middle': 0.47053954005241394,
+                  'val_mae_ring': 0.5296730399131775,
+                  'val_mae_pinky': 0.5209181904792786,
+                  'val_mae_proximal': 0.32231584191322327,
+                  'val_mae_mid': 0.6160992383956909,
+                  'val_mae_distal': 0.47902217507362366,
+                  'val_fingertip_distance': 55.206783294677734,
+                  'val_landmark_distance': 33.11333084106445,
+                  'val_loss': 0.9870060682296753}],
+ 'test_metrics': [{'test_mae': 0.23831716179847717,
+                   'test_vel': 0.007192480377852917,
+                   'test_acc': 6.763936835341156e-05,
+                   'test_jerk': 0.00012751105532515794,
+                   'test_mae_thumb': 0.18557721376419067,
+                   'test_mae_index': 0.22808513045310974,
+                   'test_mae_middle': 0.2389058619737625,
+                   'test_mae_ring': 0.2764078378677368,
+                   'test_mae_pinky': 0.2626097500324249,
+                   'test_mae_proximal': 0.2312215268611908,
+                   'test_mae_mid': 0.25678032636642456,
+                   'test_mae_distal': 0.23404526710510254,
+                   'test_fingertip_distance': 34.9847297668457,
+                   'test_landmark_distance': 21.361804962158203,
+                   'test_loss': 0.5881644487380981}]}
+EXIT_CODE=0

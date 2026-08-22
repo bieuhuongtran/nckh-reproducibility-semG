@@ -1,3 +1,5 @@
 Artifact_ID	Attempt_ID	Timestamp	Failed_Layer	Failure_Category	Failure_Subtype	Intervention	Source_Code_Changed	Environment_Spec_Changed	Data_Changed	Command_Changed	Exit_Code	Outcome	Notes
 R07	R07-A00	2026-08-22T22:53:36+07:00	L2_EXECUTION_ENVIRONMENT	OTHER	CONDA_CHANNEL_TOS_POLICY_CHANGE	NONE	NO	NO	NO	NO	1	FAILURE	Current Conda requires acceptance of Anaconda channel Terms of Service before environment resolution.
 R07	R07-A01	2026-08-22T22:55:20+07:00	NONE	NONE	NONE	Accepted current Conda channel Terms of Service	NO	NO	NO	NO	0	SUCCESS	Original environment.yml successfully reconstructed after one policy-level intervention.
+R07	R07-A02	2026-08-22T23:32:39+07:00	L2_EXECUTION_ENVIRONMENT	DEPENDENCY	SETUPTOOLS_PKG_RESOURCES_REMOVAL	NONE	NO	NO	NO	NO	1	FAILURE	setuptools 84.0.0 no longer provided pkg_resources required by lightning_fabric.
+R07	R07-A03	2026-08-22T23:35:56+07:00	NONE	NONE	NONE	Downgraded runtime setuptools from 84.0.0 to 81.0.0	NO	NO	NO	NO	0	SUCCESS	Documented 5-epoch mini-dataset train/eval workflow completed successfully.

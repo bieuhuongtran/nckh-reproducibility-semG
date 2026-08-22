@@ -1,0 +1,30 @@
+===== R07-A02 DEPENDENCY DIAGNOSIS =====
+TIME: 2026-08-22T23:33:31+07:00
+
+===== SETUPTOOLS IN ENVIRONMENT.YML =====
+
+===== PIP SHOW SETUPTOOLS =====
+Name: setuptools
+Version: 84.0.0
+Summary: Most extensible Python build backend with support for C/C++ extension modules
+Home-page: 
+Author: 
+Author-email: Python Packaging Authority <distutils-sig@python.org>
+License: 
+Location: /home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages
+Requires: 
+Required-by: 
+
+===== IMPORT SETUPTOOLS =====
+setuptools_import: SUCCESS
+setuptools_version: 84.0.0
+
+===== IMPORT PKG_RESOURCES =====
+pkg_resources_import: FAILURE
+ModuleNotFoundError: No module named 'pkg_resources'
+
+===== CONDA SETUPTOOLS =====
+# packages in environment at /home/bieuhuong/miniconda3/envs/emg2pose:
+#
+# Name                     Version          Build            Channel
+setuptools                 84.0.0           pyh332efcf_0     conda-forge

@@ -1,0 +1,28 @@
+===== R07-A02 =====
+TIME: 2026-08-22T23:32:39+07:00
+PWD: /home/bieuhuong/nckh_artifacts/R07_emg2pose
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+TYPE: DOCUMENTED SANITY TRAIN/EVAL
+INTERVENTION: NONE
+
+===== DEVICE BEFORE RUN =====
+torch: 2.3.1
+cuda_available: False
+device_count: 0
+
+===== COMMAND =====
+python -m emg2pose.train train=True eval=True experiment=tracking_vemg2pose trainer.max_epochs=5 data_split=mini_split data_location="${HOME}/emg2pose_dataset_mini"
+
+Traceback (most recent call last):
+  File "/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/bieuhuong/nckh_artifacts/R07_emg2pose/emg2pose/train.py", line 16, in <module>
+    import pytorch_lightning as pl
+  File "/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/pytorch_lightning/__init__.py", line 25, in <module>
+    from lightning_fabric.utilities.seed import seed_everything  # noqa: E402
+  File "/home/bieuhuong/miniconda3/envs/emg2pose/lib/python3.10/site-packages/lightning_fabric/__init__.py", line 41, in <module>
+    __import__("pkg_resources").declare_namespace(__name__)
+ModuleNotFoundError: No module named 'pkg_resources'
+EXIT_CODE=1

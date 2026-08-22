@@ -1,0 +1,43 @@
+===== R07 CHECKPOINT VERIFICATION =====
+TIME: 2026-08-22T23:40:22+07:00
+
+===== SHA256 =====
+d22d85c91638ddb122390af08a508e42d6cb7b6f1064b77fb610020d14b0cd94  /home/bieuhuong/emg2pose_model_checkpoints/regression_emg2pose.ckpt
+aa744e1878ace0665859f8bd072f3e451fefaa2ed12d537f51828d216118e3f4  /home/bieuhuong/emg2pose_model_checkpoints/regression_neuropose.ckpt
+748b1d1ef0ce1985f6fc07225d97eebfb370243429af803b4997d28ecce2424e  /home/bieuhuong/emg2pose_model_checkpoints/regression_vemg2pose.ckpt
+258625329ea6e1bb57bae7eaafb01bfca31ab26083fda68734dabf017c341610  /home/bieuhuong/emg2pose_model_checkpoints/tracking_emg2pose.ckpt
+629783b2b1e8bc1316190fc2a57ba95396dd0d6b59cfbb38543fc6ad8bd61ae5  /home/bieuhuong/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt
+
+===== TORCH LOAD TEST =====
+checkpoint_count: 5
+
+FILE: regression_emg2pose.ckpt
+load: SUCCESS
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 68
+hyper_parameters: PRESENT
+
+FILE: regression_neuropose.ckpt
+load: SUCCESS
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 149
+hyper_parameters: PRESENT
+
+FILE: regression_vemg2pose.ckpt
+load: SUCCESS
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 68
+hyper_parameters: PRESENT
+
+FILE: tracking_emg2pose.ckpt
+load: SUCCESS
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 68
+hyper_parameters: PRESENT
+
+FILE: tracking_vemg2pose.ckpt
+load: SUCCESS
+top_level_keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'loops', 'callbacks', 'optimizer_states', 'lr_schedulers', 'hparams_name', 'hyper_parameters']
+state_dict_entries: 68
+hyper_parameters: PRESENT
+

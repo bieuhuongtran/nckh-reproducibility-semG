@@ -1,0 +1,20 @@
+===== R07 POST-UMETRACK IMPORT VERIFICATION =====
+TIME: 2026-08-22T23:20:14+07:00
+PWD: /home/bieuhuong/nckh_artifacts/R07_emg2pose
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+
+===== UMETRACK PACKAGE =====
+UmeTrack_spec: None
+UmeTrack_import: NOT_FOUND
+
+===== EMG2POSE KINEMATICS =====
+emg2pose.kinematics: SUCCESS
+
+===== EMG2POSE VISUALIZATION =====
+emg2pose.visualization: SUCCESS
+
+===== GENERIC HAND MODEL =====
+generic_hand_model: PRESENT
+
+===== PIP CHECK =====
+No broken requirements found.

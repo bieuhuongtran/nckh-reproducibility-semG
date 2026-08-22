@@ -1,0 +1,27 @@
+===== R07 FULL EVAL DATA REQUIREMENTS =====
+TIME: 2026-08-22T23:43:28+07:00
+
+===== UNIQUE FILES PER SPLIT =====
+train rows= 17136 unique_files= 17136
+val rows= 1950 unique_files= 1950
+test rows= 6167 unique_files= 6167
+
+total_unique_files: 25253
+
+===== GENERALIZATION COUNTS =====
+generalization
+none          17136
+user           3790
+stage          3539
+user_stage      788
+Name: count, dtype: int64
+
+===== DATAMODULE IMPLEMENTATION =====
+grep: emg2pose/__pycache__/lightning.cpython-310.pyc: binary file matches
+emg2pose/UmeTrack/setup.py:9:setup(
+emg2pose/train.py:84:    # Additionally, this auto-adds a worker_init_fn to train_dataloader that
+emg2pose/lightning.py:29:class WindowedEmgDataModule(pl.LightningDataModule):
+emg2pose/lightning.py:61:    def setup(self, stage: str | None = None) -> None:
+emg2pose/lightning.py:102:    def train_dataloader(self) -> DataLoader:
+emg2pose/lightning.py:111:    def val_dataloader(self) -> DataLoader:
+emg2pose/lightning.py:120:    def test_dataloader(self) -> DataLoader:

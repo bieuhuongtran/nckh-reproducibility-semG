@@ -1,0 +1,19 @@
+._emg2pose_model_checkpoints
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.macl'
+emg2pose_model_checkpoints/
+emg2pose_model_checkpoints/._regression_vemg2pose.ckpt
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+emg2pose_model_checkpoints/regression_vemg2pose.ckpt
+emg2pose_model_checkpoints/._regression_emg2pose.ckpt
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+emg2pose_model_checkpoints/regression_emg2pose.ckpt
+emg2pose_model_checkpoints/._regression_neuropose.ckpt
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+emg2pose_model_checkpoints/regression_neuropose.ckpt
+emg2pose_model_checkpoints/._tracking_emg2pose.ckpt
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+emg2pose_model_checkpoints/tracking_emg2pose.ckpt
+emg2pose_model_checkpoints/._tracking_vemg2pose.ckpt
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+emg2pose_model_checkpoints/tracking_vemg2pose.ckpt

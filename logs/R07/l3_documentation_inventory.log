@@ -1,0 +1,173 @@
+===== R07 L3 DOCUMENTATION INVENTORY =====
+TIME: 2026-08-22T23:24:23+07:00
+COMMIT: 5f6f62b1a0a08426adffe55900842e75a8adb38c
+
+===== DATASET / DOWNLOAD =====
+3:[ [`Paper`](https://arxiv.org/abs/2412.02725) ] [ [`Dataset`](https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset.tar) ] [ [`Blog`](https://ai.meta.com/blog/open-sourcing-surface-electromyography-datasets-neurips-2024/) ] [ [`BibTeX`](#citing-emg2pose) ]
+5:A dataset of Surface electromyography (sEMG) recordings paired with ground-truth, motion-capture recordings of the hands. Data loading, baseline model training, and baseline model evaluation code are provided.
+12:## Data
+13:The entire dataset has $25,253$ HDF5 files, each consisting of time-aligned, 2kHz sEMG and joint angles for a single hand in a single stage. Each stage is ~1 minute. There are $193$ participants, spanning $370$ hours and $29$ stages. `emg2pose.data.Emg2PoseSessionData` offers a programmatic read-only interface into the HDF5 session files.
+15:The full dataset statistics are as follows:
+18:  <img src="images/dataset_stats.png" alt="Dataset statistics" width="75%">
+21:The `metadata.csv` file includes the following information for each HDF5 file:
+56:## Getting Started (Small, Sanity-Check Dataset)
+58:The full dataset is $431$ GiB -- which can be cumbersome for a quick start. As a solution, we
+59:also host a smaller (~ $600$ MiB) version of the dataset which can be downloaded and used to run
+62:### (Optional) Download Just the Metadata CSV (5 MiB)
+64:The `emg2pose_metadata.csv` file described above can be downloaded on its own using the following endpoint.
+66:NOTE: this metadata file is also included in each of the dataset downloads
+69:# Download (just) the metadata.csv file to ~/emg2pose_metadata.csv
+70:cd ~ && curl https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_metadata.csv -o emg2pose_metadata.csv
+73:### Download a Smaller Version of the Dataset (~600 MiB)
+76:# Download a mini (600 MiB) version of the dataset
+77:cd ~ && curl "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar" -o emg2pose_dataset_mini.tar
+79:# Unpack the tar to ~/emg2pose_dataset_mini
+80:tar -xvf emg2pose_dataset_mini.tar
+86:dataset, please use the following command.
+97:data_split=mini_split \
+98:data_location="${HOME}/emg2pose_dataset_mini"
+101:## Getting Started (Full Dataset)
+103:Above, we provided instructions for working with a smaller version of the dataset as a means
+105:the whole dataset.
+107:### Download the Full Dataset (431 GiB)
+110:# Download the full (431 GiB) version of the dataset, extract to ~/emg2pose_dataset
+111:cd ~ && curl https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset.tar -o emg2pose_dataset.tar
+113:# Unpack the tar to ~/emg2pose_dataset
+114:tar -xvf emg2pose_dataset.tar
+117:### Train on the Full Dataset
+126:data_location="${HOME}/emg2pose_dataset"
+134:## Downloading Pre-trained Checkpoints
+141:To download and unpack these checkpoints, run the following.
+144:# Download checkpoints
+162:data_location="${HOME}/emg2pose_dataset" \
+174:data_location="${HOME}/emg2pose_dataset" \
+181:Check out the Jupyter Notebook in `notebooks/getting_started.ipynb` for a brief walkthrough of data
+182:loading, inference, and data visualization.
+198:  booktitle={The Thirty-eight Conference on Neural Information Processing Systems Datasets and Benchmarks Track}
+
+===== CHECKPOINT / MODEL =====
+README.md:134:## Downloading Pre-trained Checkpoints
+README.md:136:We provide pre-trained checkpoints (as `.ckpt` files) for the following:
+README.md:141:To download and unpack these checkpoints, run the following.
+README.md:144:# Download checkpoints
+README.md:145:cd ~ && curl "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_model_checkpoints.tar.gz" -o emg2pose_model_checkpoints.tar.gz
+README.md:147:# Unpack to ~/emg2pose_model_checkpoints
+README.md:148:tar -xvzf emg2pose_model_checkpoints.tar.gz
+README.md:155:Note that the `experiment` option to this script should match the checkpoint's experiment.
+README.md:164:checkpoint="${HOME}/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt"
+README.md:170:Note that the `experiment` option to this script should match the checkpoint's experiment.
+README.md:176:checkpoint="${HOME}/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt"
+config/base.yaml:18:checkpoint: null  # Optional path to checkpoint file
+config/base.yaml:23:loss_weights:
+config/base.yaml:36:  - _target_: pytorch_lightning.callbacks.ModelCheckpoint
+emg2pose/UmeTrack/run_eval_known_skeleton.py:23:from lib.models.model_loader import load_pretrained_model
+emg2pose/UmeTrack/run_eval_known_skeleton.py:59:    model = load_pretrained_model(model_path)
+emg2pose/UmeTrack/run_eval_known_skeleton.py:106:    model_name = "pretrained_weights.torch"
+emg2pose/UmeTrack/run_eval_known_skeleton.py:107:    model_path = os.path.join(root, "pretrained_models", model_name)
+emg2pose/UmeTrack/run_eval_unknown_skeleton.py:24:from lib.models.model_loader import load_pretrained_model
+emg2pose/UmeTrack/run_eval_unknown_skeleton.py:94:    model = load_pretrained_model(model_path)
+emg2pose/UmeTrack/run_eval_unknown_skeleton.py:148:    model_name = "pretrained_weights.torch"
+emg2pose/UmeTrack/run_eval_unknown_skeleton.py:149:    model_path = os.path.join(root, "pretrained_models", model_name)
+emg2pose/UmeTrack/dataset/generic_hand_model.json:429:    "landmark_rest_bone_weights": [
+emg2pose/UmeTrack/dataset/generic_hand_model.json:12308:    "dense_bone_weights": [
+emg2pose/UmeTrack/lib/common/hand.py:56:    landmark_rest_bone_weights: torch.Tensor
+emg2pose/UmeTrack/lib/common/hand.py:61:    dense_bone_weights: Optional[torch.Tensor] = None
+emg2pose/UmeTrack/lib/common/hand.py:90:        landmark_rest_bone_weights=hand.landmark_rest_bone_weights,
+emg2pose/UmeTrack/lib/common/hand.py:96:        dense_bone_weights=hand.dense_bone_weights,
+emg2pose/UmeTrack/lib/common/hand.py:126:        landmark_rest_bone_weights=hand.landmark_rest_bone_weights,
+emg2pose/UmeTrack/lib/common/hand.py:132:        dense_bone_weights=hand.dense_bone_weights,
+emg2pose/UmeTrack/lib/common/hand_skinning.py:71:def _get_skinning_weights(
+emg2pose/UmeTrack/lib/common/hand_skinning.py:72:    bone_indices: torch.Tensor, bone_weights: torch.Tensor, n_frames: int
+emg2pose/UmeTrack/lib/common/hand_skinning.py:77:        bone_weights: (B, V, K)
+emg2pose/UmeTrack/lib/common/hand_skinning.py:87:    # index into the flattened weight matrix and set the corresponding skinning weights
+emg2pose/UmeTrack/lib/common/hand_skinning.py:91:        bs * n_lms * n_frames, device=bone_weights.device, dtype=bone_weights.dtype
+emg2pose/UmeTrack/lib/common/hand_skinning.py:93:    non0_w_mask = bone_weights != 0
+emg2pose/UmeTrack/lib/common/hand_skinning.py:95:    skin_mat[non0_indices] = bone_weights[non0_w_mask]
+emg2pose/UmeTrack/lib/common/hand_skinning.py:131:def _get_skinned_vertices(vertices: torch.Tensor, weights: torch.Tensor) -> torch.Tensor:
+emg2pose/UmeTrack/lib/common/hand_skinning.py:135:        weights: (B, V, 17)
+emg2pose/UmeTrack/lib/common/hand_skinning.py:151:    weights = weights.unsqueeze(dim=-1)
+emg2pose/UmeTrack/lib/common/hand_skinning.py:152:    return vertices * weights
+emg2pose/UmeTrack/lib/common/hand_skinning.py:197:    max_weights = hand_model.landmark_rest_bone_indices.shape[-1]
+emg2pose/UmeTrack/lib/common/hand_skinning.py:198:    skin_mat = _get_skinning_weights(
+emg2pose/UmeTrack/lib/common/hand_skinning.py:199:        hand_model.landmark_rest_bone_indices.reshape(numel, -1, max_weights),
+emg2pose/UmeTrack/lib/common/hand_skinning.py:200:        hand_model.landmark_rest_bone_weights.reshape(numel, -1, max_weights),
+emg2pose/UmeTrack/lib/models/model_loader.py:53:def load_pretrained_model(model_path: str):
+emg2pose/UmeTrack/lib/models/model_loader.py:85:        model_state_dict = torch.load(fp)
+emg2pose/UmeTrack/lib/models/model_loader.py:87:    umetrack_model.load_state_dict(model_state_dict)
+emg2pose/UmeTrack/run_inference_torch_data.py:29:from lib.models.model_loader import load_pretrained_model
+emg2pose/UmeTrack/run_inference_torch_data.py:157:    model_name = "pretrained_weights.torch"
+emg2pose/UmeTrack/run_inference_torch_data.py:158:    model_path = os.path.join(root, "pretrained_models", model_name)
+emg2pose/UmeTrack/run_inference_torch_data.py:159:    model = load_pretrained_model(model_path)
+emg2pose/train.py:72:        loss_weights=config.loss_weights,
+emg2pose/train.py:89:    if config.checkpoint is not None:
+emg2pose/train.py:90:        log.info(f"Loading from checkpoint {config.checkpoint}")
+emg2pose/train.py:91:        module = Emg2PoseModule.load_from_checkpoint(
+emg2pose/train.py:92:            config.checkpoint,
+emg2pose/train.py:122:        # Load the best checkpoint
+emg2pose/train.py:123:        checkpoint_callback = trainer.checkpoint_callback
+emg2pose/train.py:124:        if checkpoint_callback is None:
+emg2pose/train.py:125:            raise RuntimeError("No checkpoint callback found in trainer")
+emg2pose/train.py:126:        best_checkpoint_path = checkpoint_callback.best_model_path
+emg2pose/train.py:127:        module = module.__class__.load_from_checkpoint(best_checkpoint_path)
+emg2pose/train.py:129:        results["best_checkpoint"] = best_checkpoint_path
+emg2pose/lightning.py:137:        loss_weights: dict[str, float] | None = None,
+emg2pose/lightning.py:144:        self.loss_weights = loss_weights or {"mae": 1}
+emg2pose/lightning.py:170:        for loss_name, weight in self.loss_weights.items():
+emg2pose/visualization.py:70:        profile.dense_bone_weights is not None
+emg2pose/visualization.py:71:    ), "dense bone weights should not be none"
+emg2pose/visualization.py:83:        profile.dense_bone_weights,
+emg2pose/test_analysis.py:36:    checkpoint: str
+emg2pose/test_analysis.py:64:        module = module.__class__.load_from_checkpoint(
+emg2pose/test_analysis.py:65:            self.config.checkpoint,
+emg2pose/test_analysis.py:131:        checkpoint=config.checkpoint,
+
+===== TRAIN / EVAL COMMANDS =====
+5:A dataset of Surface electromyography (sEMG) recordings paired with ground-truth, motion-capture recordings of the hands. Data loading, baseline model training, and baseline model evaluation code are provided.
+30:| `held_out_user`     | Whether the user is held out from the training set |
+31:| `held_out_stage`    | Whether the stage is held out from the training set |
+32:| `split`             | `train`, `test`, or `val` |
+60:a sanity-check version of the train and eval logic.
+83:### Sanity Check Train / Eval
+85:To run a sanity-check training workflow over the small, sanity-check version of the
+88:This runs training for the `tracking_vemg2pose` experiment for $5$ epochs as a sanity check.
+89:It also runs evaluation on the validation and test splits -- again as a sanity check.
+92:python -m emg2pose.train \
+93:train=True \
+94:eval=True \
+96:trainer.max_epochs=5 \
+104:of sanity checking the main entrypoint (`train.py`). Here, we show how to get started with
+117:### Train on the Full Dataset
+119:To launch an example, full training run for the `vemg2pose (tracking)` setting, use the following:
+122:python -m emg2pose.train \
+123:train=True \
+124:eval=True \
+134:## Downloading Pre-trained Checkpoints
+136:We provide pre-trained checkpoints (as `.ckpt` files) for the following:
+151:## Evaluation / Testing
+153:To run basic evaluation for the validation / test splits, use the following:
+158:# Run train.py with train=False to isolate basic evaluation logic
+159:python -m emg2pose.train \
+160:train=False \
+161:eval=True \
+
+===== CONFIG FILES =====
+config/base.yaml
+config/datamodule/default.yaml
+config/data_split/full_split.yaml
+config/data_split/mini_split.yaml
+config/experiment/regression_emg2pose.yaml
+config/experiment/regression_neuropose.yaml
+config/experiment/regression_vemg2pose.yaml
+config/experiment/tracking_emg2pose.yaml
+config/experiment/tracking_vemg2pose.yaml
+config/network/neuropose.yaml
+config/network/tds.yaml
+config/optimizer/adam.yaml
+config/pose_module/decoder/lstm.yaml
+config/pose_module/decoder/mlp.yaml
+config/pose_module/pose_stateful.yaml
+config/pose_module/pose.yaml
+config/pose_module/vemg_with_initial_state.yaml
+config/transforms/basic.yaml
+config/transforms/channel_downsampling.yaml
+config/transforms/rotation_augmentation.yaml

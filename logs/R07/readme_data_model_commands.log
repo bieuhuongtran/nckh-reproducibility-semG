@@ -1,0 +1,126 @@
+
+## Getting Started (Small, Sanity-Check Dataset)
+
+The full dataset is $431$ GiB -- which can be cumbersome for a quick start. As a solution, we
+also host a smaller (~ $600$ MiB) version of the dataset which can be downloaded and used to run
+a sanity-check version of the train and eval logic.
+
+### (Optional) Download Just the Metadata CSV (5 MiB)
+
+The `emg2pose_metadata.csv` file described above can be downloaded on its own using the following endpoint.
+
+NOTE: this metadata file is also included in each of the dataset downloads
+
+```shell
+# Download (just) the metadata.csv file to ~/emg2pose_metadata.csv
+cd ~ && curl https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_metadata.csv -o emg2pose_metadata.csv
+```
+
+### Download a Smaller Version of the Dataset (~600 MiB)
+
+```shell
+# Download a mini (600 MiB) version of the dataset
+cd ~ && curl "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar" -o emg2pose_dataset_mini.tar
+
+# Unpack the tar to ~/emg2pose_dataset_mini
+tar -xvf emg2pose_dataset_mini.tar
+```
+
+### Sanity Check Train / Eval
+
+To run a sanity-check training workflow over the small, sanity-check version of the
+dataset, please use the following command.
+
+This runs training for the `tracking_vemg2pose` experiment for $5$ epochs as a sanity check.
+It also runs evaluation on the validation and test splits -- again as a sanity check.
+
+```shell
+python -m emg2pose.train \
+train=True \
+eval=True \
+experiment=tracking_vemg2pose \
+trainer.max_epochs=5 \
+data_split=mini_split \
+data_location="${HOME}/emg2pose_dataset_mini"
+```
+
+## Getting Started (Full Dataset)
+
+Above, we provided instructions for working with a smaller version of the dataset as a means
+of sanity checking the main entrypoint (`train.py`). Here, we show how to get started with
+the whole dataset.
+
+### Download the Full Dataset (431 GiB)
+
+```shell
+# Download the full (431 GiB) version of the dataset, extract to ~/emg2pose_dataset
+cd ~ && curl https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset.tar -o emg2pose_dataset.tar
+
+# Unpack the tar to ~/emg2pose_dataset
+tar -xvf emg2pose_dataset.tar
+```
+
+### Train on the Full Dataset
+
+To launch an example, full training run for the `vemg2pose (tracking)` setting, use the following:
+
+```shell
+python -m emg2pose.train \
+train=True \
+eval=True \
+experiment=tracking_vemg2pose \
+data_location="${HOME}/emg2pose_dataset"
+```
+
+The `experiment` CLI option supports the following experiments (see `config/experiment` files):
+* `tracking_vemg2pose`
+* `regression_vemg2pose`
+* `regression_neuropose`
+
+## Downloading Pre-trained Checkpoints
+
+We provide pre-trained checkpoints (as `.ckpt` files) for the following:
+
+1. vemg2pose (tracking, regression settings)
+2. neuropose (regression setting)
+
+To download and unpack these checkpoints, run the following.
+
+```shell
+# Download checkpoints
+cd ~ && curl "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_model_checkpoints.tar.gz" -o emg2pose_model_checkpoints.tar.gz
+
+# Unpack to ~/emg2pose_model_checkpoints
+tar -xvzf emg2pose_model_checkpoints.tar.gz
+```
+
+## Evaluation / Testing
+
+To run basic evaluation for the validation / test splits, use the following:
+
+Note that the `experiment` option to this script should match the checkpoint's experiment.
+
+```shell
+# Run train.py with train=False to isolate basic evaluation logic
+python -m emg2pose.train \
+train=False \
+eval=True \
+data_location="${HOME}/emg2pose_dataset" \
+experiment=tracking_vemg2pose \
+checkpoint="${HOME}/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt"
+```
+
+To run analyses for different modes of generalization and to generate a `.csv` file with results, use
+the following script.
+
+Note that the `experiment` option to this script should match the checkpoint's experiment.
+
+```shell
+python -m emg2pose.test_analysis \
+data_location="${HOME}/emg2pose_dataset" \
+experiment=tracking_vemg2pose \
+checkpoint="${HOME}/emg2pose_model_checkpoints/tracking_vemg2pose.ckpt"
+```
+
+## Notebook and Visualization
+
