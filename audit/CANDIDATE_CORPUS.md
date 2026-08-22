@@ -1,6 +1,6 @@
 # Candidate Research Artifact Corpus
 
-This file contains the candidate pool for the computational reproducibility study. Candidate IDs (`Cxx`) are screening IDs and do not replace the currently assigned artifact IDs (`R01-R08`).
+This file contains the candidate pool for the computational reproducibility study. Candidate IDs (`Cxx`) are screening IDs and do not replace the final experimental artifact IDs (`R01-R12`).
 
 ## Status definitions
 
