@@ -1,0 +1,513 @@
+===== R09 RECORDING + TRAINING DATA PATH =====
+
+===== recSession STRUCTURE =====
+QSocketNotifier: Can only be used with threads started with QThread
+TOP LEVEL FIELDS:
+{
+  [1,1] = sF
+  [2,1] = sT
+  [3,1] = cT
+  [4,1] = rT
+  [5,1] = nM
+  [6,1] = nR
+  [7,1] = nCh
+  [8,1] = dev
+  [9,1] = comm
+  [10,1] = comn
+  [11,1] = mov
+  [12,1] = date
+  [13,1] = cmt
+  [14,1] = ramp
+  [15,1] = tdata
+}
+
+sF: class=double size=1x1x
+
+sT: class=double size=1x1x
+
+cT: class=double size=1x1x
+
+rT: class=double size=1x1x
+
+nM: class=double size=1x1x
+
+nR: class=double size=1x1x
+
+nCh: class=double size=1x1x
+
+dev: class=cell size=1x1x
+
+comm: class=char size=1x3x
+
+comn: class=char size=1x5x
+
+mov: class=cell size=8x1x
+
+date: class=double size=1x6x
+
+cmt: class=cell size=1x1x
+
+ramp: class=struct size=1x1x
+  SUBFIELDS:
+{
+  [1,1] = rampMin
+  [2,1] = rampMax
+  [3,1] = minData
+  [4,1] = maxData
+}
+
+tdata: class=double size=60000x5x8x
+
+===== recSession REFERENCES =====
+./PatRec/UseDefaults.m:34:    if isfield(recSession,'trdata')
+./PatRec/UseDefaults.m:35:        recSession = rmfield(recSession,'trdata');         
+./PatRec/UseDefaults.m:37:    if isfield(recSession,'cTp')
+./PatRec/UseDefaults.m:38:        recSession = rmfield(recSession,'cTp');         
+./PatRec/UseDefaults.m:41:    if isfield(recSession,'nCh')
+./PatRec/UseDefaults.m:42:        nCh = recSession.nCh;
+./PatRec/UseDefaults.m:43:        if length(recSession.nCh) == 1
+./PatRec/UseDefaults.m:44:            recSession.nCh = 1:recSession.nCh;
+./PatRec/UseDefaults.m:45:            nCh = recSession.nCh;
+./PatRec/UseDefaults.m:48:        nCh = 1:length(recSession.tdata(1,:,1));
+./PatRec/UseDefaults.m:49:        recSession.nCh = nCh;
+./PatRec/UseDefaults.m:53:sigTreated = RemoveTransient_cTp(recSession, 0.7);
+./PatRec/UseDefaults.m:54:sigTreated = AddRestAsMovement(sigTreated, recSession);
+./PatRec/Load_recSession.m:19:% Funtion to load "recSession" in GUI_PatRec
+./PatRec/Load_recSession.m:23:% 2011-07-19 / Max Ortiz  / Modified to only load the recSession, 
+./PatRec/Load_recSession.m:27:function Load_recSession(recSession, handles)
+./PatRec/Load_recSession.m:30:    if isfield(recSession,'trdata')
+./PatRec/Load_recSession.m:31:        recSession = rmfield(recSession,'trdata');         
+./PatRec/Load_recSession.m:33:    if isfield(recSession,'cTp')
+./PatRec/Load_recSession.m:34:        recSession = rmfield(recSession,'cTp');         
+./PatRec/Load_recSession.m:42:    set(stdata.et_sF,'String',num2str(recSession.sF));
+./PatRec/Load_recSession.m:43:    set(stdata.et_downsample,'String',num2str(recSession.sF));
+./PatRec/Load_recSession.m:44:    set(stdata.et_nM,'String',num2str(recSession.nM));
+./PatRec/Load_recSession.m:45:    set(stdata.et_nR,'String',num2str(recSession.nR));
+./PatRec/Load_recSession.m:46:    set(stdata.et_cT,'String',num2str(recSession.cT));
+./PatRec/Load_recSession.m:47:    set(stdata.et_rT,'String',num2str(recSession.rT));
+./PatRec/Load_recSession.m:48:    set(stdata.lb_movements,'String',recSession.mov);
+./PatRec/Load_recSession.m:49:    set(stdata.lb_movements,'Value',1:recSession.nM);
+./PatRec/Load_recSession.m:51:    if isfield(recSession,'dev')
+./PatRec/Load_recSession.m:52:        set(stdata.t_dev,'String',recSession.dev);
+./PatRec/Load_recSession.m:57:    if isfield(recSession,'nCh')
+./PatRec/Load_recSession.m:58:        nCh = recSession.nCh;
+./PatRec/Load_recSession.m:59:        if length(recSession.nCh) == 1
+./PatRec/Load_recSession.m:60:            recSession.nCh = 1:recSession.nCh;
+./PatRec/Load_recSession.m:61:            nCh = recSession.nCh;
+./PatRec/Load_recSession.m:63:        if length(recSession.nCh) ~= length(recSession.tdata(1,:,1))
+./PatRec/Load_recSession.m:68:        nCh = 1:length(recSession.tdata(1,:,1));
+./PatRec/Load_recSession.m:69:        recSession.nCh = nCh;
+./PatRec/Load_recSession.m:74:    if isfield(recSession,'vCh')
+./PatRec/Load_recSession.m:75:        handles.vCh = recSession.vCh;
+./PatRec/Load_recSession.m:80:    %Load the whole recSession
+./PatRec/Load_recSession.m:81:    set(stdata.t_recSession,'UserData',recSession);
+./PatRec/GUI_PatRec.m:136:            if (exist('recSession','var'))      % Send a recording session for data treatment
+./PatRec/GUI_PatRec.m:138:                Load_recSession(recSession, handles);
+./PatRec/GUI_PatRec.m:158:            elseif (exist('recSessionFeatures','var'))         % Get sig_Features
+./PatRec/GUI_PatRec.m:159:                Load_recSessionFeatures(recSessionFeatures, handles);            
+./PatRec/GUI_PatRec.m:254:                    recSession.sF  = ss.Fs;
+./PatRec/GUI_PatRec.m:255:                    recSession.sT  = ss.Ts;
+./PatRec/GUI_PatRec.m:256:                    recSession.nM  = ss.Ne;
+./PatRec/GUI_PatRec.m:257:                    recSession.nR  = ss.Nr;
+./PatRec/GUI_PatRec.m:258:                    recSession.cT  = ss.Tc;
+./PatRec/GUI_PatRec.m:259:                    recSession.rT  = ss.Tr;
+./PatRec/GUI_PatRec.m:260:                    recSession.cTp = ss.Psr;
+./PatRec/GUI_PatRec.m:261:                    recSession.mov = ss.msg;
+./PatRec/GUI_PatRec.m:262:                    recSession.date   = ss.date;
+./PatRec/GUI_PatRec.m:263:                    recSession.tdata  = ss.tdata;
+./PatRec/GUI_PatRec.m:264:                    %recSession.trdata = ss.trdata;
+./PatRec/GUI_PatRec.m:266:                    Load_recSession(recSession, handles);            
+./PatRec/GUI_PatRec.m:291:            recSession.mov = movText{1}; %And load them into the recSession
+./PatRec/GUI_PatRec.m:299:            recSession.date = C{1}{2};
+./PatRec/GUI_PatRec.m:300:            recSession.comm = C{1}{3};
+./PatRec/GUI_PatRec.m:301:            if strcmp(recSession.comm, 'COM')
+./PatRec/GUI_PatRec.m:302:                recSession.comn = C{1}{4};
+./PatRec/GUI_PatRec.m:304:            recSession.sF = csvread(file,3,0,[3, 0, 3, 0]);
+./PatRec/GUI_PatRec.m:305:            recSession.nM = csvread(file,3,1,[3, 1, 3, 1]);
+./PatRec/GUI_PatRec.m:306:            recSession.sT = csvread(file, 3,2,[3,2,3,2]);
+./PatRec/GUI_PatRec.m:307:            recSession.cT = csvread(file, 3,3,[3,3,3,3]);
+./PatRec/GUI_PatRec.m:308:            recSession.rT = csvread(file, 3,4,[3,4,3,4]);
+./PatRec/GUI_PatRec.m:309:            recSession.nR = csvread(file, 3,5,[3,5,3,5]);
+./PatRec/GUI_PatRec.m:310:            recSession.nCh = csvread(file, 3,6,[3,6,3,6]);
+./PatRec/GUI_PatRec.m:314:            recSession.tdata = zeros(recSession.sF*recSession.cT*recSession.nR*2,recSession.nCh,recSession.nM); 
+./PatRec/GUI_PatRec.m:316:            for movements = 1 : recSession.nM
+./PatRec/GUI_PatRec.m:317:                for channels = 1 : recSession.nCh 
+./PatRec/GUI_PatRec.m:329:                    iterator = channels+((movements-1)*(recSession.nCh*recSession.nR)); 
+./PatRec/GUI_PatRec.m:330:                    for repititions = 1 : recSession.nR
+./PatRec/GUI_PatRec.m:331:                        recSession.tdata(1+((repititions-1)*(recSession.sF*(recSession.cT+recSession.rT))):repititions*(recSession.sF*(recSession.cT+recSession.rT)),channels,movements) = rawData(:,iterator);
+./PatRec/GUI_PatRec.m:332:                        iterator = iterator + recSession.nCh;
+./PatRec/GUI_PatRec.m:337:            Load_recSession(recSession, handles);
+./PatRec/GUI_PatRec.m:847:%         if (exist('recSession','var'))      % Send a recording session for data treatment
+./PatRec/GUI_PatRec.m:849:%             Load_recSession(recSession, handles);
+./PatRec/GUI_PatRec.m:853:%             recSession.sF  = ss.Fs;
+./PatRec/GUI_PatRec.m:854:%             recSession.sT  = ss.Ts;
+./PatRec/GUI_PatRec.m:855:%             recSession.nM  = ss.Ne;
+./PatRec/GUI_PatRec.m:856:%             recSession.nR  = ss.Nr;
+./PatRec/GUI_PatRec.m:857:%             recSession.cT  = ss.Tc;
+./PatRec/GUI_PatRec.m:858:%             recSession.rT  = ss.Tr;
+./PatRec/GUI_PatRec.m:859:%             recSession.cTp = ss.Psr;
+./PatRec/GUI_PatRec.m:860:%             recSession.mov = ss.msg;
+./PatRec/GUI_PatRec.m:861:%             recSession.date   = ss.date;
+./PatRec/GUI_PatRec.m:862:%             recSession.tdata  = ss.tdata;
+./PatRec/GUI_PatRec.m:863:%             recSession.trdata = ss.trdata;
+./PatRec/GUI_PatRec.m:865:%             Load_recSession(recSession, handles);            
+./PatRec/GUI_PatRec.m:1339:% hObject    handle to m_Save_recSession (see GCBO)
+./DataAnalysis/GUI_DataAnalysis.m:311:recSession = handles.varargin{1};
+./DataAnalysis/GUI_DataAnalysis.m:314:[~,pos] = ismember(repMovS(repMovV),recSession.mov);
+./DataAnalysis/GUI_DataAnalysis.m:315:recSession.tdata(:,:,pos) = RecordingSession(analysis.recVarargin{:});
+./DataAnalysis/GUI_DataAnalysis.m:317:handles.varargin{1} = recSession;
+./DataAnalysis/GUI_DataAnalysis.m:334:choice = questdlg(dlgQuestion,dlgTitle,'recSession','sigFeatures', 'sigFeatures');
+./DataAnalysis/GUI_DataAnalysis.m:335:if strcmp(choice,'recSession')
+./DataAnalysis/GUI_DataAnalysis.m:336:    recSession = handles.varargin{1};
+./DataAnalysis/GUI_DataAnalysis.m:337:    [~,pos] = ismember(mov,recSession.mov);
+./DataAnalysis/GUI_DataAnalysis.m:339:    recSession.tdata = recSession.tdata(:,:,pos);
+./DataAnalysis/GUI_DataAnalysis.m:340:    recSession.mov = recSession.mov(pos);
+./DataAnalysis/GUI_DataAnalysis.m:341:    recSession.nM = length(pos);
+./DataAnalysis/GUI_DataAnalysis.m:694:    recSession = handles.varargin{1};
+./DataAnalysis/GUI_DataAnalysis.m:699:    set(stdata.et_sF,'String',num2str(recSession.sF));
+./DataAnalysis/GUI_DataAnalysis.m:700:    set(stdata.et_downsample,'String',num2str(recSession.sF));
+./DataAnalysis/GUI_DataAnalysis.m:701:    set(stdata.et_nM,'String',num2str(recSession.nM));
+./DataAnalysis/GUI_DataAnalysis.m:702:    set(stdata.et_nR,'String',num2str(recSession.nR));
+./DataAnalysis/GUI_DataAnalysis.m:703:    set(stdata.et_cT,'String',num2str(recSession.cT));
+./DataAnalysis/GUI_DataAnalysis.m:704:    set(stdata.et_rT,'String',num2str(recSession.rT));
+./DataAnalysis/GUI_DataAnalysis.m:705:    set(stdata.lb_movements,'String',recSession.mov);
+./DataAnalysis/GUI_DataAnalysis.m:706:    set(stdata.lb_movements,'Value',1:recSession.nM);
+./DataAnalysis/GUI_DataAnalysis.m:709:    if isfield(recSession,'dev')
+./DataAnalysis/GUI_DataAnalysis.m:710:        set(stdata.t_dev,'String',recSession.dev);
+./DataAnalysis/GUI_DataAnalysis.m:715:    if isfield(recSession,'nCh')
+./DataAnalysis/GUI_DataAnalysis.m:716:        nCh = recSession.nCh;
+./DataAnalysis/GUI_DataAnalysis.m:717:        if length(recSession.nCh) == 1
+./DataAnalysis/GUI_DataAnalysis.m:718:            recSession.nCh = 1:recSession.nCh;
+./DataAnalysis/GUI_DataAnalysis.m:719:            nCh = recSession.nCh;
+./DataAnalysis/GUI_DataAnalysis.m:721:        if length(recSession.nCh) ~= length(recSession.tdata(1,:,1))
+./DataAnalysis/GUI_DataAnalysis.m:726:        nCh = 1:length(recSession.tdata(1,:,1));
+./DataAnalysis/GUI_DataAnalysis.m:727:        recSession.nCh = nCh;
+./DataAnalysis/GUI_DataAnalysis.m:735:    % Load the whole recSession
+./DataAnalysis/GUI_DataAnalysis.m:736:    set(stdata.t_recSession,'UserData',recSession);
+./DataAnalysis/GUI_DataAnalysis.m:741:    set(handles.lb_channels,'String',recSession.nCh);
+./DataAnalysis/GUI_DataAnalysis.m:742:    set(handles.lb_channels,'Value',recSession.nCh);
+./DataAnalysis/GUI_DataAnalysis.m:766:    disp('First argument needs to be a recSession');
+./DataAnalysis/GetAnalysisFeatures.m:20:% recSession, contraction time presentage (cTp), a cell array of feature
+./SigTreatment/AddNoise_recSession.m:23:% input :   recSession  Recording session
+./SigTreatment/AddNoise_recSession.m:26:% output: recSession
+./SigTreatment/AddNoise_recSession.m:33:function recSession = AddNoise_recSession(recSession, pStd)
+./SigTreatment/AddNoise_recSession.m:39:sF  = recSession.sF;
+./SigTreatment/AddNoise_recSession.m:40:cT  = recSession.cT;
+./SigTreatment/AddNoise_recSession.m:41:rT  = recSession.rT;
+./SigTreatment/AddNoise_recSession.m:42:nS  = recSession.sF * recSession.sT;
+./SigTreatment/AddNoise_recSession.m:46:for mov = 1 : recSession.nM
+./SigTreatment/AddNoise_recSession.m:49:    for rep = 1 : recSession.nR
+./SigTreatment/AddNoise_recSession.m:57:        tempEMGData = [tempEMGData ; recSession.tdata(is:fs,:,mov)];
+./SigTreatment/AddNoise_recSession.m:65:for mov = 1 : recSession.nM
+./SigTreatment/AddNoise_recSession.m:74:noiseMat = stdNoise .* randn(nS,size(recSession.nCh,2),recSession.nM);
+./SigTreatment/AddNoise_recSession.m:76:%% Add noise to the recSession
+./SigTreatment/AddNoise_recSession.m:77:recSession.tdata = recSession.tdata + noiseMat;
+./SigTreatment/Split_recSession_Ch.m:26:function recSession = Split_recSession_Ch(channels, recSession)
+./SigTreatment/Split_recSession_Ch.m:28:    recSession.tdata = recSession.tdata(:,channels,:);    
+./SigTreatment/Split_recSession_Ch.m:29:    recSession.nCh = channels;
+./SigTreatment/Split_recSession_Mov.m:28:function recSession = Split_recSession_Mov(mov, recSession)
+./SigTreatment/Split_recSession_Mov.m:30:    recSession.tdata = recSession.tdata(:,:,mov);    
+./SigTreatment/Split_recSession_Mov.m:31:    recSession.nM = length(mov);
+./SigTreatment/Split_recSession_Mov.m:32:    recSession.mov = recSession.mov(mov);
+./SigTreatment/AddRestAsMovement.m:30:function sigTreated = AddRestAsMovement(sigTreated, recSession)
+./SigTreatment/AddRestAsMovement.m:32:    sF      = recSession.sF;
+./SigTreatment/AddRestAsMovement.m:33:    cT      = recSession.cT;
+./SigTreatment/AddRestAsMovement.m:34:    rT      = recSession.rT;
+./SigTreatment/AddRestAsMovement.m:35:    nR      = recSession.nR;
+./SigTreatment/AddRestAsMovement.m:36:    nM      = recSession.nM;
+./SigTreatment/AddRestAsMovement.m:37:    tdata   = recSession.tdata;
+./SigTreatment/RemoveTransient_cTp.m:29:function sigTreated = RemoveTransient_cTp(recSession, cTp)
+./SigTreatment/RemoveTransient_cTp.m:31:    sF      = recSession.sF;
+./SigTreatment/RemoveTransient_cTp.m:32:    cT      = recSession.cT;
+./SigTreatment/RemoveTransient_cTp.m:33:    rT      = recSession.rT;
+./SigTreatment/RemoveTransient_cTp.m:34:    nR      = recSession.nR;
+./SigTreatment/RemoveTransient_cTp.m:35:    nM      = recSession.nM;
+./SigTreatment/RemoveTransient_cTp.m:36:    tdata   = recSession.tdata;
+./SigTreatment/RemoveTransient_cTp.m:39:    sigTreated      = recSession;
+./SigTreatment/PreProcessing.m:35:    % Get the recSession
+./SigTreatment/PreProcessing.m:36:    set(handles.t_msg,'String','Loading recSession...');
+./SigTreatment/PreProcessing.m:37:    recSession = get(handles.t_recSession,'UserData');
+./SigTreatment/PreProcessing.m:44:        recSession = Split_recSession_Mov(movSel, recSession);
+./SigTreatment/PreProcessing.m:50:    if length(recSession.nCh) ~= length(chSel)
+./SigTreatment/PreProcessing.m:56:        recSession = Split_recSession_Ch(channels, recSession);
+./SigTreatment/PreProcessing.m:64:        if recSession.sF < dS
+./SigTreatment/PreProcessing.m:67:            set(handles.et_downsample,'String',num2str(recSession.sF));
+./SigTreatment/PreProcessing.m:69:            recSession = Downsample_recSession(recSession, dS);        
+./SigTreatment/PreProcessing.m:76:        recSession = AddNoise_recSession(recSession, pStd);        
+./SigTreatment/PreProcessing.m:78:    recSession.noise = pStd;
+./SigTreatment/PreProcessing.m:85:        recSession = Scale_recSession(recSession, scalingBits);
+./SigTreatment/PreProcessing.m:87:    recSession.scaled = scalingBits;
+./SigTreatment/PreProcessing.m:89:    %% Change from recSession to sigTreated
+./SigTreatment/PreProcessing.m:93:    sigTreated = RemoveTransient_cTp(recSession, cTp);
+./SigTreatment/PreProcessing.m:97:        sigTreated = AddRestAsMovement(sigTreated, recSession);
+./SigTreatment/Scale_recSession.m:19:% Function to scale the data in a recording session (recSession)
+./SigTreatment/Scale_recSession.m:29:% input:    recSession (struct)
+./SigTreatment/Scale_recSession.m:31:% output:   recSession (struct)
+./SigTreatment/Scale_recSession.m:38:function recSession = Scale_recSession(recSession, scalingBits)
+./SigTreatment/Scale_recSession.m:62:for i=1:length(recSession.tdata(1,1,:))
+./SigTreatment/Scale_recSession.m:63:    recSession.tdata(:,:,i) = round((recSession.tdata(:,:,i) - minX) .* (b-a) ./ (maxX-minX) + a);
+./SigTreatment/GUI_SigTreatment.m:424:    lpath   = uigetdir([],'Select the directory with the recSession files');
+./SigTreatment/GUI_SigTreatment.m:433:            % Load recSession
+./SigTreatment/GUI_SigTreatment.m:435:            set(handles.t_recSession,'UserData',recSession);
+./SigTreatment/Downsample_recSession.m:19:% Function to downsampel the data in a recording session (recSession)
+./SigTreatment/Downsample_recSession.m:21:% input:    recSession (struct)
+./SigTreatment/Downsample_recSession.m:23:% output:    recSession (struct)
+./SigTreatment/Downsample_recSession.m:30:function recSession = Downsample_recSession(recSession, dS)
+./SigTreatment/Downsample_recSession.m:32:dsFactor = recSession.sF/dS;
+./SigTreatment/Downsample_recSession.m:35:    recSession.tdata = downsample(recSession.tdata,dsFactor);
+./SigTreatment/Downsample_recSession.m:36:    recSession.sF = dS;
+./SigTreatment/Spatial Filters/SpatialFilter_1.m:33:        if exist('recSession','var')
+./SigTreatment/Spatial Filters/SpatialFilter_1.m:34:            nCh = length(recSession.tdata(1,:,1));
+./SigTreatment/Spatial Filters/SpatialFilter_1.m:35:            sigTreated = recSession;
+
+===== TRAIN / VALIDATION SET CREATION =====
+PatRec/PCA/FeatureReduction.m:27:function [trSets vSets patRec] = FeatureReduction(trSets,vSets,patRec)
+PatRec/PCA/FeatureReduction.m:31:        [trSets  eigVecTrData] = PCAFeatureReduction(trSets,patRec.selFeatures);
+PatRec/PCA/FeatureReduction.m:33:        vSets = PCATest(vSets,eigVecTrData,patRec.selFeatures);
+PatRec/OfflinePatRecTraining.m:22:% * Training sets: trSets with trOuts
+PatRec/OfflinePatRecTraining.m:23:% * Validation sets: vSets with vOuts
+PatRec/OfflinePatRecTraining.m:34:function patRec = OfflinePatRecTraining(alg, tType, algConf, trSets, trOuts, vSets, vOuts, mov, movIdx)
+PatRec/OfflinePatRecTraining.m:40:        [MLP accV] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:47:        [MLP accV] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:52:        patRec.thOut(1:size(trOuts,2)) = 0.5; 
+PatRec/OfflinePatRecTraining.m:57:        [coeff accV] = DiscriminantAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:64:        [connMat accV] = RegulationFeedback(tType, trSets, trOuts, vSets, vOuts);
+PatRec/OfflinePatRecTraining.m:71:        [connMat accV thOut] = RegulationFeedback_thOut(tType, trSets, trOuts, vSets, vOuts);
+PatRec/OfflinePatRecTraining.m:81:        [SOM accV] = SOM_Mapping(trSets, trOuts, vSets, vOuts, tType, algConf);
+PatRec/OfflinePatRecTraining.m:88:        [SSOM accV] = SSOM_Mapping(trSets, trOuts, vSets, vOuts, tType, algConf);
+PatRec/OfflinePatRecTraining.m:95:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:102:        [SVM accV] = SVMAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:110:        [MLP accV] = NetLab_MLP_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:118:        [GLM accV] = NetLab_GLM_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:128:        [coeff accVDA] = DiscriminantAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:130:        [connMat accVRFN] = RegulationFeedback('Mean', trSets, trOuts, vSets, vOuts);
+PatRec/OfflinePatRecTraining.m:143:        [MLP accVmlp] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:148:        [connMat accVrfn] = RegulationFeedback('Mean', trSets, trOuts, vSets, vOuts);
+PatRec/ANN/PSO/PSO_MLP.m:26:function [PSO, ANN] = PSO_MLP(PSO, ANN, trSets, trOuts)
+PatRec/ANN/PSO/PSO_MLP.m:40:        PSO.fitness(i) = FitnessANN(ANN,trSets,trOuts);        
+PatRec/ANN/ANN_Perceptron.m:72:nTrSets     = length(trOut(:,1));
+PatRec/ANN/ANN_Perceptron.m:75:    nEvalRun = nTrSets;
+PatRec/ANN/ANN_Perceptron.m:77:    nEvalRun = fix(nTrSets*.7);
+PatRec/ANN/ANN_Perceptron.m:100:    p = randperm(nTrSets);
+PatRec/OfflinePatRec.m:100:        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack(sigFeatures, selFeatures);      
+PatRec/OfflinePatRec.m:104:        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack_IndvMov(sigFeatures, selFeatures);
+PatRec/OfflinePatRec.m:108:        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack_MixedOut(sigFeatures, selFeatures);
+PatRec/OfflinePatRec.m:116:    [trSets vSets patRec] = NormalizeSets_TrV(normSetsType, trSets, vSets, patRec);
+PatRec/OfflinePatRec.m:120:        restIdx = find(trOuts(:,end));  % Get Indices of the rest sets
+PatRec/OfflinePatRec.m:121:        restSets = trSets(restIdx,:);   % Get data sets related to rest
+PatRec/OfflinePatRec.m:143:    [trSets vSets,patRec]=FeatureReduction(trSets,vSets,patRec);
+PatRec/OfflinePatRec.m:148:        %patRec.patRecTrained = OfflinePatRecTraining(alg, tType, trSets, trOuts, vSets, vOuts, trLables, vLables, movLables);
+PatRec/OfflinePatRec.m:149:        patRec.patRecTrained = OfflinePatRecTraining(alg, tType, algConf, trSets, trOuts, vSets, vOuts, sigFeatures.mov, movIdx);
+PatRec/OfflinePatRec.m:172:                [trSetsX, trOutsX, vSetsX, vOutsX] = ...
+PatRec/OfflinePatRec.m:173:                ExtractSets_Stack(trSets, trOuts, vSets, vOuts, [movIdxX restIdx]);
+PatRec/OfflinePatRec.m:176:                [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ...
+PatRec/OfflinePatRec.m:177:                ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, [movIdxX restIdx], movLables);                
+PatRec/OfflinePatRec.m:180:            patRec.patRecTrained(round(i/2)) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+PatRec/OfflinePatRec.m:193:            [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, movIdxX, movLables);
+PatRec/OfflinePatRec.m:194:            patRec.patRecTrained(i) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+PatRec/OfflinePatRec.m:207:                [trSetsX, trOutsX, vSetsX, vOutsX] = ExtractSets_Stack(trSets, trOuts, vSets, vOuts, movIdxX);
+PatRec/OfflinePatRec.m:208:                patRec.patRecTrained(i,j) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+PatRec/OfflinePatRec.m:220:            [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, movIdxX, movLables);
+PatRec/OfflinePatRec.m:221:            patRec.patRecTrained(i) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+PatRec/OfflinePatRec.m:230:                [trSetsX, trOutsX, vSetsX, vOutsX] = ExtractSets_Stack(trSets, trOuts, vSets, vOuts, movIdxX);
+PatRec/OfflinePatRec.m:231:                patRec.patRecTrainedAux(i,j) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+PatRec/UseDefaults.m:74:sigTreated.trSets = trN;
+PatRec/UseDefaults.m:75:sigTreated.vSets = vN;
+PatRec/UseDefaults.m:121:sigFeatures.trSets  = sigTreated.trSets;
+PatRec/UseDefaults.m:122:sigFeatures.vSets   = sigTreated.vSets;
+PatRec/UseDefaults.m:129:    for i = 1 : sigTreated.trSets
+PatRec/UseDefaults.m:135:    for i = 1 : sigTreated.vSets
+PatRec/UseDefaults.m:152:sigFeatures.eTrSets = trN;
+PatRec/UseDefaults.m:153:sigFeatures.eVSets = vN;
+PatRec/RFN/PSO/PSO_RFN.m:26:function [PSO, connMat] = PSO_RFN(PSO, connMat, vSets, vOuts, thO)
+PatRec/RFN/PSO/PSO_RFN.m:48:        fitness(i) = RegulationFeedbackFit(connMat, vSets, vOuts, nM, thO);
+PatRec/RFN/PSO/PSO_RFN.m:64:            disp(RegulationFeedbackAcc(connMat, vSets, vOuts, nM));
+PatRec/RFN/RegulationFeedback_thOut.m:31:function [connMat accV thOut] = RegulationFeedback_thOut(tType, trSets, trOuts, vSets, vOuts)
+PatRec/RFN/RegulationFeedback_thOut.m:35:%connMat = Get_connMat_TrV(trSets, trOuts, vSets, vOuts);
+PatRec/RFN/RegulationFeedback_thOut.m:36:connMat = RegulationFeedback(tType, trSets, trOuts, vSets, vOuts);
+PatRec/RFN/RegulationFeedback_thOut.m:44:    %accV = RegulationFeedbackAcc_thOut(connMat, i, vSets, vOuts, size(vOuts,2));
+PatRec/RFN/RegulationFeedback_thOut.m:45:    accV = RegulationFeedbackAcc(connMat, vSets, vOuts, size(vOuts,2), i);
+PatRec/RFN/RegulationFeedback_thOut.m:58:%accV = RegulationFeedbackAcc_thOut(connMat, thOut, vSets, vOuts, size(vOuts,2));
+PatRec/RFN/RegulationFeedback_thOut.m:59:accV = RegulationFeedbackAcc(connMat, vSets, vOuts, size(vOuts,2), thOut);
+PatRec/RFN/RegulationFeedback.m:28:function [connMat accV] = RegulationFeedback(tType, trSets, trOuts, vSets, vOuts)
+PatRec/RFN/RegulationFeedback.m:34:    connMat = Get_connMat_TrV(trSets, trOuts, vSets, vOuts);
+PatRec/RFN/RegulationFeedback.m:39:    connMat = Get_connMat_TrV(trSets, trOuts, vSets, vOuts);
+PatRec/RFN/RegulationFeedback.m:41:    [PSO, connMat] = PSO_RFN(PSO, connMat, vSets, vOuts, thO);
+PatRec/RFN/RegulationFeedback.m:45:    connMat = Get_connMat_eMean(trSets, trOuts, vSets, vOuts);
+PatRec/RFN/RegulationFeedback.m:53:accV = RegulationFeedbackAcc(connMat, vSets, vOuts, size(vOuts,2));
+PatRec/SOM/SOM_Mapping.m:28:function [out accV]=SOM_Mapping(trSets, trOuts, vSets, vOuts, tType,algConf)
+PatRec/SOM/SOM_Mapping.m:30:trKnownNaN = ~isnan(trSets);
+PatRec/SOM/SOM_Mapping.m:38:trKnownInf = ~isinf(trSets);
+PatRec/SOM/SOM_Mapping.m:45:trKnownComplex = ~isreal(trSets);
+PatRec/SOM/SOM_Mapping.m:52:vKnownNaN = ~isnan(vSets);
+PatRec/SOM/SOM_Mapping.m:59:vKnownInf = ~isinf(vSets);
+PatRec/SOM/SOM_Mapping.m:66:vKnownComplex = ~isreal(vSets);
+PatRec/SOM/SOM_Mapping.m:73:[out accV]=EvaluateSOM(trSets, trOuts, vSets, vOuts,tType,algConf);
+PatRec/SVM/SVMAnalysis.m:27:function [SVM accV] = SVMAnalysis(dType, trSets, trOuts, vSets, vOuts, mov, movIdx)
+PatRec/SVM/SVMAnalysis.m:29:nTr = size(trSets,1);
+PatRec/SVM/SVMAnalysis.m:30:nVal = size(vSets,1);
+PatRec/SVM/SVMAnalysis.m:37:    tr = find(trOuts(:,i)); % find the target class i for training
+PatRec/SVM/SVMAnalysis.m:38:    val = find(vOuts(:,i)); % find the target class i for validation
+PatRec/SVM/SVMAnalysis.m:44:    svmStruct(i) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:48:    vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:59:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:62:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:76:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:79:                vClass = svmclassify(svmVal(idx),vSets);
+PatRec/SVM/SVMAnalysis.m:88:            vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:97:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:101:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:128:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:132:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:159:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:163:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/Load_sigFeatures.m:34:    set(handles.et_trSets,'String',num2str(sigFeatures.trSets));    
+PatRec/Load_sigFeatures.m:35:    set(handles.et_vSets,'String',num2str(sigFeatures.vSets));    
+PatRec/Rand_TrainingData.m:31:temp(1:sigFeatures.trSets,:) = sigFeatures.trFeatures;
+PatRec/Rand_TrainingData.m:32:temp(sigFeatures.trSets + 1 : sigFeatures.trSets + sigFeatures.vSets,:) = sigFeatures.vFeatures;
+PatRec/Rand_TrainingData.m:33:temp(sigFeatures.trSets + sigFeatures.vSets + 1 : sigFeatures.trSets + sigFeatures.vSets + sigFeatures.tSets,:) = sigFeatures.tFeatures;
+PatRec/Rand_TrainingData.m:44:sigFeatures.trFeatures = temp(1:sigFeatures.trSets,:);
+PatRec/Rand_TrainingData.m:45:sigFeatures.vFeatures  = temp(sigFeatures.trSets+1:sigFeatures.trSets+sigFeatures.vSets,:);
+PatRec/Rand_TrainingData.m:46:sigFeatures.tFeatures  = temp(sigFeatures.trSets+sigFeatures.vSets+1:sigFeatures.trSets+sigFeatures.vSets+sigFeatures.tSets,:);
+PatRec/SSOM/SSOM_Mapping.m:31:function [out accV]=SSOM_Mapping(trSets, trOuts, vSets, vOuts, tType,algConf)
+PatRec/SSOM/SSOM_Mapping.m:33:trKnownNaN = ~isnan(trSets);
+PatRec/SSOM/SSOM_Mapping.m:41:trKnownInf = ~isinf(trSets);
+PatRec/SSOM/SSOM_Mapping.m:48:trKnownComplex = ~isreal(trSets);
+PatRec/SSOM/SSOM_Mapping.m:55:vKnownNaN = ~isnan(vSets);
+PatRec/SSOM/SSOM_Mapping.m:62:vKnownInf = ~isinf(vSets);
+PatRec/SSOM/SSOM_Mapping.m:69:vKnownComplex = ~isreal(vSets);
+PatRec/SSOM/SSOM_Mapping.m:76:trSets=[trSets trOuts];
+PatRec/SSOM/SSOM_Mapping.m:78:[out accV]=EvaluateSSOM(trSets, trOuts, vSets, vOuts,tType,algConf);
+PatRec/Rand_sigFeatures.m:32:temp(1:sigFeatures.trSets,:) = sigFeatures.trFeatures;
+PatRec/Rand_sigFeatures.m:33:temp(sigFeatures.trSets + 1 : sigFeatures.trSets + sigFeatures.vSets,:) = sigFeatures.vFeatures;
+PatRec/Rand_sigFeatures.m:34:temp(sigFeatures.trSets + sigFeatures.vSets + 1 : sigFeatures.trSets + sigFeatures.vSets + sigFeatures.tSets,:) = sigFeatures.tFeatures;
+PatRec/Rand_sigFeatures.m:45:sigFeatures.trFeatures = temp(1:sigFeatures.trSets,:);
+PatRec/Rand_sigFeatures.m:46:sigFeatures.vFeatures  = temp(sigFeatures.trSets+1:sigFeatures.trSets+sigFeatures.vSets,:);
+PatRec/Rand_sigFeatures.m:47:sigFeatures.tFeatures  = temp(sigFeatures.trSets+sigFeatures.vSets+1:sigFeatures.trSets+sigFeatures.vSets+sigFeatures.tSets,:);
+PatRec/LDA/DiscriminantAnalysis.m:32:function [coeff accVset] = DiscriminantAnalysis(dType, trSets, trOuts, vSets, vOuts, mov, movIdx)
+PatRec/LDA/DiscriminantAnalysis.m:35: [trLables, vLables] = GetSetsLables_Stack(mov, trOuts, vOuts, movIdx);
+PatRec/LDA/DiscriminantAnalysis.m:37: if size(trLables,1) ~= size(trOuts,1)
+PatRec/LDA/DiscriminantAnalysis.m:45:    [class,err,POSTERIOR,logp,coeff] = classify(vSets,trSets,trLables,dType);
+PatRec/LDA/DiscriminantAnalysis.m:54:good = zeros(size(vSets,1),1);
+PatRec/LDA/DiscriminantAnalysis.m:55:sM   = size(vSets,1)/nM;  % set per movement, NOTE this is done assuming that
+PatRec/LDA/DiscriminantAnalysis.m:59:for i = 1 : size(vSets,1)        
+PatRec/LDA/DiscriminantAnalysis.m:71:accVset(i+1) = sum(good) / size(vSets,1);
+PatRec/LDA/DiscriminantAnalysis.m:75:% for i = 1 : size(vSets,1)
+PatRec/LDA/DiscriminantAnalysis.m:80:% accvSets = good / length(vSets);     % Accuracy on the validation set
+PatRec/Load_treated_data.m:35:    set(handles.et_trSets,'String',num2str(treated_data.trSets));    
+PatRec/Load_treated_data.m:36:    set(handles.et_vSets,'String',num2str(treated_data.vSets));    
+SigTreatment/TreatData.m:47:sigTreated.trSets   = str2double(get(handles.et_trN,'String'));
+SigTreatment/TreatData.m:48:sigTreated.vSets    = str2double(get(handles.et_vN,'String'));
+SigTreatment/Compatibility_treated_data.m:46:        sigFeatures.trSets = treated_data.trN;
+SigTreatment/Compatibility_treated_data.m:47:        sigFeatures.vSets = treated_data.vN;
+SigTreatment/SplitCatData.m:29:    trData = dataAll(:,:,:,1:sigTreated.trSets);
+SigTreatment/SplitCatData.m:30:    vData = dataAll(:,:,:,sigTreated.trSets+1:sigTreated.trSets+sigTreated.vSets);
+SigTreatment/SplitCatData.m:31:    tData =dataAll(:,:,:,sigTreated.trSets+sigTreated.vSets+1:end);
+SigTreatment/SplitCatData.m:33:    trData = dataAll(:,1:sigTreated.trSets)';
+SigTreatment/SplitCatData.m:34:    vData = dataAll(:,sigTreated.trSets+1:sigTreated.trSets+sigTreated.vSets)';
+SigTreatment/SplitCatData.m:35:    tData =dataAll(:,sigTreated.trSets+sigTreated.vSets+1:end)';
+SigTreatment/GetData.m:62:    if sigTreated.trSets + sigTreated.vSets + sigTreated.tSets ~= sigTreated.nW                      % Verification
+SigTreatment/GetData.m:109:    trSets  = sigTreated.trSets;
+SigTreatment/GetData.m:110:    vSets   = sigTreated.vSets;
+SigTreatment/GetData.m:112:    trdata  = tempdata(:,:,:,1:trSets);
+SigTreatment/GetData.m:113:    vdata   = tempdata(:,:,:,trSets+1:trSets+vSets);
+SigTreatment/GetData.m:114:    tdata   = tempdata(:,:,:,trSets+vSets+1:trSets+vSets+tSets);
+SigFeatures/ExtractSets_Stack_MixRest.m:30:function [trSetsX, trOutsX, vSetsX, vOutsX, selSets, movLables] = ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, selSets, movLables)
+SigFeatures/ExtractSets_Stack_MixRest.m:33:    trSetsX = [];
+SigFeatures/ExtractSets_Stack_MixRest.m:34:    trOutsX = [];
+SigFeatures/ExtractSets_Stack_MixRest.m:35:    vSetsX  = [];
+SigFeatures/ExtractSets_Stack_MixRest.m:36:    vOutsX  = [];
+SigFeatures/ExtractSets_Stack_MixRest.m:41:        trSetsIdx = find(trOuts(:,selSets(i)));
+SigFeatures/ExtractSets_Stack_MixRest.m:42:        trSetsX = [trSetsX ; trSets(trSetsIdx,:)];
+SigFeatures/ExtractSets_Stack_MixRest.m:43:        nTrS = size(trSetsIdx,1);
+SigFeatures/ExtractSets_Stack_MixRest.m:45:        % trOutsX(1+(nTrS*(i-1)):nTrS*i,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRest.m:48:        if isempty(trOutsX)
+SigFeatures/ExtractSets_Stack_MixRest.m:49:            trOutsX(1:nTrS,i) = 1;             
+SigFeatures/ExtractSets_Stack_MixRest.m:51:            trOutsX(end+1:end+nTrS,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRest.m:56:        vSetsIdx = find(vOuts(:,selSets(i)));
+SigFeatures/ExtractSets_Stack_MixRest.m:57:        vSetsX = [vSetsX ; vSets(vSetsIdx,:)];
+SigFeatures/ExtractSets_Stack_MixRest.m:58:        nVs = size(vSetsIdx,1);
+SigFeatures/ExtractSets_Stack_MixRest.m:60:        % vOutsX(1+(nVs*(i-1)):nVs*i,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRest.m:63:        if isempty(vOutsX)
+SigFeatures/ExtractSets_Stack_MixRest.m:64:            vOutsX(1:nVs,i) = 1;             
+SigFeatures/ExtractSets_Stack_MixRest.m:66:            vOutsX(end+1:end+nVs,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRest.m:74:     restSets = zeros(1,size(trOuts,2));
+SigFeatures/ExtractSets_Stack_MixRest.m:77:    for i = 1 : size(trSets,1)
+SigFeatures/ExtractSets_Stack_MixRest.m:78:        mask = and(trOuts(i,:), restSets);             
+SigFeatures/ExtractSets_Stack_MixRest.m:80:            mixSet = [mixSet ; trSets(i,:)];    
+SigFeatures/ExtractSets_Stack_MixRest.m:84:    trSetsX = [trSetsX ; mixSet];
+SigFeatures/ExtractSets_Stack_MixRest.m:85:    trOutsX(end+1:size(trSetsX,1),end+1) = 1; 
+SigFeatures/ExtractSets_Stack_MixRest.m:90:    for i = 1 : size(vSets,1)
+SigFeatures/ExtractSets_Stack_MixRest.m:91:        mask = and(vOuts(i,:), restSets);             
+SigFeatures/ExtractSets_Stack_MixRest.m:93:            mixSet = [mixSet ; vSets(i,:)];    
+SigFeatures/ExtractSets_Stack_MixRest.m:97:    vSetsX = [vSetsX ; mixSet];
+SigFeatures/ExtractSets_Stack_MixRest.m:98:    vOutsX(end+1:size(vSetsX,1),end+1) = 1;     
+SigFeatures/ExtractSets_Stack_MixRest.m:108:    if size(trSetsX,1) ~= size(trOutsX,1) || size(vSetsX,1) ~= size(vOutsX,1)
+SigFeatures/GetSets_Stack_IndvMov.m:33:% output:  trsets are the normalized training sets
+SigFeatures/GetSets_Stack_IndvMov.m:34:%          vsets are the normalized validation sets
+SigFeatures/GetSets_Stack_IndvMov.m:65:trSets = sigFeatures.eTrSets;     % effective number of sets for trainning
+SigFeatures/GetSets_Stack_IndvMov.m:68:    vSets = 0;
+SigFeatures/GetSets_Stack_IndvMov.m:70:    vSets  = sigFeatures.eVSets;      % Number of sets for valdiation
+SigFeatures/GetSets_Stack_IndvMov.m:79:Ntrset = trSets * nMi;
+SigFeatures/GetSets_Stack_IndvMov.m:80:Nvset  = vSets  * nMi;
+SigFeatures/GetSets_Stack_IndvMov.m:96:    for r = 1 : trSets
+SigFeatures/GetSets_Stack_IndvMov.m:97:        sidx = r + (trSets*(j-1));
+SigFeatures/GetSets_Stack_IndvMov.m:107:    for r = 1 : vSets
+SigFeatures/GetSets_Stack_IndvMov.m:108:        sidx = r + (vSets*(j-1));
+SigFeatures/GetAllSigFeatures.m:82:    sigFeatures.trSets  = sigTreated.trSets;
+SigFeatures/GetAllSigFeatures.m:83:    sigFeatures.vSets   = sigTreated.vSets;
+SigFeatures/GetAllSigFeatures.m:91:        for i = 1 : sigTreated.trSets
+SigFeatures/GetAllSigFeatures.m:99:        for i = 1 : sigTreated.vSets
+SigFeatures/GetAllSigFeatures.m:134:%     trSets  = sigTreated.trSets;
+SigFeatures/GetAllSigFeatures.m:135:%     vSets   = sigTreated.vSets;
+SigFeatures/GetAllSigFeatures.m:137:%     trdata  = tempdata(1:trSets,:);
+SigFeatures/GetAllSigFeatures.m:138:%     vdata   = tempdata(trSets+1:trSets+vSets,:);
+SigFeatures/GetAllSigFeatures.m:139:%     tdata   = tempdata(trSets+vSets+1:trSets+vSets+tSets,:);
+SigFeatures/GetSets_Stack_MixedOut.m:58:trSets = sigFeatures.eTrSets;     % effective number of sets for trainning
+SigFeatures/GetSets_Stack_MixedOut.m:61:    vSets = 0;
+SigFeatures/GetSets_Stack_MixedOut.m:63:    vSets  = sigFeatures.eVSets;      % Number of sets for valdiation
+SigFeatures/GetSets_Stack_MixedOut.m:72:Ntrset = trSets * nMi;
+SigFeatures/GetSets_Stack_MixedOut.m:73:Nvset  = vSets  * nMi;
+SigFeatures/GetSets_Stack_MixedOut.m:89:    for r = 1 : trSets
+SigFeatures/GetSets_Stack_MixedOut.m:90:        %sidx = r + (trSets*(j-1));
+SigFeatures/GetSets_Stack_MixedOut.m:91:        sidx = r + (trSets*(e-1));   % Use e instead of j for test
+SigFeatures/GetSets_Stack_MixedOut.m:101:    for r = 1 : vSets
+SigFeatures/GetSets_Stack_MixedOut.m:102:        %sidx = r + (vSets*(j-1));
+SigFeatures/GetSets_Stack_MixedOut.m:103:        sidx = r + (vSets*(e-1));   % Use e instead of j for test
+SigFeatures/GetSets_Stack_MixedOut.m:139:    for r = 1 : trSets
+SigFeatures/GetSets_Stack_MixedOut.m:140:        sidx = r + (trSets*(e-1));
+SigFeatures/GetSets_Stack_MixedOut.m:151:    for r = 1 : vSets
+SigFeatures/GetSets_Stack_MixedOut.m:152:        sidx = r + (vSets*(e-1));
+SigFeatures/GetSets_Stack.m:25:% output:  trsets are the normalized training sets
+SigFeatures/GetSets_Stack.m:26:%          vsets are the normalized validation sets
+SigFeatures/GetSets_Stack.m:61:trSets = sigFeatures.eTrSets;     % effective number of sets for trainning
+SigFeatures/GetSets_Stack.m:64:    vSets = 0;
+SigFeatures/GetSets_Stack.m:66:    vSets  = sigFeatures.eVSets;      % Number of sets for valdiation
+SigFeatures/GetSets_Stack.m:75:Ntrset = trSets * nM;
+SigFeatures/GetSets_Stack.m:76:Nvset  = vSets  * nM;
+SigFeatures/GetSets_Stack.m:87:    for r = 1 : trSets
+SigFeatures/GetSets_Stack.m:88:        sidx = r + (trSets*(e-1));
+SigFeatures/GetSets_Stack.m:98:    for r = 1 : vSets
+SigFeatures/GetSets_Stack.m:99:        sidx = r + (vSets*(e-1));
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:31:function [trSetsX, trOutsX, vSetsX, vOutsX, selSets, movLables] = ExtractSets_Stack_MixRestEqual(trSets, trOuts, vSets, vOuts, selSets, movLables)
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:34:    trSetsX = [];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:35:    trOutsX = [];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:36:    vSetsX  = [];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:37:    vOutsX  = [];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:42:        trSetsIdx = find(trOuts(:,selSets(i)));
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:43:        trSetsX = [trSetsX ; trSets(trSetsIdx,:)];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:44:        nTrS = size(trSetsIdx,1);
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:46:        % trOutsX(1+(nTrS*(i-1)):nTrS*i,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:49:        if isempty(trOutsX)
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:50:            trOutsX(1:nTrS,i) = 1;             
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:52:            trOutsX(end+1:end+nTrS,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:56:        vSetsIdx = find(vOuts(:,selSets(i)));
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:57:        vSetsX = [vSetsX ; vSets(vSetsIdx,:)];
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:58:        nVs = size(vSetsIdx,1);
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:60:        % vOutsX(1+(nVs*(i-1)):nVs*i,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:63:        if isempty(vOutsX)
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:64:            vOutsX(1:nVs,i) = 1;             
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:66:            vOutsX(end+1:end+nVs,i) = 1; 
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:74:    restSets = zeros(1,size(trOuts,2));
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:77:    movStep = find(~trOuts(:,1));
+SigFeatures/ExtractSets_Stack_MixRestEqual.m:85:        for j = i : movStep :size(trSets,1)

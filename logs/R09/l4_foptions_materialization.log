@@ -1,0 +1,19 @@
+===== R09 FOPTIONS MATERIALIZATION =====
+SOURCE_COMMIT=bebba5f437b4e1e29169f0f3669df59fb5392e62
+
+-rw-rw-r-- 1 bieuhuong bieuhuong 313 Aug 23 01:44 /home/bieuhuong/nckh_reproducibility/external/R09/compat/foptions.m
+
+aa306a0a79ba4479987c6d78e872bcf4b5751024bac887812c267010343c9074  /home/bieuhuong/nckh_reproducibility/external/R09/compat/foptions.m
+
+===== FILE HEADER =====
+function opt_vect = foptions()
+% FOPTIONS Sets default parameters for optimisation routines
+% For compatibility with MATLAB's foptions()
+%
+% Copyright (c) Dharmesh Maniyar, Ian T. Nabney (2004)
+  
+opt_vect      = zeros(1, 18);
+opt_vect(2:3) = 1e-4;
+opt_vect(4)   = 1e-6;
+opt_vect(16)  = 1e-8;
+opt_vect(17)  = 0.1;

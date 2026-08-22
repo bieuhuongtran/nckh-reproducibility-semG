@@ -1,0 +1,176 @@
+===== R09-A05 NETLAB MLP AFTER FOPTIONS REPAIR =====
+TIME: 2026-08-23T01:45:26+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+INTERVENTION: external foptions compatibility shim
+FOPTIONS_SHA256: aa306a0a79ba4479987c6d78e872bcf4b5751024bac887812c267010343c9074
+
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 7 column 1
+
+foptions_exist=2
+foptions_path=/home/bieuhuong/nckh_reproducibility/external/R09/compat/foptions.m
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 23 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 23 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 23 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 24 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 24 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 24 column 12
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 47 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 47 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 47 column 22
+
+TRAIN_WINDOWS=738
+VALIDATION_WINDOWS=369
+TEST_WINDOWS=747
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 58 column 25
+
+START_OFFLINE_PATREC
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+
+error: 'fcnchk' undefined near line 68, column 5
+error: called from
+    scg at line 68 column 3
+    netopt at line 36 column 16
+    NetLab_MLP_InitAndTrain at line 34 column 8
+    OfflinePatRecTraining at line 110 column 21
+    OfflinePatRec at line 149 column 30
+    /home/bieuhuong/nckh_reproducibility/external/R09/run_a05.m at line 100 column 8
+EXIT_CODE=1

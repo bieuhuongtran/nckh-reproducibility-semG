@@ -1,0 +1,373 @@
+===== R09 RECSESSION -> SIGTREATED PATH =====
+
+===== recSession REFERENCES IN SIGTREATMENT =====
+SigTreatment/AddNoise_recSession.m:23:% input :   recSession  Recording session
+SigTreatment/AddNoise_recSession.m:26:% output: recSession
+SigTreatment/AddNoise_recSession.m:33:function recSession = AddNoise_recSession(recSession, pStd)
+SigTreatment/AddNoise_recSession.m:39:sF  = recSession.sF;
+SigTreatment/AddNoise_recSession.m:40:cT  = recSession.cT;
+SigTreatment/AddNoise_recSession.m:41:rT  = recSession.rT;
+SigTreatment/AddNoise_recSession.m:42:nS  = recSession.sF * recSession.sT;
+SigTreatment/AddNoise_recSession.m:46:for mov = 1 : recSession.nM
+SigTreatment/AddNoise_recSession.m:49:    for rep = 1 : recSession.nR
+SigTreatment/AddNoise_recSession.m:57:        tempEMGData = [tempEMGData ; recSession.tdata(is:fs,:,mov)];
+SigTreatment/AddNoise_recSession.m:65:for mov = 1 : recSession.nM
+SigTreatment/AddNoise_recSession.m:74:noiseMat = stdNoise .* randn(nS,size(recSession.nCh,2),recSession.nM);
+SigTreatment/AddNoise_recSession.m:76:%% Add noise to the recSession
+SigTreatment/AddNoise_recSession.m:77:recSession.tdata = recSession.tdata + noiseMat;
+SigTreatment/Split_recSession_Ch.m:26:function recSession = Split_recSession_Ch(channels, recSession)
+SigTreatment/Split_recSession_Ch.m:28:    recSession.tdata = recSession.tdata(:,channels,:);    
+SigTreatment/Split_recSession_Ch.m:29:    recSession.nCh = channels;
+SigTreatment/Split_recSession_Mov.m:28:function recSession = Split_recSession_Mov(mov, recSession)
+SigTreatment/Split_recSession_Mov.m:30:    recSession.tdata = recSession.tdata(:,:,mov);    
+SigTreatment/Split_recSession_Mov.m:31:    recSession.nM = length(mov);
+SigTreatment/Split_recSession_Mov.m:32:    recSession.mov = recSession.mov(mov);
+SigTreatment/AddRestAsMovement.m:30:function sigTreated = AddRestAsMovement(sigTreated, recSession)
+SigTreatment/AddRestAsMovement.m:32:    sF      = recSession.sF;
+SigTreatment/AddRestAsMovement.m:33:    cT      = recSession.cT;
+SigTreatment/AddRestAsMovement.m:34:    rT      = recSession.rT;
+SigTreatment/AddRestAsMovement.m:35:    nR      = recSession.nR;
+SigTreatment/AddRestAsMovement.m:36:    nM      = recSession.nM;
+SigTreatment/AddRestAsMovement.m:37:    tdata   = recSession.tdata;
+SigTreatment/RemoveTransient_cTp.m:29:function sigTreated = RemoveTransient_cTp(recSession, cTp)
+SigTreatment/RemoveTransient_cTp.m:31:    sF      = recSession.sF;
+SigTreatment/RemoveTransient_cTp.m:32:    cT      = recSession.cT;
+SigTreatment/RemoveTransient_cTp.m:33:    rT      = recSession.rT;
+SigTreatment/RemoveTransient_cTp.m:34:    nR      = recSession.nR;
+SigTreatment/RemoveTransient_cTp.m:35:    nM      = recSession.nM;
+SigTreatment/RemoveTransient_cTp.m:36:    tdata   = recSession.tdata;
+SigTreatment/RemoveTransient_cTp.m:39:    sigTreated      = recSession;
+SigTreatment/PreProcessing.m:35:    % Get the recSession
+SigTreatment/PreProcessing.m:36:    set(handles.t_msg,'String','Loading recSession...');
+SigTreatment/PreProcessing.m:37:    recSession = get(handles.t_recSession,'UserData');
+SigTreatment/PreProcessing.m:44:        recSession = Split_recSession_Mov(movSel, recSession);
+SigTreatment/PreProcessing.m:50:    if length(recSession.nCh) ~= length(chSel)
+SigTreatment/PreProcessing.m:56:        recSession = Split_recSession_Ch(channels, recSession);
+SigTreatment/PreProcessing.m:64:        if recSession.sF < dS
+SigTreatment/PreProcessing.m:67:            set(handles.et_downsample,'String',num2str(recSession.sF));
+SigTreatment/PreProcessing.m:69:            recSession = Downsample_recSession(recSession, dS);        
+SigTreatment/PreProcessing.m:76:        recSession = AddNoise_recSession(recSession, pStd);        
+SigTreatment/PreProcessing.m:78:    recSession.noise = pStd;
+SigTreatment/PreProcessing.m:85:        recSession = Scale_recSession(recSession, scalingBits);
+SigTreatment/PreProcessing.m:87:    recSession.scaled = scalingBits;
+SigTreatment/PreProcessing.m:89:    %% Change from recSession to sigTreated
+SigTreatment/PreProcessing.m:93:    sigTreated = RemoveTransient_cTp(recSession, cTp);
+SigTreatment/PreProcessing.m:97:        sigTreated = AddRestAsMovement(sigTreated, recSession);
+SigTreatment/Scale_recSession.m:19:% Function to scale the data in a recording session (recSession)
+SigTreatment/Scale_recSession.m:29:% input:    recSession (struct)
+SigTreatment/Scale_recSession.m:31:% output:   recSession (struct)
+SigTreatment/Scale_recSession.m:38:function recSession = Scale_recSession(recSession, scalingBits)
+SigTreatment/Scale_recSession.m:62:for i=1:length(recSession.tdata(1,1,:))
+SigTreatment/Scale_recSession.m:63:    recSession.tdata(:,:,i) = round((recSession.tdata(:,:,i) - minX) .* (b-a) ./ (maxX-minX) + a);
+SigTreatment/GUI_SigTreatment.m:424:    lpath   = uigetdir([],'Select the directory with the recSession files');
+SigTreatment/GUI_SigTreatment.m:433:            % Load recSession
+SigTreatment/GUI_SigTreatment.m:435:            set(handles.t_recSession,'UserData',recSession);
+SigTreatment/Downsample_recSession.m:19:% Function to downsampel the data in a recording session (recSession)
+SigTreatment/Downsample_recSession.m:21:% input:    recSession (struct)
+SigTreatment/Downsample_recSession.m:23:% output:    recSession (struct)
+SigTreatment/Downsample_recSession.m:30:function recSession = Downsample_recSession(recSession, dS)
+SigTreatment/Downsample_recSession.m:32:dsFactor = recSession.sF/dS;
+SigTreatment/Downsample_recSession.m:35:    recSession.tdata = downsample(recSession.tdata,dsFactor);
+SigTreatment/Downsample_recSession.m:36:    recSession.sF = dS;
+SigTreatment/Spatial Filters/SpatialFilter_1.m:33:        if exist('recSession','var')
+SigTreatment/Spatial Filters/SpatialFilter_1.m:34:            nCh = length(recSession.tdata(1,:,1));
+SigTreatment/Spatial Filters/SpatialFilter_1.m:35:            sigTreated = recSession;
+SigTreatment/Spatial Filters/SpatialFilter_1.m:47:                trdata = recSession.trdata;
+
+===== sigTreated ASSIGNMENTS =====
+SigTreatment/Frequency Filters/ApplyFilters.m:32:function data = ApplyFilters(sigTreated, data)
+SigTreatment/Frequency Filters/ApplyFiltersEpochs.m:26:function [trData, vData, tData] = ApplyFiltersEpochs(sigTreated, trData, vData, tData)
+SigTreatment/Signal Separation/ICAPreprocess.m:30:function [trData,vData,tData]=ICAPreprocess(sigTreated,trData,vData,tData)
+SigTreatment/TreatData.m:33:function sigTreated = TreatData(handles, sigTreated)
+SigTreatment/TreatData.m:95:sigTreated = rmfield(sigTreated,'trData');
+SigTreatment/AddRestAsMovement.m:30:function sigTreated = AddRestAsMovement(sigTreated, recSession)
+SigTreatment/ApplySignalSeparation.m:30:function [trData vData tData]=ApplySignalSeparation(sigTreated,trData, vData, tData) 
+SigTreatment/RemoveTransient_cTp.m:29:function sigTreated = RemoveTransient_cTp(recSession, cTp)
+SigTreatment/RemoveTransient_cTp.m:39:    sigTreated      = recSession;
+SigTreatment/RemoveTransient_cTp.m:45:        sigTreated = rmfield(sigTreated,'tdata');         
+SigTreatment/RemoveTransient_cTp.m:48:        sigTreated = rmfield(sigTreated,'trdata');                 
+SigTreatment/SplitCatData.m:26:function [trData,vData,tData] = SplitCatData(dataAll,sigTreated)
+SigTreatment/PreProcessing.m:33:function sigTreated = PreProcessing(handles)
+SigTreatment/PreProcessing.m:93:    sigTreated = RemoveTransient_cTp(recSession, cTp);
+SigTreatment/PreProcessing.m:97:        sigTreated = AddRestAsMovement(sigTreated, recSession);
+SigTreatment/PreProcessing.m:125:            sigTreated = AddArtifactOffline(sigTreated);
+SigTreatment/GUI_SigTreatment.m:114:    sigTreated = get(handles.t_sigTreated,'UserData');
+SigTreatment/GUI_SigTreatment.m:117:    sigTreated = TreatData(handles, sigTreated); % Treat Data
+SigTreatment/GUI_SigTreatment.m:440:            sigTreated = PreProcessing(handles);            
+SigTreatment/GUI_SigTreatment.m:442:            sigTreated = TreatData(handles, sigTreated);    
+SigTreatment/GUI_SigTreatment.m:463:    sigTreated = PreProcessing(handles);
+SigTreatment/GUI_SigTreatment.m:614:    sigTreated = get(handles.t_sigTreated,'UserData');
+SigTreatment/GUI_SigTreatment.m:862:    sigTreated = get(handles.t_sigTreated,'UserData');
+SigTreatment/GetData.m:45:function [trdata, vdata, tdata] = GetData (sigTreated)
+SigTreatment/ComputeSignalSeparation.m:28:function sigTreated=ComputeSignalSeparation(sigTreated)
+SigTreatment/Spatial Filters/SpatialFilter_1.m:28:function sigTreated = SpatialFilter_1()
+SigTreatment/Spatial Filters/SpatialFilter_1.m:35:            sigTreated = recSession;
+SigTreatment/Spatial Filters/SpatialFilter_1.m:39:                sigTreated = rmfield(sigTreated,'tdata');         
+SigTreatment/Spatial Filters/SpatialFilter_1.m:42:                sigTreated = rmfield(sigTreated,'trdata');                 
+
+===== TREATMENT FUNCTIONS =====
+SigTreatment/AddNoise_recSession.m
+SigTreatment/AddRestAsMovement.m
+SigTreatment/ApplySignalSeparation.m
+SigTreatment/Compatibility_treated_data.m
+SigTreatment/ComputeSignalSeparation.m
+SigTreatment/DataPlot.m
+SigTreatment/Downsample_recSession.m
+SigTreatment/Frequency Filters/ApplyButterFilter.m
+SigTreatment/Frequency Filters/ApplyFiltersEpochs.m
+SigTreatment/Frequency Filters/ApplyFilters.m
+SigTreatment/Frequency Filters/BSbutterPLHarmonics.m
+SigTreatment/Frequency Filters/BSbutterPLHarmonicsNA.m
+SigTreatment/Frequency Filters/Filter50hz.m
+SigTreatment/Frequency Filters/Filter60hz.m
+SigTreatment/Frequency Filters/FilterBP_EMG.m
+SigTreatment/Frequency Filters/FilterBP.m
+SigTreatment/Frequency Filters/FilterData.m
+SigTreatment/Frequency Filters/FilterEMG.m
+SigTreatment/Frequency Filters/FilterHP80hz.m
+SigTreatment/GetData.m
+SigTreatment/PlotFFT.m
+SigTreatment/PostProcessing_RealtimePatRec.m
+SigTreatment/postProcessing_Rec.m
+SigTreatment/PostProc_Show.m
+SigTreatment/PreProcessing.m
+SigTreatment/RemoveTransient_cTp.m
+SigTreatment/Scale_recSession.m
+SigTreatment/Signal Separation/alg/cca/ccabss.m
+SigTreatment/Signal Separation/alg/fastica/demosig.m
+SigTreatment/Signal Separation/alg/fastica/dispsig.m
+SigTreatment/Signal Separation/alg/fastica/fastica2.m
+SigTreatment/Signal Separation/alg/fastica/fasticag.m
+SigTreatment/Signal Separation/alg/fastica/fastica.m
+SigTreatment/Signal Separation/alg/fastica/FastICAShort.m
+SigTreatment/Signal Separation/alg/fastica/fpica.m
+SigTreatment/Signal Separation/alg/fastica/icaplot.m
+SigTreatment/Signal Separation/alg/fastica/pcamat.m
+SigTreatment/Signal Separation/alg/fastica/remmean.m
+SigTreatment/Signal Separation/alg/fastica/whitenv.m
+SigTreatment/Signal Separation/alg/infomax/infomax.m
+SigTreatment/Signal Separation/alg/jade/jader.m
+SigTreatment/Signal Separation/alg/jade/jader_old.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotError.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotSlices.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotThresshold.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/ReadAnalyzeHdr.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/ReadAnalyzeImg.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m
+SigTreatment/Signal Separation/alg/nmf/compare.m
+SigTreatment/Signal Separation/alg/nmf/nmf_als.m
+SigTreatment/Signal Separation/alg/nmf/nmf_alsobs.m
+SigTreatment/Signal Separation/alg/nmf/nmf_cjlin.m
+SigTreatment/Signal Separation/alg/nmf/nmf_euclidean_dist.m
+SigTreatment/Signal Separation/alg/nmf/nmf.m
+SigTreatment/Signal Separation/alg/nmf/nmf_mm.m
+SigTreatment/Signal Separation/alg/nmf/nmf_prob.m
+SigTreatment/Signal Separation/alg/nmf/order_comp.m
+SigTreatment/Signal Separation/alg/nmf/test_toolbox.m
+SigTreatment/Signal Separation/alg/nmf/text_demo/run_nmf.m
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m
+SigTreatment/Signal Separation/alg/sobi/sobi.m
+SigTreatment/Signal Separation/alg/tdsep/contents.m
+SigTreatment/Signal Separation/alg/tdsep/cor2.m
+SigTreatment/Signal Separation/alg/tdsep/jdiag.m
+SigTreatment/Signal Separation/alg/tdsep/license2.m
+SigTreatment/Signal Separation/alg/tdsep/norm_it.m
+SigTreatment/Signal Separation/alg/tdsep/ntu.m
+SigTreatment/Signal Separation/alg/tdsep/perf.m
+SigTreatment/Signal Separation/alg/tdsep/sep_demo.m
+SigTreatment/Signal Separation/alg/tdsep/sort_norm.m
+SigTreatment/Signal Separation/alg/tdsep/tdsep2.m
+SigTreatment/Signal Separation/ComputeSigSep.m
+SigTreatment/Signal Separation/ICAPreprocess.m
+SigTreatment/Signal Separation/WhitenAndCenter.m
+SigTreatment/Spatial Filters/SpatialFilter_1.m
+SigTreatment/Spatial Filters/SpatialFilterDDFAbs.m
+SigTreatment/Spatial Filters/SpatialFilterDDF.m
+SigTreatment/Spatial Filters/SpatialFilterSDF.m
+SigTreatment/SplitCatData.m
+SigTreatment/Split_recSession_Ch.m
+SigTreatment/Split_recSession_Mov.m
+SigTreatment/TreatData.m
+
+===== USEDEFAULTS =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% BioPatRec Data Treatment Process
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2014-0x-xx / Morten K.    / Creation
+% 20XX-XX-XX / Author       / Comments
+
+function UseDefaults(button, simultaneous)
+[file, path] = uigetfile({'*.mat';'*.csv'});
+load([path,file]);
+set(button, 'String', 'Wait');
+progress = waitbar(0,'PreProcessing');
+drawnow;
+handles = NaN;
+
+    if isfield(recSession,'trdata')
+        recSession = rmfield(recSession,'trdata');         
+    end
+    if isfield(recSession,'cTp')
+        recSession = rmfield(recSession,'cTp');         
+    end
+    
+    if isfield(recSession,'nCh')
+        nCh = recSession.nCh;
+        if length(recSession.nCh) == 1
+            recSession.nCh = 1:recSession.nCh;
+            nCh = recSession.nCh;
+        end    
+    else
+        nCh = 1:length(recSession.tdata(1,:,1));
+        recSession.nCh = nCh;
+    end
+
+%Signal Treatment
+sigTreated = RemoveTransient_cTp(recSession, 0.7);
+sigTreated = AddRestAsMovement(sigTreated, recSession);
+waitbar(0.2,progress);
+nw = fix(sigTreated.cT * sigTreated.cTp * sigTreated.nR / 0.2);
+trP = 0.4;
+vP = 0.2;
+tP = 0.4;
+
+sigTreated.eCt      = sigTreated.cT*sigTreated.cTp;
+overlap = 0.05;
+tT = sigTreated.cT * sigTreated.cTp * sigTreated.nR;
+tw = 0.2;
+offset = ceil(tw/overlap);
+nw = fix(tT / overlap) - offset;
+trN = fix(trP * nw);
+vN = fix( vP* nw);
+tN = fix(tP * nw);
+        while trN+vN+tN < nw
+            tN = tN + 1;
+        end
+%Treat
+sigTreated.trSets = trN;
+sigTreated.vSets = vN;
+sigTreated.tSets = tN;
+sigTreated.nW = nw;
+sigTreated.tW = tw;
+sigTreated.wOverlap = overlap;
+sigTreated.fFilter = 'None';
+sigTreated.sFilter = 'None';
+
+sigTreated.twSegMethod = 'Overlapped Cons';
+waitbar(0.4,progress,'Treating');
+
+%% Split the data into the time windows
+[trData, vData, tData] = GetData(sigTreated);    
+%Remove raw trated data
+sigTreated = rmfield(sigTreated,'trData');                 
+% add the new sets of tw for tr, v and t
+sigTreated.trData = trData;
+sigTreated.vData = vData;
+sigTreated.tData = tData;
+
+%sigFeatures = GetAllSigFeatures(handles, sigTreated);
+sigFeatures.sF      = sigTreated.sF;
+sigFeatures.tW      = sigTreated.tW;
+sigFeatures.nCh     = sigTreated.nCh;
+sigFeatures.mov     = sigTreated.mov;
+
+% temporal conditional to keep compatibility with olrder rec session
+if isfield(sigTreated,'dev')
+    sigFeatures.dev     = sigTreated.dev;
+else
+    sigFeatures.dev     = 'Unknow';
+end 
+
+if isfield(sigTreated,'comm')
+    sigFeatures.comm    = sigTreated.comm;
+    if strcmp(sigFeatures.comm, 'COM')
+        if isfield(sigTreated,'comn')
+            sigFeatures.comn    = sigTreated.comn;
+        end
+    end
+else
+    sigFeatures.comm     = 'N/A';
+end   
+
+sigFeatures.fFilter = sigTreated.fFilter;
+sigFeatures.sFilter = sigTreated.sFilter;
+sigFeatures.trSets  = sigTreated.trSets;
+sigFeatures.vSets   = sigTreated.vSets;
+sigFeatures.tSets   = sigTreated.tSets;
+sigFeatures.wOverlap = overlap;
+waitbar(0.5,progress,'Treating');
+nM = sigTreated.nM;          % Number of exercises
+
+for m = 1: nM
+    for i = 1 : sigTreated.trSets
+        trFeatures(i,m) = GetSigFeatures(sigTreated.trData(:,:,m,i),sigTreated.sF);
+    end
+end
+waitbar(0.6,progress,'Treating');
+for m = 1: nM
+    for i = 1 : sigTreated.vSets
+        vFeatures(i,m) = GetSigFeatures(sigTreated.vData(:,:,m,i),sigTreated.sF);
+    end
+end
+waitbar(0.7,progress,'Treating');
+for m = 1: nM
+    for i = 1 : sigTreated.tSets
+        %tFeatures(i,m) = analyze_signal(sigTreated.tData(:,:,m,i),sigTreated.sF);
+        tFeatures(i,m) = GetSigFeatures(sigTreated.tData(:,:,m,i),sigTreated.sF);
+    end
+end
+waitbar(0.75,progress,'Treating');
+sigFeatures.trFeatures = trFeatures;    
+sigFeatures.vFeatures  = vFeatures;    
+sigFeatures.tFeatures  = tFeatures;
+%Offline PatRec (Top4+tcard, LDA, OvsO)
+%%sigFeatures = get(handles.t_sigFeatures,'UserData');
+sigFeatures.eTrSets = trN;
+sigFeatures.eVSets = vN;
+sigFeatures.eTSets = tN; 
+%?No-norm set?
+%?No-feature reduction?
+waitbar(0.85,progress,'Training');
+if (strcmp(simultaneous,'false'))
+movMix = 'Individual Mov';
+randFeatures = true;
+confMatFlag = false; 
+alg = 'Discriminant A.';
+tType = 'linear';
+topology = 'One-vs-One';
+selFeatures = {'tmabs';'twl';'tzc';'tslpch2';'tcard'};
+normSets = 'Select Normalization';
+algConf = [];
+featReducAlg = 'Select Reduc./Selec.';
+patRec = OfflinePatRec(sigFeatures, selFeatures, randFeatures, normSets, alg, tType, algConf, movMix, topology, confMatFlag, featReducAlg);
+handles.patRec = patRec;
+Load_patRec(handles.patRec, 'GUI_TestPatRec_Mov2Mov',1);
+set(button, 'String', 'Train Individual Mov)');
+waitbar(1,progress,'Training');
+close(progress);
+else
+movMix = 'Mixed Output';
+randFeatures = true;
+confMatFlag = false; 
+alg = 'MLP';
+tType = 'Backpropagation';

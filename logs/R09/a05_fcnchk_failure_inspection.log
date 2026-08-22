@@ -1,0 +1,76 @@
+===== R09-A05 FCNCHK FAILURE INSPECTION =====
+
+===== SCG CALL SITE =====
+  error('Options vector too short')
+end
+
+if(options(14))
+  niters = options(14);
+else
+  niters = 100;
+end
+
+display = options(1);
+gradcheck = options(9);
+
+% Set up strings for evaluating function and gradient
+f = fcnchk(f, length(varargin));
+gradf = fcnchk(gradf, length(varargin));
+
+nparams = length(x);
+
+%  Check gradients
+if (gradcheck)
+  feval('gradchek', x, f, gradf, varargin{:});
+end
+
+sigma0 = 1.0e-4;
+fold = feval(f, x, varargin{:});	% Initial function value.
+fnow = fold;
+options(10) = options(10) + 1;		% Increment function evaluation counter.
+gradnew = feval(gradf, x, varargin{:});	% Initial gradient.
+gradold = gradnew;
+options(11) = options(11) + 1;		% Increment gradient evaluation counter.
+d = -gradnew;				% Initial search direction.
+
+===== ALL FCNCHK CALLS =====
+PatRec/NetLab/netlab3_3/linef.m:19:fn = fcnchk(fn, length(varargin));
+PatRec/NetLab/netlab3_3/gradchek.m:29:func = fcnchk(func, length(varargin));
+PatRec/NetLab/netlab3_3/gradchek.m:30:grad = fcnchk(grad, length(varargin));
+PatRec/NetLab/netlab3_3/linemin.m:45:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/quasinew.m:81:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/quasinew.m:82:gradf = fcnchk(gradf, length(varargin));
+PatRec/NetLab/netlab3_3/metrop.m:87:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/scg.m:68:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/scg.m:69:gradf = fcnchk(gradf, length(varargin));
+PatRec/NetLab/netlab3_3/conjgrad.m:78:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/conjgrad.m:79:gradf = fcnchk(gradf, length(varargin));
+PatRec/NetLab/netlab3_3/hmc.m:123:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/hmc.m:124:gradf = fcnchk(gradf, length(varargin));
+PatRec/NetLab/netlab3_3/graddesc.m:107:f = fcnchk(f, length(varargin));
+PatRec/NetLab/netlab3_3/graddesc.m:108:gradf = fcnchk(gradf, length(varargin));
+PatRec/NetLab/netlab3_3/minbrack.m:27:f = fcnchk(f, length(varargin));
+
+===== OCTAVE RESOLUTION =====
+QSocketNotifier: Can only be used with threads started with QThread
+fcnchk_exist=0
+fcnchk_path=
+
+===== PINNED BNT SOURCE =====
+FETCH_HEAD:Kalman/learn_kalman.m:78:  constr_fun = fcnchk(constr_fun,length(varargin));
+FETCH_HEAD:netlab3.3/conjgrad.m:78:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/conjgrad.m:79:gradf = fcnchk(gradf, length(varargin));
+FETCH_HEAD:netlab3.3/gradchek.m:29:func = fcnchk(func, length(varargin));
+FETCH_HEAD:netlab3.3/gradchek.m:30:grad = fcnchk(grad, length(varargin));
+FETCH_HEAD:netlab3.3/graddesc.m:107:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/graddesc.m:108:gradf = fcnchk(gradf, length(varargin));
+FETCH_HEAD:netlab3.3/hmc.m:123:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/hmc.m:124:gradf = fcnchk(gradf, length(varargin));
+FETCH_HEAD:netlab3.3/linef.m:19:fn = fcnchk(fn, length(varargin));
+FETCH_HEAD:netlab3.3/linemin.m:45:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/metrop.m:93:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/minbrack.m:27:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/quasinew.m:81:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/quasinew.m:82:gradf = fcnchk(gradf, length(varargin));
+FETCH_HEAD:netlab3.3/scg.m:68:f = fcnchk(f, length(varargin));
+FETCH_HEAD:netlab3.3/scg.m:69:gradf = fcnchk(gradf, length(varargin));

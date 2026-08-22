@@ -1,0 +1,320 @@
+===== R09 L2 ENVIRONMENT DOCUMENTATION =====
+TIME: 2026-08-23T01:11:15+07:00
+
+===== README =====
+BioPatRec's documentation and instruction for use at:
+
+https://github.com/biopatrec/biopatrec/wiki
+
+===== BIOPATREC ENTRYPOINT =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% BioPatRec is a research platform for testing and development of
+% algorithms for prosthetic control. This function call the main GUI.
+% For more information and documention visit:
+% http://code.google.com/p/biopatrec/
+%
+% ------------------------- Updates & Contributors ------------------------
+% 2009-04-02 / Max Ortiz  / Creation of EMG_AQ
+% 2011-22-06 / Max Ortiz  / Software name changed from EMG_AQ to BioPatRec
+% 2018-09-07 / Andreas Eiler / change current folder due to writing permissions of cdata
+% YYYY-DD-MM / Author / Update
+close all;
+clear all;
+
+%EMG_AQ
+GUI_BioPatRec;
+
+%% Function finds the Folder where BPR is stored and cuts the Path by the filename
+% Current Folder has to be changed to this folder due to writing
+% permissions for the cdata.m file
+ BPR_Path = which('BioPatRec.m'); %find location of BPR and cut the path to the folder
+ BPR_cut = 0;
+ leng_BPR_Path = length(BPR_Path);
+ 
+ while ~BPR_cut %cut the Path to the folder
+     if BPR_Path(leng_BPR_Path) ~= '\'
+         BPR_Path(leng_BPR_Path) = [];
+         leng_BPR_Path = leng_BPR_Path - 1;
+     else
+         BPR_Path(leng_BPR_Path) = [];
+         BPR_cut = 1;
+     end
+ end
+ 
+ cd (BPR_Path)
+
+
+
+===== MATLAB / TOOLBOX / OCTAVE REFERENCES =====
+grep: ./VRE/GUI_SSPresentation.fig: binary file matches
+./VRE/TACTest.m:29:% 2012-10-05 / Joel Falk-Dahlin / Changed ApplyControl to work with new version
+./VRE/TACTest.m:428:    global nTW;     % Number of time windows evaluated
+./VRE/TACTest.m:430:    global dataTW;  % Raw data from each time windows
+./VRE/GUI_SSPresentation.m:29:% GUI_SSPRESENTATION MATLAB code for GUI_SSPresentation.fig
+./VRE/GUI_SSPresentation.m:78:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:138:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:148:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:158:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:170:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:192:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:195:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:205:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:228:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:231:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:241:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:252:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:255:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:265:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:276:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:279:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:289:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:300:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:303:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:569:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:581:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:584:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:594:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:600:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:614:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:624:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:627:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:637:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:647:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:650:% Hint: listbox controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:660:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:670:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:673:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:683:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:693:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:696:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:706:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:716:% eventdata  reserved - to be defined in a future version of MATgrep: ./VRE/bin/media/materials/textures/grey_image.jpg: binary file matches
+grep: ./VRE/bin/media/materials/textures/LegTextureColor.png: binary file matches
+grep: ./VRE/bin/media/materials/textures/green_image.jpg: binary file matches
+grep: ./VRE/bin/Release/Plugin_BSPSceneManager.dll: binary file matches
+grep: ./VRE/bin/Release/cg.dll: binary file matches
+grep: ./VRE/bin/Release/OgreRTShaderSystem.dll: binary file matches
+grep: ./VRE/bin/Release/OgreXMLConverter.exe: binary file matches
+grep: ./VRE/bin/Release/OgreMain.dll: binary file matches
+grep: ./VRE/bin/Release/Plugin_OctreeSceneManager.dll: binary file matches
+grep: ./VRE/bin/Release/OgreTerrain.dll: binary file matches
+grep: ./VRE/bin/Release/Virtual Reality.exe: binary file matches
+grep: ./VRE/bin/Release/Plugin_CgProgramManager.dll: binary file matches
+grep: ./VRE/bin/Release/Plugin_ParticleFX.dll: binary file matches
+grep: ./VRE/bin/Release/Plugin_PCZSceneManager.dll: binary file matches
+grep: ./VRE/bin/Release/RenderSystem_GL.dll: binary file matches
+grep: ./VRE/bin/Release/OgreProperty.dll: binary file matches
+grep: ./VRE/bin/Release/OgrePaging.dll: binary file matches
+grep: ./VRE/bin/Release/Plugin_OctreeZone.dll: binary file matches
+grep: ./VRE/bin/Release/RenderSystem_Direct3D9.dll: binary file matches
+grep: ./VRE/bin/Release/OIS.dll: binary file matches
+grep: ./VRE/bin/Release/OgreMeshUpgrader.exe: binary file matches
+grep: ./Img/Flex Hand.jpg: binary file matches
+grep: ./Img/Thumb Flex.jpg: binary file matches
+grep: ./Img/Tibial Rotation in.jpg: binary file matches
+grep: ./Img/Curl Toes.jpg: binary file matches
+grep: ./Img/Open Hand.jpg: binary file matches
+grep: ./Img/Thumb Ext.jpg: binary file matches
+grep: ./Img/Supination.jpg: binary file matches
+grep: ./Img/Close Hand.jpg: binary file matches
+grep: ./Img/Flex Knee.jpg: binary file matches
+grep: ./Img/Tibial Rotation out.jpg: binary file matches
+grep: ./Img/RelaxLeg.jpg: binary file matches
+grep: ./Img/Ankle Inversion.jpg: binary file matches
+grep: ./Img/Big Ext.jpg: binary file matches
+grep: ./Img/Flex Elbow.jpg: binary file matches
+grep: ./Img/Pronation.jpg: binary file matches
+grep: ./Img/Femoral Rotation out.jpg: binary file matches
+grep: ./Img/Ankle Eversion.jpg: binary file matches
+grep: ./Img/Big Flex.jpg: binary file matches
+grep: ./Img/Extend Knee.jpg: binary file matches
+grep: ./Img/Stretch Toes.jpg: binary file matches
+grep: ./Img/Fine Grip.jpg: binary file matches
+grep: ./Img/Ankle Dorsiflexion.jpg: binary file matches
+grep: ./Img/relax.jpg: binary file matches
+grep: ./Img/Side Grip.jpg: binary file matches
+grep: ./Img/Pointer.jpg: binary file matches
+grep: ./Img/Thumb Adduc.jpg: binary file matches
+grep: ./Img/Ankle Plantarflexion.jpg: binary file matches
+grep: ./Img/Thumb Abduc.jpg: binary file matches
+grep: ./Img/Extend Elbow.jpg: binary file matches
+grep: ./Img/Femoral Rotation in.jpg: binary file matches
+grep: ./Img/Extend Hand.jpg: binary file matches
+LAB
+./VRE/GUI_SSPresentation.m:719:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:729:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:739:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:742:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:752:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:762:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:765:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:775:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:785:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:788:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:798:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:808:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:811:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:821:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:831:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:834:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:844:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:854:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:857:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:867:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:877:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:880:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:890:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:900:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:903:% Hint: edit controls usually have a white background on Windows.
+./VRE/GUI_SSPresentation.m:913:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/GUI_SSPresentation.m:927:% eventdata  reserved - to be defined in a future version of MATLAB
+./VRE/CreateMovMatrix.m:34:%                            had compatibility errors with MATLAB 2014a.                     
+./VRE/CreateMovMatrix.m:79:    % Substituted with an equivalent operation compatible with MATLAB 2014a:
+./VRE/bin/Release/ogre.cfg:13:sRGB Gamma Conversion=No
+./PatRec/RealtimePatRec.m:29:%                           prevous version was called RealtimePatRec_Legacy.m
+./PatRec/RealtimePatRec.m:33:%                                 ApplyControl to work with updated version.
+./PatRec/Normalization/NormalizeSets_normLog.m:34:% the following code produce a warning after Matlab 13a
+./PatRec/MotionTest_Legacy.m:75:        nTW = 1;            % Number of time windows
+./PatRec/Fitts Law/GUI_FittsLawTest.m:32:%GUI_FITTSLAWTEST MATLAB code file for GUI_FittsLawTest.fig
+./PatRec/Fitts Law/GUI_FittsLawTest.m:81:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:100:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:110:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:149:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:167:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:180:% eventdata  reserved - to be defined in a future vergrep: sion of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:183:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:193:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:205:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:208:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:218:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:230:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:233:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:243:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:256:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:259:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:269:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:281:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:284:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:294:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:306:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:309:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:319:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:329:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:332:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:342:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:352:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:355:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:365:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:375:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:378:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:388:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:398:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:401:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:411:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:421:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:424:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:434:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:469:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:476:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:502:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:512:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:515:% Hint: edit controls usually have a white background on Windows.
+./Pat./PatRec/Fitts Law/GUI_FittsLawTest.fig: binary file matches
+Rec/Fitts Law/GUI_FittsLawTest.m:525:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:535:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:538:% Hint: edit controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:548:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:560:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/GUI_FittsLawTest.m:563:% Hint: popupmenu controls usually have a white background on Windows.
+./PatRec/Fitts Law/GUI_FittsLawTest.m:572:% eventdata  reserved - to be defined in a future version of MATLAB
+./PatRec/Fitts Law/JoyStickTest.m:46:global nTW;             % Number of time windows evaluated
+./PatRec/Fitts Law/JoyStickTest.m:48:global dataTW;          % Raw data from each time windows
+./PatRec/Fitts Law/JoyStickTest.m:63:global nwCompTime;  % Number of time windows to consider completion time
+./PatRec/Fitts Law/JoyStickTest.m:81:global dwelltWs     % number of time windows until success
+./PatRec/Fitts Law/JoyStickTest.m:108:nwCompTime = 20;    % Number of windows to consider completion time
+./PatRec/Fitts Law/JoyStickTest.m:113:dwelltWs = dwellTime/iW;                                 % number of time windows until success
+./PatRec/Fitts Law/JoyStickTest.m:305:            nTW = 1;            % Number of time windows
+./PatRec/Fitts Law/JoyStickTest.m:456:    global nTW;     % Number of time windows evaluated
+./PatRec/Fitts Law/JoyStickTest.m:458:    global dataTW;  % Raw data from each time windows
+./PatRec/Fitts Law/JoyStickTest.m:471:%     global nwCompTime;  % Number of time windows to consider completion time
+./PatRec/Fitts Law/FittsLawTest.m:48:global nTW;             % Number of time windows evaluated
+./PatRec/Fitts Law/FittsLawTest.m:50:global dataTW;          % Raw data from each time windows
+./PatRec/Fitts Law/FittsLawTest.m:65:global nwCompTime;  % Number of time windows to consider completion time
+./PatRec/Fitts Law/FittsLawTest.m:83:global dwelltWs     % number of time windows until success
+./PatRec/Fitts Law/FittsLawTest.m:110:nwCompTime = 20;    % Number of windows to consider completion time
+./PatRec/Fitts Law/FittsLawTest.m:115:dwelltWs = dwellTime/iW;                                 % number of time windows until success
+./PatRec/Fitts Law/FittsLawTest.m:307:            nTW = 1;            % Number of time windows
+./PatRec/Fitts Law/FittsLawTest.m:484:    global nTW;     % Number of time windows evaluated
+./PatRec/Fitts Law/FittsLawTest.m:486:    global dataTW;  % Raw data from each time windows
+./PatRec/Fitts Law/FittsLawTest.m:499:%     global nwCompTime;  % Number of time windows to consider completion time
+./PatRec/NetLab/netlab3_3/demtrain.m:160:  hndlList = [hSlider hSliderText hFilename hPath hPopup ...
+./PatRec/NetLab/netlab3_3/demtrain.m:162:  set(fig, 'UserData', hndlList);
+./PatRec/NetLab/netlab3_3/demtrain.m:171:  hndlList = get(gcf, 'UserData');
+./PatRec/NetLab/netlab3_3/demtrain.m:172:  hSlider = hndlList(1);
+./PatRec/NetLab/netlab3_3/demtrain.m:173:  hSliderText = hndlList(2);
+./PatRec/NetLab/netlab3_3/demtrain.m:189:  hndlList = get(gcf, 'UserData');
+./PatRec/NetLab/netlab3_3/demtrain.m:190:  hSlider = hndlList(6);
+./PatRec/NetLab/netlab3_3/demtrain.m:191:  hSliderText = hndlList(7);
+./PatRec/NetLab/netlab3_3/demtrain.m:200:  hndlList = get(gcf, 'UserData');
+./PatRec/NetLab/netlab3_3/demtrain.m:205:    set(hndlList(3), 'String', 'No data file loaded.');
+./PatRec/NetLab/netlab3_3/demtrain.m:206:    set(hndlList(4), 'String', '');
+./PatRec/NetLab/netlab3_3/demtrain.m:208:    set(hndlList(3), 'String', file);
+./PatRec/NetLab/netlab3_3/demtrain.m:209:    set(hndlList(4), 'String', path);
+./PatRec/NetLab/netlab3_3/demtrain.m:213:  set(hndlList(8), 'Enable', 'on');
+./PatRec/NetLab/netlab3_3/demtrain.m:215:  set(gcf, 'UserData', hndlList);
+./PatRec/NetLab/netlab3_3/demtrain.m:222:  hndlList = get(gcf, 'UserData');
+./Patgrep: ./PatRec/NetLab/netlab3_3/netlogo.mat: binary file matches
+Rec/NetLab/netlab3_3/demtrain.m:223:  hSlider = hndlList(1); % 				No of hidden units
+./PatRec/NetLab/netlab3_3/demtrain.m:224:  hIterations = hndlList(6); 
+./PatRec/NetLab/netlab3_3/demtrain.m:227:  hFilename = hndlList(3);	% 			Data file name
+./PatRec/NetLab/netlab3_3/demtrain.m:230:  hPath = hndlList(4);	% 				Data file path
+./PatRec/NetLab/netlab3_3/demtrain.m:233:  hPopup = hndlList(5);		% 			Activation function
+./PatRec/NetLab/netlab3_3/demtrain.m:324:	hndlList = get(gcf, 'UserData');
+./PatRec/NetLab/netlab3_3/demtrain.m:325:	filename = get(hndlList(3), 'String');
+./PatRec/NetLab/netlab3_3/demtrain.m:326:	path = get(hndlList(4), 'String');
+./PatRec/NetLab/netlab3_3/demtrain.m:343:	hndlList = get(gcf, 'UserData');
+./PatRec/NetLab/netlab3_3/demtrain.m:344:	filename = get(hndlList(3), 'String');
+./PatRec/NetLab/netlab3_3/demtrain.m:345:	path = get(hndlList(4), 'String');
+./PatRec/NetLab/netlab3_3/rbf.m:9:%	one. This makes use of the Matlab function RANDN and so the seed for
+./PatRec/NetLab/netlab3_3/plotmat.m:8:%	respectively and should follow the usual Matlab specification. The
+./PatRec/NetLab/netlab3_3/mlphint.m:7:%	diagram comprised of two figure windows, one displaying the first-
+./PatRec/NetLab/netlab3_3/Contents.m:1:% Netlab Toolbox
+./PatRec/NetLab/netlab3_3/Contents.m:2:% Version 3.3.1 	 18-Jun-2004
+./PatRec/NetLab/netlab3_3/Contents.m:67:% gmmactiv -  Computes the activations of a Gaussian mixture model. 
+./PatRec/NetLab/netlab3_3/fevbayes.m:52:	% Use extended Mackay formula; beware that this may not
+./PatRec/NetLab/netlab3_3/demnlab.m:237:  hndlList=[fig hPop1 hPop2 hPop3 hPop4 hPop5 hPop6];
+./PatRec/NetLab/netlab3_3/demnlab.m:238:  set(fig, 'UserData', hndlList);
+./PatRec/NetLab/netlab3_3/demnlab.m:243:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:244:  hPop = hndlList(2);
+./PatRec/NetLab/netlab3_3/demnlab.m:260:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:261:  hPop = hndlList(3);
+./PatRec/NetLab/netlab3_3/demnlab.m:279:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:280:  hPop = hndlList(4);
+./PatRec/NetLab/netlab3_3/demnlab.m:308:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:309:  hPop = hndlList(5);
+./PatRec/NetLab/netlab3_3/demnlab.m:335:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:336:  hPop = hndlList(6);
+./PatRec/NetLab/netlab3_3/demnlab.m:353:  hndlList=get(gcf,'UserData');
+./PatRec/NetLab/netlab3_3/demnlab.m:354:  hPop = hndlList(7);
+./PatRec/NetLab/netlab3_3/demnlab.m:375:	'Instructions and information will appear in the Matlab';...
+./PatRec/NetLab/netlab3_3/demmlp2.m:85:px_j = gmmactiv(mix, [X(:) Y(:)]);
+./PatRec/NetLab/netlab3_3/gmmprob.m:11:%	GMM, GMMPOST, GMMACTIV
+./PatRec/NetLab/netlab3_3/gmmprob.m:23:a = gmmactiv(mix, x);
+./PatRec/NetLab/netlab3_3/demprior.m:224:  hndlList=[fig aw1slide ab1slide aw2slide ab2slide aw1val ab1val aw2val ...

@@ -1,0 +1,477 @@
+===== R09 CORE COMPATIBILITY INSPECTION =====
+TIME: 2026-08-23T01:16:35+07:00
+
+===== BIOPATREC ENTRYPOINT =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% BioPatRec is a research platform for testing and development of
+% algorithms for prosthetic control. This function call the main GUI.
+% For more information and documention visit:
+% http://code.google.com/p/biopatrec/
+%
+% ------------------------- Updates & Contributors ------------------------
+% 2009-04-02 / Max Ortiz  / Creation of EMG_AQ
+% 2011-22-06 / Max Ortiz  / Software name changed from EMG_AQ to BioPatRec
+% 2018-09-07 / Andreas Eiler / change current folder due to writing permissions of cdata
+% YYYY-DD-MM / Author / Update
+close all;
+clear all;
+
+%EMG_AQ
+GUI_BioPatRec;
+
+%% Function finds the Folder where BPR is stored and cuts the Path by the filename
+% Current Folder has to be changed to this folder due to writing
+% permissions for the cdata.m file
+ BPR_Path = which('BioPatRec.m'); %find location of BPR and cut the path to the folder
+ BPR_cut = 0;
+ leng_BPR_Path = length(BPR_Path);
+ 
+ while ~BPR_cut %cut the Path to the folder
+     if BPR_Path(leng_BPR_Path) ~= '\'
+         BPR_Path(leng_BPR_Path) = [];
+         leng_BPR_Path = leng_BPR_Path - 1;
+     else
+         BPR_Path(leng_BPR_Path) = [];
+         BPR_cut = 1;
+     end
+ end
+ 
+ cd (BPR_Path)
+
+
+
+===== README =====
+BioPatRec's documentation and instruction for use at:
+
+https://github.com/biopatrec/biopatrec/wiki
+
+===== SAMPLE / MAT DATA =====
+./DataAnalysis/offsets.mat	4 KB
+./DataAnalysis/preData.mat	1060 KB
+./PatRec/NetLab/netlab3_3/mdnnet.mat	4 KB
+./PatRec/NetLab/netlab3_3/netlogo.mat	56 KB
+./SigRecordings/SNR/test.mat	11936 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_cnn.mat	88 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_email.mat	336 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_med.mat	36 KB
+
+===== POSSIBLE MATLAB-ONLY / TOOLBOX FUNCTIONS =====
+PatRec/NetLab/netlab3_3/demtrain.m:13:%	Once the network is trained, it is saved to the file MLPTRAIN.NET.
+PatRec/NetLab/netlab3_3/rbf.m:6:%	radial basis function network returning a data structure NET. The
+PatRec/NetLab/netlab3_3/rbf.m:43:%	PRIOR is a scalar, allows the field NET.ALPHA in the data structure
+PatRec/NetLab/netlab3_3/rbf.m:59:%	additional field NET.BETA in the data structure NET, where beta
+PatRec/NetLab/netlab3_3/rbf.m:68:net.type = 'rbf';
+PatRec/NetLab/netlab3_3/rbf.m:69:net.nin = nin;
+PatRec/NetLab/netlab3_3/rbf.m:70:net.nhidden = nhidden;
+PatRec/NetLab/netlab3_3/rbf.m:71:net.nout = nout;
+PatRec/NetLab/netlab3_3/rbf.m:79:  net.actfn = rbfunc;
+PatRec/NetLab/netlab3_3/rbf.m:82:   net.outfn = outfns{1};
+PatRec/NetLab/netlab3_3/rbf.m:86:   net.outfn = outfunc;
+PatRec/NetLab/netlab3_3/rbf.m:92:net.nwts = nin*nhidden + (nhidden + 1)*nout;
+PatRec/NetLab/netlab3_3/rbf.m:95:  net.nwts = net.nwts + nhidden;
+PatRec/NetLab/netlab3_3/rbf.m:100:    net.alpha = prior.alpha;
+PatRec/NetLab/netlab3_3/rbf.m:101:    net.index = prior.index;
+PatRec/NetLab/netlab3_3/rbf.m:103:    net.alpha = prior;
+PatRec/NetLab/netlab3_3/rbf.m:108:    net.beta = beta;
+PatRec/NetLab/netlab3_3/rbf.m:112:w = randn(1, net.nwts);
+PatRec/NetLab/netlab3_3/rbf.m:117:  net.wi = ones(1, nhidden);
+PatRec/NetLab/netlab3_3/rbf.m:120:if strcmp(net.outfn, 'neuroscale')
+PatRec/NetLab/netlab3_3/rbf.m:121:  net.mask = rbfprior(rbfunc, nin, nhidden, nout);
+PatRec/NetLab/netlab3_3/mlphint.m:43:wb1 = [net.w1; net.b1];
+PatRec/NetLab/netlab3_3/mlphint.m:46:if (8*net.nhidden < 6*(net.nin + 1))
+PatRec/NetLab/netlab3_3/mlphint.m:47:  delx = xmax; dely = xmax*net.nhidden/(net.nin + 1);
+PatRec/NetLab/netlab3_3/mlphint.m:49:  delx = ymax*(net.nin + 1)/net.nhidden; dely = ymax;
+PatRec/NetLab/netlab3_3/mlphint.m:65:xpos = net.nin;
+PatRec/NetLab/netlab3_3/mlphint.m:66:line([xpos xpos], [0 net.nhidden], 'color', 'red', 'linewidth', 3);
+PatRec/NetLab/netlab3_3/mlphint.m:70:wb2 = [net.w2; net.b2];
+PatRec/NetLab/netlab3_3/mlphint.m:72:if (8*net.nout < 6*(net.nhidden + 1))
+PatRec/NetLab/netlab3_3/mlphint.m:73:  delx = xmax; dely = xmax*net.nout/(net.nhidden + 1);
+PatRec/NetLab/netlab3_3/mlphint.m:75:  delx = ymax*(net.nhidden + 1)/net.nout; dely = ymax;
+PatRec/NetLab/netlab3_3/mlphint.m:90:xpos = net.nhidden;
+PatRec/NetLab/netlab3_3/mlphint.m:91:line([xpos xpos], [0 net.nout], 'color', 'red', 'linewidth', 3);
+PatRec/NetLab/netlab3_3/gtmprob.m:20:net.gmmnet.centres = rbffwd(net.rbfnet, net.X);
+PatRec/NetLab/netlab3_3/gtmprob.m:22:prob = gmmprob(net.gmmnet, data);
+PatRec/NetLab/netlab3_3/glmfwd.m:29:a = x*net.w1 + ones(ndata, 1)*net.b1;
+PatRec/NetLab/netlab3_3/glmfwd.m:31:switch net.outfn
+PatRec/NetLab/netlab3_3/glmfwd.m:61:    error(['Unknown activation function ', net.outfn]);
+PatRec/NetLab/netlab3_3/rbferr.m:8:%	NET.OUTFN.  Each row of X corresponds to one input vector and each
+PatRec/NetLab/netlab3_3/rbferr.m:14:%	taken from the network data structure NET.
+PatRec/NetLab/netlab3_3/rbferr.m:23:switch net.outfn
+PatRec/NetLab/netlab3_3/rbferr.m:29:   error(['Unknown output function ', net.outfn]);
+PatRec/NetLab/netlab3_3/rbferr.m:35:switch net.outfn
+PatRec/NetLab/netlab3_3/rbferr.m:45:   error(['Unknown output function ', net.outfn]);
+PatRec/NetLab/netlab3_3/neterr.m:20:errstr = [net.type, 'err'];
+PatRec/NetLab/netlab3_3/mlpderiv.m:28:  nwts = size(find(net.mask), 1);
+PatRec/NetLab/netlab3_3/mlpderiv.m:29:  temp = zeros(1, net.nwts);
+PatRec/NetLab/netlab3_3/mlpderiv.m:31:  nwts = net.nwts;
+PatRec/NetLab/netlab3_3/mlpderiv.m:34:g = zeros(ndata, nwts, net.nout);
+PatRec/NetLab/netlab3_3/mlpderiv.m:35:for k = 1 : net.nout
+PatRec/NetLab/netlab3_3/mlpderiv.m:36:  delta = zeros(1, net.nout);
+PatRec/NetLab/netlab3_3/mlpderiv.m:41:      g(n, :, k) = temp(logical(net.mask));
+PatRec/NetLab/netlab3_3/mlpfwd.m:32:z = tanh(x*net.w1 + ones(ndata, 1)*net.b1);
+PatRec/NetLab/netlab3_3/mlpfwd.m:33:a = z*net.w2 + ones(ndata, 1)*net.b2;
+PatRec/NetLab/netlab3_3/mlpfwd.m:35:switch net.outfn
+PatRec/NetLab/netlab3_3/mlpfwd.m:55:    maxcut = log(realmax) - log(net.nout);
+PatRec/NetLab/netlab3_3/mlpfwd.m:61:    y = temp./(sum(temp, 2)*ones(1, net.nout));
+PatRec/NetLab/netlab3_3/mlpfwd.m:64:    error(['Unknown activation function ', net.outfn]);  
+PatRec/NetLab/netlab3_3/mdnpak.m:19:w = mlppak(net.mlp);
+PatRec/NetLab/netlab3_3/gtminit.m:7:%	widths if appropriate) of NET.RBFNET.
+PatRec/NetLab/netlab3_3/gtminit.m:49:if net.dim_latent > size(data, 2)
+PatRec/NetLab/netlab3_3/gtminit.m:52:nlatent = net.gmmnet.ncentres;
+PatRec/NetLab/netlab3_3/gtminit.m:53:nhidden = net.rbfnet.nhidden;
+PatRec/NetLab/netlab3_3/gtminit.m:68:   if any(size(rbf_samp_size) ~= [1 net.dim_latent]) | ...
+PatRec/NetLab/netlab3_3/gtminit.m:73:   if any(size(l_samp_size) ~= [1 net.dim_latent]) | ...
+PatRec/NetLab/netlab3_3/gtminit.m:77:   if net.dim_latent == 1
+PatRec/NetLab/netlab3_3/gtminit.m:78:      net.X = [-1:2/(l_samp_size-1):1]';
+PatRec/NetLab/netlab3_3/gtminit.m:79:      net.rbfnet.c = [-1:2/(rbf_samp_size-1):1]';
+PatRec/NetLab/netlab3_3/gtminit.m:80:      net.rbfnet = rbfsetfw(net.rbfnet, options(7));
+PatRec/NetLab/netlab3_3/gtminit.m:81:   elseif net.dim_latent == 2
+PatRec/NetLab/netlab3_3/gtminit.m:82:      net.X = gtm_rctg(l_samp_size);
+PatRec/NetLab/netlab3_3/gtminit.m:83:      net.rbfnet.c = gtm_rctg(rbf_samp_size);
+PatRec/NetLab/netlab3_3/gtminit.m:84:      net.rbfnet = rbfsetfw(net.rbfnet, options(7));
+PatRec/NetLab/netlab3_3/gtminit.m:92:      net.X = 2 * (rand(nlatent, net.dim_latent) - 0.5);
+PatRec/NetLab/netlab3_3/gtminit.m:96:      net.X = randn(nlatent, net.dim_latent)/2;
+PatRec/NetLab/netlab3_3/gtminit.m:98:   net.rbfnet = rbfsetbf(net.rbfnet, options, net.X);
+PatRec/NetLab/netlab3_3/gtminit.m:107:[PCcoeff, PCvec] = pca(data);
+PatRec/NetLab/netlab3_3/gtminit.m:110:A = PCvec(:, 1:net.dim_latent)*diag(sqrt(PCcoeff(1:net.dim_latent)));
+PatRec/NetLab/netlab3_3/gtminit.m:112:[temp, Phi] = rbffwd(net.rbfnet, net.X);
+PatRec/NetLab/netlab3_3/gtminit.m:115:normX = (net.X - ones(size(net.X))*diag(mean(net.X)))*diag(1./std(net.X));
+PatRec/NetLab/netlab3_3/gtminit.m:116:net.rbfnet.w2 = Phi \ (normX*A');
+PatRec/NetLab/netlab3_3/gtminit.m:118:net.rbfnet.b2 = mean(data);
+PatRec/NetLab/netlab3_3/gtminit.m:124:net.gmmnet.centres = rbffwd(net.rbfnet, net.X);
+PatRec/NetLab/netlab3_3/gtminit.m:125:d = dist2(net.gmmnet.centres, net.gmmnet.centres) + ...
+PatRec/NetLab/netlab3_3/gtminit.m:126:  diag(ones(net.gmmnet.ncentres, 1)*realmax);
+PatRec/NetLab/netlab3_3/gtminit.m:130:if net.dim_latent < size(data, 2)
+PatRec/NetLab/netlab3_3/gtminit.m:131:  sigma = min(sigma, PCcoeff(net.dim_latent+1));
+PatRec/NetLab/netlab3_3/gtminit.m:133:net.gmmnet.covars = sigma*ones(1, net.gmmnet.ncentres);
+PatRec/NetLab/netlab3_3/rbfderiv.m:24:if ~strcmp(net.outfn, 'linear')
+PatRec/NetLab/netlab3_3/rbfderiv.m:32:    nwts = size(find(net.mask), 1);
+PatRec/NetLab/netlab3_3/rbfderiv.m:33:    temp = zeros(1, net.nwts);
+PatRec/NetLab/netlab3_3/rbfderiv.m:35:    nwts = net.nwts;
+PatRec/NetLab/netlab3_3/rbfderiv.m:38:g = zeros(ndata, nwts, net.nout);
+PatRec/NetLab/netlab3_3/rbfderiv.m:39:for k = 1 : net.nout
+PatRec/NetLab/netlab3_3/rbfderiv.m:40:  delta = zeros(1, net.nout);
+PatRec/NetLab/netlab3_3/rbfderiv.m:45:	  g(n, :, k) = temp(logical(net.mask));
+PatRec/NetLab/netlab3_3/mlphdotv.m:36:ra1 = x*vnet.w1 + ones(ndata, 1)*vnet.b1;
+PatRec/NetLab/netlab3_3/mlphdotv.m:38:ra2 = rz*net.w2 + z*vnet.w2 + ones(ndata, 1)*vnet.b2;
+PatRec/NetLab/netlab3_3/mlphdotv.m:40:switch net.outfn
+PatRec/NetLab/netlab3_3/mlphdotv.m:56:    error(['Unknown activation function ', net.outfn]);  
+PatRec/NetLab/netlab3_3/mlphdotv.m:65:delhid = zprime.*(delout*net.w2');
+PatRec/NetLab/netlab3_3/mlphdotv.m:69:rdelhid = zpprime.*ra1.*(delout*net.w2') + zprime.*(delout*vnet.w2') + ...
+PatRec/NetLab/netlab3_3/mlphdotv.m:70:          zprime.*(ry*net.w2');
+PatRec/NetLab/netlab3_3/mdninit.m:8:%	It calls MLPINIT for the MLP component of NET.
+PatRec/NetLab/netlab3_3/mdninit.m:26:net.mlp = mlpinit(net.mlp, prior);
+PatRec/NetLab/netlab3_3/mdninit.m:30:  temp_mix = gmm(net.mdnmixes.dim_target, net.mdnmixes.ncentres, 'spherical');
+PatRec/NetLab/netlab3_3/mdninit.m:33:  ncentres = net.mdnmixes.ncentres;
+PatRec/NetLab/netlab3_3/mdninit.m:34:  dim_target = net.mdnmixes.dim_target;
+PatRec/NetLab/netlab3_3/mdninit.m:40:  net.mlp.b2(1:ncentres) = temp_mix.priors;
+PatRec/NetLab/netlab3_3/mdninit.m:47:  net.mlp.b2(ncentres+1:end_centres) = ...
+PatRec/NetLab/netlab3_3/mdninit.m:51:  net.mlp.b2((end_centres+1):net.mlp.nout) = ...
+PatRec/NetLab/netlab3_3/fevbayes.m:36:for idx = 1:1:net.nout,
+PatRec/NetLab/netlab3_3/fevbayes.m:43:switch net.outfn
+PatRec/NetLab/netlab3_3/fevbayes.m:46:	extra = ones(size(var))./net.beta + var;
+PatRec/NetLab/netlab3_3/fevbayes.m:56:	extra = temp./(sum(temp, 2)*ones(1, net.nout));
+PatRec/NetLab/netlab3_3/fevbayes.m:58:	error(['Unknown activation function ', net.outfn]);
+PatRec/NetLab/netlab3_3/gp.m:9:%	data structure NET. The parameters are set to zero.
+PatRec/NetLab/netlab3_3/gp.m:30:%	and the additional fields NET.PR_MEAN and PR_VARIANCE are set.
+PatRec/NetLab/netlab3_3/gp.m:40:%	group or not.  The additional field NET.INDEX is set in this case.
+PatRec/NetLab/netlab3_3/gp.m:48:net.type = 'gp';
+PatRec/NetLab/netlab3_3/gp.m:49:net.nin = nin;
+PatRec/NetLab/netlab3_3/gp.m:50:net.nout = 1;  % Only do single output GP
+PatRec/NetLab/netlab3_3/gp.m:53:net.bias = 0;
+PatRec/NetLab/netlab3_3/gp.m:54:net.min_noise = sqrt(eps);  % Prevent output noise collapsing completely
+PatRec/NetLab/netlab3_3/gp.m:55:net.noise = 0;
+PatRec/NetLab/netlab3_3/gp.m:56:net.inweights = zeros(1,nin);  % Weights on inputs in covariance function
+PatRec/NetLab/netlab3_3/gp.m:63:  net.covar_fn = covar_fn;
+PatRec/NetLab/netlab3_3/gp.m:69:    net.fpar = zeros(1,1);  % One function specific parameter
+PatRec/NetLab/netlab3_3/gp.m:72:    net.fpar = zeros(1, 2); % Two function specific parameters
+PatRec/NetLab/netlab3_3/gp.m:78:net.nwts = 2 + nin + length(net.fpar);
+PatRec/NetLab/netlab3_3/gp.m:82:    net.pr_mean = prior.pr_mean;
+PatRec/NetLab/netlab3_3/gp.m:83:    net.pr_var = prior.pr_var;
+PatRec/NetLab/netlab3_3/gp.m:85:    net.pr_mean = prior.pr_mean;
+PatRec/NetLab/netlab3_3/gp.m:86:    net.pr_var = prior.pr_var;
+PatRec/NetLab/netlab3_3/gp.m:87:    net.index = prior.index;
+PatRec/NetLab/netlab3_3/gp.m:92:net.tr_in = [];
+PatRec/NetLab/netlab3_3/gp.m:93:net.tr_targets = [];
+PatRec/NetLab/netlab3_3/gpfwd.m:39:  cninv = inv(gpcovar(net, net.tr_in));
+PatRec/NetLab/netlab3_3/gpfwd.m:41:ktest = gpcovarp(net, x, net.tr_in);
+PatRec/NetLab/netlab3_3/gpfwd.m:44:y = ktest*cninv*net.tr_targets;
+PatRec/NetLab/netlab3_3/demard.m:109:  fprintf(1, '  alpha =  %8.5f\n', net.alpha);
+PatRec/NetLab/netlab3_3/demard.m:110:  fprintf(1, '  beta  =  %8.5f\n', net.beta);
+PatRec/NetLab/netlab3_3/demard.m:129:fprintf(1, '    alpha1: %8.5f\n', net.alpha(1));
+PatRec/NetLab/netlab3_3/demard.m:130:fprintf(1, '    alpha2: %8.5f\n', net.alpha(2));
+PatRec/NetLab/netlab3_3/demard.m:131:fprintf(1, '    alpha3: %8.5f\n', net.alpha(3));
+PatRec/NetLab/netlab3_3/demard.m:143:fprintf(1, '    %8.5f    %8.5f\n', net.w1');
+PatRec/NetLab/netlab3_3/gpcovarp.m:30:covp = covf + exp(net.bias);
+PatRec/NetLab/netlab3_3/glmderiv.m:22:  nwts = size(find(net.mask), 1);
+PatRec/NetLab/netlab3_3/glmderiv.m:23:  mask_array = logical(net.mask)*ones(1, net.nout);
+PatRec/NetLab/netlab3_3/glmderiv.m:25:  nwts = net.nwts;
+PatRec/NetLab/netlab3_3/glmderiv.m:27:g = zeros(ndata, nwts, net.nout);
+PatRec/NetLab/netlab3_3/glmderiv.m:29:temp = zeros(net.nwts, net.nout);
+PatRec/NetLab/netlab3_3/glmderiv.m:32:    temp(1:(net.nin*net.nout), :) = kron(eye(net.nout), (x(n, :))');
+PatRec/NetLab/netlab3_3/glmderiv.m:34:    temp(net.nin*net.nout+1:end, :) = eye(net.nout);
+PatRec/NetLab/netlab3_3/glmderiv.m:36:	g(n, :, :) = reshape(temp(find(mask_array)), nwts, net.nout);
+PatRec/NetLab/netlab3_3/knn.m:24:net.type = 'knn';
+PatRec/NetLab/netlab3_3/knn.m:25:net.nin = nin;
+PatRec/NetLab/netlab3_3/knn.m:26:net.nout = nout;
+PatRec/NetLab/netlab3_3/knn.m:27:net.k = k;
+PatRec/NetLab/netlab3_3/knn.m:32:net.tr_in = tr_in; 
+PatRec/NetLab/netlab3_3/knn.m:33:net.tr_targets = tr_targets;
+PatRec/NetLab/netlab3_3/rbfgrad.m:26:switch net.outfn
+PatRec/NetLab/netlab3_3/rbfgrad.m:32:   error(['Unknown output function ', net.outfn]);
+PatRec/NetLab/netlab3_3/rbfgrad.m:42:switch net.outfn
+PatRec/NetLab/netlab3_3/rbfgrad.m:56:   gradient = 2.*sum(kron(D, ones(1, net.nout)) .* ...
+PatRec/NetLab/netlab3_3/rbfgrad.m:58:   gradient = (reshape(gradient, net.nout, ndata))';
+PatRec/NetLab/netlab3_3/rbfgrad.m:63:   error(['Unknown output function ', net.outfn]);
+PatRec/NetLab/netlab3_3/mlppak.m:13:%	  w = [net.w1(:)', net.b1, net.w2(:)', net.b2];
+PatRec/NetLab/netlab3_3/mlppak.m:30:w = [net.w1(:)', net.b1, net.w2(:)', net.b2];
+PatRec/NetLab/netlab3_3/glmhess.m:9:%	weight and bias values as defined by NET. Note that the target data
+PatRec/NetLab/netlab3_3/glmhess.m:40:nparams = net.nwts;
+PatRec/NetLab/netlab3_3/glmhess.m:41:nout = net.nout;
+PatRec/NetLab/netlab3_3/glmhess.m:48:   switch net.outfn
+PatRec/NetLab/netlab3_3/glmhess.m:58:      e = ones(1, net.nin+1);
+PatRec/NetLab/netlab3_3/glmhess.m:60:      out_hess = zeros(net.nin+1);
+PatRec/NetLab/netlab3_3/glmhess.m:74:         ex_hess(bb_start:nparams, bb_start:nparams) = a.*ones(net.nout, net.nout);
+PatRec/NetLab/netlab3_3/glmhess.m:81:      error(['Unknown activation function ', net.outfn]);
+PatRec/NetLab/netlab3_3/glmhess.m:94:bb_start = net.nwts - net.nout + 1;	% Start of bias weights block
+PatRec/NetLab/netlab3_3/glmhess.m:95:ob_start = 1+(j-1)*net.nin; 	% Start of weight block for jth output
+PatRec/NetLab/netlab3_3/glmhess.m:96:ob_end = j*net.nin;         	% End of weight block for jth output
+PatRec/NetLab/netlab3_3/glmhess.m:99:hdata(ob_start:ob_end, ob_start:ob_end) = out_hess(1:net.nin, 1:net.nin);
+PatRec/NetLab/netlab3_3/glmhess.m:101:hdata(b_index, b_index) = out_hess(net.nin+1, net.nin+1);
+PatRec/NetLab/netlab3_3/glmhess.m:103:hdata(b_index, ob_start:ob_end) = out_hess(net.nin+1,1:net.nin);
+PatRec/NetLab/netlab3_3/glmhess.m:104:hdata(ob_start:ob_end, b_index) = out_hess(1:net.nin, net.nin+1);
+PatRec/NetLab/netlab3_3/netunpak.m:19:unpakstr = [net.type, 'unpak'];
+PatRec/NetLab/netlab3_3/netunpak.m:23:   if length(w) ~= size(find(net.mask), 1)
+PatRec/NetLab/netlab3_3/netunpak.m:27:   pakstr = [net.type, 'pak'];
+PatRec/NetLab/netlab3_3/netunpak.m:30:   fullw(logical(net.mask)) = w;
+PatRec/NetLab/netlab3_3/olgd.m:91:pakstr = [net.type, 'pak'];
+PatRec/NetLab/netlab3_3/olgd.m:92:unpakstr = [net.type, 'unpak'];
+PatRec/NetLab/netlab3_3/gpinit.m:8:%	in NET. These datasets are required if the corresponding inverse
+PatRec/NetLab/netlab3_3/gpinit.m:33:    w = randn(1, net.nwts).*sqrt(prior.pr_var) + ...
+PatRec/NetLab/netlab3_3/gpinit.m:34:       repmat(prior.pr_mean, 1, net.nwts);
+PatRec/NetLab/netlab3_3/gpinit.m:37:    w = sig'.*randn(1, net.nwts) + (prior.index*prior.pr_mean)'; 
+PatRec/NetLab/netlab3_3/gpinit.m:42:net.tr_in = tr_in;
+PatRec/NetLab/netlab3_3/gpinit.m:43:net.tr_targets = tr_targets;
+PatRec/NetLab/netlab3_3/demgpard.m:81:rel = exp(net.inweights);
+PatRec/NetLab/netlab3_3/demgpard.m:85:  exp(net.bias), exp(net.noise));
+PatRec/NetLab/netlab3_3/demgpard.m:86:fprintf(1, '  Vertical scale: %8.6f\n', exp(net.fpar(1)));
+PatRec/NetLab/netlab3_3/gtmmag.m:20:Jacs = rbfjacob(net.rbfnet, latent_data);
+
+===== PATH / OS ASSUMPTIONS =====
+PatRec/Fitts Law/GUI_FittsLawTest.m:184:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:185:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:209:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:210:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:234:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:235:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:260:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:261:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:285:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:286:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:310:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:311:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:333:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:334:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:356:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:357:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:379:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:380:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:402:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:403:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:425:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:426:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:440:[file, path] = uigetfile({'*.mat'});
+PatRec/Fitts Law/GUI_FittsLawTest.m:516:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:517:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:539:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:540:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/Fitts Law/GUI_FittsLawTest.m:564:%       See ISPC and COMPUTER.
+PatRec/Fitts Law/GUI_FittsLawTest.m:565:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/NetLab/netlab3_3/demtrain.m:202:  [file, path] = uigetfile('*.dat', 'Get Data File', 50, 50);
+PatRec/MotionTest.m:161:        handles = ConnectVRE(handles,'Virtual Reality.exe');
+PatRec/GUI_TacTest.m:155:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:156:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:178:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:179:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:201:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:202:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:224:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:225:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:247:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:248:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:329:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:330:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:352:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:353:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:400:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:401:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:439:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:440:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TacTest.m:486:%       See ISPC and COMPUTER.
+PatRec/GUI_TacTest.m:487:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/UseDefaults.m:27:[file, path] = uigetfile({'*.mat';'*.csv'});
+PatRec/GUI_Threshold.m:93:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:94:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:125:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:126:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:148:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:149:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:180:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:181:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:203:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:204:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:235:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:236:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:258:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:259:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:290:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:291:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:313:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:314:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:345:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:346:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:368:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:369:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:400:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:401:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:423:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:424:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:455:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:456:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:478:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:479:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_Threshold.m:510:%       See ISPC and COMPUTER.
+PatRec/GUI_Threshold.m:511:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:202:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:203:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:225:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:226:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:251:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:252:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:274:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:275:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:297:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:298:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:353:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:354:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:376:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:377:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:399:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:400:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:422:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:423:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:464:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:465:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:487:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:488:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:517:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:518:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:560:    [file, path] = uigetfile('*.mat');
+PatRec/GUI_TestPatRec_Mov2Mov.m:600:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:602:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:633:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:634:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:658:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:659:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:686:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:687:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:711:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:712:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:739:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:740:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:764:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:765:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:792:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:793:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:817:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:818:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:845:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:846:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:870:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:871:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:898:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:899:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:923:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:924:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:951:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:952:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:976:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:977:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1004:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1005:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1029:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1030:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1057:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1058:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1082:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1083:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1110:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1111:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1661:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1662:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1745:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1746:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1768:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1769:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1791:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1792:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1814:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1815:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1837:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1838:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1860:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1861:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1883:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1884:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1906:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1907:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1929:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1930:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1952:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:1953:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:1979:handles = ConnectVRE(handles,'Virtual Reality.exe');
+PatRec/GUI_TestPatRec_Mov2Mov.m:2075:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2076:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2095:handles = ConnectVRE(handles,'Augmented Reality HAND.exe');
+PatRec/GUI_TestPatRec_Mov2Mov.m:2147:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2148:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2258:handles = ConnectVRE(handles,'Augmented Reality.exe');
+PatRec/GUI_TestPatRec_Mov2Mov.m:2281:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2282:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2338:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2339:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2361:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2362:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2384:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2385:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2407:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2408:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2430:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2431:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2536:handles = ConnectVRE(handles,'Virtual Reality.exe');
+PatRec/GUI_TestPatRec_Mov2Mov.m:2574:handles = ConnectVRE(handles,'Augmented Reality.exe');
+PatRec/GUI_TestPatRec_Mov2Mov.m:2593:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2594:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/GUI_TestPatRec_Mov2Mov.m:2616:%       See ISPC and COMPUTER.
+PatRec/GUI_TestPatRec_Mov2Mov.m:2617:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/SOM/GUI_SOM.m:134:%       See ISPC and COMPUTER.
+PatRec/SOM/GUI_SOM.m:135:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+PatRec/SOM/GUI_SOM.m:157:%       See ISPC and COMPUTER.
+PatRec/SOM/GUI_SOM.m:158:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))

@@ -1,0 +1,44 @@
+===== R09-A03 FULL REAL-DATA FEATURE SETS =====
+TIME: 2026-08-23T01:35:42+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+EXTRACT_TRAIN=738 windows
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+EXTRACT_VALIDATION=369 windows
+EXTRACT_TEST=747 windows
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+trSet_size=738x25x
+trOut_size=738x9x
+vSet_size=369x25x
+vOut_size=369x9x
+tSet_size=747x25x
+tOut_size=747x9x
+R09_A03_RESULT=PASS
+EXIT_CODE=0

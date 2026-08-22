@@ -1,0 +1,43 @@
+===== KNN / NETLAB PATH =====
+PatRec/NetLab/netlab3_3/demknn1.m
+PatRec/NetLab/netlab3_3/knnfwd.m
+PatRec/NetLab/netlab3_3/knn.m
+
+===== KNN CALLS =====
+PatRec/OfflinePatRecTraining.m:95:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);
+PatRec/NetLab/netlab3_3/gtminit.m:121:% Find average distance between nearest centres
+PatRec/NetLab/netlab3_3/Contents.m:33:% demknn1  -  Demonstrate nearest neighbour classifier. 
+PatRec/NetLab/netlab3_3/Contents.m:104:% knn      -  Creates a K-nearest-neighbour classifier. 
+PatRec/NetLab/netlab3_3/Contents.m:105:% knnfwd   -  Forward propagation through a K-nearest-neighbour classifier. 
+PatRec/NetLab/netlab3_3/demnlab.m:109:  popup2str(5) = {'K nearest neighbour'};
+PatRec/NetLab/netlab3_3/knn.m:1:function net = knn(nin, nout, k, tr_in, tr_targets)
+PatRec/NetLab/netlab3_3/knn.m:2:%KNN	Creates a K-nearest-neighbour classifier.
+PatRec/NetLab/netlab3_3/knn.m:5:%	NET = KNN(NIN, NOUT, K, TR_IN, TR_TARGETS) creates a KNN model NET
+PatRec/NetLab/netlab3_3/knn.m:18:%	KMEANS, KNNFWD
+PatRec/NetLab/netlab3_3/rbfsetfw.m:9:%	centre to its nearest neighbour if SCALE is positive.  Non-Gaussian
+PatRec/NetLab/netlab3_3/rbfsetfw.m:23:      % distance to nearest neighbour
+PatRec/NetLab/netlab3_3/somtrain.m:149:	% Print sum squared error to nearest node
+PatRec/NetLab/netlab3_3/demkmn1.m:78:disp('given by the nearest cluster centre.  The cluster centres are denoted')
+PatRec/NetLab/netlab3_3/kmeans.m:86:  % Assign each point to nearest centre
+PatRec/NetLab/netlab3_3/gmminit.m:45:      % Determine widths as distance to nearest centre 
+PatRec/NetLab/netlab3_3/demknn1.m:1:%DEMKNN1 Demonstrate nearest neighbour classifier.
+PatRec/NetLab/netlab3_3/demknn1.m:20:disp('This program demonstrates the use of the K nearest neighbour algorithm.')
+PatRec/NetLab/netlab3_3/demknn1.m:53:disp('We next use the centres as training examplars for the K nearest')
+PatRec/NetLab/netlab3_3/demknn1.m:64:net = knn(2, 3, kmax, c, train_labels);
+PatRec/NetLab/netlab3_3/demknn1.m:65:[y, l] = knnfwd(net, data);
+PatRec/NetLab/netlab3_3/knnfwd.m:1:function [y, l] = knnfwd(net, x)
+PatRec/NetLab/netlab3_3/knnfwd.m:2:%KNNFWD	Forward propagation through a K-nearest-neighbour classifier.
+PatRec/NetLab/netlab3_3/knnfwd.m:5:%	[Y, L] = KNNFWD(NET, X) takes a matrix X of input vectors (one vector
+PatRec/NetLab/netlab3_3/knnfwd.m:6:%	per row)   and uses the K-nearest-neighbour rule on the training data
+PatRec/NetLab/netlab3_3/knnfwd.m:8:%	classification labels. The nearest neighbours are determined using
+PatRec/NetLab/netlab3_3/knnfwd.m:42:  % We now look at the predictions made by the Kth nearest neighbours alone,
+
+===== SAMPLE DATA =====
+./DataAnalysis/offsets.mat	4 KB
+./DataAnalysis/preData.mat	1060 KB
+./PatRec/NetLab/netlab3_3/mdnnet.mat	4 KB
+./PatRec/NetLab/netlab3_3/netlogo.mat	56 KB
+./SigRecordings/SNR/test.mat	11936 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_cnn.mat	88 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_email.mat	336 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_med.mat	36 KB

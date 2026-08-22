@@ -1,0 +1,58 @@
+===== R09 NETLAB VERSION PROVENANCE =====
+
+===== CONTENTS HEADER =====
+% Netlab Toolbox
+% Version 3.3.1 	 18-Jun-2004
+%
+% conffig  -  Display a confusion matrix. 
+% confmat  -  Compute a confusion matrix. 
+% conjgrad -  Conjugate gradients optimization. 
+% consist  -  Check that arguments are consistent. 
+% convertoldnet-  Convert pre-2.3 release MLP and MDN nets to new format 
+% datread  -  Read data from an ascii file. 
+% datwrite -  Write data to ascii file. 
+% dem2ddat -  Generates two dimensional data for demos. 
+% demard   -  Automatic relevance determination using the MLP. 
+% demev1   -  Demonstrate Bayesian regression for the MLP. 
+% demev2   -  Demonstrate Bayesian classification for the MLP. 
+% demev3   -  Demonstrate Bayesian regression for the RBF. 
+% demgauss -  Demonstrate sampling from Gaussian distributions. 
+% demglm1  -  Demonstrate simple classification using a generalized linear model. 
+% demglm2  -  Demonstrate simple classification using a generalized linear model. 
+% demgmm1  -  Demonstrate density modelling with a Gaussian mixture model. 
+% demgmm3  -  Demonstrate density modelling with a Gaussian mixture model. 
+% demgmm4  -  Demonstrate density modelling with a Gaussian mixture model. 
+% demgmm5  -  Demonstrate density modelling with a PPCA mixture model. 
+% demgp    -  Demonstrate simple regression using a Gaussian Process. 
+% demgpard -  Demonstrate ARD using a Gaussian Process. 
+% demgpot  -  Computes the gradient of the negative log likelihood for a mixture model. 
+% demgtm1  -  Demonstrate EM for GTM. 
+% demgtm2  -  Demonstrate GTM for visualisation. 
+% demhint  -  Demonstration of Hinton diagram for 2-layer feed-forward network. 
+% demhmc1  -  Demonstrate Hybrid Monte Carlo sampling on mixture of two Gaussians. 
+% demhmc2  -  Demonstrate Bayesian regression with Hybrid Monte Carlo sampling. 
+% demhmc3  -  Demonstrate Bayesian regression with Hybrid Monte Carlo sampling. 
+% demkmean -  Demonstrate simple clustering model trained with K-means. 
+% demknn1  -  Demonstrate nearest neighbour classifier. 
+% demmdn1  -  Demonstrate fitting a multi-valued function using a Mixture Density Network. 
+% demmet1  -  Demonstrate Markov Chain Monte Carlo sampling on a Gaussian. 
+
+===== README / LICENSE / VERSION FILES =====
+PatRec/NetLab/netlab3_3/Contents.m
+PatRec/NetLab/netlab3_3/LICENSE
+
+===== REFERENCES TO NETLAB VERSION =====
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:20:% Initialization and training of the GLM based in the open source: NetLab
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:29:function [GLM, acc] = NetLab_GLM_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/NetLab_GLMTest.m:1:function [outMov outVector] = NetLab_GLMTest(patRecTrained, tSet)
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:1:function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/netlab3_3/demtrain.m:7:%	load in a dataset (which should be in Netlab format: see  DATREAD),
+PatRec/NetLab/netlab3_3/demtrain.m:42:	'Name', 'Netlab Demo', ...
+PatRec/NetLab/netlab3_3/Contents.m:1:% Netlab Toolbox
+PatRec/NetLab/netlab3_3/Contents.m:2:% Version 3.3.1 	 18-Jun-2004
+PatRec/NetLab/netlab3_3/gradchek.m:5:%	This function is intended as a utility for other netlab functions
+PatRec/NetLab/netlab3_3/demnlab.m:24:    'Name', 'Netlab Demos', ...
+PatRec/NetLab/netlab3_3/demnlab.m:378:  hHelpDlg = helpdlg(helpStr, 'Netlab Demo Help');	
+PatRec/NetLab/netlab3_3/mdn2gmm.m:9:%	These can then be used with the standard Netlab Gaussian mixture
+PatRec/NetLab/netlab3_3/demprgp.m:495:       ' Netlab which can be selected using the ''Covariance Function', ...
+PatRec/NetLab/NetLab_MLPTest.m:24:function [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet)

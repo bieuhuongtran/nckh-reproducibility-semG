@@ -1,0 +1,369 @@
+===== OFFLINE PATREC MAIN PATH =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Function to execute the Offline traning once selected from the GUI in
+% Matlab
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2011-07-26 / Max Ortiz / Creation
+% 2011-10-03 / Max Ortiz / Addition of individual movements routine
+% 2011-11-29 / Max Ortiz / Addition of the posibility different topologies
+% 2012-10-10 / Max Ortiz / Addition of algConf 
+% 2012-11-02 / Max Ortiz / Addition of floor noise 
+% 2012-11-23 / Joel Falk-Dahlin / Added initialization of speeds
+% 2013-01-02 / Max Ortiz / Added Feature Reduction variables
+%                          Modified floor noise to compute only the first
+%                          feature
+% 2014-12-01 / Enzo Mastinu  / Added the handling part for the COM port number
+                             % information into the parameters
+% 2016-04-29 / Julian Maier / Added new fields sigDenoising, sigSeparation, mFilter, addArtifact to copy to patRec
+% 2017-04-04 / Jake Gusman  / Added data from ramp training to patRec.control.propControl
+
+% 20xx-xx-xx / Author  / Comment on update
+
+function patRec = OfflinePatRec(sigFeatures, selFeatures, randFeatures, normSetsType, alg, tType, algConf, movMix, topology, confMatFlag, featReducAlg)
+
+    %% patRec structure initialization
+
+    patRec.nM           = size(sigFeatures.mov,1);
+    patRec.mov          = sigFeatures.mov;
+    patRec.sF           = sigFeatures.sF;
+    patRec.tW           = sigFeatures.tW;
+    patRec.wOverlap     = sigFeatures.wOverlap;
+    patRec.nCh          = sigFeatures.nCh;
+    patRec.dev          = sigFeatures.dev;
+    patRec.fFilter      = sigFeatures.fFilter;    
+    patRec.sFilter      = sigFeatures.sFilter;   
+    patRec.selFeatures  = selFeatures;     
+    patRec.topology     = topology;
+    patRec.featureReduction.Alg = featReducAlg;
+	
+	if isfield(sigFeatures,'sigDenoising')
+        patRec.sigDenoising = sigFeatures.sigDenoising;
+    end
+    
+    if isfield(sigFeatures,'sigSeparation')
+        patRec.sigSeparation = sigFeatures.sigSeparation;
+    end
+    
+    if isfield(sigFeatures,'mFilter')
+        patRec.mFilter = sigFeatures.mFilter;
+    end
+    
+    if isfield(sigFeatures,'addArtifact')
+        patRec.addArtifact = sigFeatures.addArtifact;
+        patRec.addArtifact.mFilter = sigFeatures.mFilter;
+    end
+    
+    if isfield(sigFeatures, 'comm') 
+        patRec.comm = sigFeatures.comm;
+        if isfield(sigFeatures, 'comn') 
+            patRec.comn = sigFeatures.comn;
+        end
+    else
+        patRec.comm = 'N/A';
+    end
+    
+    % Ramp training data
+    if isfield(sigFeatures,'ramp')
+        patRec.control.rampTrainingData.ramp = sigFeatures.ramp;
+    end
+    
+    %% Start counting the training time
+    trStart = tic;
+    
+    %% Randomize data (if requested)
+    if randFeatures
+        sigFeatures = Rand_sigFeatures(sigFeatures);
+    end
+    
+     %% Get data sets
+
+     if strcmp(movMix, 'All Mov')
+
+        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack(sigFeatures, selFeatures);      
+     
+     elseif strcmp(movMix, 'Individual Mov')
+         
+        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack_IndvMov(sigFeatures, selFeatures);
+
+     elseif strcmp(movMix, 'Mixed Output')
+         
+        [trSets, trOuts, vSets, vOuts, tSets, tOuts, movIdx, movOutIdx] = GetSets_Stack_MixedOut(sigFeatures, selFeatures);
+
+     end
+     patRec.movOutIdx = movOutIdx;
+     movLables = sigFeatures.mov(movIdx);  
+     
+      
+    %% Normalize
+    [trSets vSets patRec] = NormalizeSets_TrV(normSetsType, trSets, vSets, patRec);
+    
+    %% Floor noise
+    if strcmp(movLables(end),'Rest')
+        restIdx = find(trOuts(:,end));  % Get Indices of the rest sets
+        restSets = trSets(restIdx,:);   % Get data sets related to rest
+        restSets = mean(restSets);      % Mean for all windows
+        
+        % Compute the floor noise of the first feature only
+        floorNoise = mean(restSets(1:size(patRec.nCh,2)));
+        
+        % Loop to compute the floor noise of each feature
+%         sCh = 1;                        % starting channel
+%         for i = 1 : size(patRec.selFeatures,1)
+%             eCh = sCh + size(patRec.nCh,2)-1;
+%             floorNoise(i) = mean(restSets(sCh:eCh));
+%             sCh = eCh +1; 
+%         end
+        
+        % Save floor noise in patRec
+        patRec.floorNoise = floorNoise;
+    end
+    % Note: The floor noise must be computed after normalization so it can
+    % be used as a threshold after SignalProcessing_Realtime in the
+    % real-time testing
+
+    %% Feature Reduction
+    [trSets vSets,patRec]=FeatureReduction(trSets,vSets,patRec);
+    
+    %% Topology and algorithm selection
+    if strcmp(patRec.topology,'Single Classifier')
+        
+        %patRec.patRecTrained = OfflinePatRecTraining(alg, tType, trSets, trOuts, vSets, vOuts, trLables, vLables, movLables);
+        patRec.patRecTrained = OfflinePatRecTraining(alg, tType, algConf, trSets, trOuts, vSets, vOuts, sigFeatures.mov, movIdx);
+
+    elseif strcmp(patRec.topology,'Ago-antagonist') || ...
+           strcmp(patRec.topology,'Ago-antagonistAndMixed')
+        %Compute the number of DoF involved
+        if strcmp(movLables(end),'Rest')
+            nMov = size(movIdx,2) - 1;
+            restIdx = size(movIdx,2);
+        else
+            nMov = size(movIdx,2);    
+            restIdx = [];
+        end
+
+        % Run through all DoF and get mov 1 and 2 from each DoF plus a Mix.
+        for i = 1 : 2 : nMov
+            movIdxX = [i i+1];
+            disp(['Training DoF:' num2str(round(i/2))]);
+ 
+            % Train only with the Ago-antagonist movements or also the
+            % mixed of the remaining movements.
+            % If the rest movement is present. It would be considered in
+            % the training of each DoF
+            if strcmp(patRec.topology,'Ago-antagonist') 
+                [trSetsX, trOutsX, vSetsX, vOutsX] = ...
+                ExtractSets_Stack(trSets, trOuts, vSets, vOuts, [movIdxX restIdx]);
+                movIdxX(end+1) = restIdx;
+            elseif strcmp(patRec.topology,'Ago-antagonistAndMixed') 
+                [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ...
+                ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, [movIdxX restIdx], movLables);                
+            end
+            
+            patRec.patRecTrained(round(i/2)) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+            
+        end        
+        
+    elseif strcmp(patRec.topology,'One-vs-All') || ...
+           strcmp(patRec.topology,'One-vs-All Th') 
+        % Number of selected movementes, it might be different than patRec.nM
+        nM = size(movIdx,2);    
+        
+        % Creat a binary classifiers per movements
+        for i = 1 : nM
+            disp(['Training movement:' num2str(i)]);
+            movIdxX = i;
+            [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, movIdxX, movLables);
+            patRec.patRecTrained(i) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+        end
+        
+        
+    elseif strcmp(patRec.topology,'One-vs-One') || strcmp(patRec.topology,'One-vs-One DoF')
+        
+        nM = size(movIdx,2);    % Number of selected movementes, it might be different than patRec.nM
+        
+        % Creat a matrix with binary classifiers between each movements
+        for i = 1 : nM
+            for j = i+1 : nM
+                disp(['Training movement:' num2str(i) ' vs ' num2str(j)]);
+                movIdxX = [i j];
+                [trSetsX, trOutsX, vSetsX, vOutsX] = ExtractSets_Stack(trSets, trOuts, vSets, vOuts, movIdxX);
+                patRec.patRecTrained(i,j) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+            end
+        end
+
+    elseif strcmp(patRec.topology,'All-and-One')
+
+        % Number of selected movementes, it might be different than patRec.nM
+        nM = size(movIdx,2);    
+        % Creat a binary classifiers per movements (One-Vs-All)
+        for i = 1 : nM
+            movIdxX = i;
+            disp(['Training movement:' num2str(i)]);
+            [trSetsX, trOutsX, vSetsX, vOutsX, movIdxX, movLables] = ExtractSets_Stack_MixRest(trSets, trOuts, vSets, vOuts, movIdxX, movLables);
+            patRec.patRecTrained(i) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+        end       
+
+        % Creat a matrix with binary classifiers between each movements
+        % (One-Vs-One)
+        for i = 1 : nM
+            for j = i+1 : nM
+                movIdxX = [i j];
+                disp(['Training movement:' num2str(i) ' vs ' num2str(j)]);
+                [trSetsX, trOutsX, vSetsX, vOutsX] = ExtractSets_Stack(trSets, trOuts, vSets, vOuts, movIdxX);
+                patRec.patRecTrainedAux(i,j) = OfflinePatRecTraining(alg, tType, algConf, trSetsX, trOutsX, vSetsX, vOutsX, movLables, movIdxX);
+            end
+        end
+        
+    else
+        disp('Select topology');
+        return;                
+    end
+    
+    % Compute training/validation time.
+    patRec.trTime = toc(trStart);
+    
+    %% Test accuracy of the patRec
+
+    [performance confMat tTime] = Accuracy_patRec(patRec, tSets, tOuts, confMatFlag);
+    patRec.tTime = tTime;
+
+    %% Final data to the patRec
+    patRec.performance  = performance;
+    patRec.confMat      = confMat;
+    patRec.date         = fix(clock);
+    patRec.indMovIdx    = movIdx;
+    patRec.nOuts        = size(movIdx,2);
+    patRec.control.maxDegPerMov = ones(1,patRec.nOuts);
+    
+end
+
+
+===== NETLAB MLP REFERENCES =====
+PatRec/OfflinePatRecTraining.m:107:    % NetLab MLP
+PatRec/OfflinePatRecTraining.m:108:    elseif strcmp(alg,'NetLab MLP')
+PatRec/OfflinePatRecTraining.m:110:        [MLP accV] = NetLab_MLP_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:111:        patRec.algorithm = 'NetLab MLP';
+PatRec/OfflinePatRecTraining.m:113:        patRec.MLP = MLP;
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:1:function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/netlab3_3/demtrain.m:329:	y = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/demtrain.m:348:	y = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/mlpderiv.m:23:[y, z] = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/mlpfwd.m:1:function [y, z, a] = mlpfwd(net, x)
+PatRec/NetLab/netlab3_3/mlpfwd.m:2:%MLPFWD	Forward propagation through 2-layer network.
+PatRec/NetLab/netlab3_3/mlpfwd.m:5:%	Y = MLPFWD(NET, X) takes a network data structure NET together with a
+PatRec/NetLab/netlab3_3/mlpfwd.m:11:%	[Y, Z] = MLPFWD(NET, X) also generates a matrix Z of the hidden unit
+PatRec/NetLab/netlab3_3/mlpfwd.m:14:%	[Y, Z, A] = MLPFWD(NET, X) also returns a matrix A  giving the summed
+PatRec/NetLab/netlab3_3/mlpevfwd.m:21:[y, z, a] = mlpfwd(net, x_test);
+PatRec/NetLab/netlab3_3/mlphdotv.m:28:[y, z] = mlpfwd(net, x);		% Standard forward propagation.
+PatRec/NetLab/netlab3_3/Contents.m:127:% mlpfwd   -  Forward propagation through 2-layer network. 
+PatRec/NetLab/netlab3_3/demard.m:119:[y, z] = mlpfwd(net, plotvals*ones(1,3));
+PatRec/NetLab/netlab3_3/demhmc2.m:99:  y = mlpfwd(net2, plotvals);
+PatRec/NetLab/netlab3_3/demmlp2.m:11:%	MLP, MLPFWD, NETERR, QUASINEW
+PatRec/NetLab/netlab3_3/demmlp2.m:211:y = mlpfwd(net, data);
+PatRec/NetLab/netlab3_3/demmlp2.m:212:yg = mlpfwd(net, [X(:) Y(:)]);
+PatRec/NetLab/netlab3_3/demmlp2.m:265:yt = mlpfwd(net, testdata);
+PatRec/NetLab/netlab3_3/demprior.m:324:    yvals = mlpfwd(net, xvals');
+PatRec/NetLab/netlab3_3/demmdn1.m:138:p4 = plot(plotvals, mlpfwd(net2, plotvals), 'g');
+PatRec/NetLab/netlab3_3/mlppak.m:19:%	MLP, MLPUNPAK, MLPFWD, MLPERR, MLPBKP, MLPGRAD
+PatRec/NetLab/netlab3_3/mlperr.m:18:%	MLP, MLPPAK, MLPUNPAK, MLPFWD, MLPBKP, MLPGRAD
+PatRec/NetLab/netlab3_3/mlperr.m:28:[y, z, a] = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/mlpunpak.m:13:%	MLP, MLPPAK, MLPFWD, MLPERR, MLPBKP, MLPGRAD
+PatRec/NetLab/netlab3_3/mlp.m:55:%	MLPPRIOR, MLPPAK, MLPUNPAK, MLPFWD, MLPERR, MLPBKP, MLPGRAD
+PatRec/NetLab/netlab3_3/mdnfwd.m:28:%	[MIXPARAMS, Y, Z, A] = MLPFWD(NET, X) also returns a matrix A  giving
+PatRec/NetLab/netlab3_3/mdnfwd.m:33:%	MDN, MDN2GMM, MDNERR, MDNGRAD, MLPFWD
+PatRec/NetLab/netlab3_3/mdnfwd.m:54:[y, z, a] = mlpfwd(mlpnet, x);
+PatRec/NetLab/netlab3_3/demev1.m:130:[y, z] = mlpfwd(net, plotvals);
+PatRec/NetLab/netlab3_3/consist.m:27:%	MLPFWD
+PatRec/NetLab/netlab3_3/demhmc3.m:107:  y = mlpfwd(net2, plotvals);
+PatRec/NetLab/netlab3_3/demev2.m:177:y2g = mlpfwd(net2, [X(:), Y(:)]);
+PatRec/NetLab/netlab3_3/demmlp1.m:72:y = mlpfwd(net, plotvals);
+PatRec/NetLab/netlab3_3/mlpgrad.m:18:%	MLP, MLPPAK, MLPUNPAK, MLPFWD, MLPERR, MLPBKP
+PatRec/NetLab/netlab3_3/mlpgrad.m:28:[y, z] = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/demolgd1.m:99:y = mlpfwd(net, plotvals);
+PatRec/NetLab/NetLab_MLPTest.m:24:function [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet)
+PatRec/NetLab/NetLab_MLPTest.m:28:    outVector = mlpfwd(patRecTrained.MLP(1), tSet);
+PatRec/NetLab/NetLab_MLPTest.m:38:            outVector(outMov) = mlpfwd(patRecTrained.MLP(2), tSet);
+PatRec/GUI_PatRec.m:530:    elseif strcmp(alg,'NetLab MLP') || ...    % for NetLab MLP       
+PatRec/OneShotPatRec.m:71:    elseif strcmp(patRecTrained.algorithm,'NetLab MLP')
+PatRec/OneShotPatRec.m:73:        [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet);
+
+===== NETLAB GLM REFERENCES =====
+PatRec/OfflinePatRecTraining.m:115:    % NetLab GLM
+PatRec/OfflinePatRecTraining.m:116:    elseif strcmp(alg,'NetLab GLM')
+PatRec/OfflinePatRecTraining.m:118:        [GLM accV] = NetLab_GLM_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:119:        patRec.algorithm = 'NetLab GLM';
+PatRec/OfflinePatRecTraining.m:121:        patRec.GLM = GLM;
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:29:function [GLM, acc] = NetLab_GLM_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/NetLab_GLMTest.m:1:function [outMov outVector] = NetLab_GLMTest(patRecTrained, tSet)
+PatRec/NetLab/NetLab_GLMTest.m:6:    outVector = glmfwd(patRecTrained.GLM, tSet);
+PatRec/NetLab/netlab3_3/glmfwd.m:1:function [y, a] = glmfwd(net, x)
+PatRec/NetLab/netlab3_3/glmfwd.m:2:%GLMFWD	Forward propagation through generalized linear model.
+PatRec/NetLab/netlab3_3/glmfwd.m:5:%	Y = GLMFWD(NET, X) takes a generalized linear model data structure
+PatRec/NetLab/netlab3_3/glmfwd.m:11:%	[Y, A] = GLMFWD(NET, X) also returns a matrix A  giving the summed
+PatRec/NetLab/netlab3_3/demglm2.m:82:Z = glmfwd(net, grid);
+PatRec/NetLab/netlab3_3/Contents.m:59:% glmfwd   -  Forward propagation through generalized linear model. 
+PatRec/NetLab/netlab3_3/glmhess.m:42:p = glmfwd(net, x);
+PatRec/NetLab/netlab3_3/glmevfwd.m:23:[y, a] = glmfwd(net, x_test);
+PatRec/NetLab/netlab3_3/glm.m:47:%	GLMPAK, GLMUNPAK, GLMFWD, GLMERR, GLMGRAD, GLMTRAIN
+PatRec/NetLab/netlab3_3/glmunpak.m:12:%	GLM, GLMPAK, GLMFWD, GLMERR, GLMGRAD
+PatRec/NetLab/netlab3_3/mdnfwd.m:65:% Prevent overflow and underflow: use same bounds as glmfwd
+PatRec/NetLab/netlab3_3/glmpak.m:9:%	GLM, GLMUNPAK, GLMFWD, GLMERR, GLMGRAD
+PatRec/NetLab/netlab3_3/glmerr.m:21:%	GLM, GLMPAK, GLMUNPAK, GLMFWD, GLMGRAD, GLMTRAIN
+PatRec/NetLab/netlab3_3/glmerr.m:32:[y, a] = glmfwd(net, x);
+PatRec/NetLab/netlab3_3/demglm1.m:80:Z = glmfwd(net, grid);
+PatRec/NetLab/netlab3_3/glmgrad.m:17:%	GLM, GLMPAK, GLMUNPAK, GLMFWD, GLMERR, GLMTRAIN
+PatRec/NetLab/netlab3_3/glmgrad.m:28:y = glmfwd(net, x);
+PatRec/GUI_PatRec.m:531:           strcmp(alg,'NetLab GLM')           % for NetLab GLM
+PatRec/OneShotPatRec.m:75:    elseif strcmp(patRecTrained.algorithm,'NetLab GLM')
+PatRec/OneShotPatRec.m:77:        [outMov outVector] = NetLab_GLMTest(patRecTrained, tSet);
+
+===== RECOGNITION FUNCTIONS =====
+PatRec/ANN/Eval/FastTestANN.m
+PatRec/ANN/Eval/FullTestANN.m
+PatRec/ANN/MLPTest.m
+PatRec/Fitts Law/FittsLawTest.m
+PatRec/Fitts Law/FittsTestMetrics2.m
+PatRec/Fitts Law/FittsTestMetrics.m
+PatRec/Fitts Law/FittsTestViewResults.m
+PatRec/Fitts Law/GUI_FittsLawTest.m
+PatRec/Fitts Law/JoyStickTest.m
+PatRec/GUI_TacTest.m
+PatRec/GUI_TestPatRec_Mov2Mov.m
+PatRec/LDA/DiscriminantTest.m
+PatRec/MotionTest_Legacy.m
+PatRec/MotionTest.m
+PatRec/MotionTestResults.m
+PatRec/NetLab/NetLab_GLMTest.m
+PatRec/NetLab/NetLab_MLPTest.m
+PatRec/OneShotPatRecClassifier.m
+PatRec/PCA/PCATest.m
+PatRec/RFN/RegulationFeedbackTest.m
+PatRec/SOM/FastTestSOM.m
+PatRec/SOM/FullTestSOM.m
+PatRec/SOM/SOMTest.m
+PatRec/SSOM/FastTestSSOM.m
+PatRec/SSOM/FullTestSSOM.m
+PatRec/SSOM/SSOMTest.m
+PatRec/SVM/SVMTest.m
+PatRec/TacTestResults.m
+PatRec/TacTestResults_Ordered.m
+PatRec/Topologies/PatRec_SingleClassifier.m

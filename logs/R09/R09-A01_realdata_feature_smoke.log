@@ -1,0 +1,40 @@
+===== R09-A01 REAL-DATA FEATURE EXTRACTION =====
+TIME: 2026-08-23T01:32:35+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+INPUT_WINDOW_SIZE=400x5x
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: fopen: '/home/bieuhuong/nckh_artifacts/R09_biopatrec/SigFeatures/features.def' found by searching load path
+warning: called from
+    LoadFeaturesIDs at line 28 column 8
+    GetSigFeatures at line 43 column 13
+
+error: 'fFilter' undefined near line 54, column 33
+error: called from
+    GetSigFeatures at line 54 column 31
+EXIT_CODE=1

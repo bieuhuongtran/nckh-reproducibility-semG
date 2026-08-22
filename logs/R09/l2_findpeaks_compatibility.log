@@ -1,0 +1,8 @@
+===== R09 FINDPEAKS COMPATIBILITY =====
+QSocketNotifier: Can only be used with threads started with QThread
+findpeaks_exist=2
+findpeaks_path=/usr/share/octave/packages/signal-1.4.5/findpeaks.m
+PEAKS:
+   1   2   3
+LOCS:
+   2   4   6

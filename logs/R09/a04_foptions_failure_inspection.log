@@ -1,0 +1,41 @@
+===== R09-A04 FOPTIONS FAILURE INSPECTION =====
+
+===== FILE SEARCH =====
+
+===== FUNCTION DEFINITION SEARCH =====
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:53:options = foptions();    % Standard options
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:31:options = foptions();    % Standard options
+PatRec/NetLab/netlab3_3/graddesc.m:57:%	default FOPTIONS(2).
+
+===== GIT TRACKED FILE SEARCH =====
+
+===== OCTAVE RESOLUTION =====
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+foptions_exist=0
+foptions_path=
+netopt_exist=2
+netopt_path=/home/bieuhuong/nckh_artifacts/R09_biopatrec/PatRec/NetLab/netlab3_3/netopt.m
+scg_exist=2
+scg_path=/home/bieuhuong/nckh_artifacts/R09_biopatrec/PatRec/NetLab/netlab3_3/scg.m
+mlp_exist=2
+mlp_path=/home/bieuhuong/nckh_artifacts/R09_biopatrec/PatRec/NetLab/netlab3_3/mlp.m
+
+===== NETLAB CONTENTS REFERENCES =====
+6:% conjgrad -  Conjugate gradients optimization. 
+40:% demolgd1 -  Demonstrate simple MLP optimisation with on-line gradient descent 
+41:% demopt1  -  Demonstrate different optimisers on Rosenbrock's function. 
+86:% graddesc -  Gradient descent optimization. 
+138:% neterr   -  Evaluate network error function for generic optimizers 
+140:% netgrad  -  Evaluate network error gradient for generic optimizers 
+143:% netopt   -  Optimize the weights in a network model. 
+146:% olgd     -  On-line gradient descent optimization. 
+150:% quasinew -  Quasi-Newton optimization. 
+168:% scg      -  Scaled conjugate gradient optimization. 
+
+===== RELEASE TAGS =====
+--- v1.0 ---
+--- v2.0 ---
+--- v3.0 ---
+--- v4.0 ---
+--- v5.0 ---

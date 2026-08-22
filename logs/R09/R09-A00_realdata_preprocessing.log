@@ -1,0 +1,32 @@
+===== R09-A00 REAL-DATA PREPROCESSING =====
+TIME: 2026-08-23T01:31:46+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+
+QSocketNotifier: Can only be used with threads started with QThread
+INPUT_FILE=SigRecordings/SNR/test.mat
+sF=2000
+cT=5
+rT=5
+nR=3
+nM_original=8
+tdata_size=60000x5x8x
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+nM_after_rest=9
+nW=206
+trSets=82
+vSets=41
+tSets=83
+SET_SUM=206
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+trData_size=400x5x9x82x
+vData_size=400x5x9x41x
+tData_size=400x5x9x83x
+R09_A00_RESULT=PASS
+EXIT_CODE=0

@@ -1,0 +1,54 @@
+===== R09 KNN IMPLEMENTATION + DATA STRUCTURE =====
+
+===== ALL EvaluateKNN REFERENCES =====
+./PatRec/OfflinePatRecTraining.m:95:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);
+
+===== POSSIBLE KNN WRAPPERS =====
+./PatRec/NetLab/netlab3_3/demknn1.m
+./PatRec/NetLab/netlab3_3/knnfwd.m
+./PatRec/NetLab/netlab3_3/knn.m
+
+===== PRE_DATA STRUCTURE =====
+QSocketNotifier: Can only be used with threads started with QThread
+TOP LEVEL FIELDS:
+{
+  [1,1] = LDA
+  [2,1] = MLP
+  [3,1] = LDA_OVO
+}
+
+LDA: class=struct size=1x1x
+  SUBFIELDS:
+{
+  [1,1] = acc
+  [2,1] = Mahalanobis_Modified
+  [3,1] = Bhattacharyya
+  [4,1] = NNS
+}
+
+MLP: class=struct size=1x1x
+  SUBFIELDS:
+{
+  [1,1] = acc
+  [2,1] = Mahalanobis_Modified
+  [3,1] = Bhattacharyya
+  [4,1] = NNS
+}
+
+LDA_OVO: class=struct size=1x1x
+  SUBFIELDS:
+{
+  [1,1] = acc
+  [2,1] = Mahalanobis_Modified
+  [3,1] = Bhattacharyya
+  [4,1] = NNS
+}
+
+===== TAGS CONTAINING EvaluateKNN =====
+--- v1.0 ---
+--- v2.0 ---
+v2.0:BioPatRec_TVA/PatRec/OfflinePatRecTraining.m:91:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);
+--- v3.0 ---
+--- v4.0 ---
+--- v5.0 ---
+v5.0:PatRec/OfflinePatRecTraining.m:95:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);

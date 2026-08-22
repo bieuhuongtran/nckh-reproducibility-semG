@@ -1,0 +1,44 @@
+===== R09 L1 CODE IDENTITY =====
+TIME: 2026-08-23T01:08:26+07:00
+
+===== REMOTE =====
+origin	https://github.com/biopatrec/biopatrec.git (fetch)
+origin	https://github.com/biopatrec/biopatrec.git (push)
+
+===== COMMIT =====
+0eb224645e5815033d983988b1dca156d0c42e8f
+
+===== BRANCH =====
+master
+
+===== STATUS =====
+
+===== TAGS =====
+v1.0
+v2.0
+v3.0
+v4.0
+v5.0
+
+===== TOP LEVEL =====
+total 2064
+drwxrwxr-x 13 bieuhuong bieuhuong    4096 Aug 23 01:08 .
+drwxrwxr-x  5 bieuhuong bieuhuong    4096 Aug 23 01:06 ..
+-rw-rw-r--  1 bieuhuong bieuhuong    2196 Aug 23 01:08 BioPatRec.m
+drwxrwxr-x  7 bieuhuong bieuhuong    4096 Aug 23 01:08 Comm
+drwxrwxr-x  8 bieuhuong bieuhuong    4096 Aug 23 01:08 Control
+drwxrwxr-x  2 bieuhuong bieuhuong    4096 Aug 23 01:08 DataAnalysis
+drwxrwxr-x  2 bieuhuong bieuhuong    4096 Aug 23 01:08 FeatureSelection
+drwxrwxr-x  8 bieuhuong bieuhuong    4096 Aug 23 01:08 .git
+-rw-rw-r--  1 bieuhuong bieuhuong   19574 Aug 23 01:08 GUI_BioPatRec.fig
+-rw-rw-r--  1 bieuhuong bieuhuong    6102 Aug 23 01:08 GUI_BioPatRec.m
+drwxrwxr-x  2 bieuhuong bieuhuong    4096 Aug 23 01:08 Img
+-rw-rw-r--  1 bieuhuong bieuhuong     980 Aug 23 01:08 LICENSE.txt
+-rw-rw-r--  1 bieuhuong bieuhuong  876696 Aug 23 01:08 myo32.dll
+-rw-rw-r--  1 bieuhuong bieuhuong 1137816 Aug 23 01:08 myo64.dll
+drwxrwxr-x 14 bieuhuong bieuhuong    4096 Aug 23 01:08 PatRec
+-rw-rw-r--  1 bieuhuong bieuhuong      99 Aug 23 01:08 README.md
+drwxrwxr-x  2 bieuhuong bieuhuong    4096 Aug 23 01:08 SigFeatures
+drwxrwxr-x  3 bieuhuong bieuhuong    4096 Aug 23 01:08 SigRecordings
+drwxrwxr-x  5 bieuhuong bieuhuong    4096 Aug 23 01:08 SigTreatment
+drwxrwxr-x  4 bieuhuong bieuhuong    4096 Aug 23 01:08 VRE

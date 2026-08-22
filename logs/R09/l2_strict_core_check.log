@@ -1,0 +1,56 @@
+===== R09 STRICT OFFLINE CORE CHECK =====
+
+===== WINDOWS CALLS IN STRICT CORE =====
+PatRec/MotionTest.m:161:        handles = ConnectVRE(handles,'Virtual Reality.exe');
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:140:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:141:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:169:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:170:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:420:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:421:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:454:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:455:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:479:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:480:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+
+===== MATLAB TOOLBOX CALLS IN STRICT CORE =====
+PatRec/NetLab/netlab3_3/gtminit.m:107:[PCcoeff, PCvec] = pca(data);
+PatRec/NetLab/netlab3_3/gmmem.m:158:	ppca((diffs'*diffs)/new_pr(j), mix.ppca_dim);
+PatRec/NetLab/netlab3_3/pca.m:1:function [PCcoeff, PCvec] = pca(data, N)
+PatRec/NetLab/netlab3_3/pca.m:5:%	 PCCOEFF = PCA(DATA) computes the eigenvalues of the covariance
+PatRec/NetLab/netlab3_3/pca.m:10:%	PCCOEFF = PCA(DATA, N) returns the largest N eigenvalues.
+PatRec/NetLab/netlab3_3/pca.m:12:%	[PCCOEFF, PCVEC] = PCA(DATA) returns the principal components as well
+PatRec/NetLab/netlab3_3/ppca.m:1:function [var, U, lambda] = ppca(x, ppca_dim)
+PatRec/NetLab/netlab3_3/ppca.m:5:%	 [VAR, U, LAMBDA] = PPCA(X, PPCA_DIM) computes the principal
+PatRec/NetLab/netlab3_3/gmminit.m:82:	ppca((diffs'*diffs)/size(c, 1), mix.ppca_dim);
+PatRec/NetLab/netlab3_3/rbftrain.m:94:  [pcvals, pcvecs] = pca(x, net.nout);
+PatRec/SVM/SVMTest.m:32:    outVector(i,1) = svmclassify(svmStruct(i),tSet);
+PatRec/SVM/SVMAnalysis.m:44:    svmStruct(i) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:48:    vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:59:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:62:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:76:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:79:                vClass = svmclassify(svmVal(idx),vSets);
+PatRec/SVM/SVMAnalysis.m:88:            vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:97:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:101:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:128:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:132:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:159:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:163:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/LDA/DiscriminantAnalysis.m:45:    [class,err,POSTERIOR,logp,coeff] = classify(vSets,trSets,trLables,dType);
+SigTreatment/Frequency Filters/FilterEMG.m:32:[b,a] = butter(nBP/2,[cF1, cF2]/(sF/2));
+SigTreatment/Frequency Filters/FilterEMG.m:33:data = filtfilt(b,a,data); %zero-phase filtering
+SigTreatment/Frequency Filters/FilterEMG.m:39:    data = filtfilt(b_n,a_n,data);
+SigTreatment/Frequency Filters/Filter60hz.m:34:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/FilterHP80hz.m:32:[z,p,k] = butter(N, Fc/(Fs/2), 'high');
+SigTreatment/Frequency Filters/FilterBP_EMG.m:32:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2));
+SigTreatment/Frequency Filters/FilterBP.m:24:% 2016-03-01 /Eva Lendaro / Changed filter() to filtfilt() which is
+SigTreatment/Frequency Filters/FilterBP.m:33:[z,p,k] = butter(N/2, [cF1 cF2]/(Fs/2));
+SigTreatment/Frequency Filters/FilterBP.m:38:dataf       = filtfilt(sos_var,g,data);
+SigTreatment/Frequency Filters/Filter50hz.m:32:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/BSbutterPLHarmonicsNA.m:35:    [z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/ApplyButterFilter.m:24:% 2016-03-01 /Eva Lendaro / Changed filter() to filtfilt() which is
+SigTreatment/Frequency Filters/ApplyButterFilter.m:33:[b,a]     = butter(N/2, [Fc1 Fc2]/(Fs/2));
+SigTreatment/Frequency Filters/ApplyButterFilter.m:34:dataf     = filtfilt(b,a,data);
+SigTreatment/Frequency Filters/BSbutterPLHarmonics.m:42:    [z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');

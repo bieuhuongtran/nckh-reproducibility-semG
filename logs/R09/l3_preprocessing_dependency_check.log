@@ -1,0 +1,52 @@
+===== REMOVE TRANSIENT FUNCTION =====
+29:function sigTreated = RemoveTransient_cTp(recSession, cTp)
+31:    sF      = recSession.sF;
+32:    cT      = recSession.cT;
+33:    rT      = recSession.rT;
+34:    nR      = recSession.nR;
+35:    nM      = recSession.nM;
+36:    tdata   = recSession.tdata;
+39:    sigTreated      = recSession;
+40:    sigTreated.cTp  = cTp;
+41:    eRed            = (1-cTp)/2;    % effective reduction at the begining and at the end of contraction
+45:        sigTreated = rmfield(sigTreated,'tdata');         
+48:        sigTreated = rmfield(sigTreated,'trdata');                 
+51:    for ex = 1 : nM
+52:        tempdata =[];
+53:        for rep = 1 : nR
+58:            is = fix((sF*cT*(1-cTp-eRed)) + (sF*cT*(rep-1)) + (sF*rT*(rep-1)) + 1);
+59:            fs = fix((sF*cT*(cTp+eRed)) + (sF*cT*(rep-1)) + (sF*rT*(rep-1)));
+60:            tempdata = [tempdata ; tdata(is:fs,:,ex)];
+62:        trData(:,:,ex) = tempdata;
+65:    sigTreated.trData = trData;
+
+===== ADD REST LOCATION =====
+FILE=./SigTreatment/AddRestAsMovement.m
+30:function sigTreated = AddRestAsMovement(sigTreated, recSession)
+32:    sF      = recSession.sF;
+33:    cT      = recSession.cT;
+34:    rT      = recSession.rT;
+35:    nR      = recSession.nR;
+36:    nM      = recSession.nM;
+37:    tdata   = recSession.tdata;
+41:    for ex = 1 : nM
+42:    tempdata =[];   
+43:        for rep = 1 : nR
+47:            is = fix((sF*cT*rep) + (sF*rT*.25) + (sF*rT*(rep-1)) + 1);
+48:            fs = fix((sF*cT*rep) + (sF*rT*.75) + (sF*rT*(rep-1)));
+49:            tempdata = [tempdata ; tdata(is:fs,:,ex)];
+51:        trData(:,:,ex) = tempdata;
+57:    totSamp = size(sigTreated.trData,1);
+58:    sampXmov = fix(totSamp / sigTreated.nM);    
+59:    sd = totSamp - sampXmov * sigTreated.nM;    %samples difference
+63:%         errordlg(['"Rest" not fitted with ' num2str(sd) ' samples'],'Error');
+66:    restData = [];
+68:    is = 1;
+69:    fs = sampXmov;
+70:    for ex = 1 : nM
+71:        restData = [restData ; trData(is:fs,:,ex)];         
+77:    if size(restData,1) ~= totSamp
+78:        restData = [restData ; trData(end-sd+1:end,:,1)];
+92:    sigTreated.nM = sigTreated.nM+1;
+93:    sigTreated.mov(sigTreated.nM) = {'Rest'};
+94:    sigTreated.trData(:,:,sigTreated.nM) = restData;

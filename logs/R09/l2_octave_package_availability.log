@@ -1,0 +1,27 @@
+===== R09 OCTAVE PACKAGE AVAILABILITY =====
+TIME: 2026-08-23T01:20:24+07:00
+
+octave:
+  Installed: (none)
+  Candidate: 8.4.0-1build5
+  Version table:
+     8.4.0-1build5 500
+        500 http://vn.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+
+octave-signal:
+  Installed: (none)
+  Candidate: 1.4.5-2
+  Version table:
+     1.4.5-2 500
+        500 http://vn.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+
+octave-statistics:
+  Installed: (none)
+  Candidate: 1.6.3-1ubuntu2
+  Version table:
+     1.6.3-1ubuntu2 500
+        500 http://vn.archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   24G   14G  64% /

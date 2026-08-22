@@ -1,0 +1,138 @@
+===== GETSIGFEATURES SIGNATURE =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Funtion to Breakdown the time and frecuency features
+% Input : data  Matrix of MxN where the rows are the channels
+%       : sF    Sampling Frequency
+%       : fID   features ID, if not fID given, it compute the hard-coded
+%               ones
+% Output: features    Signal features is an struct
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2011-07-27 / Max Ortiz  / Creation from the old analyze_signal fuction in
+%                           EMG_AQ in 2009
+% 2012-07-19 / Max Ortyiz / Add LoadFeaturesID funtion instead of
+%                           hard-coded IDs
+% 2012-11-23 / Max Ortyiz / Vectorized implementation of tzc and tslpch2
+%                           for speed improvement
+%                           
+% 2016-03-01 / Eva Lendaro / Added the filter information in the
+%                            procFreature structure (needed for
+%                            cardinality)
+
+function xFeatures = GetSigFeatures(data,sF,fFilter, fID)
+
+    % If not features ID were receved, then compute the following ones:
+    if ~exist('fID','var')
+        fID = LoadFeaturesIDs;            
+    end
+
+    % General information required to calculate different signal features
+    % other processing is added by specific futures in their functions
+    procFeatures.ch      = length(data(1,:));
+    procFeatures.sp      = length(data(:,1));
+    procFeatures.sF      = sF;
+    procFeatures.data    = data;
+    procFeatures.absdata = abs(data);
+    procFeatures.f       = {};
+    procFeatures.filter       = fFilter;
+    
+    % Add data of the fast fourier transform if a frequency feature is
+    % required
+    % This verification needs to be optimized
+    for i = 1 : size(fID,1)
+        temp = fID{i};
+        if temp(1) == 'f'
+            procFeatures = GetFFT(procFeatures);
+            break;
+        end
+    end
+    
+    % Calculate signal features
+    for i = 1 : size(fID,1)
+        fName = ['GetSigFeatures_' fID{i}];
+        procFeatures = feval(fName, procFeatures); 
+    end
+
+    xFeatures = procFeatures.f;
+
+end
+
+% -----------------------------------------------
+function pF = GetSigFeatures_tmn(pF)
+% 2011-07-27 Max Ortiz / Creation
+    pF.f.tmn = mean(pF.data);
+end
+
+% -----------------------------------------------
+
+function pF = GetSigFeatures_tmabs(pF)
+
+===== ALL GETSIGFEATURES CALLS =====
+./PatRec/UseDefaults.m:130:        trFeatures(i,m) = GetSigFeatures(sigTreated.trData(:,:,m,i),sigTreated.sF);
+./PatRec/UseDefaults.m:136:        vFeatures(i,m) = GetSigFeatures(sigTreated.vData(:,:,m,i),sigTreated.sF);
+./PatRec/UseDefaults.m:143:        tFeatures(i,m) = GetSigFeatures(sigTreated.tData(:,:,m,i),sigTreated.sF);
+./PatRec/Load_recSession.m:39:    %st = GUI_GetSigFeatures();
+./PatRec/SignalProcessing_RealtimePatRec.m:37:    tFeatures = GetSigFeatures(data,patRec.sF,'None',patRec.selFeatures);    
+./SigFeatures/ExtractSigFeatureVar.m:37:    feature = GetSigFeatures(data(i:i+twS,:), sF, 'None', {fID});
+./SigFeatures/GetSigFeatures.m:39:function xFeatures = GetSigFeatures(data,sF,fFilter, fID)
+./SigFeatures/ExtractSigFeature.m:36:    feature = GetSigFeatures(data(i:i+twS,:), sF, 'None', {fID});
+./SigFeatures/GetAllSigFeatures.m:31:%                             of GetSigFeatures()
+./SigFeatures/GetAllSigFeatures.m:92:            trFeatures(i,m) = GetSigFeatures(sigTreated.trData(:,:,m,i),sigTreated.sF,sigTreated.fFilter);
+./SigFeatures/GetAllSigFeatures.m:100:            vFeatures(i,m) = GetSigFeatures(sigTreated.vData(:,:,m,i),sigTreated.sF,sigTreated.fFilter);
+./SigFeatures/GetAllSigFeatures.m:109:            tFeatures(i,m) = GetSigFeatures(sigTreated.tData(:,:,m,i),sigTreated.sF, sigTreated.fFilter);
+
+===== HISTORY AROUND SIGNATURE =====
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 30) % 2012-07-19 / Max Ortyiz / Add LoadFeaturesID funtion instead of
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 31) %                           hard-coded IDs
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 32) % 2012-11-23 / Max Ortyiz / Vectorized implementation of tzc and tslpch2
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 33) %                           for speed improvement
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 34) %                           
+1da2a228 (Max Ortiz Catalan 2016-07-19 10:50:24 +0200 35) % 2016-03-01 / Eva Lendaro / Added the filter information in the
+1da2a228 (Max Ortiz Catalan 2016-07-19 10:50:24 +0200 36) %                            procFreature structure (needed for
+1da2a228 (Max Ortiz Catalan 2016-07-19 10:50:24 +0200 37) %                            cardinality)
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 38) 
+1da2a228 (Max Ortiz Catalan 2016-07-19 10:50:24 +0200 39) function xFeatures = GetSigFeatures(data,sF,fFilter, fID)
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 40) 
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 41)     % If not features ID were receved, then compute the following ones:
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 42)     if ~exist('fID','var')
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 43)         fID = LoadFeaturesIDs;            
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 44)     end
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 45) 
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 46)     % General information required to calculate different signal features
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 47)     % other processing is added by specific futures in their functions
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 48)     procFeatures.ch      = length(data(1,:));
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 49)     procFeatures.sp      = length(data(:,1));
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 50)     procFeatures.sF      = sF;
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 51)     procFeatures.data    = data;
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 52)     procFeatures.absdata = abs(data);
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 53)     procFeatures.f       = {};
+1da2a228 (Max Ortiz Catalan 2016-07-19 10:50:24 +0200 54)     procFeatures.filter       = fFilter;
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 55)     
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 56)     % Add data of the fast fourier transform if a frequency feature is
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 57)     % required
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 58)     % This verification needs to be optimized
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 59)     for i = 1 : size(fID,1)
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 60)         temp = fID{i};
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 61)         if temp(1) == 'f'
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 62)             procFeatures = GetFFT(procFeatures);
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 63)             break;
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 64)         end
+3694c103 (Max Ortiz Catalan 2015-08-06 13:53:03 +0200 65)     end

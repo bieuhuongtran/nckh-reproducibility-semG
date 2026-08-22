@@ -1,0 +1,56 @@
+===== R09 L5 PRESERVATION / VERIFICATION =====
+
+===== GIT STATUS =====
+0eb224645e5815033d983988b1dca156d0c42e8f
+
+===== RELEASE TAGS =====
+v1.0
+v2.0
+v3.0
+v4.0
+v5.0
+
+===== CI =====
+
+===== TEST FILES =====
+./Comm/AFE/SBI/TestSBI_NI_USB6009.m
+./Comm/Robots/GUI_TestRobot.m
+./Comm/VRE/GUI_Test_VRE.m
+./Control/GUI_SingleMotorTest.m
+./Control/IH2Azzurra/TestConnection.m
+./Control/SPC/GUI_TestSPC.m
+./Control/TestConnection.m
+./PatRec/ANN/Eval/FastTestANN.m
+./PatRec/ANN/Eval/FullTestANN.m
+./PatRec/ANN/MLPTest.m
+./PatRec/Fitts Law/FittsLawTest.m
+./PatRec/Fitts Law/FittsTestMetrics2.m
+./PatRec/Fitts Law/FittsTestMetrics.m
+./PatRec/Fitts Law/FittsTestViewResults.m
+./PatRec/Fitts Law/GUI_FittsLawTest.m
+./PatRec/Fitts Law/JoyStickTest.m
+./PatRec/GUI_TacTest.m
+./PatRec/GUI_TestPatRec_Mov2Mov.m
+./PatRec/LDA/DiscriminantTest.m
+./PatRec/MotionTest_Legacy.m
+./PatRec/MotionTest.m
+./PatRec/MotionTestResults.m
+./PatRec/NetLab/NetLab_GLMTest.m
+./PatRec/NetLab/NetLab_MLPTest.m
+./PatRec/PCA/PCATest.m
+./PatRec/RFN/RegulationFeedbackTest.m
+./PatRec/SOM/FastTestSOM.m
+./PatRec/SOM/FullTestSOM.m
+./PatRec/SOM/SOMTest.m
+./PatRec/SSOM/FastTestSSOM.m
+./PatRec/SSOM/FullTestSSOM.m
+./PatRec/SSOM/SSOMTest.m
+./PatRec/SVM/SVMTest.m
+./PatRec/TacTestResults.m
+./PatRec/TacTestResults_Ordered.m
+./SigTreatment/Signal Separation/alg/nmf/test_toolbox.m
+./VRE/TACTest.m
+
+===== README REPRO / VERSION / DOI REFERENCES =====
+
+===== PERSISTENT IDENTIFIERS =====

@@ -1,0 +1,22 @@
+===== R09 FCNCHK COMPATIBILITY SHIM =====
+TIME: 2026-08-23T01:47:52+07:00
+AUTHORSHIP=REPRODUCTION_STUDY
+SCOPE=NetLab string/function-handle pass-through
+
+48f1a891bdcc8135a5855e091b4f18c78c3ac20655d28fcb9f9c4af8111b53ca  /home/bieuhuong/nckh_reproducibility/external/R09/compat/fcnchk.m
+
+function f = fcnchk(f, varargin)
+% FCNCHK compatibility shim for the R09 reproduction study.
+%
+% This shim supports the semantics observed in BioPatRec's bundled
+% NetLab 3.3.1 execution path, where fcnchk receives function names
+% such as 'neterr' and 'netgrad', which are later invoked using feval.
+%
+% This file is not part of BioPatRec or NetLab.
+
+if ischar(f) || isa(f, 'function_handle')
+    return;
+end
+
+error('R09 compatibility fcnchk: unsupported function representation');
+end

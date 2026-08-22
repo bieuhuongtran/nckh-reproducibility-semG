@@ -1,0 +1,171 @@
+===== TRAINING FEATURE REDUCTION HUB =====
+FILE=PatRec/PCA/FeatureReduction.m
+% % ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors".
+%
+% Would you like to contribute to science and sum efforts to improve
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% This allows the selection of the feature reduction algorithm to be used
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2012-08-01 / Tanuj Kumar Aluru  / Creation
+% 20xx-xx-xx / Author  / Comment on update
+%%-------------------------------------------------------------------------
+
+function [trSets vSets patRec] = FeatureReduction(trSets,vSets,patRec)
+
+    if strcmp(patRec.featureReduction.Alg,'PCA')
+        % Calculating PCA on training set 
+        [trSets  eigVecTrData] = PCAFeatureReduction(trSets,patRec.selFeatures);
+        % Calculating PCA on validation set 
+        vSets = PCATest(vSets,eigVecTrData,patRec.selFeatures);
+        patRec.featureReduction.eigVecTrData = eigVecTrData;
+        
+    end
+
+===== ONESHOT PATREC CLASSIFIER =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Function to compute the classification output of a single classifier
+% Simple function to keep standarizeed the call for different classifiers 
+% topologies
+% 
+% outMov    : Index of the selected patterns
+% outVector : Vector the raw classification output
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2011-12-08 / Max Ortiz  / Creation
+% 2012-02-29 / Max Ortiz  / Added a validation to prevent sending empty
+%                           outMov
+% 2012-03-04 / Max Ortiz  / Moved the outMov validation to OneShotPatRec
+%                         / this will keep cleaner this routine
+% 20xx-xx-xx / Author  / Comment on update
+
+function [outMov outVector] = OneShotPatRecClassifier(patRec, x)
+
+    if strcmp(patRec.topology,'Single Classifier')
+
+        [outMov outVector] = PatRec_SingleClassifier(patRec, x); 
+    
+    elseif strcmp(patRec.topology,'Ago-antagonist')
+
+        [outMov outVector] = PatRec_AgoAntagonist(patRec, x);    
+        
+    elseif strcmp(patRec.topology,'Ago-antagonistAndMixed')
+
+        [outMov outVector] = PatRec_AgoAntagonistAndMixed(patRec, x);    
+        
+    elseif strcmp(patRec.topology,'One-vs-All')
+
+        [outMov outVector] = PatRec_OneVsAll(patRec, x);
+
+    elseif strcmp(patRec.topology,'One-vs-All Th')
+
+        [outMov outVector] = PatRec_OneVsAllT(patRec, x);
+
+    elseif strcmp(patRec.topology,'One-vs-One')
+
+        [outMov outVector] = PatRec_OneVsOne(patRec, x);
+
+    elseif strcmp(patRec.topology,'One-vs-One DoF')
+
+        [outMov outVector] = PatRec_OneVsOneDoF(patRec, x);
+        
+    elseif strcmp(patRec.topology,'All-and-One')
+
+        [outMov outVector] = PatRec_AllAndOne(patRec, x);        
+        
+    end
+    
+end
+===== NORMALIZE SINGLE TEST SET =====
+FILE=PatRec/Normalization/NormalizeSet.m
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Function to normalize the testing set according to how the previously
+% saved normalization parameters
+%
+% ------------------------- Updates & Contributors ------------------------
+% 2011-10-09 / Max Ortiz / Created
+% 2012-10-10 / Max Ortiz / Addition of Mean0Std and NormLog
+% 20xx-xx-xx / Author / Comment on update
+
+function tSet = NormalizeSet(tSet, patRec)
+
+    if strcmp(patRec.normSets.type,'None')
+
+        return;  
+    
+    elseif strcmp(patRec.normSets.type,'Mean0Var1')
+        
+        tSet = (tSet - patRec.normSets.nMean) ./ patRec.normSets.nVar;
+        
+    elseif strcmp(patRec.normSets.type,'Mean0Std1')
+        
+        tSet = (tSet - patRec.normSets.nMean) ./ patRec.normSets.nStd;
+    
+    elseif strcmp(patRec.normSets.type,'UnitaryRange')
+
+        tSet = (tSet - patRec.normSets.min) ./ patRec.normSets.range;                
+    
+    elseif strcmp(patRec.normSets.type,'Midrange0Range2')
+        
+        tSet = (tSet - patRec.normSets.midrange) ./ (patRec.normSets.range/2);                
+
+    elseif strcmp(patRec.normSets.type,'NormLog')
+        
+        tSet = log(abs(tSet - patRec.normSets.min) +1) ;
+
+    else
+        disp('Error: No normalization method found');
+    end
+    
+    tSet(isnan(tSet)) = 0;
+end

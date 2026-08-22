@@ -1,0 +1,558 @@
+===== RAND FEATURES =====
+FILE=PatRec/Rand_sigFeatures.m
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Function to randomize the order of the validation data
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 20xx-xx-xx / Max Ortiz  / Creation
+% 2009-07-21 / Max Ortiz  / Change to use the treated_data struct
+% 2011-06-23 / Max Ortiz / New names and coding standard
+% 2011-07-19 / Max Ortiz / New names and coding standard to new struct
+%                       sigFeatures
+%  
+
+function sigFeatures  = Rand_sigFeatures(sigFeatures)
+
+temp(1:sigFeatures.trSets,:) = sigFeatures.trFeatures;
+temp(sigFeatures.trSets + 1 : sigFeatures.trSets + sigFeatures.vSets,:) = sigFeatures.vFeatures;
+temp(sigFeatures.trSets + sigFeatures.vSets + 1 : sigFeatures.trSets + sigFeatures.vSets + sigFeatures.tSets,:) = sigFeatures.tFeatures;
+
+temp2 = temp;
+
+for i = 1 : size(temp,1)
+    j = round(1 + rand * (size(temp,1)-1));
+    temp(i,:) = temp2(j,:);
+    temp(j,:) = temp2(i,:);
+    temp2 = temp;
+end
+
+sigFeatures.trFeatures = temp(1:sigFeatures.trSets,:);
+sigFeatures.vFeatures  = temp(sigFeatures.trSets+1:sigFeatures.trSets+sigFeatures.vSets,:);
+sigFeatures.tFeatures  = temp(sigFeatures.trSets+sigFeatures.vSets+1:sigFeatures.trSets+sigFeatures.vSets+sigFeatures.tSets,:);
+
+===== NORMALIZATION =====
+FILE=./PatRec/Normalization/NormalizeSets_TrV.m
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% ------------- Function Description -------------
+% Function to normalize the Trainig and Validation Sets, the testing set
+% is normalize according to how the the two latter where normalized
+%
+% ------------- Updates -------------
+% 2011-10-09 / Max Ortiz / 
+% 20xx-xx-xx / Author / Comment on update 
+
+function [trSet vSet patRec] = NormalizeSets_TrV(normSetsType, trSet, vSet, patRec)
+
+    if strcmp(normSetsType,'Select Normalization')
+        normSets.type = 'None';  
+
+    elseif strcmp(normSetsType,'Mean0Var1')
+        %[trSet vSet tSet mn vr] = NormalizeSets_mean0_var1(trSet, vSet, tSet);
+        [trSet vSet mn vr] = NormalizeSets_Mean0Var1(trSet, vSet);
+        normSets.type   = normSetsType;  
+        normSets.nMean  = mn;
+        normSets.nVar   = vr;
+
+    elseif strcmp(normSetsType,'Mean0Std1')
+        [trSet vSet mn st] = NormalizeSets_Mean0Std1(trSet, vSet);
+        normSets.type   = normSetsType;  
+        normSets.nMean  = mn;
+        normSets.nStd   = st;
+        
+    elseif strcmp(normSetsType,'UnitaryRange')
+        [trSet vSet mRange mMin] = NormalizeSets_UnitaryRange(trSet, vSet);
+        normSets.type   = normSetsType;  
+        normSets.min = mMin;  
+        normSets.range = mRange;  
+
+    elseif strcmp(normSetsType,'Midrange0Range2')
+        [trSet vSet mRange mMidrange] = NormalizeSets_Midrange0Range2(trSet, vSet);
+        normSets.type   = normSetsType;  
+        normSets.midrange = mMidrange;  
+        normSets.range = mRange;          
+
+    elseif strcmp(normSetsType,'NormLog')
+         [trSet vSet mMin] = NormalizeSets_normLog(trSet, vSet);
+         normSets.type   = normSetsType;  
+         normSets.min = mMin;
+         
+    else
+        
+        disp('No normalization method found');
+        
+    end
+    trSet(isnan(trSet)) = 0;
+    vSet(isnan(vSet)) = 0;
+    patRec.normSets = normSets;
+
+end
+
+===== FEATURE REDUCTION =====
+FILE=./PatRec/PCA/ApplyFeatureReduction.m
+% % ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors".
+%
+% Would you like to contribute to science and sum efforts to improve
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+%
+% This function is used as a hub to call any algorithm for feature reduction.
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2012-08-01 / Tanuj Kumar Aluru  / Creation
+% 2013-01-02 / Max Ortiz 	/ Review and corrected documentation
+% 				/ All the calls are hard coded, 
+%				/ see ApplyControl for further improvement.
+% 20xx-xx-xx / Author  / Comment on update
+
+function x = ApplyFeatureReduction(x, patRec)
+
+    if strcmp(patRec.featureReduction.Alg,'PCA') 
+
+        x = PCATest(x ,patRec.featureReduction.eigVecTrData,patRec.selFeatures);
+
+    end
+
+===== ACCURACY PATREC =====
+FILE=PatRec/Accuracy_patRec.m
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec Â© which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authorsâ€™ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputeesâ€™ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+%
+% Compute the overal all Accuracy of the patRec algorithm
+% As it is, the number of set per class must be the same for each class
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2011-10-29 / Max Ortiz  / Created 
+% 2012-03-04 / Max Ortiz  / Cleaned from old commented code and include a
+%                         validation for outMov == 0
+% 2012-04-01 / Max Ortiz  / Cunfusion matrix added to the calculations
+% 2012-04-01 / Max Ortiz  / tTime added
+% 2013-10-22 / Faezeh Rouhani  / Additional indicators
+%                               (precision,recall,f1,specificity,npv)
+% 2012-10-30 / Max Ortiz  / Clean and comment code, rename accnew to accTrue
+
+function [performance confMat tTime] = Accuracy_patRec(patRec, tSet, tOut, confMatFlag)
+
+% Init variables
+nM      = size(patRec.mov,1);       % Number of movements (total)
+sM      = size(tOut,1)/nM;          % Sets per movement
+good    = zeros(size(tSet,1),1);    % Keep track of the good prediction
+nOut    = size(tOut,2);             % Number of outputs
+confMat = zeros(nM,nOut+1);
+tTime   = zeros(1,size(tSet,1));
+% prediction metrics
+maskMat = zeros(size(tSet,1),nOut);
+FN      = zeros(size(tSet,1),nOut);
+TN      = zeros(size(tSet,1),nOut);
+TP      = zeros(size(tSet,1),nOut);
+FP      = zeros(size(tSet,1),nOut);
+
+for i = 1 : size(tSet,1)
+    % Start the timer for testing/prediction time
+    tStart = tic;
+    %Normalize set
+    x = NormalizeSet(tSet(i,:), patRec);
+    x = ApplyFeatureReduction(x, patRec);
+    %% Classification
+    [outMov outVector] = OneShotPatRecClassifier(patRec, x);
+
+    tTime(i) = toc(tStart);
+    
+    %% Count the number of correct predictions
+    if ~isempty(outMov)
+        if outMov ~= 0
+            % Create a mask to match the correct output
+            mask = zeros(1,nOut);
+            mask(outMov) = 1;
+            % Save the mask for future computation of prediction metrics
+            maskMat(i,:)=mask;
+            % Are these the right movements?
+            if tOut(i,:) == mask    
+                good(i) = 1;
+            else
+                %stop for debuggin purposes
+            end
+            
+%             %Evaluate a single movement only / not suitable for simult.
+%               if tOut(i,outMov) == 1      
+%                   good(i) = 1;
+%               end
+
+        else
+            %If outMov = 0, then count it for the confusion matrix as no
+            %prediction in an additional output
+            outMov = nOut+1;
+        end
+    else
+        %If outMov = empty, then count it for the confusion matrix as no
+        %prediction in an additional output
+        outMov = nOut+1;
+    end
+    
+    %Confusion Matrix
+    if confMatFlag
+        expectedOutIdx = fix((i-1)/sM)+1;   % This will only work if there is an equal number of sets per class
+        confMat(expectedOutIdx,outMov) = confMat(expectedOutIdx,outMov) + 1;
+    end    
+end
+tTime = mean(tTime);
+
+% Verify that dimension of maskMat and tOut match
+if size(tSet,1) ~= size(maskMat,1)
+    disp('error in maskMat');
+end
+if size(tSet,1) ~= size(tOut,1)
+    disp('error in tOut');    
+end
+% Compute the FP, FN, TP, TN using the saved maskMat
+for m=1:size(tSet,1)
+    for n=1:nOut
+        if tOut(m,n) == maskMat(m,n)
+            if tOut(m,n) == 1
+                TP(m,n) = 1; 
+            else
+                TN(m,n) = 1;
+            end
+        else
+            if tOut(m,n) == 1
+                FN(m,n) = 1;
+            else
+                FP(m,n) = 1;
+            end
+        end
+    end 
+end
+
+% get total
+tPs=sum(sum(TP));    
+fPs=sum(sum(FP));
+tNs=sum(sum(TN));
+fNs=sum(sum(FN));
+
+% Compute metrics per movement/class
+% This will only work if there are the same number of movements
+acc     = zeros(nM+1,1);
+tPvec   = zeros(nOut,nM);
+tNvec   = zeros(nOut,nM);
+fPvec   = zeros(nOut,nM);
+fNvec   = zeros(nOut,nM);
+
+for i = 1 : nM
+    s = 1+((i-1)*sM);
+    e = sM*i;
+    acc(i) = sum(good(s:e))/sM;
+    tPvec(:,i)=sum(TP(s:e,:));
+    tNvec(:,i)=sum(TN(s:e,:));
+    fPvec(:,i)=sum(FP(s:e,:));
+    fNvec(:,i)=sum(FN(s:e,:));
+
+    if tPvec(:,i) > sM
+        disp('Error on Ture Possitives');
+    end        
+    if tNvec(:,i) > size(tSet,1)-sM
+        disp('Error on Ture Negatives');
+    end    
+    
+end    
+acc(i+1) = sum(good) / size(tSet,1);
+tPvec = sum(tPvec)';
+tNvec = sum(tNvec)';
+fPvec = sum(fPvec')';   % transpose to sum the false positives in each predicted class (corresponds to each row, whereas ground truth is given by column)
+fNvec = sum(fNvec)';
+
+%Compute the precision per movement
+precision = tPvec ./(tPvec+fPvec);
+precision(end+1) = tPs/(tPs+fPs);
+
+%Compute the recall per movement
+recall = tPvec ./(tPvec+fNvec);
+recall(end+1) = tPs/(tPs+fNs);
+
+%Compute the specificity per movement
+specificity=tNvec ./(tNvec+fPvec);
+specificity(end+1)=tNs/(tNs+fPs);
+
+%Compute the npv per movement
+npv=tNvec ./(tNvec+fNvec);
+npv(end+1)=tNs/(tNs+fNs);
+
+%Compute the f1 per movement
+f1=(2.*precision.*recall)./(precision+recall);
+
+% True accuracy / global accuracy
+accTrue=(tPvec+tNvec)./(tPvec+fPvec+fNvec+tNvec);
+accTrue(end+1)=(tPs+tNs)/(tNs+tPs+fPs+fNs);
+
+% Save performance metrics
+performance.acc = acc*100;
+performance.accTrue = accTrue*100;
+performance.precision = precision*100;
+performance.recall = recall*100;    % Sensitivity
+performance.f1 = f1;
+performance.specificity= specificity*100;
+performance.npv = npv*100;
+
+% Print confusion matrix
+if confMatFlag
+    confMat = confMat ./ sM; % This will only work if there is an equal number of sets per class
+    figure;
+    imagesc(confMat);
+    title('Confusion Matrix')
+    xlabel('Movements');
+    ylabel('Movements');
+end
+
+===== ONESHOT PATREC =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Funtion to execute a one shot pattern recognition for a single testing
+% set. The patrec algorithm is here selected according to how it was
+% previusly trainned
+%
+% OutMov    : Is the index of the selected movement (only one)
+% OutVector : Is a vector with the raw output of the classifier per
+%             movement. Multiple movements can be selected from it.
+% 
+% ------------------------- Updates & Contributors ------------------------
+% 2011-09-11 / Max Ortiz  / Creation
+% 2012-02-26 / Max Ortiz  / Created MLPTest to standarize calls for testing
+%                           routines
+% 2012-03-04 / Max Ortiz  / Added a validation to prevent sending empty
+%                           outMov
+% 2014-11-07 / Diep Khong / Added SVM
+% 20xx-xx-xx / Author / Comment on update 
+
+function [outMov outVector] = OneShotPatRec(patRecTrained,tSet)
+    
+    if strcmp(patRecTrained.algorithm,'MLP') || ...
+        strcmp(patRecTrained.algorithm,'MLP thOut')
+    
+        [outMov outVector] = MLPTest(patRecTrained, tSet);
+                
+    elseif strcmp(patRecTrained.algorithm,'DA')
+
+        [outMov outVector] = DiscriminantTest(patRecTrained.coeff,tSet,patRecTrained.training);        
+
+    elseif strcmp(patRecTrained.algorithm,'RFN')     
+
+        [outMov outVector] = RegulationFeedbackTest(patRecTrained.connMat, tSet');
+
+    elseif strcmp(patRecTrained.algorithm,'RFN thOut')     
+        % NOTE: This is under development Max O
+        [outMov outVector] = RegulationFeedbackTest(patRecTrained.connMat, tSet',[], patRecTrained.thOut);
+
+     elseif strcmp(patRecTrained.algorithm,'SOM')
+
+        [outMov outVector] = SOMTest(patRecTrained,tSet);   
+        
+     elseif strcmp(patRecTrained.algorithm,'SSOM')
+
+        [outMov outVector] = SSOMTest(patRecTrained,tSet);   
+        
+    elseif strcmp(patRecTrained.algorithm,'KNN')
+
+       [outMov outVector] = KNNTest(patRecTrained,tSet);        
+        
+    elseif strcmp(patRecTrained.algorithm,'SVM')
+        
+        [outMov outVector] = SVMTest(patRecTrained, tSet);
+
+    elseif strcmp(patRecTrained.algorithm,'NetLab MLP')
+            
+        [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet);
+
+    elseif strcmp(patRecTrained.algorithm,'NetLab GLM')
+            
+        [outMov outVector] = NetLab_GLMTest(patRecTrained, tSet);
+        
+    elseif strcmp(patRecTrained.algorithm,'DA + RFN')
+        % NOTE: This is under development Max O
+        % Get result from DA
+        [outMovDA outVector] = DiscriminantTest(patRecTrained.coeff,tSet,patRecTrained.training);
+        % Normalize from 0 to 1
+        minV = min(outVector);
+        rangeV = range(outVector);
+        newVector = (outVector - minV)./ rangeV;
+        % Compute RFN
+        [outMovRFN outVector unstable] = RegulationFeedbackTest(patRecTrained.connMat, tSet', newVector);
+
+        %Output Option 1 (seems to work better than option 2)
+         outMov = outMovRFN;            
+         
+        %Output Option 2
+%         % Only use RFN if it converged
+%         if unstable
+%             outMov = outMovDA;
+%         else
+%             outMov = outMovRFN;            
+%         end
+
+    elseif strcmp(patRecTrained.algorithm,'MLP + RFN')
+        % NOTE: This is under development Max O
+        % Get result from MLP
+        [outMovMLP outVectorMLP] = MLPTest(patRecTrained, tSet);
+        % Compute RFN
+        [outMovRFN outVectorRFN unstable] = RegulationFeedbackTest(patRecTrained.connMat, tSet', outVectorMLP);
+        
+        % Possibility of combination 1
+%         % Scale outputs to their validation accuracy
+%         outVectorMLP = outVectorMLP .* patRecTrained.accMLP(1:end-1);
+%         outVectorRFN = outVectorRFN .* patRecTrained.accRFN(1:end-1);
+%         % average the output vector
+%         outVector = mean([outVectorMLP outVectorRFN],2);
+%         % get the final output
+%         outMov = find(round(outVector));
+
+        % Possibility of combination 2 (seems to be better than poss 1)
+        % Only use RFN if it converged
+        if unstable
+            outMov = outMovMLP;
+            outVector = outVectorMLP;
+        else
+            outMov = outMovRFN;            
+            outVector = outVectorRFN;
+        end
+        
+    end
+
+    % Validation to prevent outMov to be empty which cause problems on the
+    % GUI
+    if isempty(outMov)
+        outMov = 0;
+    end    
+    
+end
+===== NETLAB MLP TEST =====
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec Â© which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authorsÂ’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputeesÂ’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+% Test the ANN MLP. This function was split from OneShotPatRec.
+%
+% ------------------------- Updates & Contributors ------------------------
+% 2015-08-13 / Max Ortiz  / Creation
+
+function [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet)
+%UNTITLED2 Summary of this function goes here
+%   Detailed explanation goes here
+          
+    outVector = mlpfwd(patRecTrained.MLP(1), tSet);
+    
+    if isfield(patRecTrained,'thOut')
+        % Output according to a given threshold
+        outMov = find(outVector>patRecTrained.thOut');
+    else
+        % The output movement is given by any prediction over 50%
+        outMov = find(round(outVector));  % returns all indices for accepted movements
+                               
+        if size(patRecTrained.MLP,2) == 2                                    
+            outVector(outMov) = mlpfwd(patRecTrained.MLP(2), tSet);
+        end
+  
+    end
+    
+end
+
+
+===== GUI NETLAB SETTINGS =====
+411:    tType       = char(allTypes(get(handles.pm_SelectTraining,'Value')));
+423:    patRec = OfflinePatRec(sigFeatures, selFeatures, randFeatures, normSets, alg, tType, algConf, movMix, topology, confMatFlag, featReducAlg);
+492:        tA = {'Select Training A.','linear', 'diaglinear', 'quadratic', 'diagquadratic','mahalanobis'};
+524:        tA = {'Select Training A.','linear', 'quadratic', 'polynomial', 'rbf', 'mlp'};
+530:    elseif strcmp(alg,'NetLab MLP') || ...    % for NetLab MLP       
+531:           strcmp(alg,'NetLab GLM')           % for NetLab GLM
+533:        tA = {'Select Out Func','softmax','linear','logistic','proportional','proportional logistic'};

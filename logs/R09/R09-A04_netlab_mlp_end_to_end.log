@@ -1,0 +1,108 @@
+===== R09-A04 NETLAB MLP END-TO-END =====
+TIME: 2026-08-23T01:39:36+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+RUNTIME: GNU Octave 8.4.0
+ALGORITHM: NetLab MLP
+OUTPUT_FUNCTION: softmax
+TOPOLOGY: Single Classifier
+SEED: 2026 compatibility-control seed
+
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+TRAIN_WINDOWS=738
+VALIDATION_WINDOWS=369
+TEST_WINDOWS=747
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+START_OFFLINE_PATREC
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 93 column 21
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 100 column 73
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 116 column 29
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 143 column 27
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    OfflinePatRec at line 149 column 30
+
+error: 'foptions' undefined near line 31, column 11
+error: called from
+    NetLab_MLP_InitAndTrain at line 31 column 9
+    OfflinePatRecTraining at line 110 column 21
+    OfflinePatRec at line 149 column 30
+EXIT_CODE=1

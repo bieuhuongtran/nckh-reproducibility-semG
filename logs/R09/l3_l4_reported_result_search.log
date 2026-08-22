@@ -1,0 +1,313 @@
+===== R09 REPORTED RESULT / DATA PROVENANCE SEARCH =====
+
+===== TEST.MAT REFERENCES =====
+
+===== NETLAB MLP / RESULT REFERENCES =====
+./VRE/TrackStateSpace.m:140:        %Will round the value to nearest value with accuracy of 3-decimal
+./PatRec/PSO/InitVelocities.m:25:% 2012-06-03 / Max Ortiz  / Commented the velocity validation, it's not
+./PatRec/Normalization/NormalizeSets_Mean0Std1.m:20:% Requires test and validation set
+./PatRec/Normalization/NormalizeSets_TrV.m:19:% Function to normalize the Trainig and Validation Sets, the testing set
+./PatRec/Normalization/NormalizeSets_Midrange0Range2.m:40:    % Normalize the validation set from the information of training set
+./PatRec/Normalization/NormalizeSets_Mean0Var1.m:20:% Requires test and validation set
+./PatRec/Normalization/NormalizeSets_UnitaryRange.m:42:    % Normalize the validation set from the information of training set
+./PatRec/PCA/PCATest.m:20:% for testing and validation sets.
+./PatRec/PCA/FeatureReduction.m:32:        % Calculating PCA on validation set 
+./PatRec/MotionTest_Legacy.m:19:% Motion Test for to evaluate real-time performance of the patRec
+./PatRec/Fitts Law/FittsTestMetrics.m:20:% Function to organize and save performance metrics of Fitts' Law Test.
+./PatRec/Fitts Law/JoyStickTest.m:19:% Fitts' Law Test for the evaluation of real-time performance of the patRec
+./PatRec/Fitts Law/JoyStickTest.m:57:% Key performance indicators
+./PatRec/Fitts Law/JoyStickTest.m:67:% Key performance indicators for at least 1 correct prediction
+./PatRec/Fitts Law/JoyStickTest.m:435:% organize and save performance metrics
+./PatRec/Fitts Law/JoyStickTest.m:464:    % Key performance indicators
+./PatRec/Fitts Law/FittsLawTest.m:19:% Fitts' Law Test for the evaluation of real-time performance of the patRec
+./PatRec/Fitts Law/FittsLawTest.m:59:% Key performance indicators
+./PatRec/Fitts Law/FittsLawTest.m:69:% Key performance indicators for at least 1 correct prediction
+./PatRec/Fitts Law/FittsLawTest.m:400:        %     % Performance for at least 1 movement
+./PatRec/Fitts Law/FittsLawTest.m:428:        %     % Compute accuracy between fpTw to achivement of compTime
+./PatRec/Fitts Law/FittsLawTest.m:430:        %         % Consider the accuracy during fail trials
+./PatRec/Fitts Law/FittsLawTest.m:463:% organize and save performance metrics
+./PatRec/Fitts Law/FittsLawTest.m:492:    % Key performance indicators
+./PatRec/Fitts Law/FittsLawTest.m:501:%     % Key performance indicators for at least one movement
+./PatRec/OfflinePatRecTraining.m:23:% * Validation sets: vSets with vOuts
+./PatRec/OfflinePatRecTraining.m:107:    % NetLab MLP
+./PatRec/OfflinePatRecTraining.m:108:    elseif strcmp(alg,'NetLab MLP')
+./PatRec/OfflinePatRecTraining.m:110:        [MLP accV] = NetLab_MLP_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+./PatRec/OfflinePatRecTraining.m:111:        patRec.algorithm = 'NetLab MLP';
+./PatRec/OfflinePatRecTraining.m:160:    % Save the accuracy of the validation set as part of patRec structure;
+./PatRec/NetLab/NetLab_GLM_InitAndTrain.m:37:if strcmp(tType, 'softmax')
+./PatRec/NetLab/NetLab_GLM_InitAndTrain.m:38:    ofun = 'softmax';
+./PatRec/NetLab/NetLab_GLM_InitAndTrain.m:44:    ofun = 'softmax';
+./PatRec/NetLab/NetLab_MLP_InitAndTrain.m:1:function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+./PatRec/NetLab/NetLab_MLP_InitAndTrain.m:16:    ofunc = 'softmax';
+./PatRec/NetLab/NetLab_MLP_InitAndTrain.m:27:MLP(1) = mlp(nIn, nHn, nOn, ofunc);  %Softmax is best, if only one output can be activated
+./PatRec/NetLab/NetLab_MLP_InitAndTrain.m:33:% training with both trSet and vSet (internal training validation)
+./PatRec/NetLab/netlab3_3/demtrain.m:131:	'String', 'Linear|Logistic|Softmax', ...
+./PatRec/NetLab/netlab3_3/demtrain.m:239:	act_fn = 'softmax';
+./PatRec/NetLab/netlab3_3/glmfwd.m:46:  case 'softmax'   	% Softmax outputs
+./PatRec/NetLab/netlab3_3/mlpfwd.m:51:  case 'softmax'   % Softmax outputs
+./PatRec/NetLab/netlab3_3/mlphdotv.m:50:  case 'softmax'     % Softmax outputs
+./PatRec/NetLab/netlab3_3/demglm2.m:6:%	Gaussian clusters, and a generalized linear model with softmax output
+./PatRec/NetLab/netlab3_3/demglm2.m:56:disp('Now we fit a model consisting of a softmax function of')
+./PatRec/NetLab/netlab3_3/demglm2.m:64:net = glm(input_dim, size(targets, 2), 'softmax');
+./PatRec/NetLab/netlab3_3/fevbayes.m:51:    case 'softmax'
+./PatRec/NetLab/netlab3_3/demmlp2.m:299:set(fh5, 'Name', 'Test Set Performance');
+./PatRec/NetLab/netlab3_3/demmlp2.m:301:% Bayes rule performance
+./PatRec/NetLab/netlab3_3/demmlp2.m:313:% Network performance
+./PatRec/NetLab/netlab3_3/glmhess.m:67:   case 'softmax'
+./PatRec/NetLab/netlab3_3/mlperr.m:45:  case 'softmax'       % Softmax outputs
+./PatRec/NetLab/netlab3_3/mlp.m:25:%	      'softmax'
+./PatRec/NetLab/netlab3_3/mlp.m:66:outfns = {'linear', 'logistic', 'softmax'};
+./PatRec/NetLab/netlab3_3/glm.m:24:%	      'softmax'
+./PatRec/NetLab/netlab3_3/glm.m:57:outtfns = {'linear', 'logistic', 'softmax'};
+./PatRec/NetLab/netlab3_3/confmat.m:6:%	classification performance RATE for the predictions mat{y} compared
+./PatRec/NetLab/netlab3_3/mdnfwd.m:64:% Use softmax to calculate priors
+./PatRec/NetLab/netlab3_3/glmerr.m:42:  case 'softmax'   	% Softmax outputs
+./PatRec/NetLab/netlab3_3/mdn.m:13:%	model, the mixture coefficients are computed from a group of softmax
+./PatRec/NetLab/netlab3_3/glmtrain.m:15:%	For logistic and softmax outputs, general priors can be handled,
+./PatRec/NetLab/netlab3_3/glmtrain.m:38:%	assumes that all outputs are independent) is used for softmax
+./PatRec/NetLab/netlab3_3/glmtrain.m:135:    case 'softmax'
+./PatRec/NetLab/netlab3_3/conffig.m:6:%	performance for the predictions mat{y} compared with the targets T.
+./PatRec/NetLab/netlab3_3/demopt1.m:45:disp('This demonstration compares the performance of four generic')
+./PatRec/NetLab/netlab3_3/demev2.m:27:disp('performance that can be achieved with moderated outputs; that is')
+./PatRec/NetLab/NetLab_MLPTest.m:24:function [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet)
+./PatRec/MotionTest.m:19:% Motion Test for to evaluate real-time performance of the patRec
+./PatRec/MotionTest.m:66:% Key performance indicators
+./PatRec/MotionTest.m:76:% Key performance indicators for at least 1 correct prediction
+./PatRec/MotionTest.m:322:            % Performance for at least 1 movement
+./PatRec/MotionTest.m:346:            % Compute accuracy between fpTw to achivement of compTime
+./PatRec/MotionTest.m:348:                % Consider the accuracy during fail trials
+./PatRec/MotionTest.m:417:    % Key performance indicators
+./PatRec/MotionTest.m:426:    % Key performance indicators for at least one movement
+./PatRec/ANN/Eval/FitnessANN.m:19:% Particle Validation or in this case, validation of the ANN's weights
+./PatRec/ANN/Eval/FullTestANN.m:19:% accN  Accuracy Neurons
+./PatRec/ANN/Eval/FullTestANN.m:20:% accP  Accuracy Patterns
+./PatRec/ANN/Eval/FullTestANN.m:63:    % Validation routine
+./PatRec/ANN/Eval/ValidateANN.m:19:% Particle Validation or in this case, validation of the ANN's weights
+./PatRec/ANN/Eval/ValidateANN.m:61:     % An alternative algorithm to compute pattern accuracy
+./PatRec/ANN/Eval/FastTestANN.m:22:% accP  Accuracy Patterns (in 100%)
+./PatRec/ANN/Eval/FastTestANN.m:53:     % An alternative algorithm to compute pattern accuracy
+./PatRec/ANN/ANN_Perceptron.m:70:passV       = 0;     % Pass test of the validation test
+./PatRec/ANN/ANN_Perceptron.m:144:    % Validation of trSet
+./PatRec/ANN/ANN_Perceptron.m:178:% Accept training if the fitness of the validation set < 0.1 and acc > 95
+./PatRec/ANN/ANN_Perceptron.m:195:% General info on training performance
+./PatRec/ANN/ANN_Perceptron.m:199:% Return accuracy for the validation set
+./PatRec/ANN/ANN_Accuracy.m:19:% Evaluates the accuracy for the ANN MLP
+./PatRec/ANN/ANN_Accuracy.m:27:function [accP rmse accN] = ANN_Accuracy(patRec, ANN, x, y) 
+./PatRec/ANN/ANN_Accuracy.m:53:                % Compute performance
+./PatRec/ANN/ANN_Accuracy.m:71:    % Validation routine
+./PatRec/OfflinePatRec.m:240:    % Compute training/validation time.
+./PatRec/OfflinePatRec.m:243:    %% Test accuracy of the patRec
+./PatRec/OfflinePatRec.m:245:    [performance confMat tTime] = Accuracy_patRec(patRec, tSets, tOuts, confMatFlag);
+./PatRec/OfflinePatRec.m:249:    patRec.performance  = performance;
+./PatRec/MotionTestResults.m:110:% Accuracy
+./PatRec/MotionTestResults.m:115:title('Prediction accuracy on completed motions');
+./PatRec/MotionTestResults.m:117:ylabel('Accuracy');
+./PatRec/RFN/RegulationFeedbackAcc.m:19:% Compute the overal all Accuracy for a data set using RFN
+./PatRec/RFN/RegulationFeedbackAcc.m:24:% 2011-09-26 / Max Ortiz / Addition of nM and modification of the accuracy
+./PatRec/RFN/RegulationFeedbackAcc.m:67:                % this must be modified to handle the accuracy of each
+./PatRec/RFN/RegulationFeedbackAcc.m:79:    % This way of compute the accuracy and confMat is necessary for
+./PatRec/RFN/RegulationFeedbackAcc.m:93:% Compute the accuracy per movement
+./PatRec/RFN/RegulationFeedbackFit.m:19:% Compute the overal all Accuracy for a data set using RFN
+./PatRec/RFN/Get_connMat_TrV.m:31:% Integration of training and validation sets in one set
+./PatRec/RFN/RegulationFeedback_thOut.m:57:% Get accuracy of the validation set
+./PatRec/RFN/Get_connMat_eMean.m:29:% Integration of training and validation sets in one set
+./PatRec/RFN/RFN.m:28:% Integration of training set and validation set
+./PatRec/RFN/RegulationFeedback.m:52:% Get accuracy of the validation set
+./PatRec/GUI_TestPatRec_Mov2Mov.m:19:% Compute the overal all Accuracy of the patRec algorithm
+./PatRec/GUI_TestPatRec_Mov2Mov.m:258:function et_accuracy_Callback(hObject, eventdata, handles)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:259:% hObject    handle to et_accuracy (see GCBO)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:263:% Hints: get(hObject,'String') returns contents of et_accuracy as text
+./PatRec/GUI_TestPatRec_Mov2Mov.m:264:%        str2double(get(hObject,'String')) returns contents of et_accuracy as a double
+./PatRec/GUI_TestPatRec_Mov2Mov.m:268:function et_accuracy_CreateFcn(hObject, eventdata, handles)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:269:% hObject    handle to et_accuracy (see GCBO)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:280:% --- Executes on selection change in lb_accuracy.
+./PatRec/GUI_TestPatRec_Mov2Mov.m:281:function lb_accuracy_Callback(hObject, eventdata, handles)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:282:% hObject    handle to lb_accuracy (see GCBO)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:286:% Hints: contents = cellstr(get(hObject,'String')) returns lb_accuracy contents as cell array
+./PatRec/GUI_TestPatRec_Mov2Mov.m:287:%        contents{get(hObject,'Value')} returns selected item from lb_accuracy
+./PatRec/GUI_TestPatRec_Mov2Mov.m:291:function lb_accuracy_CreateFcn(hObject, eventdata, handles)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:292:% hObject    handle to lb_accuracy (see GCBO)
+./PatRec/GUI_TestPatRec_Mov2Mov.m:310:% validation of patRec loaded
+./PatRec/GUI_TestPatRec_Mov2Mov.m:435:    % validation of patRec loaded
+./PatRec/GUI_TestPatRec_Mov2Mov.m:1966:    % validation of patRec loaded
+./PatRec/SOM/SOM_Mapping.m:20:% validation sets then it run the training method of SOM.
+./PatRec/SOM/SOM_Mapping.m:51:% Check if there is any NaN value in validation sets
+./PatRec/SOM/SOM_Mapping.m:54:    disp('You have NaN value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:55:    errordlg('You have NaN value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:56:    error('You have NaN value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:58:% Check if there is any Inf value in validation sets
+./PatRec/SOM/SOM_Mapping.m:61:    disp('You have Inf value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:62:    errordlg('You have Inf value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:63:    error('You have Inf value in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:65:% Check if there is any Complex number in Validation sets
+./PatRec/SOM/SOM_Mapping.m:68:    disp('You have Complex number in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:69:    errordlg('You have Complex number in Validation sets');
+./PatRec/SOM/SOM_Mapping.m:70:    error('You have Complex number in Validation sets');
+./PatRec/SOM/FastTestSOM.m:19:% This function classify the validation sets.
+./PatRec/SOM/FastTestSOM.m:44:% loop over all validation data.
+./PatRec/SOM/FastTestSOM.m:88:% accuracy.
+./PatRec/SOM/FullTestSOM.m:19:% This function classify the validation sets and returns the RMSE and accuracy
+./PatRec/SOM/FullTestSOM.m:38:% loop over all validation data.
+./PatRec/SOM/EvaluateSOM.m:20:% learning by cross validation technique based on evaluation of RMSE.
+./PatRec/SOM/EvaluateSOM.m:75:    % test of the validation set
+./PatRec/SVM/SVMAnalysis.m:38:    val = find(vOuts(:,i)); % find the target class i for validation
+./PatRec/SVM/SVMAnalysis.m:120:            xlabel('C'), ylabel('d'), title('Average Accuracy')
+./PatRec/SVM/SVMAnalysis.m:151:            xlabel('C'), ylabel('sigma'), title('Average Accuracy')
+./PatRec/SVM/SVMAnalysis.m:184:            xlabel('P1'), ylabel('P2'), zlabel('C'), title('Average Accuracy')
+./PatRec/Accuracy_patRec.m:20:% Compute the overal all Accuracy of the patRec algorithm
+./PatRec/Accuracy_patRec.m:27:%                         validation for outMov == 0
+./PatRec/Accuracy_patRec.m:34:function [performance confMat tTime] = Accuracy_patRec(patRec, tSet, tOut, confMatFlag)
+./PatRec/Accuracy_patRec.m:182:% True accuracy / global accuracy
+./PatRec/Accuracy_patRec.m:186:% Save performance metrics
+./PatRec/Accuracy_patRec.m:187:performance.acc = acc*100;
+./PatRec/Accuracy_patRec.m:188:performance.accTrue = accTrue*100;
+./PatRec/Accuracy_patRec.m:189:performance.precision = precision*100;
+./PatRec/Accuracy_patRec.m:190:performance.recall = recall*100;    % Sensitivity
+./PatRec/Accuracy_patRec.m:191:performance.f1 = f1;
+./PatRec/Accuracy_patRec.m:192:performance.specificity= specificity*100;
+./PatRec/Accuracy_patRec.m:193:performance.npv = npv*100;
+./PatRec/Rand_TrainingData.m:19:%  Function to randomize the order of the validation data
+./PatRec/SSOM/EvaluateSSOM.m:20:% learning by cross validation technique based on evaluation of RMSE.
+./PatRec/SSOM/EvaluateSSOM.m:33:passV = 0;     % Pass test of the validation test
+./PatRec/SSOM/EvaluateSSOM.m:71:    % test of the validation set
+./PatRec/SSOM/FullTestSSOM.m:19:% This function classify the validation sets.
+./PatRec/SSOM/FullTestSSOM.m:39:% loop over all validation data.
+./PatRec/SSOM/FastTestSSOM.m:19:% This function classify the validation sets.
+./PatRec/SSOM/FastTestSSOM.m:38:% loop over all validation data.
+./PatRec/SSOM/FastTestSSOM.m:52:% accuracy.
+./PatRec/SSOM/SSOM_Mapping.m:20:% validation sets then it run the training method of SOM.
+./PatRec/SSOM/SSOM_Mapping.m:54:% Check if there is any NaN value in validation sets
+./PatRec/SSOM/SSOM_Mapping.m:57:    disp('You have NaN value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:58:    errordlg('You have NaN value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:59:    error('You have NaN value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:61:% Check if there is any Inf value in validation sets
+./PatRec/SSOM/SSOM_Mapping.m:64:    disp('You have Inf value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:65:    errordlg('You have Inf value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:66:    error('You have Inf value in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:68:% Check if there is any Complex number in Validation sets
+./PatRec/SSOM/SSOM_Mapping.m:71:    disp('You have Complex number in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:72:    errordlg('You have Complex number in Validation sets');
+./PatRec/SSOM/SSOM_Mapping.m:73:    error('You have Complex number in Validation sets');
+./PatRec/GUI_PatRec.m:19:% Compute the overal all Accuracy of the patRec algorithm
+./PatRec/GUI_PatRec.m:234:                set(handles.et_accuracy,'String',num2str(patRec.performance.acc(end)));
+./PatRec/GUI_PatRec.m:235:                set(handles.lb_accuracy,'String',num2str(patRec.performance.acc(1:end-1)));
+./PatRec/GUI_PatRec.m:236:                set(handles.et_accTrue,'String',num2str(patRec.performance.accTrue(end)));
+./PatRec/GUI_PatRec.m:237:                set(handles.lb_accTrue,'String',num2str(patRec.performance.accTrue(1:end-1)));
+./PatRec/GUI_PatRec.m:238:                set(handles.et_specificity,'String',num2str(patRec.performance.specificity(end)));
+./PatRec/GUI_PatRec.m:239:                set(handles.lb_specificity,'String',num2str(patRec.performance.specificity(1:end-1)));
+./PatRec/GUI_PatRec.m:240:                set(handles.et_recall,'String',num2str(patRec.performance.recall(end)));
+./PatRec/GUI_PatRec.m:241:                set(handles.lb_recall,'String',num2str(patRec.performance.recall(1:end-1)));
+./PatRec/GUI_PatRec.m:242:                set(handles.et_precision,'String',num2str(patRec.performance.precision(end)));
+./PatRec/GUI_PatRec.m:243:                set(handles.lb_precision,'String',num2str(patRec.performance.precision(1:end-1)));
+./PatRec/GUI_PatRec.m:244:                set(handles.et_f1,'String',num2str(patRec.performance.f1(end)));
+./PatRec/GUI_PatRec.m:245:                set(handles.lb_f1,'String',num2str(patRec.performance.f1(1:end-1)));
+./PatRec/GUI_PatRec.m:246:                set(handles.et_npv,'String',num2str(patRec.performance.npv(end)));
+./PatRec/GUI_PatRec.m:247:                set(handles.lb_npv,'String',num2str(patRec.performance.npv(1:end-1)));
+./PatRec/GUI_PatRec.m:431:    set(handles.lb_accuracy,'UserData',patRec.performance.acc);
+./PatRec/GUI_PatRec.m:432:%     set(handles.lb_precision,'UserData',patRec.performance.precision);
+./PatRec/GUI_PatRec.m:433:%     set(handles.lb_recall,'UserData',patRec.performance.recall);
+./PatRec/GUI_PatRec.m:434:%     set(handles.lb_f1,'UserData',patRec.performance.f1);
+./PatRec/GUI_PatRec.m:435:    set(handles.et_accuracy,'UserData',patRec);
+./PatRec/GUI_PatRec.m:438:    set(handles.et_accuracy,'String',num2str(patRec.performance.acc(end),'%.2f'));
+./PatRec/GUI_PatRec.m:439:    set(handles.lb_accuracy,'String',num2str(patRec.performance.acc(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:440:    set(handles.et_accTrue,'String',num2str(patRec.performance.accTrue(end),'%.2f'));
+./PatRec/GUI_PatRec.m:441:    set(handles.lb_accTrue,'String',num2str(patRec.performance.accTrue(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:442:    set(handles.et_precision,'String',num2str(patRec.performance.precision(end),'%.2f'));
+./PatRec/GUI_PatRec.m:443:    set(handles.lb_precision,'String',num2str(patRec.performance.precision(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:444:    set(handles.et_recall,'String',num2str(patRec.performance.recall(end),'%.2f'));
+./PatRec/GUI_PatRec.m:445:    set(handles.lb_recall,'String',num2str(patRec.performance.recall(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:446:    set(handles.et_f1,'String',num2str(patRec.performance.f1(end),'%.2f'));
+./PatRec/GUI_PatRec.m:447:    set(handles.lb_f1,'String',num2str(patRec.performance.f1(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:448:    set(handles.et_specificity,'String',num2str(patRec.performance.specificity(end),'%.2f'));
+./PatRec/GUI_PatRec.m:449:    set(handles.lb_specificity,'String',num2str(patRec.performance.specificity(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:450:    set(handles.et_npv,'String',num2str(patRec.performance.npv(end),'%.2f'));
+./PatRec/GUI_PatRec.m:451:    set(handles.lb_npv,'String',num2str(patRec.performance.npv(1:end-1),'%.2f'));
+./PatRec/GUI_PatRec.m:530:    elseif strcmp(alg,'NetLab MLP') || ...    % for NetLab MLP       
+./PatRec/GUI_PatRec.m:533:        tA = {'Select Out Func','softmax','linear','logistic','proportional','proportional logistic'};
+./PatRec/GUI_PatRec.m:773:function et_accuracy_Callback(hObject, eventdata, handles)
+./PatRec/GUI_PatRec.m:774:% hObject    handle to et_accuracy (see GCBO)
+./PatRec/GUI_PatRec.m:778:% Hints: get(hObject,'String') returns contents of et_accuracy as text
+./PatRec/GUI_PatRec.m:779:%        str2double(get(hObject,'String')) returns contents of et_accuracy as a double
+./PatRec/GUI_PatRec.m:783:function et_accuracy_CreateFcn(hObject, eventdata, handles)
+./PatRec/GUI_PatRec.m:784:% hObject    handle to et_accuracy (see GCBO)
+./PatRec/GUI_PatRec.m:795:% --- Executes on selection change in lb_accuracy.
+./PatRec/GUI_PatRec.m:796:function lb_accuracy_Callback(hObject, eventdata, handles)
+./PatRec/GUI_PatRec.m:797:% hObject    handle to lb_accuracy (see GCBO)
+./PatRec/GUI_PatRec.m:801:% Hints: contents = cellstr(get(hObject,'String')) returns lb_accuracy contents as cell array
+./PatRec/GUI_PatRec.m:802:%        contents{get(hObject,'Value')} returns selected item from lb_accuracy
+./PatRec/GUI_PatRec.m:806:function lb_accuracy_CreateFcn(hObject, eventdata, handles)
+./PatRec/GUI_PatRec.m:807:% hObject    handle to lb_accuracy (see GCBO)
+./PatRec/GUI_PatRec.m:922:        patRec = get(handles.et_accuracy,'UserData');
+./PatRec/GUI_PatRec.m:923:        tempPerformance = patRec.performance;
+./PatRec/GUI_PatRec.m:929:        accCS(i,:)      = tempPerformance.acc;
+./PatRec/GUI_PatRec.m:930:        accTrue(i,:)    = tempPerformance.accTrue;
+./PatRec/GUI_PatRec.m:931:        precision(i,:)  = tempPerformance.precision;
+./PatRec/GUI_PatRec.m:932:        recall(i,:)     = tempPerformance.recall;
+./PatRec/GUI_PatRec.m:933:        f1(i,:)         = tempPerformance.f1;
+./PatRec/GUI_PatRec.m:934:        specificity(i,:)= tempPerformance.specificity;
+./PatRec/GUI_PatRec.m:935:        npv(i,:)        = tempPerformance.npv;   
+./PatRec/GUI_PatRec.m:944:        if tempPerformance.acc(end) >= tAcc
+./PatRec/GUI_PatRec.m:946:            tAcc = tempPerformance.acc(end);
+./PatRec/GUI_PatRec.m:957:    %set(handles.et_accuracy,'UserData',tempPatRec);    
+./PatRec/GUI_PatRec.m:961:    set(handles.et_accuracy,'String',num2str(tAcc(end),'%.2f'));
+./PatRec/GUI_PatRec.m:962:    set(handles.lb_accuracy,'String',num2str(tAcc(1:end-1)','%.2f'));     
+./PatRec/GUI_PatRec.m:986:    ylabel('Accuracy (class-specific)');
+./PatRec/GUI_PatRec.m:993:    ylabel('Accuracy (Global)');
+./PatRec/GUI_PatRec.m:1184:            patRec = get(handles.et_accuracy,'UserData');
+./PatRec/GUI_PatRec.m:1185:            tempPerformance = patRec.performance;            
+./PatRec/GUI_PatRec.m:1187:            accCS(j,:,i)      = tempPerformance.acc;
+./PatRec/GUI_PatRec.m:1188:            accTrue(j,:,i)    = tempPerformance.accTrue;
+./PatRec/GUI_PatRec.m:1189:            precision(j,:,i)  = tempPerformance.precision;
+./PatRec/GUI_PatRec.m:1190:            recall(j,:,i)     = tempPerformance.recall;
+./PatRec/GUI_PatRec.m:1191:            f1(j,:,i)         = tempPerformance.f1;
+./PatRec/GUI_PatRec.m:1192:            specificity(j,:,i)= tempPerformance.specificity;
+./PatRec/GUI_PatRec.m:1193:            npv(j,:,i)        = tempPerformance.npv;   
+./PatRec/GUI_PatRec.m:1216:        ylabel('Accuracy (class-specific)');
+./PatRec/GUI_PatRec.m:1226:    title('Pattern recognition accuracy, All subjects')
+./PatRec/GUI_PatRec.m:1228:    ylabel('Accuracy (class-specific)');
+./PatRec/GUI_PatRec.m:1235:    title('Pattern recognition accuracy, All subjects')
+./PatRec/GUI_PatRec.m:1237:    ylabel('Accuracy (class-specific)');
+./PatRec/GUI_PatRec.m:1245:    patRec          = get(handles.et_accuracy,'UserData');
+./PatRec/GUI_PatRec.m:1314:    set(handles.et_accuracy,'String',num2str(mean(tAccCS(:,end)),'%.2f'));
+./PatRec/GUI_PatRec.m:1315:    set(handles.lb_accuracy,'String',num2str(mean(tAccCS(:,1:end-1))','%.2f'));     
+./PatRec/GUI_PatRec.m:1376:%    patRec = get(handles.et_accuracy,'UserData');
+./PatRec/GUI_PatRec.m:1379:    % validation of patRec loaded
+./PatRec/GUI_PatRec.m:1499:    patRec = get(handles.et_accuracy,'UserData');
+./PatRec/GUI_PatRec.m:1501:    % validation of patRec loaded
+./PatRec/GUI_PatRec.m:1574:    % validation of patRec loaded
+./PatRec/GUI_PatRec.m:1636:    % validation of patRec loaded
+./PatRec/Rand_sigFeatures.m:19:% Function to randomize the order of the validation data
+./PatRec/LDA/DiscriminantAccuracy.m:19:% Function to compute the accuracy of the DA
+./PatRec/LDA/DiscriminantAccuracy.m:29:function acc = DiscriminantAccuracy(coeff, tSet, tOut, mov, dType)
+./PatRec/LDA/DiscriminantAnalysis.m:25:% 2011-10-02 / Max Ortiz  / Creation of the function DiscriminantAccuracy
+./PatRec/LDA/DiscriminantAnalysis.m:73:%Compute General level of accuracy for the validation set
+./PatRec/LDA/DiscriminantAnalysis.m:80:% accvSets = good / length(vSets);     % Accuracy on the validation set
+./PatRec/OneShotPatRecClassifier.m:29:% 2012-02-29 / Max Ortiz  / Added a validation to prevent sending empty
+./PatRec/OneShotPatRecClassifier.m:31:% 2012-03-04 / Max Ortiz  / Moved the outMov validation to OneShotPatRec
+./PatRec/SoftMax.m:19:% Apply SoftMax activation function
+./PatRec/SoftMax.m:24:function vector = SoftMax(vector)
+./PatRec/SoftMax.m:34:%      vector = softmax(vector);
+./PatRec/SoftMax.m:37:%% Validations
+./PatRec/SoftMax.m:39:    % The softmax function can returns NaN
+./PatRec/OneShotPatRec.m:31:% 2012-03-04 / Max Ortiz  / Added a validation to prevent sending empty
+./PatRec/OneShotPatRec.m:71:    elseif strcmp(patRecTrained.algorithm,'NetLab MLP')
+./PatRec/OneShotPatRec.m:73:        [outMov outVector] = NetLab_MLPTest(patRecTrained, tSet);
+./PatRec/OneShotPatRec.m:109:%         % Scale outputs to their validation accuracy
+./PatRec/OneShotPatRec.m:129:    % Validation to prevent outMov to be empty which cause problems on the
+./PatRec/TacTestResults.m:143:% % Accuracy
+./PatRec/TacTestResults.m:156:ylabel('Accuracy');
+./DataAnalysis/GUI_DataAnalysis.m:272:ylabel(a,'Predicted Accuracy');
+./DataAnalysis/GetDist.m:30:        % Shown to be highly correlated with MLP accuracy. 
+./DataAnalysis/GetDist.m:38:        % Shown to be highly correlated with LDA and SVM accuracy.
+./DataAnalysis/GetDist.m:50:        % Shown to be highly correlated with MLP accuracy.
+./SigFeatures/ExtractSets_Stack_MixRest.m:55:        % Validation
+./SigFeatures/ExtractSets_Stack_MixRest.m:87:    %% Get mixed sets for validation
+./SigFeatures/GetSets_Stack_IndvMov.m:19:% This function will create matrices of training, validation and test sets
+
+===== DOCUMENTATION / PUBLICATION FILES =====
+./README.md
+./VRE/bin/Release/Plugin_ParticleFX.dll
+
+===== TEST DATA IDENTITY =====
+4166c0130ade641c943652f820f099acb46ac4f840cd4352e6d2084bd816cfe8  SigRecordings/SNR/test.mat
+16bd233 Release of BioPatRec FEM or v5.0

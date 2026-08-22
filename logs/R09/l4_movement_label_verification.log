@@ -1,0 +1,27 @@
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+ORIGINAL MOVEMENTS:
+1 = Open Hand
+2 = Close Hand
+3 = Flex Hand
+4 = Extend Hand
+5 = Pronation
+6 = Supination
+7 = Flex Elbow
+8 = Extend Elbow
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+AFTER AddRestAsMovement:
+1 = Open Hand
+2 = Close Hand
+3 = Flex Hand
+4 = Extend Hand
+5 = Pronation
+6 = Supination
+7 = Flex Elbow
+8 = Extend Elbow
+9 = Rest

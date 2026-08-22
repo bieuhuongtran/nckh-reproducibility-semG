@@ -1,0 +1,100 @@
+===== R09-A02 FEATURE EXTRACTION AFTER MINIMAL REPAIR =====
+TIME: 2026-08-23T01:34:51+07:00
+COMMIT: 0eb224645e5815033d983988b1dca156d0c42e8f
+INTERVENTION: supply fFilter='None' as third GetSigFeatures argument
+
+QSocketNotifier: Can only be used with threads started with QThread
+warning: function /home/bieuhuong/nckh_artifacts/R09_biopatrec/SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m shadows a core library function
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+INPUT_WINDOW_SIZE=400x5x
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 43 column 13
+
+warning: fopen: '/home/bieuhuong/nckh_artifacts/R09_biopatrec/SigFeatures/features.def' found by searching load path
+warning: called from
+    LoadFeaturesIDs at line 28 column 8
+    GetSigFeatures at line 43 column 13
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 62 column 26
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 62 column 26
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 62 column 26
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+warning: Invalid UTF-8 byte sequences have been replaced.
+warning: called from
+    GetSigFeatures at line 70 column 22
+
+FEATURE_FIELDS:
+{
+  [1,1] = tmabs
+  [2,1] = tstd
+  [3,1] = tvar
+  [4,1] = twl
+  [5,1] = trms
+  [6,1] = tzc
+  [7,1] = tslpch2
+  [8,1] = tpwr
+  [9,1] = tdam
+  [10,1] = tmfl
+  [11,1] = tfdh
+  [12,1] = tfd
+  [13,1] = tcard
+  [14,1] = tren
+  [15,1] = fwl
+  [16,1] = fmn
+  [17,1] = fmd
+}
+tmabs=1
+twl=1
+tzc=1
+tslpch2=1
+tcard=1
+R09_A02_RESULT=PASS
+EXIT_CODE=0

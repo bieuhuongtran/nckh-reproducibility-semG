@@ -1,0 +1,490 @@
+===== R09 OFFLINE CORE COMPATIBILITY =====
+TIME: 2026-08-23T01:17:46+07:00
+
+===== NON-GUI MATLAB FILES =====
+DataAnalysis/GetAnalysisFeatures.m
+DataAnalysis/GetDist.m
+DataAnalysis/GetNNS.m
+DataAnalysis/GetSI.m
+DataAnalysis/tight_subplot_inObject.m
+FeatureSelection/GetAllFeaturesStruct.m
+FeatureSelection/GetBestFeatures.m
+PatRec/Accuracy_patRec.m
+PatRec/ANN/ANN_Accuracy.m
+PatRec/ANN/ANN_Perceptron.m
+PatRec/ANN/Backp/Backpropagation.m
+PatRec/ANN/Eval/EvaluateANN.m
+PatRec/ANN/Eval/FastTestANN.m
+PatRec/ANN/Eval/FitnessANN.m
+PatRec/ANN/Eval/FullTestANN.m
+PatRec/ANN/Eval/ValidateANN.m
+PatRec/ANN/InitANN_Perceptron.m
+PatRec/ANN/MLPTest.m
+PatRec/ANN/PSO/InitPSO_MLP.m
+PatRec/ANN/PSO/Pos2W.m
+PatRec/ANN/PSO/PSO_MLP.m
+PatRec/ContainsMovementNames.m
+PatRec/Fitts Law/ComboXYR.m
+PatRec/Fitts Law/FittsLawTest.m
+PatRec/Fitts Law/FittsTestMetrics2.m
+PatRec/Fitts Law/FittsTestMetrics.m
+PatRec/Fitts Law/FittsTestViewResults.m
+PatRec/Fitts Law/FLT_EuclidDist.m
+PatRec/Fitts Law/JoyStickTest.m
+PatRec/LDA/DiscriminantAccuracy.m
+PatRec/LDA/DiscriminantAnalysis.m
+PatRec/LDA/DiscriminantTest.m
+PatRec/Load_patRec.m
+PatRec/Load_recSession.m
+PatRec/Load_sigFeatures.m
+PatRec/Load_treated_data.m
+PatRec/MotionTest_Legacy.m
+PatRec/MotionTest.m
+PatRec/MotionTestResults.m
+PatRec/NetLab/netlab3_3/conffig.m
+PatRec/NetLab/netlab3_3/confmat.m
+PatRec/NetLab/netlab3_3/conjgrad.m
+PatRec/NetLab/netlab3_3/consist.m
+PatRec/NetLab/netlab3_3/Contents.m
+PatRec/NetLab/netlab3_3/convertoldnet.m
+PatRec/NetLab/netlab3_3/datread.m
+PatRec/NetLab/netlab3_3/datwrite.m
+PatRec/NetLab/netlab3_3/dem2ddat.m
+PatRec/NetLab/netlab3_3/demard.m
+PatRec/NetLab/netlab3_3/demev1.m
+PatRec/NetLab/netlab3_3/demev2.m
+PatRec/NetLab/netlab3_3/demev3.m
+PatRec/NetLab/netlab3_3/demgauss.m
+PatRec/NetLab/netlab3_3/demglm1.m
+PatRec/NetLab/netlab3_3/demglm2.m
+PatRec/NetLab/netlab3_3/demgmm1.m
+PatRec/NetLab/netlab3_3/demgmm2.m
+PatRec/NetLab/netlab3_3/demgmm3.m
+PatRec/NetLab/netlab3_3/demgmm4.m
+PatRec/NetLab/netlab3_3/demgmm5.m
+PatRec/NetLab/netlab3_3/demgpard.m
+PatRec/NetLab/netlab3_3/demgp.m
+PatRec/NetLab/netlab3_3/demgpot.m
+PatRec/NetLab/netlab3_3/demgtm1.m
+PatRec/NetLab/netlab3_3/demgtm2.m
+PatRec/NetLab/netlab3_3/demhint.m
+PatRec/NetLab/netlab3_3/demhmc1.m
+PatRec/NetLab/netlab3_3/demhmc2.m
+PatRec/NetLab/netlab3_3/demhmc3.m
+PatRec/NetLab/netlab3_3/demkmn1.m
+PatRec/NetLab/netlab3_3/demknn1.m
+PatRec/NetLab/netlab3_3/demmdn1.m
+PatRec/NetLab/netlab3_3/demmet1.m
+PatRec/NetLab/netlab3_3/demmlp1.m
+PatRec/NetLab/netlab3_3/demmlp2.m
+PatRec/NetLab/netlab3_3/demnlab.m
+PatRec/NetLab/netlab3_3/demns1.m
+PatRec/NetLab/netlab3_3/demolgd1.m
+PatRec/NetLab/netlab3_3/demopt1.m
+PatRec/NetLab/netlab3_3/dempot.m
+PatRec/NetLab/netlab3_3/demprgp.m
+PatRec/NetLab/netlab3_3/demprior.m
+PatRec/NetLab/netlab3_3/demrbf1.m
+PatRec/NetLab/netlab3_3/demsom1.m
+PatRec/NetLab/netlab3_3/demtrain.m
+PatRec/NetLab/netlab3_3/dist2.m
+PatRec/NetLab/netlab3_3/eigdec.m
+PatRec/NetLab/netlab3_3/errbayes.m
+PatRec/NetLab/netlab3_3/evidence.m
+PatRec/NetLab/netlab3_3/fevbayes.m
+PatRec/NetLab/netlab3_3/gauss.m
+PatRec/NetLab/netlab3_3/gbayes.m
+PatRec/NetLab/netlab3_3/glmderiv.m
+PatRec/NetLab/netlab3_3/glmerr.m
+PatRec/NetLab/netlab3_3/glmevfwd.m
+PatRec/NetLab/netlab3_3/glmfwd.m
+PatRec/NetLab/netlab3_3/glmgrad.m
+PatRec/NetLab/netlab3_3/glmhess.m
+PatRec/NetLab/netlab3_3/glminit.m
+PatRec/NetLab/netlab3_3/glm.m
+PatRec/NetLab/netlab3_3/glmpak.m
+PatRec/NetLab/netlab3_3/glmtrain.m
+PatRec/NetLab/netlab3_3/glmunpak.m
+PatRec/NetLab/netlab3_3/gmmactiv.m
+PatRec/NetLab/netlab3_3/gmmem.m
+PatRec/NetLab/netlab3_3/gmminit.m
+PatRec/NetLab/netlab3_3/gmm.m
+PatRec/NetLab/netlab3_3/gmmpak.m
+PatRec/NetLab/netlab3_3/gmmpost.m
+PatRec/NetLab/netlab3_3/gmmprob.m
+PatRec/NetLab/netlab3_3/gmmsamp.m
+PatRec/NetLab/netlab3_3/gmmunpak.m
+PatRec/NetLab/netlab3_3/gpcovarf.m
+PatRec/NetLab/netlab3_3/gpcovar.m
+PatRec/NetLab/netlab3_3/gpcovarp.m
+PatRec/NetLab/netlab3_3/gperr.m
+PatRec/NetLab/netlab3_3/gpfwd.m
+PatRec/NetLab/netlab3_3/gpgrad.m
+PatRec/NetLab/netlab3_3/gpinit.m
+PatRec/NetLab/netlab3_3/gp.m
+PatRec/NetLab/netlab3_3/gppak.m
+PatRec/NetLab/netlab3_3/gpunpak.m
+PatRec/NetLab/netlab3_3/gradchek.m
+PatRec/NetLab/netlab3_3/graddesc.m
+PatRec/NetLab/netlab3_3/gsamp.m
+PatRec/NetLab/netlab3_3/gtmem.m
+PatRec/NetLab/netlab3_3/gtmfwd.m
+PatRec/NetLab/netlab3_3/gtminit.m
+PatRec/NetLab/netlab3_3/gtmlmean.m
+PatRec/NetLab/netlab3_3/gtmlmode.m
+PatRec/NetLab/netlab3_3/gtm.m
+PatRec/NetLab/netlab3_3/gtmmag.m
+PatRec/NetLab/netlab3_3/gtmpost.m
+PatRec/NetLab/netlab3_3/gtmprob.m
+PatRec/NetLab/netlab3_3/hbayes.m
+PatRec/NetLab/netlab3_3/hesschek.m
+PatRec/NetLab/netlab3_3/hintmat.m
+PatRec/NetLab/netlab3_3/hinton.m
+PatRec/NetLab/netlab3_3/histp.m
+PatRec/NetLab/netlab3_3/hmc.m
+PatRec/NetLab/netlab3_3/kmeans.m
+PatRec/NetLab/netlab3_3/knnfwd.m
+PatRec/NetLab/netlab3_3/knn.m
+PatRec/NetLab/netlab3_3/linef.m
+PatRec/NetLab/netlab3_3/linemin.m
+PatRec/NetLab/netlab3_3/maxitmess.m
+PatRec/NetLab/netlab3_3/mdn2gmm.m
+PatRec/NetLab/netlab3_3/mdndist2.m
+PatRec/NetLab/netlab3_3/mdnerr.m
+PatRec/NetLab/netlab3_3/mdnfwd.m
+PatRec/NetLab/netlab3_3/mdngrad.m
+PatRec/NetLab/netlab3_3/mdninit.m
+PatRec/NetLab/netlab3_3/mdn.m
+PatRec/NetLab/netlab3_3/mdnpak.m
+PatRec/NetLab/netlab3_3/mdnpost.m
+PatRec/NetLab/netlab3_3/mdnprob.m
+PatRec/NetLab/netlab3_3/mdnunpak.m
+PatRec/NetLab/netlab3_3/metrop.m
+PatRec/NetLab/netlab3_3/minbrack.m
+PatRec/NetLab/netlab3_3/mlpbkp.m
+PatRec/NetLab/netlab3_3/mlpderiv.m
+PatRec/NetLab/netlab3_3/mlperr.m
+PatRec/NetLab/netlab3_3/mlpevfwd.m
+PatRec/NetLab/netlab3_3/mlpfwd.m
+PatRec/NetLab/netlab3_3/mlpgrad.m
+PatRec/NetLab/netlab3_3/mlphdotv.m
+PatRec/NetLab/netlab3_3/mlphess.m
+PatRec/NetLab/netlab3_3/mlphint.m
+PatRec/NetLab/netlab3_3/mlpinit.m
+PatRec/NetLab/netlab3_3/mlp.m
+PatRec/NetLab/netlab3_3/mlppak.m
+PatRec/NetLab/netlab3_3/mlpprior.m
+PatRec/NetLab/netlab3_3/mlptrain.m
+PatRec/NetLab/netlab3_3/mlpunpak.m
+PatRec/NetLab/netlab3_3/netderiv.m
+PatRec/NetLab/netlab3_3/neterr.m
+PatRec/NetLab/netlab3_3/netevfwd.m
+PatRec/NetLab/netlab3_3/netgrad.m
+PatRec/NetLab/netlab3_3/nethess.m
+PatRec/NetLab/netlab3_3/netinit.m
+PatRec/NetLab/netlab3_3/netopt.m
+PatRec/NetLab/netlab3_3/netpak.m
+PatRec/NetLab/netlab3_3/netunpak.m
+PatRec/NetLab/netlab3_3/olgd.m
+PatRec/NetLab/netlab3_3/pca.m
+PatRec/NetLab/netlab3_3/plotmat.m
+PatRec/NetLab/netlab3_3/ppca.m
+PatRec/NetLab/netlab3_3/quasinew.m
+PatRec/NetLab/netlab3_3/rbfbkp.m
+PatRec/NetLab/netlab3_3/rbfderiv.m
+PatRec/NetLab/netlab3_3/rbferr.m
+PatRec/NetLab/netlab3_3/rbfevfwd.m
+PatRec/NetLab/netlab3_3/rbffwd.m
+PatRec/NetLab/netlab3_3/rbfgrad.m
+PatRec/NetLab/netlab3_3/rbfhess.m
+PatRec/NetLab/netlab3_3/rbfjacob.m
+PatRec/NetLab/netlab3_3/rbf.m
+PatRec/NetLab/netlab3_3/rbfpak.m
+PatRec/NetLab/netlab3_3/rbfprior.m
+PatRec/NetLab/netlab3_3/rbfsetbf.m
+PatRec/NetLab/netlab3_3/rbfsetfw.m
+PatRec/NetLab/netlab3_3/rbftrain.m
+PatRec/NetLab/netlab3_3/rbfunpak.m
+PatRec/NetLab/netlab3_3/rosegrad.m
+PatRec/NetLab/netlab3_3/rosen.m
+PatRec/NetLab/netlab3_3/scg.m
+PatRec/NetLab/netlab3_3/somfwd.m
+PatRec/NetLab/netlab3_3/som.m
+PatRec/NetLab/netlab3_3/sompak.m
+PatRec/NetLab/netlab3_3/somtrain.m
+PatRec/NetLab/netlab3_3/somunpak.m
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m
+PatRec/NetLab/NetLab_GLMTest.m
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m
+PatRec/NetLab/NetLab_MLPTest.m
+PatRec/Normalization/NormalizeSet.m
+PatRec/Normalization/NormalizeSets_Mean0Std1.m
+PatRec/Normalization/NormalizeSets_Mean0Var1.m
+PatRec/Normalization/NormalizeSets_Midrange0Range2.m
+PatRec/Normalization/NormalizeSets_normLog.m
+PatRec/Normalization/NormalizeSets_TrV.m
+PatRec/Normalization/NormalizeSets_UnitaryRange.m
+PatRec/OfflinePatRec.m
+PatRec/OfflinePatRecTraining.m
+PatRec/OneShotPatRecClassifier.m
+PatRec/OneShotPatRec.m
+PatRec/OneShotRealtimePatRec.m
+PatRec/PCA/ApplyFeatureReduction.m
+PatRec/PCA/FeatureReduction.m
+PatRec/PCA/PCAFeatureReduction.m
+PatRec/PCA/PCATest.m
+PatRec/PSO/InitVelocities.m
+PatRec/PSO/UpdateVel.m
+PatRec/Rand_sigFeatures.m
+PatRec/Rand_TrainingData.m
+PatRec/RealtimePatRec_Legacy.m
+PatRec/RealtimePatRec.m
+PatRec/RFN/Get_connMat_eMean.m
+PatRec/RFN/Get_connMat_TrV.m
+PatRec/RFN/PSO/DecodeConnMat.m
+PatRec/RFN/PSO/InitPSO_RFN.m
+PatRec/RFN/PSO/PSO_RFN.m
+PatRec/RFN/RegulationFeedbackAcc.m
+PatRec/RFN/RegulationFeedbackFit.m
+PatRec/RFN/RegulationFeedback.m
+PatRec/RFN/RegulationFeedbackTest.m
+PatRec/RFN/RegulationFeedback_thOut.m
+PatRec/RFN/RFN.m
+PatRec/SignalProcessing_RealtimePatRec.m
+PatRec/SoftMax.m
+PatRec/SOM/Batch Training/BatchNeighborFunction.m
+PatRec/SOM/Batch Training/BatchTrainig.m
+PatRec/SOM/Batch Training/NeuronCoordinates.m
+PatRec/SOM/Batch Training/NeuronDistances.m
+PatRec/SOM/EvaluateSOM.m
+PatRec/SOM/FastTestSOM.m
+PatRec/SOM/FullTestSOM.m
+PatRec/SOM/GetNeuronLabel.m
+PatRec/SOM/InitSOM.m
+PatRec/SOM/RandomWeights.m
+PatRec/SOM/SOM_Mapping.m
+PatRec/SOM/SOMTest.m
+PatRec/SOM/Stochastic Training/Eta.m
+PatRec/SOM/Stochastic Training/FindClosest.m
+PatRec/SOM/Stochastic Training/Sigma.m
+PatRec/SOM/Stochastic Training/StochasticNeighborFunction.m
+PatRec/SOM/Stochastic Training/StochasticTraining.m
+PatRec/SOM/Stochastic Training/UpdateWeights.m
+PatRec/SOM/VectorDistance.m
+PatRec/SOM/Visiulaize U-matrix/CreateUDMat.m
+PatRec/SOM/Visiulaize U-matrix/GetColor.m
+PatRec/SOM/Visiulaize U-matrix/PlotUDMatrix.m
+PatRec/SOM/Visiulaize U-matrix/ShowUDMatrix.m
+PatRec/SOM/Visiulaize U-matrix/SyntaxNeuron.m
+PatRec/SOM/Visiulaize U-matrix/UDMatCoords.m
+PatRec/SSOM/EvaluateSSOM.m
+PatRec/SSOM/FastTestSSOM.m
+PatRec/SSOM/FullTestSSOM.m
+PatRec/SSOM/InitSSOM.m
+PatRec/SSOM/SSOM Batch Training/SSOMBatchTrainig.m
+PatRec/SSOM/SSOM_Mapping.m
+PatRec/SSOM/SSOM Stochastic Training/SSOMStochasticTraining.m
+PatRec/SSOM/SSOMTest.m
+PatRec/SVM/SVMAnalysis.m
+PatRec/SVM/SVMTest.m
+PatRec/TacTestResults.m
+PatRec/TacTestResults_Ordered.m
+PatRec/Topologies/PatRec_AgoAntagonistAndMixed.m
+PatRec/Topologies/PatRec_AgoAntagonist.m
+PatRec/Topologies/PatRec_AllAndOne.m
+PatRec/Topologies/PatRec_OneVsAll.m
+PatRec/Topologies/PatRec_OneVsAllT.m
+PatRec/Topologies/PatRec_OneVsOneDoF.m
+PatRec/Topologies/PatRec_OneVsOne.m
+PatRec/Topologies/PatRec_SingleClassifier.m
+PatRec/UseDefaults.m
+SigFeatures/ExtractSets_Stack.m
+SigFeatures/ExtractSets_Stack_MixRestEqual.m
+SigFeatures/ExtractSets_Stack_MixRest.m
+SigFeatures/ExtractSigFeature.m
+SigFeatures/ExtractSigFeatureVar.m
+SigFeatures/GetAllSigFeatures.m
+SigFeatures/GetFFT.m
+SigFeatures/GetSetsLables_Stack.m
+SigFeatures/GetSets_Stack_IndvMov.m
+SigFeatures/GetSets_Stack.m
+SigFeatures/GetSets_Stack_MixedOut.m
+SigFeatures/GetSigFeatures.m
+SigFeatures/GetSigFeatures_tcard.m
+SigFeatures/GetSigFeatures_tren.m
+SigFeatures/LoadFeaturesIDs.m
+SigTreatment/AddNoise_recSession.m
+SigTreatment/AddRestAsMovement.m
+SigTreatment/ApplySignalSeparation.m
+SigTreatment/Compatibility_treated_data.m
+SigTreatment/ComputeSignalSeparation.m
+SigTreatment/DataPlot.m
+SigTreatment/Downsample_recSession.m
+SigTreatment/Frequency Filters/ApplyButterFilter.m
+SigTreatment/Frequency Filters/ApplyFiltersEpochs.m
+SigTreatment/Frequency Filters/ApplyFilters.m
+SigTreatment/Frequency Filters/BSbutterPLHarmonics.m
+SigTreatment/Frequency Filters/BSbutterPLHarmonicsNA.m
+SigTreatment/Frequency Filters/fig_FilterButter.m
+SigTreatment/Frequency Filters/Filter50hz.m
+SigTreatment/Frequency Filters/Filter60hz.m
+SigTreatment/Frequency Filters/FilterBP_EMG.m
+SigTreatment/Frequency Filters/FilterBP.m
+SigTreatment/Frequency Filters/FilterData.m
+SigTreatment/Frequency Filters/FilterEMG.m
+SigTreatment/Frequency Filters/FilterHP80hz.m
+SigTreatment/GetData.m
+SigTreatment/PlotFFT.m
+SigTreatment/PostProcessing_RealtimePatRec.m
+SigTreatment/postProcessing_Rec.m
+SigTreatment/PostProc_Show.m
+SigTreatment/PreProcessing.m
+SigTreatment/RemoveTransient_cTp.m
+SigTreatment/Scale_recSession.m
+SigTreatment/Signal Separation/alg/cca/ccabss.m
+SigTreatment/Signal Separation/alg/fastica/demosig.m
+SigTreatment/Signal Separation/alg/fastica/dispsig.m
+SigTreatment/Signal Separation/alg/fastica/fastica2.m
+SigTreatment/Signal Separation/alg/fastica/fasticag.m
+SigTreatment/Signal Separation/alg/fastica/fastica.m
+SigTreatment/Signal Separation/alg/fastica/FastICAShort.m
+SigTreatment/Signal Separation/alg/fastica/fpica.m
+SigTreatment/Signal Separation/alg/fastica/icaplot.m
+SigTreatment/Signal Separation/alg/fastica/pcamat.m
+SigTreatment/Signal Separation/alg/fastica/remmean.m
+SigTreatment/Signal Separation/alg/fastica/whitenv.m
+SigTreatment/Signal Separation/alg/infomax/infomax.m
+SigTreatment/Signal Separation/alg/jade/jader.m
+SigTreatment/Signal Separation/alg/jade/jader_old.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotError.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotSlices.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/plotThresshold.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/ReadAnalyzeHdr.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/ReadAnalyzeImg.m
+SigTreatment/Signal Separation/alg/nmf/brain_demo/rescale.m
+SigTreatment/Signal Separation/alg/nmf/compare.m
+SigTreatment/Signal Separation/alg/nmf/nmf_als.m
+SigTreatment/Signal Separation/alg/nmf/nmf_alsobs.m
+SigTreatment/Signal Separation/alg/nmf/nmf_cjlin.m
+SigTreatment/Signal Separation/alg/nmf/nmf_euclidean_dist.m
+SigTreatment/Signal Separation/alg/nmf/nmf.m
+SigTreatment/Signal Separation/alg/nmf/nmf_mm.m
+SigTreatment/Signal Separation/alg/nmf/nmf_prob.m
+SigTreatment/Signal Separation/alg/nmf/order_comp.m
+SigTreatment/Signal Separation/alg/nmf/test_toolbox.m
+SigTreatment/Signal Separation/alg/nmf/text_demo/run_nmf.m
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m
+SigTreatment/Signal Separation/alg/sobi/sobi.m
+SigTreatment/Signal Separation/alg/tdsep/contents.m
+SigTreatment/Signal Separation/alg/tdsep/cor2.m
+SigTreatment/Signal Separation/alg/tdsep/jdiag.m
+SigTreatment/Signal Separation/alg/tdsep/license2.m
+SigTreatment/Signal Separation/alg/tdsep/norm_it.m
+SigTreatment/Signal Separation/alg/tdsep/ntu.m
+SigTreatment/Signal Separation/alg/tdsep/perf.m
+SigTreatment/Signal Separation/alg/tdsep/sep_demo.m
+SigTreatment/Signal Separation/alg/tdsep/sort_norm.m
+SigTreatment/Signal Separation/alg/tdsep/tdsep2.m
+SigTreatment/Signal Separation/ComputeSigSep.m
+SigTreatment/Signal Separation/ICAPreprocess.m
+SigTreatment/Signal Separation/WhitenAndCenter.m
+SigTreatment/Signal_Treatment_fig.m
+SigTreatment/Spatial Filters/SpatialFilter_1.m
+SigTreatment/Spatial Filters/SpatialFilterDDFAbs.m
+SigTreatment/Spatial Filters/SpatialFilterDDF.m
+SigTreatment/Spatial Filters/SpatialFilterSDF.m
+SigTreatment/SplitCatData.m
+SigTreatment/Split_recSession_Ch.m
+SigTreatment/Split_recSession_Mov.m
+SigTreatment/TreatData.m
+
+===== MATLAB-SPECIFIC FUNCTIONS IN CORE =====
+PatRec/NetLab/netlab3_3/gtminit.m:107:[PCcoeff, PCvec] = pca(data);
+PatRec/NetLab/netlab3_3/gmmem.m:158:	ppca((diffs'*diffs)/new_pr(j), mix.ppca_dim);
+PatRec/NetLab/netlab3_3/pca.m:1:function [PCcoeff, PCvec] = pca(data, N)
+PatRec/NetLab/netlab3_3/pca.m:5:%	 PCCOEFF = PCA(DATA) computes the eigenvalues of the covariance
+PatRec/NetLab/netlab3_3/pca.m:10:%	PCCOEFF = PCA(DATA, N) returns the largest N eigenvalues.
+PatRec/NetLab/netlab3_3/pca.m:12:%	[PCCOEFF, PCVEC] = PCA(DATA) returns the principal components as well
+PatRec/NetLab/netlab3_3/ppca.m:1:function [var, U, lambda] = ppca(x, ppca_dim)
+PatRec/NetLab/netlab3_3/ppca.m:5:%	 [VAR, U, LAMBDA] = PPCA(X, PPCA_DIM) computes the principal
+PatRec/NetLab/netlab3_3/gmminit.m:82:	ppca((diffs'*diffs)/size(c, 1), mix.ppca_dim);
+PatRec/NetLab/netlab3_3/rbftrain.m:94:  [pcvals, pcvecs] = pca(x, net.nout);
+PatRec/SVM/SVMTest.m:32:    outVector(i,1) = svmclassify(svmStruct(i),tSet);
+PatRec/SVM/SVMAnalysis.m:44:    svmStruct(i) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:48:    vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:59:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:62:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:76:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:79:                vClass = svmclassify(svmVal(idx),vSets);
+PatRec/SVM/SVMAnalysis.m:88:            vClass = svmclassify(svmStruct(i),vSets);
+PatRec/SVM/SVMAnalysis.m:97:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:101:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:128:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:132:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/SVM/SVMAnalysis.m:159:                svmVal(j) = svmtrain(trSets,trGroup,...
+PatRec/SVM/SVMAnalysis.m:163:                vClass = svmclassify(svmVal(j),vSets);
+PatRec/LDA/DiscriminantAnalysis.m:45:    [class,err,POSTERIOR,logp,coeff] = classify(vSets,trSets,trLables,dType);
+SigTreatment/Frequency Filters/FilterEMG.m:32:[b,a] = butter(nBP/2,[cF1, cF2]/(sF/2));
+SigTreatment/Frequency Filters/FilterEMG.m:33:data = filtfilt(b,a,data); %zero-phase filtering
+SigTreatment/Frequency Filters/FilterEMG.m:39:    data = filtfilt(b_n,a_n,data);
+SigTreatment/Frequency Filters/Filter60hz.m:34:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/FilterHP80hz.m:32:[z,p,k] = butter(N, Fc/(Fs/2), 'high');
+SigTreatment/Frequency Filters/FilterBP_EMG.m:32:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2));
+SigTreatment/Frequency Filters/FilterBP.m:24:% 2016-03-01 /Eva Lendaro / Changed filter() to filtfilt() which is
+SigTreatment/Frequency Filters/FilterBP.m:33:[z,p,k] = butter(N/2, [cF1 cF2]/(Fs/2));
+SigTreatment/Frequency Filters/FilterBP.m:38:dataf       = filtfilt(sos_var,g,data);
+SigTreatment/Frequency Filters/Filter50hz.m:32:[z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/BSbutterPLHarmonicsNA.m:35:    [z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+SigTreatment/Frequency Filters/fig_FilterButter.m:26:function varargout = fig_FilterButter(varargin)
+SigTreatment/Frequency Filters/fig_FilterButter.m:34:%      FIG_FILTERBUTTER('CALLBACK',hObject,eventData,handles,...) calls the local
+SigTreatment/Frequency Filters/fig_FilterButter.m:37:%      FIG_FILTERBUTTER('Property','Value',...) creates a new FIG_FILTERBUTTER or raises the
+SigTreatment/Frequency Filters/ApplyButterFilter.m:24:% 2016-03-01 /Eva Lendaro / Changed filter() to filtfilt() which is
+SigTreatment/Frequency Filters/ApplyButterFilter.m:33:[b,a]     = butter(N/2, [Fc1 Fc2]/(Fs/2));
+SigTreatment/Frequency Filters/ApplyButterFilter.m:34:dataf     = filtfilt(b,a,data);
+SigTreatment/Frequency Filters/BSbutterPLHarmonics.m:42:    [z,p,k] = butter(N/2, [Fc1 Fc2]/(Fs/2), 'stop');
+
+===== WINDOWS DEPENDENCY IN NON-GUI CORE =====
+PatRec/MotionTest.m:161:        handles = ConnectVRE(handles,'Virtual Reality.exe');
+SigTreatment/Frequency Filters/fig_FilterButter.m:118:%       See ISPC and COMPUTER.
+SigTreatment/Frequency Filters/fig_FilterButter.m:119:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Frequency Filters/fig_FilterButter.m:141:%       See ISPC and COMPUTER.
+SigTreatment/Frequency Filters/fig_FilterButter.m:142:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Frequency Filters/fig_FilterButter.m:164:%       See ISPC and COMPUTER.
+SigTreatment/Frequency Filters/fig_FilterButter.m:165:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Frequency Filters/fig_FilterButter.m:194:%       See ISPC and COMPUTER.
+SigTreatment/Frequency Filters/fig_FilterButter.m:195:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:93:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:94:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:191:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:192:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:216:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:217:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:284:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/text_demo/text_demo.m:285:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:140:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:141:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:169:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:170:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:420:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:421:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:454:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:455:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:479:%       See ISPC and COMPUTER.
+SigTreatment/Signal Separation/alg/nmf/brain_demo/brainNMF.m:480:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:160:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:161:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:190:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:191:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:221:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:222:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:244:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:245:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:265:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:266:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:287:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:288:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:337:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:338:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+SigTreatment/Signal_Treatment_fig.m:363:%       See ISPC and COMPUTER.
+SigTreatment/Signal_Treatment_fig.m:364:if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))

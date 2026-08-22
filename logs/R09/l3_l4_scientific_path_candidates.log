@@ -1,0 +1,326 @@
+===== R09 SCIENTIFIC PATH CANDIDATES =====
+
+===== CLASSIFIER / ANALYSIS FILES =====
+PatRec/ANN/ANN_Accuracy.m
+PatRec/ANN/ANN_Perceptron.m
+PatRec/ANN/Backp/Backpropagation.m
+PatRec/ANN/Eval/EvaluateANN.m
+PatRec/ANN/Eval/FastTestANN.m
+PatRec/ANN/Eval/FitnessANN.m
+PatRec/ANN/Eval/FullTestANN.m
+PatRec/ANN/Eval/ValidateANN.m
+PatRec/ANN/InitANN_Perceptron.m
+PatRec/ANN/MLPTest.m
+PatRec/ANN/PSO/InitPSO_MLP.m
+PatRec/ANN/PSO/Pos2W.m
+PatRec/ANN/PSO/PSO_MLP.m
+PatRec/LDA/DiscriminantAccuracy.m
+PatRec/LDA/DiscriminantAnalysis.m
+PatRec/LDA/DiscriminantTest.m
+PatRec/NetLab/netlab3_3/demknn1.m
+PatRec/NetLab/netlab3_3/demmlp1.m
+PatRec/NetLab/netlab3_3/demmlp2.m
+PatRec/NetLab/netlab3_3/demtrain.m
+PatRec/NetLab/netlab3_3/glmtrain.m
+PatRec/NetLab/netlab3_3/knnfwd.m
+PatRec/NetLab/netlab3_3/knn.m
+PatRec/NetLab/netlab3_3/mlpbkp.m
+PatRec/NetLab/netlab3_3/mlpderiv.m
+PatRec/NetLab/netlab3_3/mlperr.m
+PatRec/NetLab/netlab3_3/mlpevfwd.m
+PatRec/NetLab/netlab3_3/mlpfwd.m
+PatRec/NetLab/netlab3_3/mlpgrad.m
+PatRec/NetLab/netlab3_3/mlphdotv.m
+PatRec/NetLab/netlab3_3/mlphess.m
+PatRec/NetLab/netlab3_3/mlphint.m
+PatRec/NetLab/netlab3_3/mlpinit.m
+PatRec/NetLab/netlab3_3/mlp.m
+PatRec/NetLab/netlab3_3/mlppak.m
+PatRec/NetLab/netlab3_3/mlpprior.m
+PatRec/NetLab/netlab3_3/mlptrain.m
+PatRec/NetLab/netlab3_3/mlpunpak.m
+PatRec/NetLab/netlab3_3/rbftrain.m
+PatRec/NetLab/netlab3_3/somtrain.m
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m
+PatRec/NetLab/NetLab_MLPTest.m
+PatRec/OfflinePatRecTraining.m
+PatRec/OneShotPatRecClassifier.m
+PatRec/Rand_TrainingData.m
+PatRec/SOM/Batch Training/BatchNeighborFunction.m
+PatRec/SOM/Batch Training/BatchTrainig.m
+PatRec/SOM/Batch Training/NeuronCoordinates.m
+PatRec/SOM/Batch Training/NeuronDistances.m
+PatRec/SOM/Stochastic Training/Eta.m
+PatRec/SOM/Stochastic Training/FindClosest.m
+PatRec/SOM/Stochastic Training/Sigma.m
+PatRec/SOM/Stochastic Training/StochasticNeighborFunction.m
+PatRec/SOM/Stochastic Training/StochasticTraining.m
+PatRec/SOM/Stochastic Training/UpdateWeights.m
+PatRec/SSOM/SSOM Batch Training/SSOMBatchTrainig.m
+PatRec/SSOM/SSOM Stochastic Training/SSOMStochasticTraining.m
+PatRec/SVM/SVMAnalysis.m
+PatRec/SVM/SVMTest.m
+PatRec/Topologies/PatRec_SingleClassifier.m
+
+===== SAMPLE DATA =====
+./DataAnalysis/offsets.mat	4 KB
+./DataAnalysis/preData.mat	1060 KB
+./PatRec/NetLab/netlab3_3/mdnnet.mat	4 KB
+./PatRec/NetLab/netlab3_3/netlogo.mat	56 KB
+./SigRecordings/SNR/test.mat	11936 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_cnn.mat	88 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_email.mat	336 KB
+./SigTreatment/Signal Separation/alg/nmf/text_demo/exp_data_med.mat	36 KB
+
+===== CALLS FROM PATREC ANALYSIS =====
+PatRec/RealtimePatRec.m:19:% Function to execute real-time patrec using the offline trained algorithm
+PatRec/RealtimePatRec.m:31:% 									   the threshold values for the MLP ThOut algorithm.
+PatRec/RealtimePatRec.m:52:%                                 to use the vector of channels rather than only the number
+PatRec/RealtimePatRec.m:112:    if(isfield(patRec.patRecTrained,'thOut'));
+PatRec/RealtimePatRec.m:176:        sCh = patRec.nCh;                                                  % Vector of channels
+PatRec/RealtimePatRec.m:258:    if(isfield(patRec.patRecTrained,'thOut'));
+PatRec/Normalization/NormalizeSets_TrV.m:19:% Function to normalize the Trainig and Validation Sets, the testing set
+PatRec/Normalization/NormalizeSets_Midrange0Range2.m:40:    % Normalize the validation set from the information of training set
+PatRec/Normalization/NormalizeSets_UnitaryRange.m:42:    % Normalize the validation set from the information of training set
+PatRec/PCA/PCATest.m:19:% This  function of Principal Component Analysis Feature Reduction
+PatRec/PCA/PCAFeatureReduction.m:20:% This Function is the main algorithm perform Principal Component Analysis
+PatRec/PCA/FeatureReduction.m:30:        % Calculating PCA on training set 
+PatRec/MotionTest_Legacy.m:107:%             if strcmp(patRec.algorithm,'ANN');
+PatRec/MotionTest_Legacy.m:110:%                 selMov = DiscriminantTest(patRec.coeff, tSet, patRec.training);
+PatRec/Fitts Law/JoyStickTest.m:132:    if(isfield(patRec.patRecTrained,'thOut'));
+PatRec/Fitts Law/JoyStickTest.m:510:        dataTW(:,:,nTW) = tData;                            % Save data for future analysis
+PatRec/Fitts Law/FittsLawTest.m:134:    if(isfield(patRec.patRecTrained,'thOut'));
+PatRec/Fitts Law/FittsLawTest.m:547:        dataTW(:,:,nTW) = tData;                            % Save data for future analysis
+PatRec/OfflinePatRecTraining.m:20:% its selected training method. It requires data sets:
+PatRec/OfflinePatRecTraining.m:22:% * Training sets: trSets with trOuts
+PatRec/OfflinePatRecTraining.m:29:%                           DiscrimiantAnalysis
+PatRec/OfflinePatRecTraining.m:34:function patRec = OfflinePatRecTraining(alg, tType, algConf, trSets, trOuts, vSets, vOuts, mov, movIdx)
+PatRec/OfflinePatRecTraining.m:35:    % Select and run training
+PatRec/OfflinePatRecTraining.m:37:    % MLP
+PatRec/OfflinePatRecTraining.m:38:    if strcmp(alg,'MLP')
+PatRec/OfflinePatRecTraining.m:40:        [MLP accV] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:41:        patRec.algorithm = 'MLP';
+PatRec/OfflinePatRecTraining.m:42:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:43:        patRec.ANN = MLP;
+PatRec/OfflinePatRecTraining.m:45:    elseif strcmp(alg,'MLP thOut')
+PatRec/OfflinePatRecTraining.m:47:        [MLP accV] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:48:        patRec.algorithm = 'MLP thOut';
+PatRec/OfflinePatRecTraining.m:49:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:50:        patRec.ANN = MLP;
+PatRec/OfflinePatRecTraining.m:57:        [coeff accV] = DiscriminantAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:59:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:66:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:73:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:83:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:90:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:93:    % KNN
+PatRec/OfflinePatRecTraining.m:94:    elseif strcmp(alg,'KNN')
+PatRec/OfflinePatRecTraining.m:95:        [KNN accV] = EvaluateKNN(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:96:        patRec.algorithm = 'KNN';
+PatRec/OfflinePatRecTraining.m:97:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:98:        patRec.KNN=KNN;
+PatRec/OfflinePatRecTraining.m:102:        [SVM accV] = SVMAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:104:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:107:    % NetLab MLP
+PatRec/OfflinePatRecTraining.m:108:    elseif strcmp(alg,'NetLab MLP')
+PatRec/OfflinePatRecTraining.m:110:        [MLP accV] = NetLab_MLP_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:111:        patRec.algorithm = 'NetLab MLP';
+PatRec/OfflinePatRecTraining.m:112:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:113:        patRec.MLP = MLP;
+PatRec/OfflinePatRecTraining.m:115:    % NetLab GLM
+PatRec/OfflinePatRecTraining.m:116:    elseif strcmp(alg,'NetLab GLM')
+PatRec/OfflinePatRecTraining.m:118:        [GLM accV] = NetLab_GLM_InitAndTrain(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:119:        patRec.algorithm = 'NetLab GLM';
+PatRec/OfflinePatRecTraining.m:120:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:128:        [coeff accVDA] = DiscriminantAnalysis(tType, trSets, trOuts, vSets, vOuts, mov, movIdx);
+PatRec/OfflinePatRecTraining.m:134:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:139:    % MLP + RFN    
+PatRec/OfflinePatRecTraining.m:140:    elseif strcmp(alg,'MLP + RFN')
+PatRec/OfflinePatRecTraining.m:142:        % Run MLP
+PatRec/OfflinePatRecTraining.m:143:        [MLP accVmlp] = ANN_Perceptron(trSets, trOuts, vSets, vOuts, tType);
+PatRec/OfflinePatRecTraining.m:144:        patRec.ANN = MLP;
+PatRec/OfflinePatRecTraining.m:145:        patRec.accMLP = accVmlp;
+PatRec/OfflinePatRecTraining.m:153:        patRec.algorithm = 'MLP + RFN';
+PatRec/OfflinePatRecTraining.m:154:        patRec.training = tType;
+PatRec/OfflinePatRecTraining.m:156:        accV = mean([accVmlp accVrfn],2);
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:20:% Initialization and training of the GLM based in the open source: NetLab
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:29:function [GLM, acc] = NetLab_GLM_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:52:%% Train GLM
+PatRec/NetLab/NetLab_GLMTest.m:1:function [outMov outVector] = NetLab_GLMTest(patRecTrained, tSet)
+PatRec/NetLab/NetLab_GLMTest.m:6:    outVector = glmfwd(patRecTrained.GLM, tSet);
+PatRec/NetLab/NetLab_GLMTest.m:8:    if isfield(patRecTrained,'thOut')
+PatRec/NetLab/NetLab_GLMTest.m:10:        outMov = find(outVector>patRecTrained.thOut');
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:1:function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:26:% Initilization of MLP    
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:27:MLP(1) = mlp(nIn, nHn, nOn, ofunc);  %Softmax is best, if only one output can be activated
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:28:%MLP = mlp(nIn, nHn, nOn, 'logistic'); 
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:30:%% Train Multi Layer Perceptron
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:33:% training with both trSet and vSet (internal training validation)
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:34:MLP(1) = netopt(MLP(1), options, [trSet; vSet], [trOut; vOut], 'scg');
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:37:    MLP(2) = mlp(nIn, 4, 1, 'linear');
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:38:    MLP(2) = netopt( MLP(2), options, [trSet; vSet], (1-[trOut(:,end); vOut(:,end)]), 'scg' );
+PatRec/NetLab/netlab3_3/demgmm2.m:9:%	A Gaussian mixture model with three components is trained using EM.
+PatRec/NetLab/netlab3_3/demgmm2.m:10:%	The parameter vector is printed before training and after training.
+PatRec/NetLab/netlab3_3/demgmm2.m:70:% Set up vector of options for EM trainer
+PatRec/NetLab/netlab3_3/demgmm2.m:75:disp('We now train the model using the EM algorithm for 10 iterations')
+PatRec/NetLab/netlab3_3/demgmm2.m:83:disp('The trained model has parameters ')
+PatRec/NetLab/netlab3_3/demtrain.m:1:function demtrain(action);
+PatRec/NetLab/netlab3_3/demtrain.m:2:%DEMTRAIN Demonstrate training of MLP network.
+PatRec/NetLab/netlab3_3/demtrain.m:5:%	DEMTRAIN brings up a simple GUI to show the training of an MLP
+PatRec/NetLab/netlab3_3/demtrain.m:7:%	load in a dataset (which should be in Netlab format: see  DATREAD),
+PatRec/NetLab/netlab3_3/demtrain.m:9:%	hidden units and then train the network. The scaled conjugate
+PatRec/NetLab/netlab3_3/demtrain.m:13:%	Once the network is trained, it is saved to the file MLPTRAIN.NET.
+PatRec/NetLab/netlab3_3/demtrain.m:19:%	CONFMAT, DATREAD, MLP, NETOPT, SCG
+PatRec/NetLab/netlab3_3/demtrain.m:30:global DEMTRAIN_FIG
+PatRec/NetLab/netlab3_3/demtrain.m:32:global DEMTRAIN_RES_FIGS
+PatRec/NetLab/netlab3_3/demtrain.m:33:global NUM_DEMTRAIN_RES_FIGS
+PatRec/NetLab/netlab3_3/demtrain.m:42:	'Name', 'Netlab Demo', ...
+PatRec/NetLab/netlab3_3/demtrain.m:48:  DEMTRAIN_FIG = fig;
+PatRec/NetLab/netlab3_3/demtrain.m:49:  DEMTRAIN_RES_FIGS = 0;
+PatRec/NetLab/netlab3_3/demtrain.m:50:  NUM_DEMTRAIN_RES_FIGS = 0;
+PatRec/NetLab/netlab3_3/demtrain.m:100:	'Callback', 'demtrain slider_moved');
+PatRec/NetLab/netlab3_3/demtrain.m:117:	'Callback', 'demtrain iterations_moved');
+PatRec/NetLab/netlab3_3/demtrain.m:136:  uimenu(hMenu1, 'Label', 'Select training data file', ...
+PatRec/NetLab/netlab3_3/demtrain.m:137:	'Callback', 'demtrain get_ip_file');
+PatRec/NetLab/netlab3_3/demtrain.m:140:	'Callback', 'demtrain classify');
+PatRec/NetLab/netlab3_3/demtrain.m:142:	'Callback', 'demtrain predict');
+PatRec/NetLab/netlab3_3/demtrain.m:148:	'String', 'Start Training', ...
+PatRec/NetLab/netlab3_3/demtrain.m:150:	'Callback', 'demtrain start');
+PatRec/NetLab/netlab3_3/demtrain.m:157:	'Callback', 'demtrain close');
+PatRec/NetLab/netlab3_3/demtrain.m:212:  % Enable training button
+PatRec/NetLab/netlab3_3/demtrain.m:219:  % Start training
+PatRec/NetLab/netlab3_3/demtrain.m:245:	errordlg('Training data file has not been selected.', 'Error');
+PatRec/NetLab/netlab3_3/demtrain.m:250:	% Call MLPTRAIN function repeatedly, while drawing training graph.
+PatRec/NetLab/netlab3_3/demtrain.m:251:	figure(DEMTRAIN_FIG);
+PatRec/NetLab/netlab3_3/demtrain.m:254:	title('Training - please wait.');
+PatRec/NetLab/netlab3_3/demtrain.m:257:	net = mlp(size(x, 2), nhidden, size(t, 2), act_fn);
+PatRec/NetLab/netlab3_3/demtrain.m:259:	net = mlpinit(net, 10);
+PatRec/NetLab/netlab3_3/demtrain.m:260:	error = mlperr(net, x, t);
+PatRec/NetLab/netlab3_3/demtrain.m:261:	% Work out reporting step: should be sufficiently big to let training
+PatRec/NetLab/netlab3_3/demtrain.m:277:	% training
+PatRec/NetLab/netlab3_3/demtrain.m:282:	  [net, error] = mlptrain(net, x, t, step);
+PatRec/NetLab/netlab3_3/demtrain.m:301:	save mlptrain.net net
+PatRec/NetLab/netlab3_3/demtrain.m:304:	title(['Training complete. Final error=', num2str(error)]);
+PatRec/NetLab/netlab3_3/demtrain.m:311:  close(DEMTRAIN_FIG);
+PatRec/NetLab/netlab3_3/demtrain.m:312:  for n = 1:NUM_DEMTRAIN_RES_FIGS
+PatRec/NetLab/netlab3_3/demtrain.m:313:    if ishandle(DEMTRAIN_RES_FIGS(n))
+PatRec/NetLab/netlab3_3/demtrain.m:314:      close(DEMTRAIN_RES_FIGS(n));
+PatRec/NetLab/netlab3_3/demtrain.m:320:  if fopen('mlptrain.net') == -1,
+PatRec/NetLab/netlab3_3/demtrain.m:321:	errordlg('You have not yet trained the network.', 'Error');
+PatRec/NetLab/netlab3_3/demtrain.m:328:	load mlptrain.net net -mat
+PatRec/NetLab/netlab3_3/demtrain.m:329:	y = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/demtrain.m:332:	NUM_DEMTRAIN_RES_FIGS = NUM_DEMTRAIN_RES_FIGS + 1;
+PatRec/NetLab/netlab3_3/demtrain.m:333:	DEMTRAIN_RES_FIGS(NUM_DEMTRAIN_RES_FIGS)=conffig(y,t);
+PatRec/NetLab/netlab3_3/demtrain.m:339:  if fopen('mlptrain.net') == -1,
+PatRec/NetLab/netlab3_3/demtrain.m:340:	errordlg('You have not yet trained the network.', 'Error');
+PatRec/NetLab/netlab3_3/demtrain.m:347:	load mlptrain.net net -mat
+PatRec/NetLab/netlab3_3/demtrain.m:348:	y = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/demtrain.m:352:	  NUM_DEMTRAIN_RES_FIGS = NUM_DEMTRAIN_RES_FIGS + 1;
+PatRec/NetLab/netlab3_3/demtrain.m:353:	  DEMTRAIN_RES_FIGS(NUM_DEMTRAIN_RES_FIGS) = figure;
+PatRec/NetLab/netlab3_3/rbf.m:63:%	RBFERR, RBFFWD, RBFGRAD, RBFPAK, RBFTRAIN, RBFUNPAK
+PatRec/NetLab/netlab3_3/plotmat.m:12:%	CONFFIG, DEMMLP2
+PatRec/NetLab/netlab3_3/mlphint.m:1:function [h1, h2] = mlphint(net);
+PatRec/NetLab/netlab3_3/mlphint.m:2:%MLPHINT Plot Hinton diagram for 2-layer feed-forward network.
+PatRec/NetLab/netlab3_3/mlphint.m:6:%	MLPHINT(NET) takes a network structure NET and plots the Hinton
+PatRec/NetLab/netlab3_3/mlphint.m:11:%	[H1, H2] = MLPHINT(NET) also returns handles H1 and  H2 to the
+PatRec/NetLab/netlab3_3/mlphint.m:19:%	DEMHINT, HINTMAT, MLP, MLPPAK, MLPUNPAK
+PatRec/NetLab/netlab3_3/mdnerr.m:9:%	density given by the mixture model parameterised by the MLP.  Each
+PatRec/NetLab/netlab3_3/rbferr.m:17:%	RBF, RBFFWD, RBFGRAD, RBFPAK, RBFTRAIN, RBFUNPAK
+PatRec/NetLab/netlab3_3/mlpderiv.m:1:function g = mlpderiv(net, x)
+PatRec/NetLab/netlab3_3/mlpderiv.m:2:%MLPDERIV Evaluate derivatives of network outputs with respect to weights.
+PatRec/NetLab/netlab3_3/mlpderiv.m:5:%	G = MLPDERIV(NET, X) takes a network data structure NET and a matrix
+PatRec/NetLab/netlab3_3/mlpderiv.m:9:%	weight and bias parameters is defined by MLPUNPAK.
+PatRec/NetLab/netlab3_3/mlpderiv.m:12:%	MLP, MLPPAK, MLPGRAD, MLPBKP
+PatRec/NetLab/netlab3_3/mlpderiv.m:18:errstring = consist(net, 'mlp', x);
+PatRec/NetLab/netlab3_3/mlpderiv.m:23:[y, z] = mlpfwd(net, x);
+PatRec/NetLab/netlab3_3/mlpderiv.m:40:      temp = mlpbkp(net, x(n, :), z(n, :), delta);
+PatRec/NetLab/netlab3_3/mlpderiv.m:43:      g(n, :, k) = mlpbkp(net, x(n, :), z(n, :),...
+PatRec/NetLab/netlab3_3/mlpfwd.m:1:function [y, z, a] = mlpfwd(net, x)
+PatRec/NetLab/netlab3_3/mlpfwd.m:2:%MLPFWD	Forward propagation through 2-layer network.
+PatRec/NetLab/netlab3_3/mlpfwd.m:5:%	Y = MLPFWD(NET, X) takes a network data structure NET together with a
+PatRec/NetLab/netlab3_3/mlpfwd.m:11:%	[Y, Z] = MLPFWD(NET, X) also generates a matrix Z of the hidden unit
+PatRec/NetLab/netlab3_3/mlpfwd.m:14:%	[Y, Z, A] = MLPFWD(NET, X) also returns a matrix A  giving the summed
+PatRec/NetLab/netlab3_3/mlpfwd.m:19:%	MLP, MLPPAK, MLPUNPAK, MLPERR, MLPBKP, MLPGRAD
+PatRec/NetLab/netlab3_3/mlpfwd.m:25:errstring = consist(net, 'mlp', x);
+PatRec/NetLab/netlab3_3/mlpfwd.m:42:    % Prevent overflow and underflow: use same bounds as mlperr
+PatRec/NetLab/netlab3_3/mdnpak.m:19:w = mlppak(net.mlp);
+PatRec/NetLab/netlab3_3/demgmm4.m:11:%	A Gaussian mixture model with three components is trained using EM.
+PatRec/NetLab/netlab3_3/demgmm4.m:12:%	The parameter vector is printed before training and after training.
+PatRec/NetLab/netlab3_3/demgmm4.m:104:% Set up vector of options for EM trainer
+PatRec/NetLab/netlab3_3/demgmm4.m:109:disp('We now train the model using the EM algorithm for 50 iterations.')
+PatRec/NetLab/netlab3_3/demgmm4.m:117:disp('The trained model has priors and centres:')
+PatRec/NetLab/netlab3_3/demgmm4.m:134:disp('more iterations of the training algorithm.')
+PatRec/NetLab/netlab3_3/mlpevfwd.m:1:function [y, extra, invhess] = mlpevfwd(net, x, t, x_test, invhess)
+PatRec/NetLab/netlab3_3/mlpevfwd.m:2:%MLPEVFWD Forward propagation with evidence for MLP
+PatRec/NetLab/netlab3_3/mlpevfwd.m:5:%	Y = MLPEVFWD(NET, X, T, X_TEST) takes a network data structure  NET
+PatRec/NetLab/netlab3_3/mlpevfwd.m:6:%	together with the input X and target T training data and input test
+PatRec/NetLab/netlab3_3/mlpevfwd.m:12:%	training data inputs and targets.  Passing it in avoids recomputing
+PatRec/NetLab/netlab3_3/mlpevfwd.m:13:%	it, which can be a significant saving for large training sets.
+PatRec/NetLab/netlab3_3/mlpevfwd.m:21:[y, z, a] = mlpfwd(net, x_test);
+PatRec/NetLab/netlab3_3/mlphdotv.m:1:function hdv = mlphdotv(net, x, t, v)
+PatRec/NetLab/netlab3_3/mlphdotv.m:2:%MLPHDOTV Evaluate the product of the data Hessian with a vector. 
+PatRec/NetLab/netlab3_3/mlphdotv.m:6:%	HDV = MLPHDOTV(NET, X, T, V) takes an MLP network data structure NET,
+PatRec/NetLab/netlab3_3/mlphdotv.m:15:%	MLP, MLPHESS, HESSCHEK
+PatRec/NetLab/netlab3_3/mlphdotv.m:21:errstring = consist(net, 'mlp', x, t);
+PatRec/NetLab/netlab3_3/mlphdotv.m:28:[y, z] = mlpfwd(net, x);		% Standard forward propagation.
+PatRec/NetLab/netlab3_3/mlphdotv.m:32:vnet = mlpunpak(net, v);	% 		Unpack the v vector.
+PatRec/NetLab/netlab3_3/demglm2.m:7:%	is trained using iterative reweighted least squares. A plot of the
+PatRec/NetLab/netlab3_3/demglm2.m:12:%	DEMGLM1, GLM, GLMTRAIN
+PatRec/NetLab/netlab3_3/demglm2.m:59:disp('The model is trained using the IRLS algorithm for up to 10 iterations')
+PatRec/NetLab/netlab3_3/demglm2.m:68:net = glmtrain(net, options, data, targets);
+PatRec/NetLab/netlab3_3/demhint.m:8:%	from a Gaussian distribution as described under MLP.
+PatRec/NetLab/netlab3_3/demhint.m:14:%	HINTON, HINTMAT, MLP, MLPPAK, MLPUNPAK
+PatRec/NetLab/netlab3_3/demhint.m:31:net = mlp(nin, nhidden, nout, 'linear');
+PatRec/NetLab/netlab3_3/demhint.m:33:[h1, h2] = mlphint(net);
+PatRec/NetLab/netlab3_3/demhint.m:35:disp('The MLP has been created with')
+PatRec/NetLab/netlab3_3/Contents.m:1:% Netlab Toolbox
+PatRec/NetLab/netlab3_3/Contents.m:8:% convertoldnet-  Convert pre-2.3 release MLP and MDN nets to new format 
+PatRec/NetLab/netlab3_3/Contents.m:12:% demard   -  Automatic relevance determination using the MLP. 
+PatRec/NetLab/netlab3_3/Contents.m:13:% demev1   -  Demonstrate Bayesian regression for the MLP. 
+PatRec/NetLab/netlab3_3/Contents.m:14:% demev2   -  Demonstrate Bayesian classification for the MLP. 
+PatRec/NetLab/netlab3_3/Contents.m:32:% demkmean -  Demonstrate simple clustering model trained with K-means. 
+PatRec/NetLab/netlab3_3/Contents.m:33:% demknn1  -  Demonstrate nearest neighbour classifier. 
+PatRec/NetLab/netlab3_3/Contents.m:36:% demmlp1  -  Demonstrate simple regression using a multi-layer perceptron 
+PatRec/NetLab/netlab3_3/Contents.m:37:% demmlp2  -  Demonstrate simple classification using a multi-layer perceptron 
+PatRec/NetLab/netlab3_3/Contents.m:40:% demolgd1 -  Demonstrate simple MLP optimisation with on-line gradient descent 
+PatRec/NetLab/netlab3_3/Contents.m:47:% demtrain -  Demonstrate training of MLP network. 
+PatRec/NetLab/netlab3_3/Contents.m:64:% glmtrain -  Specialised training of generalized linear model 
+PatRec/NetLab/netlab3_3/Contents.m:103:% kmeans   -  Trains a k means cluster model. 
+PatRec/NetLab/netlab3_3/Contents.m:104:% knn      -  Creates a K-nearest-neighbour classifier. 
+PatRec/NetLab/netlab3_3/Contents.m:105:% knnfwd   -  Forward propagation through a K-nearest-neighbour classifier. 
+PatRec/NetLab/netlab3_3/Contents.m:108:% maxitmess-  Create a standard error message when training reaches max. iterations. 
+PatRec/NetLab/netlab3_3/Contents.m:122:% mlp      -  Create a 2-layer feedforward network. 
+PatRec/NetLab/netlab3_3/Contents.m:123:% mlpbkp   -  Backpropagate gradient of error function for 2-layer network. 
+PatRec/NetLab/netlab3_3/Contents.m:124:% mlpderiv -  Evaluate derivatives of network outputs with respect to weights. 
+PatRec/NetLab/netlab3_3/Contents.m:125:% mlperr   -  Evaluate error function for 2-layer network. 
+PatRec/NetLab/netlab3_3/Contents.m:126:% mlpevfwd -  Forward propagation with evidence for MLP 
+PatRec/NetLab/netlab3_3/Contents.m:127:% mlpfwd   -  Forward propagation through 2-layer network. 
+PatRec/NetLab/netlab3_3/Contents.m:128:% mlpgrad  -  Evaluate gradient of error function for 2-layer network. 
+PatRec/NetLab/netlab3_3/Contents.m:129:% mlphdotv -  Evaluate the product of the data Hessian with a vector. 
+PatRec/NetLab/netlab3_3/Contents.m:130:% mlphess  -  Evaluate the Hessian matrix for a multi-layer perceptron network. 
+PatRec/NetLab/netlab3_3/Contents.m:131:% mlphint  -  Plot Hinton diagram for 2-layer feed-forward network. 
+PatRec/NetLab/netlab3_3/Contents.m:132:% mlpinit  -  Initialise the weights in a 2-layer feedforward network. 
+PatRec/NetLab/netlab3_3/Contents.m:133:% mlppak   -  Combines weights and biases into one weights vector. 
+PatRec/NetLab/netlab3_3/Contents.m:134:% mlpprior -  Create Gaussian prior for mlp. 
+PatRec/NetLab/netlab3_3/Contents.m:135:% mlptrain -  Utility to train an MLP network for demtrain 
+PatRec/NetLab/netlab3_3/Contents.m:136:% mlpunpak -  Separates weights vector into weight and bias matrices. 
+PatRec/NetLab/netlab3_3/Contents.m:147:% pca      -  Principal Components Analysis 
+PatRec/NetLab/netlab3_3/Contents.m:149:% ppca     -  Probabilistic Principal Components Analysis 
+PatRec/NetLab/netlab3_3/Contents.m:164:% rbftrain -  Two stage training of RBF network. 
+PatRec/NetLab/netlab3_3/Contents.m:172:% somtrain -  Kohonen training algorithm for SOM. 
+PatRec/NetLab/netlab3_3/mdninit.m:8:%	It calls MLPINIT for the MLP component of NET.
+PatRec/NetLab/netlab3_3/mdninit.m:18:%	MDN, MLP, MLPINIT, GMMINIT
+PatRec/NetLab/netlab3_3/mdninit.m:26:net.mlp = mlpinit(net.mlp, prior);
+PatRec/NetLab/netlab3_3/mdninit.m:36:  % Now set parameters in MLP to yield the right values.
+PatRec/NetLab/netlab3_3/mdninit.m:40:  net.mlp.b2(1:ncentres) = temp_mix.priors;
+PatRec/NetLab/netlab3_3/mdninit.m:42:  % Centres are arranged in mlp such that we have
+PatRec/NetLab/netlab3_3/mdninit.m:47:  net.mlp.b2(ncentres+1:end_centres) = ...
+PatRec/NetLab/netlab3_3/mdninit.m:51:  net.mlp.b2((end_centres+1):net.mlp.nout) = ...
+PatRec/NetLab/netlab3_3/demgmm3.m:11:%	A Gaussian mixture model with three components is trained using EM.
+PatRec/NetLab/netlab3_3/demgmm3.m:12:%	The parameter vector is printed before training and after training.
+PatRec/NetLab/netlab3_3/demgmm3.m:96:% Set up vector of options for EM trainer
+PatRec/NetLab/netlab3_3/demgmm3.m:101:disp('We now train the model using the EM algorithm for 20 iterations.')
+PatRec/NetLab/netlab3_3/demgmm3.m:110:disp('The trained model has priors and centres:')
+PatRec/NetLab/netlab3_3/fevbayes.m:7:%	test inputs X_TEST, training data inputs X and T and outputs a matrix
+PatRec/NetLab/netlab3_3/fevbayes.m:11:%	inverse of the network Hessian computed on the training data inputs

@@ -1,0 +1,118 @@
+===== R09 NETLAB MLP PATH =====
+
+===== WRAPPER LOCATIONS =====
+PatRec/NetLab/NetLab_MLP_InitAndTrain.m:1:function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+PatRec/NetLab/NetLab_GLM_InitAndTrain.m:29:function [GLM, acc] = NetLab_GLM_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+
+===== MLP WRAPPER SOURCE =====
+FILE=PatRec/NetLab/NetLab_MLP_InitAndTrain.m
+function [MLP, acc] = NetLab_MLP_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+%UNTITLED Summary of this function goes here
+%   Detailed explanation goes here
+
+
+
+%% Initialize Multi Layer Perceptron
+nOn = size(trOut,2);     % Number of output neurons
+nIn = size(trSet,2);     % Number of input neurons
+nHn = ((nIn)+nOn);       % Number of hiden neurons --> more hidden units->more iterations necessary
+maxItr = 200;            % Maximum number iterations
+
+
+% Selection of output function for proportional control
+if strcmp(tType, 'proportional')
+    ofunc = 'softmax';
+    prop = 1; %proportional control
+elseif strcmp(tType, 'proportional logistic')
+    ofunc = 'logistic';
+    prop = 1; %proportional control
+else
+    ofunc = tType;
+    prop = 0;
+end
+
+% Initilization of MLP    
+MLP(1) = mlp(nIn, nHn, nOn, ofunc);  %Softmax is best, if only one output can be activated
+%MLP = mlp(nIn, nHn, nOn, 'logistic'); 
+
+%% Train Multi Layer Perceptron
+options = foptions();    % Standard options
+options(14) = maxItr;    % Maximum Iterations
+% training with both trSet and vSet (internal training validation)
+MLP(1) = netopt(MLP(1), options, [trSet; vSet], [trOut; vOut], 'scg');
+
+if prop %additional net for proportional output, not executed if no proportional output selected
+    MLP(2) = mlp(nIn, 4, 1, 'linear');
+    MLP(2) = netopt( MLP(2), options, [trSet; vSet], (1-[trOut(:,end); vOut(:,end)]), 'scg' );
+end
+
+acc = 0;
+
+
+end
+===== GLM WRAPPER SOURCE =====
+FILE=PatRec/NetLab/NetLab_GLM_InitAndTrain.m
+% ---------------------------- Copyright Notice ---------------------------
+% This file is part of BioPatRec © which is open and free software under 
+% the GNU Lesser General Public License (LGPL). See the file "LICENSE" for 
+% the full license governing this code and copyrights.
+%
+% BioPatRec was initially developed by Max J. Ortiz C. at Integrum AB and 
+% Chalmers University of Technology. All authors’ contributions must be kept
+% acknowledged below in the section "Updates % Contributors". 
+%
+% Would you like to contribute to science and sum efforts to improve 
+% amputees’ quality of life? Join this project! or, send your comments to:
+% maxo@chalmers.se.
+%
+% The entire copyright notice must be kept in this or any source file 
+% linked to BioPatRec. This will ensure communication with all authors and
+% acknowledge contributions here and in the project web page (optional).
+%
+% -------------------------- Function Description -------------------------
+%
+% Initialization and training of the GLM based in the open source: NetLab
+%
+% ------------------------- Updates & Contributors ------------------------
+% [Contributors are welcome to add their email]
+% 2011-10-29 / Cosima Prahm / Creation 
+% 20xx-xx-xx / Authors      / Comments
+
+
+
+function [GLM, acc] = NetLab_GLM_InitAndTrain(trSet, trOut, vSet, vOut, tType)
+
+%% Initialize GLM
+nOn = size(trOut,2);     % Number of output neurons
+nIn = size(trSet,2);     % Number of input neurons
+maxItr = 200;            % Maximum number iterations
+
+% Selection of output function
+if strcmp(tType, 'softmax')
+    ofun = 'softmax';
+elseif strcmp(tType, 'linear')
+    ofun = 'linear';
+elseif strcmp(tType, 'logistic')
+    ofun = 'logistic';
+else
+    ofun = 'softmax';
+    disp([tType ' is not available, ' ofun ' is used'])
+end
+
+% Initilization of GLM    
+GLM = glm(nIn, nOn, ofun);  % all possible output functions available
+
+
+%% Train GLM
+options = foptions();    % Standard options
+options(14) = maxItr;    % Maximum Iterations
+
+GLM = netopt(GLM, options, [trSet; vSet], [trOut; vOut], 'scg');
+
+acc = 0;
+
+
+end
+===== test.mat STRUCTURE =====
+QSocketNotifier: Can only be used with threads started with QThread
+recSession size=1x1x class=struct
