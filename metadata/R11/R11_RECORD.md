@@ -1132,7 +1132,7 @@ Checksum_manifest_created:
 YES
 
 Git_preservation_status:
-PENDING_COMMIT
+COMMITTED
 
 L5_result:
 PRESENT
@@ -1156,3 +1156,12 @@ The preserved MXNet environment also fails actual GPU allocation on the
 current host/runtime configuration.
 
 Final executability is therefore C and numerical reproducibility is NR1.
+
+Evidence_commit:
+b777f36
+
+Evidence_commit_message:
+Add R11 adamyo reproducibility evidence
+
+R11_status:
+CLOSED
