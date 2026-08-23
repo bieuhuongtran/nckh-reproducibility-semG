@@ -185,7 +185,7 @@ Reconstructing missing shared package infrastructure would require recreating re
 - L2_EXECUTION_ENVIRONMENT: PARTIAL
 - L3_DATA_MODEL_PROVENANCE: PARTIAL
 - L4_EXPERIMENT_EXECUTION: PARTIAL
-- L5_PRESERVATION_VERIFICATION: PENDING
+- L5_PRESERVATION_VERIFICATION: PRESENT
 
 Final executability: D
 
@@ -202,3 +202,6 @@ No paper-reported numerical result was compared because the documented evaluatio
 ## Key Preservation Finding
 
 The repository and its historical Docker environment survive, but survival of those two components is insufficient for present-day executability. The released first-paper workflow additionally depends on missing shared Python package components, unavailable historical prepared-data infrastructure, unrecovered processed feature representations, and absent model checkpoints.
+
+
+R12_status: CLOSED
