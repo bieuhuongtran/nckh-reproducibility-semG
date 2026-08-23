@@ -1,0 +1,56 @@
+===== REPOSITORY =====
+origin	https://github.com/yudeshui/sEMG-based-temporal-relationship-learning.git (fetch)
+origin	https://github.com/yudeshui/sEMG-based-temporal-relationship-learning.git (push)
+
+===== COMMIT =====
+1ae16257d5c188ee06a1fa3bb41129c3d7465464
+
+===== BRANCH =====
+master
+
+===== STATUS =====
+
+===== TAGS =====
+
+===== LICENSE FILES =====
+
+===== FILE TREE DEPTH 3 =====
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/exp.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-2.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-4.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-4.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/symbol_overlap_feature_single_att1_loss.py
+./README.md
+./virtual-hand-poses-with-adversarial-learning/exp.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-49.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-2.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-3.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-5.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-6.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-7.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-8.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50-9.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-50.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-52.sh
+./virtual-hand-poses-with-adversarial-learning/lstm-57-1.sh
+./virtual-hand-poses-with-adversarial-learning/seq2seq-model-cnnrnn-glove-emg-pre-rec-net1-fix-3.py
+./virtual-hand-poses-with-adversarial-learning/seq2seq-model-cnnrnn-raw-emg-net2-gan-all-new.py
+./virtual-hand-poses-with-adversarial-learning/seq2seq-model-cnnrnn-raw-emg-rec-net1.py
+./virtual-hand-poses-with-adversarial-learning/test.sh

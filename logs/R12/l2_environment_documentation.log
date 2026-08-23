@@ -1,0 +1,123 @@
+===== ENVIRONMENT FILES =====
+
+===== ENVIRONMENT REFERENCES =====
+README.md:8:- A CUDA compatible GPU
+README.md:9:- Ubuntu >= 14.04 or any other Linux/Unix that can run Docker
+README.md:10:- [Docker](http://docker.io/)
+README.md:11:- [Nvidia Docker](https://github.com/NVIDIA/nvidia-docker)
+README.md:14:- **Pull docker image for the first paper**
+README.md:16:    docker pull zjucapg/semg:latest
+README.md:18:- **Pull docker image for the second paper**
+README.md:20:    docker pull zjucapg/semgtf:latest  or  docker pull registry.cn-hangzhou.aliyuncs.com/semgtf/semgtf:latest
+README.md:40:    nvidia-docker run -ti -v your_projectdir:/code zjucapg/semg /bin/bash
+README.md:45:    python scripts/test.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:5:import numpy as np
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:6:import mxnet as mx
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:5:import numpy as np
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:6:import mxnet as mx
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:4:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:19:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:35:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:50:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:66:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:81:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:99:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:113:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:128:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:142:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:157:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:171:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:186:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:202:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:215:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:232:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:248:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:265:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:279:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:296:#   python -m sigr.app_overlap_rnn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:306:#   python -m sigr.app_overlap_rnn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:320:#   python -m sigr.app_overlap_upsamp2 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:333:#   python -m sigr.app_overlap_upsamp2 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:349:#   python -m sigr.app_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:361:#   python -m sigr.app_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:376:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:387:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:400:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:411:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:424:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:437:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:452:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:467:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:486:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:499:#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:514:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:528:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:543:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:560:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:572:#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:586:#   python -m sigr.app exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:599:#   python -m sigr.app exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:616:#   python -m sigr.app_overlap_dwpt exp --log log --snapshot model --gpu 0 --gpu 1 --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:630:#   python -m sigr.app_overlap_dwpt exp --log log --snapshot model --gpu 0 --gpu 1 --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:646:#   python -m sigr.app_overlap_dwpt exp --log log --snapshot model --gpu 0\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:662:#   python -m sigr.app exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:674:#   python -m sigr.app exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:690:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:704:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:722:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:737:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:755:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:769:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:785:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:800:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:817:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 1 --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:835:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:851:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:869:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:886:#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:905:#   python -m sigr.app_overlap_feature exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:921:#   python -m sigr.app_overlap_feature exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:940:#   python -m sigr.app_overlap_feature_fusion3 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:957:#   python -m sigr.app_overlap_feature_fusion5 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:974:#   python -m sigr.app_overlap_feature_fusion4 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:991:#   python -m sigr.app_overlap_feature_fusion8 exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1008:#   python -m sigr.app_overlap_class3 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1019:#   python -m sigr.app_overlap_class3 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1032:#   python -m sigr.app_overlap_feature_fusion8_co exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1049:#   python -m sigr.app_overlap_feature_fusion8_multi exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1066:#   python -m sigr.app_overlap_feature_fusion8_co2 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1083:#   python -m sigr.app_overlap_feature_fusion8_co2 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1100:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1117:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1133:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1149:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1166:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1182:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1198:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1214:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1230:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1246:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1262:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1278:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1294:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1310:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1327:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1344:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1360:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1376:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 1 --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1393:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 1 --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1410:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1427:#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 0\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1444:#   python -m sigr.app_overlap_feature_fusion13 exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1461:#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1477:#   python -m sigr.app_overlap_feature_fusion17 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1496:#   python -m sigr.app_overlap_feature_fusion8_semi4 exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1515:#   python -m sigr.app_overlap_feature_fusion8_semi3 exp --log log --snapshot model --gpu 2 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1535:#   python -m sigr.app_overlap_feature_fusion8_semi3 exp --log log --snapshot model --gpu 2 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1556:#   python -m sigr.app_overlap_nobn_dbd exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1568:#   python -m sigr.app_overlap_feature_single exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1583:#   python -m sigr.app_overlap_feature_single exp --log log --snapshot model --gpu 0 --gpu 1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1601:#   python -m sigr.app_overlap_feature_fusion17_semi6 exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1646:#   python -m sigr.app_overlap_feature_fusion17_semi6 exp --log log --snapshot model --gpu 2\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1692:#   python -m sigr.app_overlap_feature_fusion17_semi3 exp --log log --snapshot model --gpu 2 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1736:#   python -m sigr.app_overlap_feature_fusion17_semi3 exp --log log --snapshot model --gpu 2 \

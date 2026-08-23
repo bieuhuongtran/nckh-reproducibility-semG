@@ -1,0 +1,274 @@
+===== DATASET NAME REFERENCES =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:909:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:925:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:944:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:961:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:978:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:995:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1036:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1053:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1070:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1087:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1448:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1481:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1502:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1521:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1541:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1572:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1587:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1607:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1652:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1698:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1742:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:1786:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:2447:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh:2464:    --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:980:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:996:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1043:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1058:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1077:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1089:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1304:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1320:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1335:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1352:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1367:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1385:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1406:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1429:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1446:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1461:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1478:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1495:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1510:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1551:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1566:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1583:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1598:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1615:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1630:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:1996:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2011:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2028:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2043:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2061:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2111:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2126:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2144:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2160:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2175:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2196:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2232:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2252:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2272:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2317:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2398:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2413:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2433:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2479:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2523:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:2567:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:3266:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:3282:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:3299:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh:3316:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-4.sh:133:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:933:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:993:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1037:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1053:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1069:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1085:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1101:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1117:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1145:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1161:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1177:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1193:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1242:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1259:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1277:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1295:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1314:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1333:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1358:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1377:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1397:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1418:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1457:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1496:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1536:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1555:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1599:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1639:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1695:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1723:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1739:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1832:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh:1927:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2676:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2691:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2708:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2722:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2740:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2757:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2769:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2785:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2803:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2818:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2835:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2847:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2863:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2877:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2893:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2907:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2977:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:2994:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3009:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3026:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3041:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3059:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3073:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3090:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3105:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3123:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3138:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3155:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3170:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3187:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3204:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3221:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3236:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3253:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3270:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3285:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3303:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3320:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3337:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3352:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3369:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3384:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3551:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3568:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3605:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3638:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3653:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3672:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3691:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3737:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3757:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3777:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3820:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3834:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3865:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3880:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3897:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3912:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3931:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:3975:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4019:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4065:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4109:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4153:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4226:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4488:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4505:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4522:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4539:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4556:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh:4573:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1091:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1106:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1125:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1142:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1159:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh:1196:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2097:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2114:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2131:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2214:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2231:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2246:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2280:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh:2299:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:8:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:23:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:40:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:55:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:72:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:92:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:112:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:157:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:177:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh:250:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/exp.sh:6:    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/exp.sh:20:    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-2.sh:8:    --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py:24:          [Exp(dataset=Dataset.from_name('ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'), vote=1,
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:377:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:394:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:411:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:426:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:467:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:484:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:501:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:778:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:799:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh:950:    --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2632:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2647:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2662:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2681:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2696:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2715:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2732:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2747:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2764:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2783:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2798:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2815:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2830:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2847:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2862:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2879:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2894:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2911:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2962:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2977:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:2994:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3010:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3035:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3073:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3159:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3178:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3198:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3256:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3302:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3346:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh:3421:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:52:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:72:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:93:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:320:#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:415:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:431:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh:448:#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:131:                                              'ninapro-db1-all-signal-feature-lowpass-win-19-stride-1',
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_feature.py:7:    name = 'ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'
+
+===== CACHE / FEATURE PATH REFERENCES =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:131:                                              'ninapro-db1-all-signal-feature-lowpass-win-19-stride-1',
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:132:                                              'ninapro-db1-all-signal-feature-lowpass-win-14-stride-1'
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:188:        dataset = Dataset.from_name(args.dataset)
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:19:# @utils.cached(ignore=['context'])
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:36:# @utils.cached(ignore=['context'])
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:1089:@utils.cached
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/__init__.py:52:# @utils.cached
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_feature1.py:7:    name = 'ninapro-db1-all-signal-feature-lowpass-win-14-stride-1'
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/__init__.py:97:# @utils.cached
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_feature.py:7:    name = 'ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:15:ROOT = os.path.join(ROOT, '.cache/csl')
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro_upsample/__init__.py:76:# @utils.cached
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:8:ROOT = os.path.join(ROOT, '.cache/mat.s21.bandstop-45-55.s1000m.scale-01')
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:1754:# @utils.cached

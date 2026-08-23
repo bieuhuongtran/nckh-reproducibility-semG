@@ -1,0 +1,9 @@
+===== IMAGE INSPECT RETRY 1 =====
+ID=sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9
+Created=2017-10-13T02:33:25.34866036Z
+Architecture=amd64
+OS=linux
+RepoDigests=["zjucapg/semg@sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9"]
+
+===== CONFIG =====
+{"Env":["PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","CUDA_VERSION=8.0","CUDA_PKG_VERSION=8-0=8.0.44-1","LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:","LIBRARY_PATH=/usr/local/cuda/lib64/stubs:","CUDNN_VERSION=5","PYTHONPATH=/mxnet/python"],"Cmd":["/bin/bash"],"WorkingDir":"/code","Labels":{"com.nvidia.cuda.version":"8.0","com.nvidia.cudnn.version":"5","com.nvidia.volumes.needed":"nvidia_driver"}}

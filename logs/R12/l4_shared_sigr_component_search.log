@@ -1,0 +1,37 @@
+===== ALL SIGR-LIKE SHARED FILES =====
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/__init__.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/__init__.py
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro_upsample/__init__.py
+
+===== ROOT / CONTEXT DEFINITIONS ANYWHERE =====
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:85:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:115:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:139:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:174:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:195:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:228:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:263:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:302:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:397:        root = os.path.join(root, 'data')
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dbb.py:25:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dbb.py:57:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dbb.py:85:                       root=self.root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:15:ROOT = os.path.join(ROOT, '.cache/csl')
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:43:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:73:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:103:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:149:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:205:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:239:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:261:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:297:                   root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:8:ROOT = os.path.join(ROOT, '.cache/mat.s21.bandstop-45-55.s1000m.scale-01')
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:14:        root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:33:        root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:54:        root=root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:101:        root=root,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:166:        root=ROOT,
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:181:        root=ROOT,
+
+===== SIGR INIT GIT HISTORY =====

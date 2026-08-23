@@ -1,0 +1,11 @@
+===== TEST PARAM PATHS =====
+10:from sigr.data_overlap_feature_single_att1_loss import Preprocess, Dataset
+17:print('NinaPro Dataset')
+24:          [Exp(dataset=Dataset.from_name('ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'), vote=1,
+48:                        params='.cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-%d-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params'))],
+49:               folds=np.arange(1,2,1))
+51:    print('Signal image 150ms accuracy: %f' % acc.mean())
+
+===== PARAM REFERENCES IN PRINCIPAL SCRIPTS =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/exp.sh:27:    --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params\
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py:48:                        params='.cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-%d-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params'))],

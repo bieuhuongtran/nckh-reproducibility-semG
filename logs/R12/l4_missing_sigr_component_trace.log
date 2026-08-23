@@ -1,0 +1,70 @@
+===== SIGR INIT HISTORY =====
+
+===== ALL FROM SIGR IMPORTS =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:11:from sigr.evaluation_cnnrnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:12:from sigr.data_overlap_nobn_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:13:from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:214:# from sigr.evaluation_onlycnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:215:# from sigr.data_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:216:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:290:# from sigr.evaluation_onlyrnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:291:# from sigr.data_overlap_rnn_vote_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py:292:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:11:from sigr.evaluation_cnnrnn_att_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:12:from sigr.data_overlap_nobn_att1_db4_2 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:13:from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:243:# from sigr.evaluation_onlycnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:244:# from sigr.data_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:245:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:319:# from sigr.evaluation_onlyrnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:320:# from sigr.data_overlap_rnn_vote_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py:321:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:11:from sigr.evaluation_cnnrnn_att_loss_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:12:from sigr.data_overlap_nobn_att1_loss_db4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:13:from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:244:# from sigr.evaluation_onlycnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:245:# from sigr.data_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:246:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:320:# from sigr.evaluation_onlyrnn_dataset4 import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:321:# from sigr.data_overlap_rnn_vote_dataset4 import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py:322:# from sigr import Context
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py:9:from sigr.evaluation_cnnrnn_feature_att_loss import CrossValEvaluation as CV, Exp
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py:10:from sigr.data_overlap_feature_single_att1_loss import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py:11:from sigr import Context
+
+===== ROOT RELATIVE IMPORTS =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:7:from .utils import packargs, Bunch
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:8:from .module_overlap_feature_single_att1_loss import Module
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:9:from .data_overlap_feature_single_att1_loss import Preprocess, Dataset
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:10:from . import data_s21, Context, constant
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:5:from .parse_log import parse_log
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:6:from . import utils
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:7:from . import module_overlap_feature_single_att1_loss as module
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:1102:from .preprocess import Preprocess
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:1103:from . import capgmyo, ninapro, ninapro_upsample
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/__init__.py:85:from . import dba, dbb, dbc
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dbb.py:5:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dbc.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/capgmyo/dba.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_feature1.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_g8.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_signal_image.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/__init__.py:119:from . import db1, db1_g53, db1_g5, db1_g8, db1_g12, caputo, db1_matlab_lowpass, db1_signal_image, db1_activity_image, db1_dwpt, db1_phiny, db1_feature, db1_feature1
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_matlab_lowpass.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_g12.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_g53.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_feature.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_g5.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/caputo.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_activity_image.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_dwpt.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/db1_phiny.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/csl.py:2:from . import get_data, Combo, Trial
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro_upsample/__init__.py:90:from . import db1
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro_upsample/db1.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro_upsample/caputo.py:2:from . import Dataset as Base
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/s21.py:2:from . import get_data, Combo
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/symbol_overlap_feature_single_att1_loss.py:4:from . import constant
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:12:from .symbol_overlap_feature_single_att1_loss import get_symbol
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:13:from . import ROOT, constant, utils

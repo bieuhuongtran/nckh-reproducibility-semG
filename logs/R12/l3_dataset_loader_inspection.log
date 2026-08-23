@@ -1,0 +1,131 @@
+===== DB1 FEATURE LOADER =====
+     1	from __future__ import division
+     2	from . import Dataset as Base
+     3	
+     4	
+     5	class Dataset(Base):
+     6	
+     7	    name = 'ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'
+     8	    gestures = list(range(1, 53))
+
+===== NINAPRO BASE LOADER =====
+     1	from __future__ import division
+     2	import os
+     3	from itertools import product
+     4	import numpy as np
+     5	import scipy.io as sio
+     6	from logbook import Logger
+     7	from ... import utils, CACHE
+     8	from .. import Dataset as Base, Combo, Trial, SingleSessionMixin
+     9	
+    10	
+    11	NUM_SEMG_ROW = 1
+    12	NUM_SEMG_COL = 10
+    13	FRAMERATE = 100
+    14	PREPROCESS_KARGS = dict(
+    15	    framerate=FRAMERATE,
+    16	    num_semg_row=NUM_SEMG_ROW,
+    17	    num_semg_col=NUM_SEMG_COL
+    18	)
+    19	
+    20	logger = Logger(__name__)
+    21	
+    22	
+    23	class Dataset(SingleSessionMixin, Base):
+    24	
+    25	    framerate = FRAMERATE
+    26	    num_semg_row = NUM_SEMG_ROW
+    27	    num_semg_col = NUM_SEMG_COL
+    28	    subjects = list(range(27))
+    29	    gestures = list(range(53))
+    30	    trials = list(range(10))
+    31	
+    32	    def __init__(self, root):
+    33	        self.root = root
+    34	
+    35	    def get_one_fold_intra_subject_trials(self):
+    36	        return [0, 2, 3, 5, 7, 8, 9], [1, 4, 6]
+    37	
+    38	    def get_trial_func(self, *args, **kargs):
+    39	        return GetTrial(*args, **kargs)
+    40	
+    41	    @classmethod
+    42	    def parse(cls, text):
+    43	        if cls is not Dataset and text == cls.name:
+    44	            return cls(root=os.path.join(CACHE, cls.name.split('/')[0], 'data'))
+    45	
+    46	
+    47	class GetTrial(object):
+    48	
+    49	    def __init__(self, gestures, trials, preprocess=None):
+    50	        self.preprocess = preprocess
+    51	        self.memo = {}
+    52	        self.gesture_and_trials = list(product(gestures, trials))
+    53	        self.gestures = gestures
+    54	        self.trials = trials
+    55	
+    56	    def get_path(self, root, combo):
+    57	        return os.path.join(
+    58	            root,
+    59	            '{c.subject:03d}',
+    60	            '{c.gesture:03d}',
+    61	            '{c.subject:03d}_{c.gesture:03d}_{c.trial:03d}').format(c=combo)
+    62	
+    63	    def get_feature_path(self, root, combo, feature):
+    64	        return os.path.join(
+    65	            root,
+    66	            '{c.subject:03d}',
+    67	            '{c.gesture:03d}',
+    68	            '{c.subject:03d}_{c.gesture:03d}_{c.trial:03d}_'+feature).format(c=combo)
+    69	
+    70	    def get_gesture_trial_feature(self, feature_list):
+    71	        return list(product(self.gestures, self.trials, feature_list))
+    72	
+    73	    def __call__(self, root, combo, feature_list=None):
+    74	        path = self.get_feature_path(root, combo, feature_list[0])
+    75	
+    76	        if path not in self.memo:
+    77	            logger.debug('Load subject {}', combo.subject)
+    78	            paths = [self.get_feature_path(root, Combo(combo.subject, gesture, trial), feature)
+    79	                     for gesture, trial, feature in self.get_gesture_trial_feature(feature_list)]
+    80	            self.memo.update({path: data for path, data in
+    81	                              zip(paths, _get_data(paths, self.preprocess, feature))})
+    82	        data = []
+    83	        for i, feature in enumerate(feature_list):
+    84	            if i == 0:
+    85	                data = self.memo[self.get_feature_path(root, combo, feature)]
+    86	            else:
+    87	                tmp = self.memo[self.get_feature_path(root, combo, feature)]
+    88	                data = np.concatenate((data,tmp), axis=1)
+    89	
+    90	        # print 'final data shape:', data.shape
+    91	        data = data.copy()
+    92	        gesture = np.repeat(combo.gesture, len(data))
+    93	        subject = np.repeat(combo.subject, len(data))
+    94	        return Trial(data=data, gesture=gesture, subject=subject)
+    95	
+    96	
+    97	# @utils.cached
+    98	def _get_data(paths, preprocess, feature):
+    99	    #  return list(Context.parallel(
+   100	        #  jb.delayed(_get_data_aux)(path, preprocess) for path in paths))
+   101	    res = [_get_data_aux(path, preprocess, feature) for path in paths]
+   102	    # print 'final data shape:', res[0].shape
+   103	    return res
+   104	
+   105	
+   106	def _get_data_aux(path, preprocess, feature):
+   107	    # feature_list = ['aac','afb9','apen', 'cc', 'arc', 'arr29', 'dwpt', 'dwt_flatten', 'fr', 'hemg15', 'hos', 'iemg', 'log', 'mav', 'mav1', 'mav2', 'mavslpphinyomark', 'mavtm3', 'mavtm4', 'mavtm5', 'mdf_MEDIAN_POWER', 'mdwtdb1ninapro', 'mhw_energy', 'mnf_MEDIAN_POWER', 'mnfhht', 'mnp', 'mrwa', 'mtw_energy', 'myop', 'pkf',  'psr', 'rms', 'smn1', 'smn2', 'smn3', 'ssc', 'ssi', 'ttp', 'var', 'vcf', 'vorder', 'wamp' ,'wfe', 'wl', 'wl_dasdv', 'wte', 'hht58','dwpt_energy','dwpt_kurtosis','dwpt_m2','dwpt_m3','dwpt_m4','dwpt_skewness','dwpt_mean','dwpt_sd', 'dwt_energy']
+   108	    # feature_list = ['dwpt']
+   109	    # feature_list = ['mav', 'wl', 'wamp', 'arc', 'mnf_MEDIAN_POWER', 'psr', 'mavslpphinyomark']
+   110	    # feature_list = ['dwt2d_energy', 'dwpt2d_mean', 'dwpt2d_sd', 'dwpt2d_energy', 'dwpt2d_skewness', 'dwpt2d_kurtosis', 'dwpt2d_m2', 'dwpt2d_m3', 'dwpt2d_m4', 'mdwtdb1ninapro_2d', 'mrwa2d']
+   111	    # feature_list = ['dwt_flatten']
+   112	
+   113	    data = sio.loadmat(path+'.mat')['data'].astype(np.float32)
+   114	    if preprocess:
+   115	        data = preprocess(data, **PREPROCESS_KARGS).astype(np.float32)
+   116	    return data
+   117	
+   118	
+   119	from . import db1, db1_g53, db1_g5, db1_g8, db1_g12, caputo, db1_matlab_lowpass, db1_signal_image, db1_activity_image, db1_dwpt, db1_phiny, db1_feature, db1_feature1
+   120	assert db1 and db1_g53 and db1_g5 and db1_g8 and db1_g12 and caputo and db1_matlab_lowpass and db1_signal_image and db1_activity_image and db1_dwpt and db1_phiny and db1_feature and db1_feature1

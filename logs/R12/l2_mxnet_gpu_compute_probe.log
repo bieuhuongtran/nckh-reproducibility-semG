@@ -1,0 +1,22 @@
+===== R12 MXNET GPU PROBE =====
+2026-08-23T15:46:29+07:00
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+('context =', gpu(0))
+[08:46:30] /mxnet/dmlc-core/include/dmlc/./logging.h:235: [08:46:30] src/storage/storage.cc:42: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading CUDA: CUDA driver version is insufficient for CUDA runtime version
+GPU_COMPUTE=FAIL
+MXNetError
+[08:46:30] src/storage/storage.cc:42: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading CUDA: CUDA driver version is insufficient for CUDA runtime version
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/mxnet/python/mxnet/ndarray.py", line 867, in array
+    arr = empty(source_array.shape, ctx, dtype)
+  File "/mxnet/python/mxnet/ndarray.py", line 537, in empty
+    return NDArray(handle=_new_alloc_handle(shape, ctx, False, dtype))
+  File "/mxnet/python/mxnet/ndarray.py", line 68, in _new_alloc_handle
+    ctypes.byref(hdl)))
+  File "/mxnet/python/mxnet/base.py", line 77, in check_call
+    raise MXNetError(py_str(_LIB.MXGetLastError()))
+mxnet.base.MXNetError: [08:46:30] src/storage/storage.cc:42: Check failed: e == cudaSuccess || e == cudaErrorCudartUnloading CUDA: CUDA driver version is insufficient for CUDA runtime version
+
+GPU_PROBE_EXIT_CODE=1

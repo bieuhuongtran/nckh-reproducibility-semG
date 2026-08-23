@@ -1,0 +1,27 @@
+===== R12 PYTHON IMPORT DIAGNOSTIC =====
+stdin: is not a tty
+===== FILE CHECK =====
+/code
+-rw-rw-r-- 1 1000 1000 7298 Aug 23 08:15 sigr/evaluation_cnnrnn_feature_att_loss.py
+ls: cannot access sigr/__init__.py: No such file or directory
+
+===== PYTHON IMPORT CHECK =====
+('cwd =', '/code')
+sys.path =
+(' ', '')
+(' ', '/mxnet/python')
+(' ', '/usr/lib/python2.7')
+(' ', '/usr/lib/python2.7/plat-x86_64-linux-gnu')
+(' ', '/usr/lib/python2.7/lib-tk')
+(' ', '/usr/lib/python2.7/lib-old')
+(' ', '/usr/lib/python2.7/lib-dynload')
+(' ', '/usr/local/lib/python2.7/dist-packages')
+(' ', '/usr/lib/python2.7/dist-packages')
+(' ', '/usr/lib/python2.7/dist-packages/PILcompat')
+('evaluation_file_exists =', True)
+('sigr_init_exists =', False)
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+ImportError: No module named sigr
+
+IMPORT_DIAGNOSTIC_EXIT_CODE=1

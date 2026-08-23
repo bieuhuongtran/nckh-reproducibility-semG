@@ -1,0 +1,3 @@
+===== IMAGE INSPECT =====
+
+template parsing error: template: :6:25: executing "" at <.Config.Entrypoint>: map has no entry for key "Entrypoint"

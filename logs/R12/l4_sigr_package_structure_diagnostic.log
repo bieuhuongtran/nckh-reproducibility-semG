@@ -1,0 +1,20 @@
+===== SIGR ROOT FILES =====
+app_overlap_feature_single_att1_loss.py
+evaluation_cnnrnn_feature_att_loss.py
+module_overlap_feature_single_att1_loss.py
+symbol_overlap_feature_single_att1_loss.py
+
+===== CONTEXT DEFINITION =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py:294:            context=[mx.gpu(i) for i in args.gpu]
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:23:    Mod.update(context=context)
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:39:    Mod.update(context=context)
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:58:    context = Mod.pop('context', [mx.gpu(0)])
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:69:    # return func.call_and_shelve(self, Mod=Mod, fold=fold, context=context, **kargs).get()
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:71:        return _crossval_predict_proba_aux(self, Mod=Mod, get_crossval_val=get_crossval_val, fold=fold, context=context, dataset_args=dataset_args)
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py:73:        return _crossval_predict_aux(self, Mod=Mod, get_crossval_val=get_crossval_val, fold=fold, context=context, dataset_args=dataset_args)
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:209:        context = self.contexts[i]
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:683:            context=self._context,
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:713:            context=self._context,
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py:741:        context = self.contexts[i]
+
+===== PYTHON CACHE ROOT =====

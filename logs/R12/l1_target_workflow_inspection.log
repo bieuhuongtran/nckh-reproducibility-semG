@@ -1,0 +1,386 @@
+===== README =====
+
+# Code for thesis
+
+This repo contains the code for the experiments in the papers: 
+1. Yu Hu, Yongkang Wong, Wentao Wei, Yu Du, Mohan Kankanhalli, Weidong Geng. " [A novel attention-based hybrid CNN-RNN architecture for sEMG-based gesture recognition](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0206049)"
+2. Yu Hu, Yongkang Wong, Qingfeng Dai, Mohan Kankanhalli, Weidong Geng. " [sEMG-based gesture recognition with embedded virtual hand poses and adversarial learning](https://ieeexplore.ieee.org/abstract/document/8766972/)"
+## Requirements
+- A CUDA compatible GPU
+- Ubuntu >= 14.04 or any other Linux/Unix that can run Docker
+- [Docker](http://docker.io/)
+- [Nvidia Docker](https://github.com/NVIDIA/nvidia-docker)
+
+## Usage
+- **Pull docker image for the first paper**
+    ``` 
+    docker pull zjucapg/semg:latest
+    ```
+- **Pull docker image for the second paper**
+    ```
+    docker pull zjucapg/semgtf:latest  or  docker pull registry.cn-hangzhou.aliyuncs.com/semgtf/semgtf:latest
+- **Dataset**
+    
+    Eleven databases including Ninapro DB1-DB7, CapgMyo DBa-DBc and CSL-HDEMG can be used for training and test.
+
+    ```
+    mkdir .cache
+    # put NinaPro DB1 in .cache/ninapro-db1 or NinaPro DB7 in .cache/ninapro-db7
+    # put CapgMyo DB-a in .cache/dba or DB-b in .cache/dbb or DB-c in .cache/dbc
+    # put CSL-HDEMG in .cache/csl
+    ```
+    The NinaPro DB1 needs to be segmented by gesture labels and stored in Matlab format as follows.`.cache/ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` reprensents the trial `ttt` of gesture `ggg` of subject `sss`. And numbers start from zero. Gesture 0 is the rest gesture.
+
+    For instance, `.cache/ninapro-db1/data/000/001/000_001_000.mat` is the 0th trial of 1st gesture of the 0th subject. 
+    
+    You can download the original dataset from <https://www.idiap.ch/project/ninapro/database> or download the prepared dataset from our site <http://zju-capg.org/myo/data/ninapro-db1.zip>. CapgMyo and CSL-HDEMG datasets can be acquired on <http://zju-capg.org/myo/data> and <http://www.csl.uni-bremen.de/cms/forschung/bewegungserkennung>, respectively.
+
+- **Quick Start**
+    ```
+    # Get into the capg/semg:mscnn container
+    nvidia-docker run -ti -v your_projectdir:/code zjucapg/semg /bin/bash
+    # first paper
+    # Train
+    sh scripts/exp.sh
+    # Test
+    python scripts/test.py
+    
+    # second paper
+    # Train
+    sh exp.sh
+    # Test
+    sh test.sh
+    ```
+
+
+
+## License
+Licensed under an GPL v3.0 license.
+
+## Bibtex
+```
+@article{hu2018novel,
+  title={A novel attention-based hybrid CNN-RNN architecture for sEMG-based gesture recognition},
+  author={Hu, Yu and Wong, Yongkang and Wei, Wentao and Du, Yu and Kankanhalli, Mohan and Geng, Weidong},
+  journal={PloS one},
+  volume={13},
+  number={10},
+  pages={e0206049},
+  year={2018},
+  publisher={Public Library of Science}
+}
+@article{hu2019semg,
+  title={sEMG-Based Gesture Recognition With Embedded Virtual Hand Poses and Adversarial Learning},
+  author={Hu, Yu and Wong, Yongkang and Dai, Qingfeng and Kankanhalli, Mohan and Geng, Weidong and Li, Xiangdong},
+  journal={IEEE Access},
+  volume={7},
+  pages={104108--104120},
+  year={2019},
+  publisher={IEEE}
+}
+```
+===== TEST-48.SH =====
+ver=2016.12.06
+# for i in $(seq 0 0); do
+#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-lowpass-universal-one-fold-intra-subject-v$ver-lstm-last1 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type universal-one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app_cnn_rnn exp --log log --snapshot model --gpu 1\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 52 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+#     --data-params .cache/srep-orig-ninapro-db1-one-fold-intra-subject-$i/model-0028.params \
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app_cnnrnn exp --log log --snapshot model --gpu 1\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app_cnn_rnn exp --log log --snapshot model --gpu 1\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-feature-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 52 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1-feature \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app_cnn_loss_rnn exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-cnnrnn-loss-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20  --rnn-window 4\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app_rnn_var exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-rnn-var-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --max-length 300  --rnn-window 300\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+
+# for i in $(seq 17 17); do
+#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-bilstm-param-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64\
+#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 300 --rnn --rnn-type 'lstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/test-ninaprodb1-bilstm-param-lowpass-one-fold-intra-subject-$i-v$ver\
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64\
+#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 300 --rnn --rnn-type 'lstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 0 0); do
+#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-csl-lstm-v$ver-last1-w300-rw5-intra-session-$i \
+#     --num-semg-row 24 --num-semg-col 7 \
+#     --batch-size 300 --decay-all --adabn --num-adabn-epoch 10 --dataset csl \
+#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+#     --balance-gesture 1 \
+#     --num-filter 64 \
+#     --window 300\
+#     --rnn --rnn-type 'bilstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type intra-session --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-ling \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-signal \
+#     --num-semg-row 1 --num-semg-col 51 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1-signal \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-otherss \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-2010-128 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-2010-s512 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --num-bottleneck 512 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_fft exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-fftimage \
+#     --num-semg-row 1 --num-semg-col 5 \
+#     --batch-size 500 --decay-all --dataset ninapro-db1-fftimage \
+#     --num-filter 64 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in $(seq 17 17); do
+#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last1-rw4-h512-p0.5-ling-signal \
+#     --num-semg-row 1 --num-semg-col 51 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1-signal \
+#     --num-filter 64 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 4 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+# for i in 8 13 14; do
+#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+#     --num-epoch 10 --lr-step 6 --lr-step 8 --snapshot-period 10 \
+#     --root .cache/srep-dba-one-fold-intra-subject-$i-v$ver-lstm-ling-last0-rw4-signal\
+#     --num-semg-row 16 --num-semg-col 33 \
+#     --num-filter 64 \
+#     --batch-size 800 --decay-all --dataset dba-signal \
+#     --window 150 --rnn --rnn-type 'lstm' --rnn-window 4 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+
+# for i in $(seq 17 17); do
+#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-l2-layer2 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+
+# for i in $(seq 17 17); do
+#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-conv2-layer3 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 3 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+# done
+
+# for i in $(seq 17 17); do
+#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-conv2-layer4 \
+#     --num-semg-row 1 --num-semg-col 10 \
+#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 4 --rnn-last 1\
+#     crossval --crossval-type one-fold-intra-subject --fold $i
+
+===== TEST.PY =====
+from __future__ import print_function, division
+import os
+import sys
+sys.path.insert(0, os.getcwd())
+import numpy as np
+import mxnet as mx
+import time
+
+from sigr.evaluation_cnnrnn_feature_att_loss import CrossValEvaluation as CV, Exp
+from sigr.data_overlap_feature_single_att1_loss import Preprocess, Dataset
+from sigr import Context
+
+
+one_fold_intra_subject_eval = CV(crossval_type='one-fold-intra-subject', batch_size=1)
+intra_session_eval = CV(crossval_type='intra-session', batch_size=1)
+
+print('NinaPro Dataset')
+print('===========')
+
+
+with Context(parallel=True, level='DEBUG'):
+    start_time = time.clock()
+    acc = one_fold_intra_subject_eval.accuracies(
+          [Exp(dataset=Dataset.from_name('ninapro-db1-all-signal-feature-lowpass-win-19-stride-1'), vote=1,
+               dataset_args=dict(preprocess=None,
+                                 window = 2,
+                                 sub_window_length=1,
+                                 sub_window_step=1,
+                                 rnn=True,
+                                 signal=True),
+               Mod=dict(num_gesture=52,
+                        context=[mx.cpu()],
+                        rnn=True,
+                        rnn_type='lstm',
+                        num_rnn_hidden=512,
+                        num_rnn_layer=1,
+                        clip_gradient=1,
+                        symbol_kargs=dict(dropout=0, 
+                                          num_semg_row=1, 
+                                          num_semg_col=51, 
+                                          num_filter=64,
+                                          num_channel=11,
+                                          rnn=True,
+                                          rnn_type='lstm',
+                                          rnn_last=0,
+                                          rnn_dropout=0.5,
+                                          rnn_window=2),
+                        params='.cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-%d-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params'))],
+               folds=np.arange(1,2,1))
+    print(acc)
+    print('Signal image 150ms accuracy: %f' % acc.mean())
+    print('***************speeding time:', time.clock()-start_time)
+===== ACTIVE EXP.SH LINES =====
+1:for i in $(seq 0 0); do
+2:  python -m sigr.app_overlap_feature_single_att1_loss exp --log log --snapshot model --gpu 0\
+3:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 1 \
+4:    --root .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss\
+5:    --num-semg-row 1 --num-semg-col 51 \
+6:    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+7:    --num-filter 64\
+8:    --balance-gesture 1\
+9:    --genimage 0\
+10:    --signal\
+11:    --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+12:    --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+13:    crossval --crossval-type universal-one-fold-intra-subject --fold $i
+14:done
+15:for i in $(seq 0 26); do
+16:  python -m sigr.app_overlap_feature_single_att1_loss exp --log log --snapshot model --gpu 0\
+17:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 1 \
+18:    --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss\
+19:    --num-semg-row 1 --num-semg-col 51 \
+20:    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+21:    --num-filter 64\
+22:    --balance-gesture 1\
+23:    --genimage 0\
+24:    --signal\
+25:    --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+26:    --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+27:    --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params\
+28:    crossval --crossval-type one-fold-intra-subject --fold $i
+29:done

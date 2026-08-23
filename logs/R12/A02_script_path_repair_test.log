@@ -1,0 +1,11 @@
+===== R12 A02 SCRIPT PATH REPAIR TEST =====
+START=2026-08-23T15:55:44+07:00
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+Traceback (most recent call last):
+  File "script/test.py", line 9, in <module>
+    from sigr.evaluation_cnnrnn_feature_att_loss import CrossValEvaluation as CV, Exp
+ImportError: No module named sigr.evaluation_cnnrnn_feature_att_loss
+
+A02_EXIT_CODE=1
+END=2026-08-23T15:55:46+07:00

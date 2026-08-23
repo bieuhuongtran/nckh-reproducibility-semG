@@ -1,0 +1,2144 @@
+===== README =====
+     1	
+     2	# Code for thesis
+     3	
+     4	This repo contains the code for the experiments in the papers: 
+     5	1. Yu Hu, Yongkang Wong, Wentao Wei, Yu Du, Mohan Kankanhalli, Weidong Geng. " [A novel attention-based hybrid CNN-RNN architecture for sEMG-based gesture recognition](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0206049)"
+     6	2. Yu Hu, Yongkang Wong, Qingfeng Dai, Mohan Kankanhalli, Weidong Geng. " [sEMG-based gesture recognition with embedded virtual hand poses and adversarial learning](https://ieeexplore.ieee.org/abstract/document/8766972/)"
+     7	## Requirements
+     8	- A CUDA compatible GPU
+     9	- Ubuntu >= 14.04 or any other Linux/Unix that can run Docker
+    10	- [Docker](http://docker.io/)
+    11	- [Nvidia Docker](https://github.com/NVIDIA/nvidia-docker)
+    12	
+    13	## Usage
+    14	- **Pull docker image for the first paper**
+    15	    ``` 
+    16	    docker pull zjucapg/semg:latest
+    17	    ```
+    18	- **Pull docker image for the second paper**
+    19	    ```
+    20	    docker pull zjucapg/semgtf:latest  or  docker pull registry.cn-hangzhou.aliyuncs.com/semgtf/semgtf:latest
+    21	- **Dataset**
+    22	    
+    23	    Eleven databases including Ninapro DB1-DB7, CapgMyo DBa-DBc and CSL-HDEMG can be used for training and test.
+    24	
+    25	    ```
+    26	    mkdir .cache
+    27	    # put NinaPro DB1 in .cache/ninapro-db1 or NinaPro DB7 in .cache/ninapro-db7
+    28	    # put CapgMyo DB-a in .cache/dba or DB-b in .cache/dbb or DB-c in .cache/dbc
+    29	    # put CSL-HDEMG in .cache/csl
+    30	    ```
+    31	    The NinaPro DB1 needs to be segmented by gesture labels and stored in Matlab format as follows.`.cache/ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` reprensents the trial `ttt` of gesture `ggg` of subject `sss`. And numbers start from zero. Gesture 0 is the rest gesture.
+    32	
+    33	    For instance, `.cache/ninapro-db1/data/000/001/000_001_000.mat` is the 0th trial of 1st gesture of the 0th subject. 
+    34	    
+    35	    You can download the original dataset from <https://www.idiap.ch/project/ninapro/database> or download the prepared dataset from our site <http://zju-capg.org/myo/data/ninapro-db1.zip>. CapgMyo and CSL-HDEMG datasets can be acquired on <http://zju-capg.org/myo/data> and <http://www.csl.uni-bremen.de/cms/forschung/bewegungserkennung>, respectively.
+    36	
+    37	- **Quick Start**
+    38	    ```
+    39	    # Get into the capg/semg:mscnn container
+    40	    nvidia-docker run -ti -v your_projectdir:/code zjucapg/semg /bin/bash
+    41	    # first paper
+    42	    # Train
+    43	    sh scripts/exp.sh
+    44	    # Test
+    45	    python scripts/test.py
+    46	    
+    47	    # second paper
+    48	    # Train
+    49	    sh exp.sh
+    50	    # Test
+    51	    sh test.sh
+    52	    ```
+    53	
+    54	
+    55	
+    56	## License
+    57	Licensed under an GPL v3.0 license.
+    58	
+    59	## Bibtex
+    60	```
+    61	@article{hu2018novel,
+    62	  title={A novel attention-based hybrid CNN-RNN architecture for sEMG-based gesture recognition},
+    63	  author={Hu, Yu and Wong, Yongkang and Wei, Wentao and Du, Yu and Kankanhalli, Mohan and Geng, Weidong},
+    64	  journal={PloS one},
+    65	  volume={13},
+    66	  number={10},
+    67	  pages={e0206049},
+    68	  year={2018},
+    69	  publisher={Public Library of Science}
+    70	}
+    71	@article{hu2019semg,
+    72	  title={sEMG-Based Gesture Recognition With Embedded Virtual Hand Poses and Adversarial Learning},
+    73	  author={Hu, Yu and Wong, Yongkang and Dai, Qingfeng and Kankanhalli, Mohan and Geng, Weidong and Li, Xiangdong},
+    74	  journal={IEEE Access},
+    75	  volume={7},
+    76	  pages={104108--104120},
+    77	  year={2019},
+    78	  publisher={IEEE}
+    79	}
+    80	```
+
+===== PRINCIPAL DIRECTORY =====
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/exp.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-2.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-3.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47-4.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-47.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-48.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-49.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-2.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-3.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50-4.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-50.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-51.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/lstm-52.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test-48.sh
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/test.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-dataset4.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-att-loss-dataset4.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/script/trial-vote-dataset4.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/app_overlap_feature_single_att1_loss.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/evaluation_cnnrnn_feature_att_loss.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/module_overlap_feature_single_att1_loss.py
+attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/symbol_overlap_feature_single_att1_loss.py
+
+===== EXP.SH =====
+     1	for i in $(seq 0 0); do
+     2	  python -m sigr.app_overlap_feature_single_att1_loss exp --log log --snapshot model --gpu 0\
+     3	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 1 \
+     4	    --root .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss\
+     5	    --num-semg-row 1 --num-semg-col 51 \
+     6	    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+     7	    --num-filter 64\
+     8	    --balance-gesture 1\
+     9	    --genimage 0\
+    10	    --signal\
+    11	    --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+    12	    --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+    13	    crossval --crossval-type universal-one-fold-intra-subject --fold $i
+    14	done
+    15	for i in $(seq 0 26); do
+    16	  python -m sigr.app_overlap_feature_single_att1_loss exp --log log --snapshot model --gpu 0\
+    17	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 1 \
+    18	    --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss\
+    19	    --num-semg-row 1 --num-semg-col 51 \
+    20	    --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+    21	    --num-filter 64\
+    22	    --balance-gesture 1\
+    23	    --genimage 0\
+    24	    --signal\
+    25	    --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+    26	    --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+    27	    --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-phiny-last0-h512-p0.5-w2-rw2-overlap-sw1-sp1-signal-att1-loss/model-0028.params\
+    28	    crossval --crossval-type one-fold-intra-subject --fold $i
+    29	done
+
+===== TEST-48.SH =====
+     1	ver=2016.12.06
+     2	# for i in $(seq 0 0); do
+     3	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+     4	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+     5	#     --root .cache/test-ninaprodb1-lowpass-universal-one-fold-intra-subject-v$ver-lstm-last1 \
+     6	#     --num-semg-row 1 --num-semg-col 10 \
+     7	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+     8	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+     9	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+    10	#     crossval --crossval-type universal-one-fold-intra-subject --fold $i
+    11	# done
+    12	# for i in $(seq 0 0); do
+    13	#   python -m sigr.app_cnn_rnn exp --log log --snapshot model --gpu 1\
+    14	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    15	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver\
+    16	#     --num-semg-row 1 --num-semg-col 52 \
+    17	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    18	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    19	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+    20	#     --data-params .cache/srep-orig-ninapro-db1-one-fold-intra-subject-$i/model-0028.params \
+    21	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    22	# done
+    23	# for i in $(seq 0 0); do
+    24	#   python -m sigr.app_cnnrnn exp --log log --snapshot model --gpu 1\
+    25	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    26	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver\
+    27	#     --num-semg-row 1 --num-semg-col 10 \
+    28	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    29	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    30	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+    31	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    32	# done
+    33	# for i in $(seq 0 0); do
+    34	#   python -m sigr.app_cnn_rnn exp --log log --snapshot model --gpu 1\
+    35	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    36	#     --root .cache/test-ninaprodb1-feature-lowpass-one-fold-intra-subject-$i-v$ver\
+    37	#     --num-semg-row 1 --num-semg-col 52 \
+    38	#     --batch-size 800 --decay-all --dataset ninapro-db1-feature \
+    39	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    40	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 20 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1\
+    41	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    42	# done
+    43	# for i in $(seq 0 0); do
+    44	#   python -m sigr.app_cnn_loss_rnn exp --log log --snapshot model --gpu 0\
+    45	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    46	#     --root .cache/test-ninaprodb1-cnnrnn-loss-lowpass-one-fold-intra-subject-$i-v$ver\
+    47	#     --num-semg-row 1 --num-semg-col 10 \
+    48	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    49	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    50	#     --window 20  --rnn-window 4\
+    51	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    52	# done
+    53	# for i in $(seq 0 0); do
+    54	#   python -m sigr.app_rnn_var exp --log log --snapshot model --gpu 0\
+    55	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    56	#     --root .cache/test-ninaprodb1-rnn-var-lowpass-one-fold-intra-subject-$i-v$ver\
+    57	#     --num-semg-row 1 --num-semg-col 10 \
+    58	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    59	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    60	#     --max-length 300  --rnn-window 300\
+    61	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    62	# done
+    63	
+    64	# for i in $(seq 17 17); do
+    65	#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+    66	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    67	#     --root .cache/test-ninaprodb1-bilstm-param-lowpass-one-fold-intra-subject-$i-v$ver\
+    68	#     --num-semg-row 1 --num-semg-col 10 \
+    69	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    70	#     --num-filter 64\
+    71	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    72	#     --window 300 --rnn --rnn-type 'lstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+    73	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    74	# done
+    75	# for i in $(seq 17 17); do
+    76	#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+    77	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    78	#     --root .cache/test-ninaprodb1-bilstm-param-lowpass-one-fold-intra-subject-$i-v$ver\
+    79	#     --num-semg-row 1 --num-semg-col 10 \
+    80	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+    81	#     --num-filter 64\
+    82	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+    83	#     --window 300 --rnn --rnn-type 'lstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+    84	#     crossval --crossval-type one-fold-intra-subject --fold $i
+    85	# done
+    86	# for i in $(seq 0 0); do
+    87	#   python -m sigr.app exp --log log --snapshot model --gpu 0 \
+    88	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    89	#     --root .cache/srep-csl-lstm-v$ver-last1-w300-rw5-intra-session-$i \
+    90	#     --num-semg-row 24 --num-semg-col 7 \
+    91	#     --batch-size 300 --decay-all --adabn --num-adabn-epoch 10 --dataset csl \
+    92	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+    93	#     --balance-gesture 1 \
+    94	#     --num-filter 64 \
+    95	#     --window 300\
+    96	#     --rnn --rnn-type 'bilstm' --rnn-window 5 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+    97	#     crossval --crossval-type intra-session --fold $i
+    98	# done
+    99	# for i in $(seq 17 17); do
+   100	#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+   101	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   102	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-ling \
+   103	#     --num-semg-row 1 --num-semg-col 10 \
+   104	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   105	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   106	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   107	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   108	# done
+   109	# for i in $(seq 17 17); do
+   110	#   python -m sigr.app exp --log log --snapshot model --gpu 0\
+   111	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   112	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-signal \
+   113	#     --num-semg-row 1 --num-semg-col 51 \
+   114	#     --batch-size 800 --decay-all --dataset ninapro-db1-signal \
+   115	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   116	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   117	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   118	# done
+   119	# for i in $(seq 17 17); do
+   120	#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+   121	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   122	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others \
+   123	#     --num-semg-row 1 --num-semg-col 10 \
+   124	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   125	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   126	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   127	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   128	# done
+   129	# for i in $(seq 17 17); do
+   130	#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+   131	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   132	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-otherss \
+   133	#     --num-semg-row 1 --num-semg-col 10 \
+   134	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   135	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   136	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   137	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   138	# done
+   139	# for i in $(seq 17 17); do
+   140	#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+   141	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   142	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-2010-128 \
+   143	#     --num-semg-row 1 --num-semg-col 10 \
+   144	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   145	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   146	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   147	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   148	# done
+   149	# for i in $(seq 17 17); do
+   150	#   python -m sigr.app_otherss exp --log log --snapshot model --gpu 0\
+   151	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   152	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-2010-s512 \
+   153	#     --num-semg-row 1 --num-semg-col 10 \
+   154	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   155	#     --num-filter 64  --num-bottleneck 512 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   156	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 8 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   157	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   158	# done
+   159	# for i in $(seq 17 17); do
+   160	#   python -m sigr.app_fft exp --log log --snapshot model --gpu 0\
+   161	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   162	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-fftimage \
+   163	#     --num-semg-row 1 --num-semg-col 5 \
+   164	#     --batch-size 500 --decay-all --dataset ninapro-db1-fftimage \
+   165	#     --num-filter 64 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   166	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   167	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   168	# done
+   169	# for i in $(seq 17 17); do
+   170	#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+   171	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   172	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last1-rw4-h512-p0.5-ling-signal \
+   173	#     --num-semg-row 1 --num-semg-col 51 \
+   174	#     --batch-size 800 --decay-all --dataset ninapro-db1-signal \
+   175	#     --num-filter 64 --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   176	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 4 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 1\
+   177	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   178	# done
+   179	# for i in 8 13 14; do
+   180	#   python -m sigr.app_other exp --log log --snapshot model --gpu 0\
+   181	#     --num-epoch 10 --lr-step 6 --lr-step 8 --snapshot-period 10 \
+   182	#     --root .cache/srep-dba-one-fold-intra-subject-$i-v$ver-lstm-ling-last0-rw4-signal\
+   183	#     --num-semg-row 16 --num-semg-col 33 \
+   184	#     --num-filter 64 \
+   185	#     --batch-size 800 --decay-all --dataset dba-signal \
+   186	#     --window 150 --rnn --rnn-type 'lstm' --rnn-window 4 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   187	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   188	# done
+   189	
+   190	# for i in $(seq 17 17); do
+   191	#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+   192	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   193	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-l2-layer2 \
+   194	#     --num-semg-row 1 --num-semg-col 10 \
+   195	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   196	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   197	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 1\
+   198	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   199	# done
+   200	
+   201	# for i in $(seq 17 17); do
+   202	#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+   203	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   204	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-conv2-layer3 \
+   205	#     --num-semg-row 1 --num-semg-col 10 \
+   206	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   207	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   208	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 3 --rnn-last 1\
+   209	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   210	# done
+   211	
+   212	# for i in $(seq 17 17); do
+   213	#   python -m sigr.app_others exp --log log --snapshot model --gpu 0\
+   214	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   215	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-others-conv2-layer4 \
+   216	#     --num-semg-row 1 --num-semg-col 10 \
+   217	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   218	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   219	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 5 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 4 --rnn-last 1\
+   220	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   221	# done
+   222	
+   223	# for i in $(seq 17 17); do
+   224	#   python -m sigr.app exp --log log --snapshot model --gpu 0\
+   225	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   226	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-orig \
+   227	#     --num-semg-row 1 --num-semg-col 10 \
+   228	#     --batch-size 200 --decay-all --dataset ninapro-db1 \
+   229	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   230	#     --window 20 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   231	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   232	# done
+   233	
+   234	# for i in $(seq 17 17); do
+   235	#   python -m sigr.app_overlap exp --log log --snapshot model --gpu 0\
+   236	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   237	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-rw2 \
+   238	#     --num-semg-row 1 --num-semg-col 10 \
+   239	#     --batch-size 200 --decay-all --dataset ninapro-db1 \
+   240	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   241	#     --window 20 --sub-window-length 15 --sub-window-step 5 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   242	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   243	# done
+   244	
+   245	# for i in $(seq 17 17); do
+   246	#   python -m sigr.app_overlap_dual exp --log log --snapshot model --gpu 0\
+   247	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   248	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-fft-rw2-19 \
+   249	#     --num-semg-row 1 --num-semg-col 10 \
+   250	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   251	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   252	#     --fft\
+   253	#     --window 20 --sub-window-length 17 --sub-window-step 3 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   254	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   255	# done
+   256	
+   257	# for i in 1 3 4 6 10 11 13 14 15; do
+   258	#   python -m sigr.app_overlap exp --log log --snapshot model --gpu 0\
+   259	#     --num-epoch 16 --lr-step 16 --lr-step 24 --snapshot-period 16 \
+   260	#     --root .cache/srep-dba-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-rw38-sw2-sp4\
+   261	#     --num-semg-row 16 --num-semg-col 8 \
+   262	#     --num-filter 64 \
+   263	#     --batch-size 50 --decay-all --dataset dba \
+   264	#     --window 150 --sub-window-length 2 --sub-window-step 4 --rnn --rnn-type 'lstm' --rnn-window 38 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   265	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   266	# done
+   267	
+   268	# for i in $(seq 17 17); do
+   269	#   python -m sigr.app_overlap_opt exp --log log --snapshot model --gpu 0\
+   270	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   271	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-opt-signal \
+   272	#     --num-semg-row 1 --num-semg-col 51 \
+   273	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   274	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   275	#     --signal\
+   276	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   277	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   278	# done
+   279	
+   280	# for i in $(seq 17 17); do
+   281	#   python -m sigr.app_overlap exp --log log --snapshot model --gpu 0\
+   282	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   283	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-signal \
+   284	#     --num-semg-row 1 --num-semg-col 51 \
+   285	#     --batch-size 500 --decay-all --dataset ninapro-db1-signal \
+   286	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   287	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   288	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   289	# done
+   290	
+   291	
+   292	# for i in 1 3 4 6 10 11 13 14 15; do
+   293	#   python -m sigr.app_overlap_opt exp --log log --snapshot model --gpu 0 --gpu 1\
+   294	#     --num-epoch 16 --lr-step 16 --lr-step 24 --snapshot-period 16 \
+   295	#     --root .cache/srep-dba-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-rw74-sw4-sp2\
+   296	#     --num-semg-row 16 --num-semg-col 8 \
+   297	#     --num-filter 64 \
+   298	#     --batch-size 200 --decay-all --dataset dba \
+   299	#     --window 150 --sub-window-length 4 --sub-window-step 2 --rnn --rnn-type 'lstm' --rnn-window 74 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   300	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   301	# done
+   302	
+   303	# for i in 1 3 4 6 10 11 13 14 15; do
+   304	#   python -m sigr.app_overlap_opt exp --log log --snapshot model --gpu 1\
+   305	#     --num-epoch 16 --lr-step 16 --lr-step 24 --snapshot-period 16 \
+   306	#     --root .cache/srep-dba-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-rw75-sw2-sp2-signal\
+   307	#     --num-semg-row 16 --num-semg-col 33 \
+   308	#     --num-filter 64 \
+   309	#     --signal\
+   310	#     --batch-size 50 --decay-all --dataset dba \
+   311	#     --window 150 --sub-window-length 2 --sub-window-step 2 --rnn --rnn-type 'lstm' --rnn-window 75 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   312	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   313	# done
+   314	
+   315	# for i in $(seq 0 0); do
+   316	#   python -m sigr.app_overlap_opt exp --log log --snapshot model --gpu 1\
+   317	#     --num-epoch 5 --lr-step 2 --lr-step 4 --snapshot-period 5 \
+   318	#     --root .cache/srep-csl-lstm-v$ver-last0-h512-p0.5-w307-rw2-intra-session-$i-lowpass-overlap-sw300-sp7-signal \
+   319	#     --num-semg-row 24 --num-semg-col 22 \
+   320	#     --batch-size 200 --decay-all --adabn --num-adabn-epoch 2 --dataset csl \
+   321	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+   322	#     --balance-gesture 1 \
+   323	#     --num-filter 64 \
+   324	#     --signal\
+   325	#     --window 307 --sub-window-length 300 --sub-window-step 7\
+   326	#     --rnn --rnn-type 'lstm' --rnn-window 2 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   327	#     crossval --crossval-type intra-session --fold $i
+   328	# done
+   329	
+   330	# for i in $(seq 13 13); do
+   331	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   332	#     --num-epoch 20 --lr-step 16 --lr-step 19 --snapshot-period 20 \
+   333	#     --root .cache/test-dba-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w150-rw150-nocnn\
+   334	#     --num-semg-row 16 --num-semg-col 8 \
+   335	#     --batch-size 400 --decay-all --dataset dba \
+   336	#     --num-filter 64\
+   337	#     --window 150 --rnn --rnn-type 'lstm' --rnn-window 150 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   338	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   339	# done
+   340	
+   341	# for i in $(seq 0 0); do
+   342	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   343	#     --num-epoch 5 --lr-step 2 --lr-step 4 --snapshot-period 5 \
+   344	#     --root .cache/test-csl-lstm-v$ver-last0-h512-p0.5-w307-rw307-intra-session-$i-lowpass\
+   345	#     --num-semg-row 24 --num-semg-col 7 \
+   346	#     --batch-size 200 --decay-all --adabn --num-adabn-epoch 2 --dataset csl \
+   347	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+   348	#     --balance-gesture 1 \
+   349	#     --window 307\
+   350	#     --rnn --rnn-type 'lstm' --rnn-window 307 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   351	#     crossval --crossval-type intra-session --fold $i
+   352	# done
+   353	
+   354	# for i in $(seq 17 17); do
+   355	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   356	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   357	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-lc4 \
+   358	#     --num-semg-row 1 --num-semg-col 51 \
+   359	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   360	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   361	#     --num-conv 0 --num-pixel 4\
+   362	#     --pixel-reduce-stride 1 --pixel-reduce-stride 1 --pixel-reduce-stride 1 --pixel-reduce-stride 1\
+   363	#     --pixel-reduce-kernel 1 --pixel-reduce-kernel 1 --pixel-reduce-kernel 1 --pixel-reduce-kernel 1\
+   364	#     --pixel-reduce-pad 0 --pixel-reduce-pad 0 --pixel-reduce-pad 0 --pixel-reduce-pad 0\
+   365	#     --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0\
+   366	#     --signal\
+   367	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   368	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   369	# done
+   370	
+   371	# for i in $(seq 17 17); do
+   372	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   373	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   374	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-overlap-lc4-dpixel \
+   375	#     --num-semg-row 1 --num-semg-col 51 \
+   376	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   377	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   378	#     --num-conv 0 --num-pixel 4\
+   379	#     --pixel-reduce-stride 1 --pixel-reduce-stride 1 --pixel-reduce-stride 1 --pixel-reduce-stride 1\
+   380	#     --pixel-reduce-kernel 1 --pixel-reduce-kernel 1 --pixel-reduce-kernel 1 --pixel-reduce-kernel 1\
+   381	#     --pixel-reduce-pad 0 --pixel-reduce-pad 0 --pixel-reduce-pad 0 --pixel-reduce-pad 0\
+   382	#     --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0 --num-pixel-reduce-filter 0\
+   383	#     --drop-pixel 1 --drop-pixel 3\
+   384	#     --signal\
+   385	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   386	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   387	# done
+   388	
+   389	# for i in $(seq 17 17); do
+   390	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   391	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   392	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-pbilstm-overlap-max \
+   393	#     --num-semg-row 1 --num-semg-col 51 \
+   394	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   395	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   396	#     --signal\
+   397	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'pbilstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 0\
+   398	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   399	# done
+   400	
+   401	# for i in $(seq 17 17); do
+   402	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   403	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   404	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-rlstm-overlap-nopeep-weight \
+   405	#     --num-semg-row 1 --num-semg-col 51 \
+   406	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   407	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   408	#     --signal\
+   409	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'rlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   410	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   411	# done
+   412	
+   413	
+   414	# for i in $(seq 17 17); do
+   415	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   416	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   417	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-convlstm-nocnn \
+   418	#     --num-semg-row 1 --num-semg-col 10 \
+   419	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   420	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   421	#     --window 20 --rnn --rnn-type 'convlstm' --rnn-window 20 --rnn-dropout 0.5 --num-rnn-hidden 32  --num-rnn-layer 3 --rnn-last 0\
+   422	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   423	# done
+   424	
+   425	# for i in $(seq 17 17); do
+   426	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 1\
+   427	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   428	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lclstm \
+   429	#     --num-semg-row 1 --num-semg-col 10 \
+   430	#     --batch-size 500 --decay-all --dataset ninapro-db1 \
+   431	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   432	#     --window 20 --sub-window-length 15 --sub-window-step 2 --rnn --rnn-type 'lclstm' --rnn-window 3 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   433	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   434	# done
+   435	
+   436	ver=2017.3.14
+   437	# for i in $(seq 17 17); do
+   438	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   439	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   440	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lclstm-nocnn-l3-h16 \
+   441	#     --num-semg-row 1 --num-semg-col 10 \
+   442	#     --batch-size 100 --decay-all --dataset ninapro-db1 \
+   443	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   444	#     --window 20 --sub-window-length 15 --sub-window-step 2 --rnn --rnn-type 'lclstm' --rnn-window 3 --rnn-dropout 0.5 --num-rnn-hidden 16  --num-rnn-layer 3 --rnn-last 0\
+   445	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   446	# done
+   447	
+   448	# for i in $(seq 17 17); do
+   449	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   450	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   451	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lclstm-nocnn-l3-h128 \
+   452	#     --num-semg-row 1 --num-semg-col 10 \
+   453	#     --batch-size 100 --decay-all --dataset ninapro-db1 \
+   454	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   455	#     --window 20 --sub-window-length 15 --sub-window-step 2 --rnn --rnn-type 'lclstm' --rnn-window 3 --rnn-dropout 0.5 --num-rnn-hidden 128  --num-rnn-layer 3 --rnn-last 0\
+   456	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   457	# done
+   458	
+   459	# for i in $(seq 17 17); do
+   460	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   461	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   462	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lclstm-nocnn-l3-h256\
+   463	#     --num-semg-row 1 --num-semg-col 10 \
+   464	#     --batch-size 100 --decay-all --dataset ninapro-db1 \
+   465	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   466	#     --window 20 --sub-window-length 15 --sub-window-step 2 --rnn --rnn-type 'lclstm' --rnn-window 3 --rnn-dropout 0.5 --num-rnn-hidden 256  --num-rnn-layer 3 --rnn-last 0\
+   467	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   468	# done
+   469	
+   470	# for i in $(seq 17 17); do
+   471	#   python -m sigr.app_rnn exp --log log --snapshot model --gpu 0\
+   472	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   473	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lclstm-nocnn-l3-h512 \
+   474	#     --num-semg-row 1 --num-semg-col 10 \
+   475	#     --batch-size 100 --decay-all --dataset ninapro-db1 \
+   476	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   477	#     --window 20 --sub-window-length 15 --sub-window-step 2 --rnn --rnn-type 'lclstm' --rnn-window 3 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 3 --rnn-last 0\
+   478	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   479	# done
+   480	
+   481	# for i in $(seq 17 17); do
+   482	#   python -m sigr.app_rnn_clip exp --log log --snapshot model --gpu 0\
+   483	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   484	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-newclip \
+   485	#     --num-semg-row 1 --num-semg-col 10 \
+   486	#     --batch-size 100 --decay-all --dataset ninapro-db1 \
+   487	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   488	#     --window 20 --sub-window-length 1 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 20 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   489	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   490	# done
+   491	
+   492	# for i in $(seq 17 17); do
+   493	#   python -m sigr.app_overlap_lclstm exp --log log --snapshot model --gpu 0\
+   494	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   495	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-2cnn-l1-nconvlstm-rw2-sw19-sp1\
+   496	#     --num-semg-row 1 --num-semg-col 10 \
+   497	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   498	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   499	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'nconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   500	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   501	# done
+   502	
+   503	# for i in $(seq 17 17); do
+   504	#   python -m sigr.app_overlap_lclstm exp --log log --snapshot model --gpu 0\
+   505	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   506	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-2cnn-lc1-nlclstm-rw2-sw19-sp1\
+   507	#     --num-semg-row 1 --num-semg-col 10 \
+   508	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   509	#     --num-pixel 1\
+   510	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   511	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'nlclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   512	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   513	# done
+   514	
+   515	# for i in $(seq 17 17); do
+   516	#   python -m sigr.app_overlap_lclstm exp --log log --snapshot model --gpu 0\
+   517	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   518	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-1cnn-lc1-l2-nlclstm-rw2-sw19-sp1\
+   519	#     --num-semg-row 1 --num-semg-col 10 \
+   520	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   521	#     --num-pixel 1 --num-conv 1\
+   522	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   523	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'nlclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 2 --rnn-last 0\
+   524	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   525	# done
+   526	
+   527	# for i in $(seq 17 17); do
+   528	#   python -m sigr.app_overlap_lclstm exp --log log --snapshot model --gpu 0\
+   529	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   530	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-3cnn-l1-nlclstm-rw2-sw19-sp1\
+   531	#     --num-semg-row 1 --num-semg-col 10 \
+   532	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   533	#     --num-pixel 0 --num-conv 3\
+   534	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   535	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'nlclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   536	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   537	# done
+   538	
+   539	# for i in $(seq 17 17); do
+   540	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   541	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   542	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn1-l1-varlclstm-rw2-sw19-sp1\
+   543	#     --num-semg-row 1 --num-semg-col 10 \
+   544	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   545	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   546	#     --num-conv 1 --num-pixel 0\
+   547	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varlclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   548	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   549	# done
+   550	
+   551	# for i in $(seq 17 17); do
+   552	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   553	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   554	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-l1-varconvlstm-rw2-sw19-sp1\
+   555	#     --num-semg-row 1 --num-semg-col 10 \
+   556	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   557	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   558	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   559	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   560	# done
+   561	
+   562	# for i in $(seq 17 17); do
+   563	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   564	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   565	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn1-l1-varconvlstm-rw2-sw19-sp1\
+   566	#     --num-semg-row 1 --num-semg-col 10 \
+   567	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   568	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   569	#     --num-conv 1 --num-pixel 0\
+   570	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   571	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   572	# done
+   573	
+   574	# for i in $(seq 17 17); do
+   575	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   576	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   577	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn2-l1-fc3-varconvlstm-rw2-sw19-sp1\
+   578	#     --num-semg-row 1 --num-semg-col 10 \
+   579	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   580	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   581	#     --num-conv 2 --num-pixel 0\
+   582	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   583	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   584	# done
+   585	
+   586	# for i in $(seq 17 17); do
+   587	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   588	#     --num-epoch 15 --lr-step 15 --snapshot-period 15 \
+   589	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn2-l2-fc3-varconvlstm-rw2-sw19-sp1\
+   590	#     --num-semg-row 1 --num-semg-col 10 \
+   591	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   592	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   593	#     --num-conv 2 --num-pixel 0\
+   594	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 2 --rnn-last 0\
+   595	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   596	# done
+   597	
+   598	ver=2017.3.18
+   599	# for i in $(seq 17 17); do
+   600	#   python -m sigr.app_overlap_varlstm exp --log log --snapshot model --gpu 0\
+   601	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   602	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn2-l1-fc3-varconvlstm-rw2-sw19-sp1\
+   603	#     --num-semg-row 1 --num-semg-col 10 \
+   604	#     --batch-size 400 --decay-all --dataset ninapro-db1 \
+   605	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   606	#     --num-conv 2 --num-pixel 0\
+   607	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   608	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   609	# done
+   610	
+   611	# for i in $(seq 17 17); do
+   612	#   python -m sigr.app_overlap_test exp --log log --snapshot model --gpu 0\
+   613	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28\
+   614	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-nodecayall-rw2-sw19-sp1\
+   615	#     --num-semg-row 1 --num-semg-col 10 \
+   616	#     --batch-size 400 --dataset ninapro-db1 --decay-all\
+   617	#     --num-filter 64  --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   618	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   619	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   620	# done
+   621	
+   622	# for i in $(seq 0 1); do
+   623	#   python -m sigr.app_overlap_test exp --log log --snapshot model --gpu 0\
+   624	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   625	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-2conv-0lc-varconvlstm-3fc-last0-h64-p0.5-w20-rw2-overlap-sw19-sp1\
+   626	#     --num-semg-row 1 --num-semg-col 10 \
+   627	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   628	#     --num-filter 64\
+   629	#     --num-conv 2 --num-pixel 0\
+   630	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   631	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'varconvlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 64  --num-rnn-layer 1 --rnn-last 0\
+   632	#     --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-v2017.1.18-2conv-0lc-varconvlstm-3fc-last0-h64-p0.5-w20-rw2-overlap-sw19-sp1/model-0028.params\
+   633	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   634	# done
+   635	
+   636	# for i in $(seq 0 0); do
+   637	#   python -m sigr.app_overlap_nobn_test exp --log log --snapshot model --gpu 0\
+   638	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   639	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-fc1-fclstm-last0-h512-p0.5-w20-rw2-overlap-sw15-sp4\
+   640	#     --num-semg-row 1 --num-semg-col 10 \
+   641	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   642	#     --num-filter 64\
+   643	#     --num-feature-block 0\
+   644	#     --num-bottleneck 128\
+   645	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   646	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'fclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 0\
+   647	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   648	# done
+   649	
+   650	# for i in $(seq 0 0); do
+   651	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   652	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   653	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg4-w20-rw2-overlap-sw15-sp4\
+   654	#     --num-semg-row 1 --num-semg-col 10 \
+   655	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   656	#     --num-filter 64\
+   657	#     --clip-gradient 4\
+   658	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   659	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   660	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   661	# done
+   662	
+   663	# for i in $(seq 0 0); do
+   664	#   python -m sigr.app_overlap_nobn_test exp --log log --snapshot model --gpu 0\
+   665	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   666	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-last0-h512-p0.5-fblock0-bottleneck512-fclstm-fc128-w20-rw2-overlap-sw15-sp4\
+   667	#     --num-semg-row 1 --num-semg-col 10 \
+   668	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   669	#     --num-filter 64\
+   670	#     --num-feature-block 0\
+   671	#     --num-bottleneck 512\
+   672	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   673	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'fclstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   674	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   675	# done
+   676	
+   677	# for i in $(seq 0 0); do
+   678	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   679	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   680	#     --root .cache/srep-ninaprodb1-upsample-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w200-rw2-overlap-sw150-sp40\
+   681	#     --num-semg-row 1 --num-semg-col 10 \
+   682	#     --batch-size 800 --decay-all --dataset ninapro-db1-upsample \
+   683	#     --num-filter 64\
+   684	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   685	#     --window 200 --sub-window-length 150 --sub-window-step 40 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   686	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   687	# done
+   688	
+   689	ver=2017.4.13
+   690	# for i in $(seq 0 0); do
+   691	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   692	#     --num-epoch 5 --lr-step 2 --lr-step 4 --snapshot-period 5 \
+   693	#     --root .cache/test-csl-lstm-v$ver-last0-h512-p0.5-w307-rw2-intra-session-$i-lowpass-overlap-sw205-sp102 \
+   694	#     --num-semg-row 24 --num-semg-col 7 \
+   695	#     --batch-size 50 --decay-all --adabn --num-adabn-epoch 2 --dataset csl \
+   696	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+   697	#     --balance-gesture 1 \
+   698	#     --params .cache/srep-csl-lstm-v2017.1.18-last0-h512-p0.5-w307-rw2-universal-intra-session-$(($i % 10))-lowpass-overlap-sw205-sp102/model-0010.params \
+   699	#     --num-filter 64 \
+   700	#     --window 307 --sub-window-length 205 --sub-window-step 102\
+   701	#     --rnn --rnn-type 'lstm' --rnn-window 2 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   702	#     crossval --crossval-type intra-session --fold $i
+   703	# done
+   704	
+   705	# for i in $(seq 0 0); do
+   706	#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+   707	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   708	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w200-rw2-overlap-sw150-sp40\
+   709	#     --num-semg-row 1 --num-semg-col 10 \
+   710	#     --batch-size 800 --decay-all --dataset ninapro-db1-upsample \
+   711	#     --num-filter 64\
+   712	#     --genimage 1 \
+   713	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   714	#     --window 200 --sub-window-length 150 --sub-window-step 40 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   715	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   716	# done
+   717	
+   718	# for i in $(seq 0 0); do
+   719	#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+   720	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   721	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w20-rw2-overlap-sw15-sp4\
+   722	#     --num-semg-row 1 --num-semg-col 10 \
+   723	#     --batch-size 800 --decay-all --dataset ninapro-db1\
+   724	#     --num-filter 64\
+   725	#     --genimage 1 \
+   726	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   727	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   728	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   729	# done
+   730	
+   731	# for i in $(seq 0 0); do
+   732	#   python -m sigr.app_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+   733	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   734	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnn-w20\
+   735	#     --num-semg-row 1 --num-semg-col 10 \
+   736	#     --batch-size 800 --decay-all --dataset ninapro-db1-upsample\
+   737	#     --num-filter 64\
+   738	#     --genimage 1 \
+   739	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   740	#     --window 200 \
+   741	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   742	# done
+   743	
+   744	# for i in $(seq 0 0); do
+   745	#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+   746	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   747	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-gi1-w200-rw2-overlap-sw150-sp40\
+   748	#     --num-semg-row 1 --num-semg-col 10 \
+   749	#     --batch-size 800 --decay-all --dataset ninapro-db1-upsample \
+   750	#     --num-filter 64\
+   751	#     --genimage 1\
+   752	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   753	#     --window 200 --sub-window-length 150 --sub-window-step 40 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   754	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   755	# done
+   756	
+   757	# for i in $(seq 0 0); do
+   758	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   759	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   760	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w200-rw13-overlap-sw20-sp15\
+   761	#     --num-semg-row 1 --num-semg-col 10 \
+   762	#     --batch-size 50 --decay-all --dataset ninapro-db1 \
+   763	#     --num-filter 64\
+   764	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   765	#     --window 200 --sub-window-length 20 --sub-window-step 15 --rnn --rnn-type 'lstm' --rnn-window 13 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   766	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   767	# done
+   768	
+   769	# for i in $(seq 0 0); do
+   770	#   python -m sigr.app_overlap_upsamp exp --log log --snapshot model --gpu 0 --gpu 1\
+   771	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   772	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-gi1-w20-rw2-overlap-sw15-sp4\
+   773	#     --num-semg-row 1 --num-semg-col 10 \
+   774	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   775	#     --num-filter 64\
+   776	#     --genimage 1\
+   777	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   778	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   779	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   780	# done
+   781	
+   782	# for i in $(seq 0 0); do
+   783	#   python -m sigr.app_overlap_rnn exp --log log --snapshot model --gpu 0\
+   784	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   785	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlylstm-last0-h512-p0.5-w20-rw2-overlap-sw15-sp4\
+   786	#     --num-semg-row 1 --num-semg-col 10 \
+   787	#     --batch-size 300 --decay-all --dataset ninapro-db1 \
+   788	#     --num-filter 64\
+   789	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   790	#     --window 20 --sub-window-length 15 --sub-window-step 4 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   791	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   792	# done
+   793	
+   794	# for i in $(seq 0 0); do
+   795	#   python -m sigr.app_overlap_rnn exp --log log --snapshot model --gpu 0 --gpu 1\
+   796	#     --num-epoch 20 --lr-step 16 --lr-step 19 --snapshot-period 20 \
+   797	#     --root .cache/test-dba-one-fold-intra-subject-$i-v$ver-onlylstm-last0-h512-p0.5-cg2-w150-rw29-sw10-sp5\
+   798	#     --num-semg-row 16 --num-semg-col 8 \
+   799	#     --num-filter 64 \
+   800	#     --clip-gradient 2\
+   801	#     --batch-size 200 --decay-all --dataset dba \
+   802	#     --window 150 --sub-window-length 10 --sub-window-step 5 --rnn --rnn-type 'lstm' --rnn-window 29 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   803	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   804	# done
+   805	
+   806	# for i in $(seq 0 0); do
+   807	#   python -m sigr.app_overlap_rnn exp --log log --snapshot model --gpu 0\
+   808	#     --num-epoch 5 --lr-step 2 --lr-step 4 --snapshot-period 5 \
+   809	#     --root .cache/test-csl-onlylstm-v$ver-last0-h512-p0.5-w307-rw3-intra-session-$i-lowpass-overlap-sw205-sp51 \
+   810	#     --num-semg-row 24 --num-semg-col 7 \
+   811	#     --batch-size 100 --decay-all --adabn --num-adabn-epoch 2 --dataset csl \
+   812	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+   813	#     --balance-gesture 1 \
+   814	#     --num-filter 64 \
+   815	#     --window 307 --sub-window-length 205 --sub-window-step 51\
+   816	#     --rnn --rnn-type 'lstm' --rnn-window 3 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   817	#     crossval --crossval-type intra-session --fold $i
+   818	# done
+   819	# ver=2017.4.26
+   820	# for i in $(seq 0 0); do
+   821	#   python -m sigr.app_overlap_nobn exp --log log --snapshot model --gpu 0\
+   822	#     --num-epoch 5 --lr-step 2 --lr-step 4 --snapshot-period 5 \
+   823	#     --root .cache/test-csl-lstm-v$ver-last0-h512-p0.5-w307-rw3-intra-session-$i-lowpass-overlap-sw205-sp51 \
+   824	#     --num-semg-row 24 --num-semg-col 7 \
+   825	#     --batch-size 100 --decay-all --adabn --num-adabn-epoch 2 --dataset csl \
+   826	#     --preprocess '(csl-cut,abs,ninapro-lowpass)' \
+   827	#     --balance-gesture 1 \
+   828	#     --params .cache/srep-csl-lstm-v2017.4.15-last0-h512-p0.5-w307-rw3-universal-intra-session-$(($i % 10))-lowpass-overlap-sw205-sp51/model-0005.params \
+   829	#     --num-filter 64 \
+   830	#     --window 307 --sub-window-length 205 --sub-window-step 51\
+   831	#     --rnn --rnn-type 'lstm' --rnn-window 3 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   832	#     crossval --crossval-type intra-session --fold $i
+   833	# done
+   834	
+   835	# for i in $(seq 0 0); do
+   836	#   python -m sigr.app_overlap_rnn_vote exp --log log --snapshot model --gpu 0 --gpu 1\
+   837	#     --num-epoch 1 --snapshot-period 1 \
+   838	#     --root .cache/test-dba-one-fold-intra-subject-$i-v$ver-onlylstm-last0-h512-p0.5-cg2-w40-rw19-sw4-sp2\
+   839	#     --num-semg-row 16 --num-semg-col 8 \
+   840	#     --clip-gradient 2\
+   841	#     --batch-size 800 --decay-all --dataset dba \
+   842	#     --window 40 --sub-window-length 4 --sub-window-step 2 --rnn --rnn-type 'lstm' --rnn-window 19 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   843	#     --params .cache/srep-dba-universal-one-fold-intra-subject-v2017.4.30-onlylstm-last0-h512-p0.5-cg2-w40-rw19-sw4-sp2/model-0016.params\
+   844	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   845	# done
+   846	
+   847	# for i in $(seq 0 0); do
+   848	#   python -m sigr.app_overlap_dwpt exp --log log --snapshot model --gpu 0\
+   849	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   850	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w64-rw2-overlap-sw32-sp32\
+   851	#     --num-semg-row 1 --num-semg-col 10 \
+   852	#     --batch-size 800 --decay-all --dataset ninapro-db1-dwpt \
+   853	#     --num-filter 64\
+   854	#     --clip-gradient 1\
+   855	#     --lr 1\
+   856	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   857	#     --window 64 --window-step 32 --sub-window-length 32 --sub-window-step 32\
+   858	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   859	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   860	# done
+   861	
+   862	# for i in $(seq 0 0); do
+   863	#   python -m sigr.app_overlap_dwpt exp --log log --snapshot model --gpu 0\
+   864	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   865	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-w20-rw2-overlap-sw19-sp1\
+   866	#     --num-semg-row 1 --num-semg-col 10 \
+   867	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+   868	#     --num-filter 64\
+   869	#     --clip-gradient 1\
+   870	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   871	#     --window 20 --window-step 1 --sub-window-length 19 --sub-window-step 1\
+   872	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   873	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   874	# done
+   875	
+   876	# for i in $(seq 0 0); do
+   877	#   python -m sigr.app_overlap_rnn_phiny exp --log log --snapshot model --gpu 0 --gpu 1\
+   878	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   879	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlylstm-last0-h512-p0.5-cg1-gi0-w20-rw2-overlap-sw10-sp10\
+   880	#     --num-semg-row 1 --num-semg-col 10 \
+   881	#     --batch-size 800 --decay-all --dataset ninapro-db1-phiny \
+   882	#     --clip-gradient 1\
+   883	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+   884	#     --window 20 --window-step 10 --sub-window-length 10 --sub-window-step 10\
+   885	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   886	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   887	# done
+   888	
+   889	# for i in $(seq 0 0); do
+   890	#   python -m sigr.app_phiny exp --log log --snapshot model --gpu 0 --gpu 1\
+   891	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   892	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlycnn-gi0-w10\
+   893	#     --num-semg-row 1 --num-semg-col 10 \
+   894	#     --batch-size 800 --decay-all --dataset ninapro-db1-dwpt-cnn \
+   895	#     --num-filter 64\
+   896	#     --balance-gesture 1 \
+   897	#     --window 32\
+   898	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   899	# done
+   900	
+   901	ver=2017.5.21
+   902	# for i in $(seq 0 0); do
+   903	#   python -m sigr.app_overlap_rnn_phiny exp --log log --snapshot model --gpu 0\
+   904	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   905	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlylstm-2d-last0-h512-p0.5-cg1-w38-rw2-overlap-sw19-sp19\
+   906	#     --num-semg-row 1 --num-semg-col 10 \
+   907	#     --batch-size 800 --decay-all --dataset ninapro-db1-2d-signal-feature \
+   908	#     --clip-gradient 1\
+   909	#     --balance-gesture 1 \
+   910	#     --window 38 --window-step 19 --sub-window-length 19 --sub-window-step 19\
+   911	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   912	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   913	# done
+   914	
+   915	# for i in $(seq 0 0); do
+   916	#   python -m sigr.app_overlap_rnn_phiny exp --log log --snapshot model --gpu 0\
+   917	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   918	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlylstm-dwpt-last0-h512-p0.5-cg1-w20-rw2-overlap-sw10-sp10\
+   919	#     --num-semg-row 1 --num-semg-col 10 \
+   920	#     --batch-size 800 --decay-all --dataset ninapro-db1-phiny \
+   921	#     --clip-gradient 1\
+   922	#     --balance-gesture 1 \
+   923	#     --window 20 --window-step 10 --sub-window-length 10 --sub-window-step 10\
+   924	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   925	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   926	# done
+   927	
+   928	# for i in $(seq 17 17); do
+   929	#   python -m sigr.app_overlap_rnn_feature exp --log log --snapshot model --gpu 0\
+   930	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   931	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onltlstm-dwpt-last0-h512-p0.5-cg1-w158-rw2-overlap-sw79-sp79\
+   932	#     --num-semg-row 1 --num-semg-col 10 \
+   933	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+   934	#     --clip-gradient 1\
+   935	#     --balance-gesture 1 \
+   936	#     --window 158 --window-step 79 --sub-window-length 79 --sub-window-step 79\
+   937	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   938	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   939	# done
+   940	
+   941	# for i in $(seq 17 17); do
+   942	#   python -m sigr.app_overlap_rnn_fusion exp --log log --snapshot model --gpu 0\
+   943	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   944	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlydlstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1\
+   945	#     --num-semg-row 1 --num-semg-col 10 \
+   946	#     --batch-size 800 --decay-all --dataset ninapro-db1\
+   947	#     --clip-gradient 1\
+   948	#     --balance-gesture 1 \
+   949	#     --window 20 --window-step 1 --sub-window-length 19 --sub-window-step 1\
+   950	#     --rnn --rnn-type 'dlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 0\
+   951	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   952	# done
+   953	
+   954	ver=2017.5.25
+   955	# for i in $(seq 17 17); do
+   956	#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 0\
+   957	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   958	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-fusion-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1\
+   959	#     --num-semg-row 1 --num-semg-col 10 \
+   960	#     --batch-size 800 --decay-all --dataset ninapro-db1\
+   961	#     --clip-gradient 1\
+   962	#     --balance-gesture 1 \
+   963	#     --num-filter 64\
+   964	#     --num-conv 1\
+   965	#     --num-pixel 1\
+   966	#     --num-feature-block 2\
+   967	#     --window 20 --window-step 1 --sub-window-length 19 --sub-window-step 1\
+   968	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+   969	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   970	# done
+   971	
+   972	# for i in $(seq 0 26); do
+   973	#   python -m sigr.app_feature exp --log log --snapshot model --gpu 1 --gpu 2\
+   974	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   975	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlycnn-dwpt-gi0-w11-signal\
+   976	#     --num-semg-row 1 --num-semg-col 51 \
+   977	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-20-stride-1\
+   978	#     --num-filter 64\
+   979	#     --balance-gesture 1\
+   980	#     --genimage 0\
+   981	#     --signal \
+   982	#     --window 11\
+   983	#     crossval --crossval-type one-fold-intra-subject --fold $i
+   984	# done
+   985	
+   986	ver=2017.5.27
+   987	
+   988	# for i in $(seq 0 0); do
+   989	#   python -m sigr.app_overlap_feature exp --log log --snapshot model --gpu 0 --gpu 1\
+   990	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+   991	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnnlstm-last0-h512-p0.5-cg1-gi0-w64-rw2-overlap-sw32-sp32\
+   992	#     --num-semg-row 1 --num-semg-col 10 \
+   993	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+   994	#     --num-filter 64\
+   995	#     --clip-gradient 1\
+   996	#     --balance-gesture 1\
+   997	#     --genimage 0\
+   998	#     --window 64 --window-step 32 --sub-window-length 32 --sub-window-step 32\
+   999	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1000	#     --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-v2017.5.26-cnnlstm-last0-h512-p0.5-cg1-gi0-w64-rw2-overlap-sw32-sp32/model-0028.params\
+  1001	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1002	# done
+  1003	
+  1004	# for i in $(seq 0 0); do
+  1005	#   python -m sigr.app_overlap_rnn_fusion exp --log log --snapshot model --gpu 0 --gpu 1\
+  1006	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1007	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-onlycdlstm-last0-h512-p0.5-cg1-l2-w20-rw2-overlap-sw19-sp1\
+  1008	#     --num-semg-row 1 --num-semg-col 10 \
+  1009	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1010	#     --clip-gradient 1\
+  1011	#     --balance-gesture 1 \
+  1012	#     --window 20 --window-step 1 --sub-window-length 19 --sub-window-step 1\
+  1013	#     --rnn --rnn-type 'dlstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 2 --rnn-last 0\
+  1014	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1015	# done
+  1016	ver=2017.6.2
+  1017	# for i in $(seq 0 0); do
+  1018	#   python -m sigr.app_overlap_fusion exp --log log --snapshot model --gpu 2\
+  1019	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1020	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cfusion-last0-h512-p0.5-cg1-gi0-w20-rw2-overlap-sw19-sp1\
+  1021	#     --num-semg-row 1 --num-semg-col 10 \
+  1022	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1023	#     --num-filter 64\
+  1024	#     --clip-gradient 1\
+  1025	#     --balance-gesture 1\
+  1026	#     --genimage 0\
+  1027	#     --window 20 --window-step 1 --sub-window-length 19 --sub-window-step 1\
+  1028	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1029	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1030	# done
+  1031	
+  1032	# for i in $(seq 0 0); do
+  1033	#   python -m sigr.app_overlap_feature_fusion exp --log log --snapshot model --gpu 2\
+  1034	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1035	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-featurefusion-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1\
+  1036	#     --num-semg-row 1 --num-semg-col 51 \
+  1037	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1038	#     --num-filter 64\
+  1039	#     --clip-gradient 1\
+  1040	#     --balance-gesture 1\
+  1041	#     --genimage 0\
+  1042	#     --signal\
+  1043	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1044	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1045	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1046	# done
+  1047	
+  1048	# for i in $(seq 0 26); do
+  1049	#   python -m sigr.app_overlap_feature_fusion exp --log log --snapshot model --gpu 2\
+  1050	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1051	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-fusion1-concat-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1052	#     --num-semg-row 1 --num-semg-col 51 \
+  1053	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1054	#     --num-filter 64\
+  1055	#     --clip-gradient 1\
+  1056	#     --balance-gesture 1\
+  1057	#     --genimage 0\
+  1058	#     --signal\
+  1059	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1060	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1061	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1062	# done
+  1063	
+  1064	# for i in $(seq 17 17); do
+  1065	#   python -m sigr.app_overlap_feature_fusion2 exp --log log --snapshot model --gpu 1\
+  1066	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1067	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-fusion2-concat-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1068	#     --num-semg-row 1 --num-semg-col 51 \
+  1069	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1070	#     --num-filter 64\
+  1071	#     --clip-gradient 1\
+  1072	#     --balance-gesture 1\
+  1073	#     --genimage 0\
+  1074	#     --signal\
+  1075	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1076	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1077	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1078	# done
+  1079	
+  1080	# for i in $(seq 17 17); do
+  1081	#   python -m sigr.app_overlap_feature_fusion3 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1082	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1083	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion3-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1084	#     --num-semg-row 1 --num-semg-col 51 \
+  1085	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1086	#     --num-filter 64\
+  1087	#     --clip-gradient 1\
+  1088	#     --balance-gesture 1\
+  1089	#     --genimage 0\
+  1090	#     --signal\
+  1091	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1092	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1093	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1094	# done
+  1095	
+  1096	# for i in $(seq 17 17); do
+  1097	#   python -m sigr.app_overlap_feature_fusion4 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1098	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1099	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion4-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1100	#     --num-semg-row 1 --num-semg-col 51 \
+  1101	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1102	#     --num-filter 64\
+  1103	#     --clip-gradient 1\
+  1104	#     --balance-gesture 1\
+  1105	#     --genimage 0\
+  1106	#     --signal\
+  1107	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1108	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1109	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1110	# done
+  1111	
+  1112	# for i in $(seq 17 17); do
+  1113	#   python -m sigr.app_overlap_feature_fusion4 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1114	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1115	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion5-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1116	#     --num-semg-row 1 --num-semg-col 51 \
+  1117	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1118	#     --num-filter 64\
+  1119	#     --clip-gradient 1\
+  1120	#     --balance-gesture 1\
+  1121	#     --genimage 0\
+  1122	#     --signal\
+  1123	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1124	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1125	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1126	# done
+  1127	
+  1128	# for i in $(seq 17 17); do
+  1129	#   python -m sigr.app_overlap_class2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1130	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1131	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-w20-rw2-overlap-sw19-sp1-class2\
+  1132	#     --num-semg-row 1 --num-semg-col 10 \
+  1133	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1134	#     --num-filter 64\
+  1135	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1136	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1137	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1138	# done
+  1139	
+  1140	# for i in $(seq 17 17); do
+  1141	#   python -m sigr.app_overlap_feature_fusion8_co exp --log log --snapshot model --gpu 0 --gpu 1\
+  1142	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1143	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-co-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1144	#     --num-semg-row 1 --num-semg-col 51 \
+  1145	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1146	#     --num-filter 64\
+  1147	#     --clip-gradient 1\
+  1148	#     --balance-gesture 1\
+  1149	#     --genimage 0\
+  1150	#     --signal\
+  1151	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1152	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1153	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1154	# done
+  1155	
+  1156	# for i in $(seq 17 17); do
+  1157	#   python -m sigr.app_overlap_feature_fusion8_multi exp --log log --snapshot model --gpu 0 \
+  1158	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1159	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-multi-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1160	#     --num-semg-row 1 --num-semg-col 51 \
+  1161	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1162	#     --num-filter 64\
+  1163	#     --clip-gradient 1\
+  1164	#     --balance-gesture 1\
+  1165	#     --genimage 0\
+  1166	#     --signal\
+  1167	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1168	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1169	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1170	# done
+  1171	
+  1172	# for i in $(seq 17 17); do
+  1173	#   python -m sigr.app_overlap_feature_fusion8_co2 exp --log log --snapshot model --gpu 0 \
+  1174	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1175	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-co2-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1176	#     --num-semg-row 1 --num-semg-col 51 \
+  1177	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1178	#     --num-filter 64\
+  1179	#     --clip-gradient 1\
+  1180	#     --balance-gesture 1\
+  1181	#     --genimage 0\
+  1182	#     --signal\
+  1183	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1184	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1185	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1186	# done
+  1187	
+  1188	# for i in $(seq 17 17); do
+  1189	#   python -m sigr.app_overlap_feature_fusion8_multi exp --log log --snapshot model --gpu 0 \
+  1190	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1191	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-multi-29-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1192	#     --num-semg-row 1 --num-semg-col 51 \
+  1193	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1194	#     --num-filter 64\
+  1195	#     --clip-gradient 1\
+  1196	#     --balance-gesture 1\
+  1197	#     --genimage 0\
+  1198	#     --signal\
+  1199	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1200	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1201	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1202	# done
+  1203	
+  1204	# for i in $(seq 17 17); do
+  1205	#   python -m sigr.app_overlap_nobn_class exp --log log --snapshot model --gpu 0 --gpu 1\
+  1206	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1207	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-imwut-sw19-sp1-signal-class2\
+  1208	#     --num-semg-row 1 --num-semg-col 51 \
+  1209	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1210	#     --num-filter 64\
+  1211	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1212	#     --signal\
+  1213	#     --clip-gradient 1\
+  1214	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1215	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1216	#     --ignore-params gesture_last_fc\
+  1217	#     --fpath .cache/dict-single-2.mat\
+  1218	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1219	# done
+  1220	
+  1221	# for i in $(seq 17 17); do
+  1222	#   python -m sigr.app_overlap_nobn_subclass exp --log log --snapshot model --gpu 0 --gpu 1\
+  1223	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1224	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-imwut-sw19-sp1-signal-class29\
+  1225	#     --num-semg-row 1 --num-semg-col 51 \
+  1226	#     --batch-size 800 --decay-all --dataset ninapro-db1/g29 \
+  1227	#     --num-filter 64\
+  1228	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1229	#     --signal\
+  1230	#     --clip-gradient 1\
+  1231	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1232	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1233	#     --ignore-params gesture_last_fc\
+  1234	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1235	# done
+  1236	
+  1237	# for i in $(seq 0 0); do
+  1238	#   python -m sigr.app_overlap_feature_fusion8_co exp --log log --snapshot model --gpu 0 --gpu 1\
+  1239	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1240	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-co-8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1241	#     --num-semg-row 1 --num-semg-col 51 \
+  1242	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1243	#     --num-filter 64\
+  1244	#     --clip-gradient 1\
+  1245	#     --balance-gesture 1\
+  1246	#     --genimage 0\
+  1247	#     --signal\
+  1248	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1249	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1250	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1251	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1252	# done
+  1253	
+  1254	# for i in $(seq 17 17); do
+  1255	#   python -m sigr.app_overlap_feature_fusion8_co2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1256	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1257	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-co-512-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1258	#     --num-semg-row 1 --num-semg-col 51 \
+  1259	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1260	#     --num-filter 64\
+  1261	#     --clip-gradient 1\
+  1262	#     --balance-gesture 1\
+  1263	#     --genimage 0\
+  1264	#     --signal\
+  1265	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1266	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1267	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1268	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1269	# done
+  1270	
+  1271	# for i in $(seq 17 17); do
+  1272	#   python -m sigr.app_overlap_feature_fusion8_semi1 exp --log log --snapshot model --gpu 2 \
+  1273	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1274	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi1-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1275	#     --coroot .cache/cluster-512-glove/data\
+  1276	#     --num-semg-row 1 --num-semg-col 51 \
+  1277	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1278	#     --num-filter 64\
+  1279	#     --clip-gradient 1\
+  1280	#     --balance-gesture 1\
+  1281	#     --genimage 0\
+  1282	#     --signal\
+  1283	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1284	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1285	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1286	# done
+  1287	
+  1288	# for i in $(seq 17 17); do
+  1289	#   python -m sigr.app_overlap_feature_fusion8_semi2 exp --log log --snapshot model --gpu 2 \
+  1290	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1291	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi2-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1292	#     --coroot .cache/cluster-512-glove/data\
+  1293	#     --co-num-class 512\
+  1294	#     --num-semg-row 1 --num-semg-col 51 \
+  1295	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1296	#     --num-filter 64\
+  1297	#     --clip-gradient 1\
+  1298	#     --balance-gesture 1\
+  1299	#     --genimage 0\
+  1300	#     --signal\
+  1301	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1302	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1303	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1304	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1305	# done
+  1306	
+  1307	# for i in $(seq 17 17); do
+  1308	#   python -m sigr.app_overlap_feature_fusion8_semi1 exp --log log --snapshot model --gpu 2 \
+  1309	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1310	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi1-finger-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1311	#     --coroot .cache/ninapro-db1-glove-finger-cluster-single/data\
+  1312	#     --co-num-class 170\
+  1313	#     --num-semg-row 1 --num-semg-col 51 \
+  1314	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1315	#     --num-filter 64\
+  1316	#     --clip-gradient 1\
+  1317	#     --balance-gesture 1\
+  1318	#     --genimage 0\
+  1319	#     --signal\
+  1320	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1321	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1322	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1323	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1324	# done
+  1325	
+  1326	# for i in $(seq 17 17); do
+  1327	#   python -m sigr.app_overlap_feature_fusion8_semi4 exp --log log --snapshot model --gpu 2 \
+  1328	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1329	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi4-finger20-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1330	#     --coroot .cache/ninapro-db1-glove-finger-cluster-20/data\
+  1331	#     --co-num-class 170\
+  1332	#     --num-semg-row 1 --num-semg-col 51 \
+  1333	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1334	#     --num-filter 64\
+  1335	#     --clip-gradient 1\
+  1336	#     --balance-gesture 1\
+  1337	#     --genimage 0\
+  1338	#     --signal\
+  1339	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1340	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1341	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1342	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1343	# done
+  1344	
+  1345	
+  1346	
+  1347	
+  1348	
+  1349	
+  1350	
+  1351	# for i in $(seq 17 17); do
+  1352	#   python -m sigr.app_overlap_feature_fusion8_semi1 exp --log log --snapshot model --gpu 0 \
+  1353	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1354	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi1-glovediff-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1355	#     --coroot .cache/ninapro-db1-glovediff-finger-cluster-512/data\
+  1356	#     --co-num-class 170\
+  1357	#     --num-semg-row 1 --num-semg-col 51 \
+  1358	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1359	#     --num-filter 64\
+  1360	#     --clip-gradient 1\
+  1361	#     --balance-gesture 1\
+  1362	#     --genimage 0\
+  1363	#     --signal\
+  1364	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1365	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1366	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1367	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1368	# done
+  1369	
+  1370	# for i in $(seq 17 17); do
+  1371	#   python -m sigr.app_overlap_feature_fusion8_semi1 exp --log log --snapshot model --gpu 0 \
+  1372	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1373	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi1-glovediff-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1374	#     --coroot .cache/cluster-512-glove/data\
+  1375	#     --co-num-class 170\
+  1376	#     --num-semg-row 1 --num-semg-col 51 \
+  1377	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1378	#     --num-filter 64\
+  1379	#     --clip-gradient 1\
+  1380	#     --balance-gesture 1\
+  1381	#     --genimage 0\
+  1382	#     --signal\
+  1383	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1384	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1385	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1386	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1387	# done
+  1388	
+  1389	
+  1390	# for i in $(seq 17 17); do
+  1391	#   python -m sigr.app_overlap_feature_fusion8_semi4 exp --log log --snapshot model --gpu 0 \
+  1392	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1393	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi4-fingerdiff20-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1394	#     --coroot .cache/ninapro-db1-glovediff-finger-cluster-20/data\
+  1395	#     --co-num-class 170\
+  1396	#     --num-semg-row 1 --num-semg-col 51 \
+  1397	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1398	#     --num-filter 64\
+  1399	#     --clip-gradient 1\
+  1400	#     --balance-gesture 1\
+  1401	#     --genimage 0\
+  1402	#     --signal\
+  1403	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1404	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1405	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1406	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1407	# done
+  1408	
+  1409	# 
+  1410	
+  1411	# for i in $(seq 17 17); do
+  1412	#   python -m sigr.app_overlap_feature_fusion8_semi6 exp --log log --snapshot model --gpu 0 \
+  1413	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1414	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi6-finger20-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1415	#     --coroot .cache/ninapro-db1-glovediff-finger-pretrain-norm-finger20-cluster/data\
+  1416	#     --co-num-class 20\
+  1417	#     --num-semg-row 1 --num-semg-col 51 \
+  1418	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1419	#     --num-filter 64\
+  1420	#     --clip-gradient 1\
+  1421	#     --balance-gesture 1\
+  1422	#     --genimage 0\
+  1423	#     --signal\
+  1424	#     --fix-params zscore_1\
+  1425	#     --fix-params zscore_2\
+  1426	#     --fix-params zscore_3\
+  1427	#     --fix-params zscore_4\
+  1428	#     --fix-params conv_1_1\
+  1429	#     --fix-params conv_1_2\
+  1430	#     --fix-params conv_1_1_bn\
+  1431	#     --fix-params conv_1_2_bn\
+  1432	#     --fix-params conv_2_1\
+  1433	#     --fix-params conv_2_2\
+  1434	#     --fix-params conv_2_1_bn\
+  1435	#     --fix-params conv_2_2_bn\
+  1436	#     --fix-params conv_3_1\
+  1437	#     --fix-params conv_3_2\
+  1438	#     --fix-params conv_3_1_bn\
+  1439	#     --fix-params conv_3_2_bn\
+  1440	#     --fix-params conv_4_1\
+  1441	#     --fix-params conv_4_2\
+  1442	#     --fix-params conv_4_1_bn\
+  1443	#     --fix-params conv_4_2_bn\
+  1444	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1445	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1446	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1447	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1448	# done
+  1449	
+  1450	# for i in $(seq 17 17); do
+  1451	#   python -m sigr.app_overlap_feature_fusion8_semi2 exp --log log --snapshot model --gpu 0 \
+  1452	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1453	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi2-cluster512-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1454	#     --coroot .cache/cluster-512-glove/data\
+  1455	#     --co-num-class 512\
+  1456	#     --num-semg-row 1 --num-semg-col 51 \
+  1457	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1458	#     --num-filter 64\
+  1459	#     --clip-gradient 1\
+  1460	#     --balance-gesture 1\
+  1461	#     --genimage 0\
+  1462	#     --signal\
+  1463	#     --fix-params zscore_1\
+  1464	#     --fix-params zscore_2\
+  1465	#     --fix-params zscore_3\
+  1466	#     --fix-params zscore_4\
+  1467	#     --fix-params conv_1_1\
+  1468	#     --fix-params conv_1_2\
+  1469	#     --fix-params conv_1_1_bn\
+  1470	#     --fix-params conv_1_2_bn\
+  1471	#     --fix-params conv_2_1\
+  1472	#     --fix-params conv_2_2\
+  1473	#     --fix-params conv_2_1_bn\
+  1474	#     --fix-params conv_2_2_bn\
+  1475	#     --fix-params conv_3_1\
+  1476	#     --fix-params conv_3_2\
+  1477	#     --fix-params conv_3_1_bn\
+  1478	#     --fix-params conv_3_2_bn\
+  1479	#     --fix-params conv_4_1\
+  1480	#     --fix-params conv_4_2\
+  1481	#     --fix-params conv_4_1_bn\
+  1482	#     --fix-params conv_4_2_bn\
+  1483	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1484	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1485	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1486	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1487	# done
+  1488	
+  1489	# for i in $(seq 17 17); do
+  1490	#   python -m sigr.app_overlap_feature_fusion8_semi5 exp --log log --snapshot model --gpu 0 \
+  1491	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1492	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi5-finger20-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1493	#     --coroot .cache/ninapro-db1-glovediff-finger-pretrain-norm-finger20-cluster/data\
+  1494	#     --co-num-class 20\
+  1495	#     --num-semg-row 1 --num-semg-col 51 \
+  1496	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1497	#     --num-filter 64\
+  1498	#     --clip-gradient 1\
+  1499	#     --balance-gesture 1\
+  1500	#     --genimage 0\
+  1501	#     --signal\
+  1502	#     --fix-params zscore_1\
+  1503	#     --fix-params zscore_2\
+  1504	#     --fix-params zscore_3\
+  1505	#     --fix-params zscore_4\
+  1506	#     --fix-params conv_1_1\
+  1507	#     --fix-params conv_1_2\
+  1508	#     --fix-params conv_1_1_bn\
+  1509	#     --fix-params conv_1_2_bn\
+  1510	#     --fix-params conv_2_1\
+  1511	#     --fix-params conv_2_2\
+  1512	#     --fix-params conv_2_1_bn\
+  1513	#     --fix-params conv_2_2_bn\
+  1514	#     --fix-params conv_3_1\
+  1515	#     --fix-params conv_3_2\
+  1516	#     --fix-params conv_3_1_bn\
+  1517	#     --fix-params conv_3_2_bn\
+  1518	#     --fix-params conv_4_1\
+  1519	#     --fix-params conv_4_2\
+  1520	#     --fix-params conv_4_1_bn\
+  1521	#     --fix-params conv_4_2_bn\
+  1522	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1523	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1524	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1525	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1526	# done
+  1527	
+  1528	ver=2017.7.14
+  1529	# for i in $(seq 17 17); do
+  1530	#   python -m sigr.app_overlap_feature_fusion8_semi2 exp --log log --snapshot model --gpu 0 \
+  1531	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1532	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi2-cluster512-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1533	#     --coroot .cache/cluster-512-glove/data\
+  1534	#     --co-num-class 512\
+  1535	#     --num-semg-row 1 --num-semg-col 51 \
+  1536	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1537	#     --num-filter 64\
+  1538	#     --clip-gradient 1\
+  1539	#     --balance-gesture 1\
+  1540	#     --genimage 0\
+  1541	#     --signal\
+  1542	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1543	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1544	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1545	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1546	# done
+  1547	
+  1548	# for i in $(seq 26 26); do
+  1549	#   python -m sigr.app_overlap_feature_fusion17_semi6 exp --log log --snapshot model --gpu 0 \
+  1550	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1551	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion17-semi6-custer512-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1552	#     --coroot .cache/ninapro-db1-glovediff-finger-pretrain-norm-finger20-cluster/data\
+  1553	#     --co-num-class 20\
+  1554	#     --num-semg-row 1 --num-semg-col 51 \
+  1555	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1556	#     --num-filter 64\
+  1557	#     --clip-gradient 1\
+  1558	#     --balance-gesture 1\
+  1559	#     --genimage 0\
+  1560	#     --signal\
+  1561	#     --fix-params zscore_1\
+  1562	#     --fix-params zscore_2\
+  1563	#     --fix-params zscore_3\
+  1564	#     --fix-params zscore_4\
+  1565	#     --fix-params zscore_5\
+  1566	#     --fix-params conv_1_1\
+  1567	#     --fix-params conv_1_2\
+  1568	#     --fix-params conv_1_1_bn\
+  1569	#     --fix-params conv_1_2_bn\
+  1570	#     --fix-params conv_2_1\
+  1571	#     --fix-params conv_2_2\
+  1572	#     --fix-params conv_2_1_bn\
+  1573	#     --fix-params conv_2_2_bn\
+  1574	#     --fix-params conv_3_1\
+  1575	#     --fix-params conv_3_2\
+  1576	#     --fix-params conv_3_1_bn\
+  1577	#     --fix-params conv_3_2_bn\
+  1578	#     --fix-params conv_4_1\
+  1579	#     --fix-params conv_4_2\
+  1580	#     --fix-params conv_4_1_bn\
+  1581	#     --fix-params conv_4_2_bn\
+  1582	#     --fix-params conv_5_1\
+  1583	#     --fix-params conv_5_2\
+  1584	#     --fix-params conv_5_1_bn\
+  1585	#     --fix-params conv_5_2_bn\
+  1586	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1587	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1588	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion17-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1589	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1590	# done
+  1591	
+  1592	# for i in $(seq 17 17); do
+  1593	#   python -m sigr.app_overlap_feature_fusion8_semi6 exp --log log --snapshot model --gpu 0 \
+  1594	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1595	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion8-semi6-finger20-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1596	#     --coroot .cache/ninapro-db1-glovediff-finger-pretrain-norm-finger20-cluster/data\
+  1597	#     --co-num-class 20\
+  1598	#     --num-semg-row 1 --num-semg-col 51 \
+  1599	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1600	#     --num-filter 64\
+  1601	#     --clip-gradient 1\
+  1602	#     --balance-gesture 1\
+  1603	#     --genimage 0\
+  1604	#     --signal\
+  1605	#     --fix-params zscore_1\
+  1606	#     --fix-params zscore_2\
+  1607	#     --fix-params zscore_3\
+  1608	#     --fix-params zscore_4\
+  1609	#     --fix-params conv_1_1\
+  1610	#     --fix-params conv_1_2\
+  1611	#     --fix-params conv_1_1_bn\
+  1612	#     --fix-params conv_1_2_bn\
+  1613	#     --fix-params conv_2_1\
+  1614	#     --fix-params conv_2_2\
+  1615	#     --fix-params conv_2_1_bn\
+  1616	#     --fix-params conv_2_2_bn\
+  1617	#     --fix-params conv_3_1\
+  1618	#     --fix-params conv_3_2\
+  1619	#     --fix-params conv_3_1_bn\
+  1620	#     --fix-params conv_3_2_bn\
+  1621	#     --fix-params conv_4_1\
+  1622	#     --fix-params conv_4_2\
+  1623	#     --fix-params conv_4_1_bn\
+  1624	#     --fix-params conv_4_2_bn\
+  1625	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1626	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1627	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion8-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1628	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1629	# done
+  1630	
+  1631	
+  1632	# for i in $(seq 17 17); do
+  1633	#   python -m sigr.app_overlap_feature_fusion17_semi5 exp --log log --snapshot model --gpu 0 \
+  1634	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1635	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusion17-semi5-finger50-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1636	#     --coroot .cache/ninapro-db1-glovediff-finger-pretrain-norm-finger50-cluster/data\
+  1637	#     --co-num-class 50\
+  1638	#     --num-semg-row 1 --num-semg-col 51 \
+  1639	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1640	#     --num-filter 64\
+  1641	#     --clip-gradient 1\
+  1642	#     --balance-gesture 1\
+  1643	#     --genimage 0\
+  1644	#     --signal\
+  1645	#     --fix-params zscore_1\
+  1646	#     --fix-params zscore_2\
+  1647	#     --fix-params zscore_3\
+  1648	#     --fix-params zscore_4\
+  1649	#     --fix-params zscore_5\
+  1650	#     --fix-params conv_1_1\
+  1651	#     --fix-params conv_1_2\
+  1652	#     --fix-params conv_1_1_bn\
+  1653	#     --fix-params conv_1_2_bn\
+  1654	#     --fix-params conv_2_1\
+  1655	#     --fix-params conv_2_2\
+  1656	#     --fix-params conv_2_1_bn\
+  1657	#     --fix-params conv_2_2_bn\
+  1658	#     --fix-params conv_3_1\
+  1659	#     --fix-params conv_3_2\
+  1660	#     --fix-params conv_3_1_bn\
+  1661	#     --fix-params conv_3_2_bn\
+  1662	#     --fix-params conv_4_1\
+  1663	#     --fix-params conv_4_2\
+  1664	#     --fix-params conv_4_1_bn\
+  1665	#     --fix-params conv_4_2_bn\
+  1666	#     --fix-params conv_5_1\
+  1667	#     --fix-params conv_5_2\
+  1668	#     --fix-params conv_5_1_bn\
+  1669	#     --fix-params conv_5_2_bn\
+  1670	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1671	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1672	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.6.6-dwpt-dwt-phiny-fusion17-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1673	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1674	# done
+  1675	
+  1676	ver=2017.8.23
+  1677	# for i in $(seq 0 0); do
+  1678	#   python -m sigr.app_overlap_nobn_dataset4 exp --log log --snapshot model --gpu 2\
+  1679	#     --num-epoch 16 --lr-step 16 --lr-step 24 --snapshot-period 16 \
+  1680	#     --root .cache/test-biopatrec-one-fold-intra-subject-v$ver-lstm-last0-h512-p0.5-cg1-w100-rw19-sw10-sp5\
+  1681	#     --num-semg-row 1 --num-semg-col 33 \
+  1682	#     --num-filter 64 \
+  1683	#     --signal\
+  1684	#     --clip-gradient 1\
+  1685	#     --batch-size 800 --decay-all --dataset biopatrec-db1/g26 \
+  1686	#     --window 100 --dense-step 100 --sub-window-length 10 --sub-window-step 5 --rnn --rnn-type 'lstm' --rnn-window 19 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1687	#     crossval --crossval-type one-fold-intra-subject --fold $i 
+  1688	# done
+  1689	
+  1690	# for i in $(seq 0 0); do
+  1691	#   python -m sigr.app_overlap_feature_dataset4 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1692	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1693	#     --root .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-cnnlstm-last0-h512-p0.5-cg1-gi0-w14-rw2-overlap-sw7-sp7\
+  1694	#     --num-semg-row 1 --num-semg-col 55 \
+  1695	#     --batch-size 800 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1696	#     --num-filter 64\
+  1697	#     --clip-gradient 1\
+  1698	#     --balance-gesture 1\
+  1699	#     --genimage 0\
+  1700	#     --window 14 --window-step 7 --sub-window-length 7 --sub-window-step 7\
+  1701	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1702	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1703	# done
+  1704	
+  1705	# for i in $(seq 0 0); do
+  1706	#   python -m sigr.app_overlap_nobn_dataset4 exp --log log --snapshot model --gpu 0\
+  1707	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1708	#     --root .cache/test-biopatrec-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w100-rw19-overlap-sw10-sp5\
+  1709	#     --num-semg-row 1 --num-semg-col 8 \
+  1710	#     --batch-size 800 --decay-all --dataset biopatrec-db1/g26 \
+  1711	#     --num-filter 64\
+  1712	#     --clip-gradient 1\
+  1713	#     --window 100 --sub-window-length 10 --sub-window-step 5 --rnn --rnn-type 'lstm' --rnn-window 19 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1714	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1715	# done
+  1716	
+  1717	
+  1718	# for i in $(seq 17 17); do
+  1719	#   python -m sigr.app_overlap_feature_fusion_cnnloss exp --log log --snapshot model --gpu 0 --gpu 1\
+  1720	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1721	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-cnnfusionloss-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1722	#     --num-semg-row 1 --num-semg-col 51 \
+  1723	#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1724	#     --num-filter 64\
+  1725	#     --clip-gradient 1\
+  1726	#     --balance-gesture 1\
+  1727	#     --genimage 0\
+  1728	#     --signal\
+  1729	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1730	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1731	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1732	# done
+  1733	
+  1734	# for i in $(seq 3 3); do
+  1735	#   python -m sigr.app_overlap_feature_fusion_loss_fc exp --log log --snapshot model --gpu 0 --gpu 1\
+  1736	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1737	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-fusionlossfc-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1738	#     --num-semg-row 1 --num-semg-col 51 \
+  1739	#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1740	#     --num-filter 64\
+  1741	#     --clip-gradient 1\
+  1742	#     --balance-gesture 1\
+  1743	#     --genimage 0\
+  1744	#     --signal\
+  1745	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1746	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1747	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.8.24-dwpt-dwt-phiny-fusionloss-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1748	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1749	# done
+  1750	
+  1751	# for i in $(seq 0 0); do
+  1752	#   python -m sigr.app_overlap_nobn_target0 exp --log log --snapshot model --gpu 0\
+  1753	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1754	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-target1\
+  1755	#     --num-semg-row 1 --num-semg-col 51 \
+  1756	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1757	#     --num-filter 64\
+  1758	#     --clip-gradient 1\
+  1759	#     --signal\
+  1760	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1761	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1762	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1763	# done
+  1764	
+  1765	# for i in $(seq 17 17); do
+  1766	#   python -m sigr.app_overlap_nobn_att1 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1767	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1768	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1\
+  1769	#     --num-semg-row 1 --num-semg-col 51 \
+  1770	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1771	#     --num-filter 64\
+  1772	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1773	#     --signal\
+  1774	#     --clip-gradient 1\
+  1775	#     --lr 1.0\
+  1776	#     --fix-params zscore\
+  1777	#     --fix-params conv1\
+  1778	#     --fix-params conv1_bn\
+  1779	#     --fix-params conv2\
+  1780	#     --fix-params conv2_bn\
+  1781	#     --fix-params fc1\
+  1782	#     --fix-params fc1_bn\
+  1783	#     --fix-params fc2\
+  1784	#     --fix-params fc2_bn\
+  1785	#     --fix-params bottleneck\
+  1786	#     --fix-params rnn_l0_i2h\
+  1787	#     --fix-params rnn_l0_h2h\
+  1788	#     --fix-params rnn_l0_init_h\
+  1789	#     --fix-params rnn_l0_init_c\
+  1790	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1791	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-21-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1792	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1793	# done
+  1794	
+  1795	# for i in $(seq 17 17); do
+  1796	#   python -m sigr.app_overlap_nobn_att1 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1797	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1798	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1\
+  1799	#     --num-semg-row 1 --num-semg-col 51 \
+  1800	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1801	#     --num-filter 64\
+  1802	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1803	#     --signal\
+  1804	#     --clip-gradient 1\
+  1805	#     --lr 1.0\
+  1806	#     --wd 0.0001\
+  1807	#     --fix-params zscore\
+  1808	#     --fix-params conv1\
+  1809	#     --fix-params conv1_bn\
+  1810	#     --fix-params conv2\
+  1811	#     --fix-params conv2_bn\
+  1812	#     --fix-params fc1\
+  1813	#     --fix-params fc1_bn\
+  1814	#     --fix-params fc2\
+  1815	#     --fix-params fc2_bn\
+  1816	#     --fix-params bottleneck\
+  1817	#     --fix-params rnn_l0_i2h\
+  1818	#     --fix-params rnn_l0_h2h\
+  1819	#     --fix-params rnn_l0_init_h\
+  1820	#     --fix-params rnn_l0_init_c\
+  1821	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1822	#     --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-v2017.8.24-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1/model-0010.params\
+  1823	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1824	# done
+  1825	
+  1826	
+  1827	# for i in $(seq 17 17); do
+  1828	#   python -m sigr.app_overlap_feature_fusion_cfc2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1829	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1830	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-cfc1-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1831	#     --num-semg-row 1 --num-semg-col 51 \
+  1832	#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1833	#     --num-filter 64\
+  1834	#     --clip-gradient 1\
+  1835	#     --balance-gesture 1\
+  1836	#     --genimage 0\
+  1837	#     --signal\
+  1838	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1839	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1840	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1841	# done
+  1842	
+  1843	
+  1844	# for i in $(seq 17 17); do
+  1845	#   python -m sigr.app_overlap_nobn_att2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1846	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1847	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1\
+  1848	#     --num-semg-row 1 --num-semg-col 51 \
+  1849	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1850	#     --num-filter 64\
+  1851	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1852	#     --signal\
+  1853	#     --clip-gradient 1\
+  1854	#     --lr 0.1\
+  1855	#     --wd 0.0005\
+  1856	#     --fix-params zscore\
+  1857	#     --fix-params conv1\
+  1858	#     --fix-params conv1_bn\
+  1859	#     --fix-params conv2\
+  1860	#     --fix-params conv2_bn\
+  1861	#     --fix-params fc1\
+  1862	#     --fix-params fc1_bn\
+  1863	#     --fix-params fc2\
+  1864	#     --fix-params fc2_bn\
+  1865	#     --fix-params bottleneck\
+  1866	#     --fix-params rnn_l0_i2h\
+  1867	#     --fix-params rnn_l0_h2h\
+  1868	#     --fix-params rnn_l0_init_h\
+  1869	#     --fix-params rnn_l0_init_c\
+  1870	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1871	#     --params .cache/srep-ninaprodb1-lowpass-universal-one-fold-intra-subject-v2017.8.24-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1/model-0010.params\
+  1872	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1873	# done
+  1874	
+  1875	# for i in $(seq 3 3); do
+  1876	#   python -m sigr.app_overlap_nobn_consist exp --log log --snapshot model --gpu 0 --gpu 1\
+  1877	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1878	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-consist\
+  1879	#     --num-semg-row 1 --num-semg-col 51 \
+  1880	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1881	#     --num-filter 64\
+  1882	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1883	#     --signal\
+  1884	#     --clip-gradient 1\
+  1885	#     --lr 0.01\
+  1886	#     --fix-params zscore\
+  1887	#     --fix-params conv1\
+  1888	#     --fix-params conv1_bn\
+  1889	#     --fix-params conv2\
+  1890	#     --fix-params conv2_bn\
+  1891	#     --fix-params pixel1\
+  1892	#     --fix-params pixel2\
+  1893	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1894	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1895	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1896	# done
+  1897	
+  1898	# for i in $(seq 17 17); do
+  1899	#   python -m sigr.app_overlap_nobn_att1 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1900	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1901	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1\
+  1902	#     --num-semg-row 1 --num-semg-col 51 \
+  1903	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1904	#     --num-filter 64\
+  1905	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1906	#     --signal\
+  1907	#     --clip-gradient 1\
+  1908	#     --lr 1.0\
+  1909	#     --wd 0.00001\
+  1910	#     --fix-params zscore\
+  1911	#     --fix-params conv1\
+  1912	#     --fix-params conv1_bn\
+  1913	#     --fix-params conv2\
+  1914	#     --fix-params conv2_bn\
+  1915	#     --fix-params pixel1\
+  1916	#     --fix-params pixel2\
+  1917	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1918	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1919	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1920	# done
+  1921	
+  1922	# for i in $(seq 17 17); do
+  1923	#   python -m sigr.app_overlap_feature_fusion_cfc2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1924	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1925	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-dwpt-dwt-phiny-cfc1-plus-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal\
+  1926	#     --num-semg-row 1 --num-semg-col 51 \
+  1927	#     --batch-size 500 --decay-all --dataset ninapro-db1-all-signal-feature-lowpass-win-19-stride-1 \
+  1928	#     --num-filter 64\
+  1929	#     --clip-gradient 1\
+  1930	#     --balance-gesture 1\
+  1931	#     --genimage 0\
+  1932	#     --signal\
+  1933	#     --window 2 --window-step 1 --sub-window-length 1 --sub-window-step 1\
+  1934	#     --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1935	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.8.24-dwpt-dwt-phiny-fusionloss-last0-h512-p0.5-cg1-gi0-w2-rw2-overlap-sw1-sp1-signal/model-0028.params\
+  1936	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1937	# done
+  1938	
+  1939	
+  1940	# for i in $(seq 7 7); do
+  1941	#   python -m sigr.app_overlap_nobn_att1 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1942	#     --num-epoch 28 --lr-step 1 --lr-step 24 --snapshot-period 28 \
+  1943	#     --root .cache/test-biopatrec-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w300-rw29-overlap-sw20-sp10-signal-3-2-1-fold0-fixp-att1\
+  1944	#     --num-semg-row 1 --num-semg-col 33 \
+  1945	#     --batch-size 800 --decay-all --dataset biopatrec-db1/g26 \
+  1946	#     --num-filter 64\
+  1947	#     --signal\
+  1948	#     --wd 0.0005\
+  1949	#     --fix-params zscore\
+  1950	#     --fix-params conv1\
+  1951	#     --fix-params conv1_bn\
+  1952	#     --fix-params conv2\
+  1953	#     --fix-params conv2_bn\
+  1954	#     --clip-gradient 1\
+  1955	#     --window 300 --sub-window-length 20 --sub-window-step 10 --rnn --rnn-type 'lstm' --rnn-window 29 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1956	#     --params .cache/srep-biopatrec-one-fold-intra-subject-$i-v2017.8.24-lstm-last0-h512-p0.5-cg1-w300-rw29-overlap-sw20-sp10-signal-3-2-1-fold0-fixp/model-0028.params\
+  1957	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1958	# done
+  1959	
+  1960	# for i in $(seq 0 0); do
+  1961	#   python -m sigr.app_overlap_nobn_att2 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1962	#     --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+  1963	#     --root .cache/test-ninaprodb1-lowpass-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal-att1_consist1\
+  1964	#     --num-semg-row 1 --num-semg-col 51 \
+  1965	#     --batch-size 800 --decay-all --dataset ninapro-db1 \
+  1966	#     --num-filter 64\
+  1967	#     --balance-gesture 1 --preprocess 'ninapro-lowpass'\
+  1968	#     --signal\
+  1969	#     --clip-gradient 1\
+  1970	#     --lr 0.1\
+  1971	#     --wd 0.0001\
+  1972	#     --fix-params zscore\
+  1973	#     --fix-params conv1\
+  1974	#     --fix-params conv1_bn\
+  1975	#     --fix-params conv2\
+  1976	#     --fix-params conv2_bn\
+  1977	#     --fix-params fc1\
+  1978	#     --fix-params fc1_bn\
+  1979	#     --fix-params fc2\
+  1980	#     --fix-params fc2_bn\
+  1981	#     --fix-params bottleneck\
+  1982	#     --fix-params rnn_l0\
+  1983	#     --window 20 --sub-window-length 19 --sub-window-step 1 --rnn --rnn-type 'lstm' --rnn-window 2 --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  1984	#     --params .cache/srep-ninaprodb1-lowpass-one-fold-intra-subject-$i-v2017.4.26-lstm-last0-h512-p0.5-cg1-w20-rw2-overlap-sw19-sp1-signal/model-0028.params\
+  1985	#     crossval --crossval-type one-fold-intra-subject --fold $i
+  1986	# done
+  1987	
+  1988	for i in $(seq 14 14); do
+  1989	  python -m sigr.app_overlap_nobn_att1 exp --log log --snapshot model --gpu 0 --gpu 1\
+  1990	    --num-epoch 28 --lr-step 1 --lr-step 24 --snapshot-period 28 \
+  1991	    --root .cache/test-biopatrec-one-fold-intra-subject-$i-v$ver-lstm-last0-h512-p0.5-cg1-w300-rw29-overlap-sw20-sp10-signal-3-2-1-fold0-fixp-att2\
+  1992	    --num-semg-row 1 --num-semg-col 33 \
+  1993	    --batch-size 800 --decay-all --dataset biopatrec-db1/g26 \
+  1994	    --num-filter 64\
+  1995	    --signal\
+  1996	    --wd 0.0005\
+  1997	    --fix-params zscore\
+  1998	    --fix-params conv1\
+  1999	    --fix-params conv1_bn\
+  2000	    --fix-params conv2\
+  2001	    --fix-params conv2_bn\
+  2002	    --clip-gradient 1\
+  2003	    --window 300 --sub-window-length 20 --sub-window-step 10 --rnn --rnn-type 'lstm' --rnn-window 29 --no-rnn-bn --rnn-dropout 0.5 --num-rnn-hidden 512  --num-rnn-layer 1 --rnn-last 0\
+  2004	    --params .cache/srep-biopatrec-one-fold-intra-subject-$i-v2017.8.24-lstm-last0-h512-p0.5-cg1-w300-rw29-overlap-sw20-sp10-signal-3-2-1-fold2-fixp/model-0028.params\
+  2005	    crossval --crossval-type one-fold-intra-subject --fold $i
+  2006	done

@@ -1,0 +1,72 @@
+===== FEATURE CONSUMPTION CONTEXT =====
+   380	    adabn=False,
+   381	    window=1,
+   382	    soft_label=False,
+   383	    signal = False,
+   384	    dwpt=False,
+   385	    dwpt_append=False,
+   386	    dual_stream=False,
+   387	    num_ignore_per_segment=0,
+   388	    dense_window=True,
+   389	    faug=False,
+   390	    get_trial=None,
+   391	    balance_gesture=0,
+   392	    rnn_window=1,
+   393	    **kargs
+   394	):
+   395	    '''Get mxnet data iter'''
+   396	    if os.path.isdir(os.path.join(root, 'data')):
+   397	        root = os.path.join(root, 'data')
+   398	
+   399	    combos = list(combos)
+   400	    if target_combos is not None:
+   401	        target_combos = list(target_combos)
+   402	
+   403	    if get_trial is None:
+   404	        get_trial = _get_trial
+   405	
+   406	    def try_scale(data):
+   407	        if mean is not None:
+   408	            data = data - mean
+   409	        if scale is not None:
+   410	            data = data * scale
+   411	        return data
+   412	
+   413	    data1 = []
+   414	    gesture = []
+   415	    subject = []
+   416	    segment = []
+   417	
+   418	    for combo in combos:
+   419	        trial1 = get_trial(root=root, combo=combo, feature_list = ['mav', 'wl', 'wamp', 'arc', 'mnf_MEDIAN_POWER', 'psr', 'mavslpphinyomark'])
+   420	        data1.append(try_scale(trial1.data))
+   421	
+   422	        gesture.append(trial1.gesture)
+   423	        subject.append(np.repeat(0, len(data[-1])) if target_binary else trial1.subject)
+   424	        segment.append(np.repeat(len(segment), len(data1[-1])))
+   425	        # print 'length:', len(data[-1])
+   426	
+   427	
+   428	    # if target_combos:
+   429	    #     for combo in target_combos:
+   430	    #         trial = get_trial(root=root, combo=combo)
+   431	    #         data.append(try_scale(data))
+   432	    #         gesture.append(trial.gesture)
+   433	    #         subject.append(np.repeat(1, len(data[-1])) if target_binary else trial.subject)
+   434	    #         segment.append(np.repeat(len(segment), len(data[-1])))
+   435	
+   436	    # if window > 1:
+   437	        # data = [get_segments(seg, window) for seg in data]
+   438	        # gesture = [seg[window - 1:] for seg in gesture]
+   439	        # subject = [seg[window - 1:] for seg in subject]
+   440	        # for t in zip(data, gesture, subject):
+   441	            # for lhs, rhs in zip(t[:-1], t[1:]):
+   442	                # assert len(lhs) == len(rhs)
+   443	
+   444	    logger.debug('MAT loaded')
+   445	
+
+===== FEATURE GENERATION SEARCH =====
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/__init__.py:419:        trial1 = get_trial(root=root, combo=combo, feature_list = ['mav', 'wl', 'wamp', 'arc', 'mnf_MEDIAN_POWER', 'psr', 'mavslpphinyomark'])
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/__init__.py:107:    # feature_list = ['aac','afb9','apen', 'cc', 'arc', 'arr29', 'dwpt', 'dwt_flatten', 'fr', 'hemg15', 'hos', 'iemg', 'log', 'mav', 'mav1', 'mav2', 'mavslpphinyomark', 'mavtm3', 'mavtm4', 'mavtm5', 'mdf_MEDIAN_POWER', 'mdwtdb1ninapro', 'mhw_energy', 'mnf_MEDIAN_POWER', 'mnfhht', 'mnp', 'mrwa', 'mtw_energy', 'myop', 'pkf',  'psr', 'rms', 'smn1', 'smn2', 'smn3', 'ssc', 'ssi', 'ttp', 'var', 'vcf', 'vorder', 'wamp' ,'wfe', 'wl', 'wl_dasdv', 'wte', 'hht58','dwpt_energy','dwpt_kurtosis','dwpt_m2','dwpt_m3','dwpt_m4','dwpt_skewness','dwpt_mean','dwpt_sd', 'dwt_energy']
+./attention-cnn-rnn-for-sEMG-based-gesture-recognition/sigr/data_overlap_feature_single_att1_loss/ninapro/__init__.py:109:    # feature_list = ['mav', 'wl', 'wamp', 'arc', 'mnf_MEDIAN_POWER', 'psr', 'mavslpphinyomark']

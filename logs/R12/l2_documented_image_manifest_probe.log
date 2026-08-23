@@ -1,0 +1,137 @@
+===== SEMG LATEST =====
+{
+	"schemaVersion": 2,
+	"mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+	"config": {
+		"mediaType": "application/vnd.docker.container.image.v1+json",
+		"size": 17801,
+		"digest": "sha256:29cefd64155294a0009f52834b5b8b3d5e38b1816583e17d4608b083ed2a6818"
+	},
+	"layers": [
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 67115527,
+			"digest": "sha256:a8c483311ab360d937fe859fa39c0bde03e566c0ab9dce65e6f681c5417870cd"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 72622,
+			"digest": "sha256:a53c71dcb12f6ac15576841b60ad1f5821f1d96ad7cae015b3f7c990db337b1f"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 358,
+			"digest": "sha256:f115674e75e316b701c63b897f652f1f9575724198f030e54c3fabf38a214e52"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 675,
+			"digest": "sha256:3263e5437ad663227d28d10ea4c2dc3e412b4b563f9da0cd586cb6cae9d84219"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 163,
+			"digest": "sha256:7e3b88cbb53bccef8355a0e22fbdfbe6f94758e016d11e08c45b1ba36d6c21da"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 13194,
+			"digest": "sha256:97b9fecc40a90a21029e1573ba908696e3c84d7b00ad572a7f694685e39163ee"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 421437390,
+			"digest": "sha256:49174734b90f6ebfd43c55ce02efe85ff6edbfc0792996a94217889fe12a6d1e"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 5180,
+			"digest": "sha256:380d7a401db46a6985c94b784a545ca283f1939347bfa40fec9a52eca60b2343"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 181,
+			"digest": "sha256:214581faccc52e88b68262d5c46872bd9459783483e0469d825990c72167e616"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 442253034,
+			"digest": "sha256:e767bb63d75cb31fd8fa6baf0c39fd779cc41e07e211983375712f7832ba5a63"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 4510201,
+			"digest": "sha256:1558afb290dbc3592f5d1b5c8fa7838804255ed55f174da5aaeb530960e65e04"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 102076354,
+			"digest": "sha256:b2ab614aa41eb92c1832d0cb51db862521c7eb2ed83fba99b40154f699072374"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 23124382,
+			"digest": "sha256:f131ef58f55d1833396f3a30bcfe9d071aa4a82eace05a3d4acf91e64822e8dd"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 164862954,
+			"digest": "sha256:355e70c923e48afb905b2d648b6d0f2f77be0720c7e2d97a66b9c97c16a8a559"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 103588409,
+			"digest": "sha256:53fc29746d62c8a51e51c41196503a5e71868db004a4ab2992892545324e94b1"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 43957215,
+			"digest": "sha256:f768b2b6b2995e05c1037aaec7219f2c0240f83efedf3f1258d8f1dd0224a520"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 882288,
+			"digest": "sha256:a0c54ac983da5a8696c718247040e142ecf352d59463f2b994ecb0b709bff3f1"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 2159523,
+			"digest": "sha256:aea50cbc5563a8abce18c7a991a007ff6bd8452ac0b2696cb2befa3346cd3ab9"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 97144421,
+			"digest": "sha256:b584361906f40b87b37da5b9a681fe922eee39225a4b615c4f200399a8f0cdb8"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 5176,
+			"digest": "sha256:75f50f581a0fe73e62f6164b06da7aa153d132a29af41a16ab502cd84b6dd024"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 110766996,
+			"digest": "sha256:ecdb43573f1bd0192224a74e3c51f94402e71f43336604be61dab5f0ba0c7896"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 93,
+			"digest": "sha256:1836d46c42419006501e9af888a47e2c6f07c7c9e1613d7f8125cf6d73880b5c"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 18150,
+			"digest": "sha256:490b825774fe20a22ae17a32e3e86e86f50be474f4328d22ece0189fd16de939"
+		},
+		{
+			"mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+			"size": 51375347,
+			"digest": "sha256:d62ac7dbb5cdec483f62fdbdb3c3ff8bbfee3d05f34da81888d0b5b0c2f55e4b"
+		}
+	]
+}
+SEMG_LATEST_EXIT_CODE=0
+
+===== SEMG MSCNN =====
+no such manifest: docker.io/zjucapg/semg:mscnn
+SEMG_MSCNN_EXIT_CODE=1

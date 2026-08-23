@@ -1,0 +1,85 @@
+===== START =====
+2026-08-23T15:25:19+07:00
+
+===== DOCUMENTED IMAGE PULL =====
+latest: Pulling from zjucapg/semg
+49174734b90f: Pulling fs layer
+d62ac7dbb5cd: Pulling fs layer
+a53c71dcb12f: Pulling fs layer
+380d7a401db4: Pulling fs layer
+214581faccc5: Pulling fs layer
+f115674e75e3: Pulling fs layer
+3263e5437ad6: Pulling fs layer
+7e3b88cbb53b: Pulling fs layer
+97b9fecc40a9: Pulling fs layer
+a0c54ac983da: Pulling fs layer
+e767bb63d75c: Pulling fs layer
+1558afb290db: Pulling fs layer
+b2ab614aa41e: Pulling fs layer
+f131ef58f55d: Pulling fs layer
+355e70c923e4: Pulling fs layer
+53fc29746d62: Pulling fs layer
+aea50cbc5563: Pulling fs layer
+b584361906f4: Pulling fs layer
+75f50f581a0f: Pulling fs layer
+ecdb43573f1b: Pulling fs layer
+1836d46c4241: Pulling fs layer
+490b825774fe: Pulling fs layer
+a8c483311ab3: Pulling fs layer
+f768b2b6b299: Pulling fs layer
+97b9fecc40a9: Download complete
+380d7a401db4: Download complete
+a53c71dcb12f: Download complete
+f115674e75e3: Download complete
+d62ac7dbb5cd: Download complete
+3263e5437ad6: Download complete
+7e3b88cbb53b: Download complete
+a0c54ac983da: Download complete
+f768b2b6b299: Download complete
+1558afb290db: Download complete
+b2ab614aa41e: Download complete
+49174734b90f: Download complete
+f131ef58f55d: Download complete
+214581faccc5: Download complete
+53fc29746d62: Download complete
+355e70c923e4: Download complete
+aea50cbc5563: Download complete
+75f50f581a0f: Download complete
+b584361906f4: Download complete
+1836d46c4241: Download complete
+490b825774fe: Download complete
+ecdb43573f1b: Download complete
+a8c483311ab3: Download complete
+a8c483311ab3: Pull complete
+a53c71dcb12f: Pull complete
+f115674e75e3: Pull complete
+3263e5437ad6: Pull complete
+97b9fecc40a9: Pull complete
+7e3b88cbb53b: Pull complete
+49174734b90f: Pull complete
+380d7a401db4: Pull complete
+214581faccc5: Pull complete
+e767bb63d75c: Download complete
+e767bb63d75c: Pull complete
+1558afb290db: Pull complete
+b2ab614aa41e: Pull complete
+f131ef58f55d: Pull complete
+355e70c923e4: Pull complete
+53fc29746d62: Pull complete
+f768b2b6b299: Pull complete
+a0c54ac983da: Pull complete
+aea50cbc5563: Pull complete
+75f50f581a0f: Pull complete
+b584361906f4: Pull complete
+ecdb43573f1b: Pull complete
+1836d46c4241: Pull complete
+490b825774fe: Pull complete
+d62ac7dbb5cd: Pull complete
+Digest: sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9
+Status: Downloaded newer image for zjucapg/semg:latest
+docker.io/zjucapg/semg:latest
+
+DOCKER_PULL_EXIT_CODE=0
+
+===== END =====
+2026-08-23T15:41:04+07:00
