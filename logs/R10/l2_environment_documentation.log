@@ -1,0 +1,157 @@
+===== R10 L2 ENVIRONMENT DOCUMENTATION =====
+
+===== README =====
+We provide Matlab implementation of hyperdimensional (HD) computing 
+for electromyography (EMG)-based hand gesture recognition. 
+We compare its effectiveness (recognition accuracy, speed of learning, robustness, etc.) 
+with a multi-class Support Vector Machine (SVM) as the state-of-the-art method for EMG classification. 
+
+This program is licensed as GNU GPLv3.
+
+The files are organized as follows.
+
+1. "ICRC.m": All functions used for HD encoding/decoding for EMG signals
+2. "generatePaperFigures.m": Generate Figures (5, 7, 8, 9, 10) used in the paper
+3. "dataset.mat": EMG full dataset for 5 subjects
+4. "svmtrain.mexa64": SVM train function from LIBSVM v3.21 (a Library for Support Vector Machines available in https://www.csie.ntu.edu.tw/~cjlin/libsvm/)
+5. "svmpredict.mexa64": SVM predict function from LIBSVM v3.21, too
+6. "errorbar_groups.m" : a grouped bar plot with error bars available in Matlab fileexchange/29702.  
+7. "binaryCode.m": We also provided another version of the EMG encoder using the binary seed hypervectors as opposed to the bipolar codes used in our paper. This MATLAB file can be used instead of "ICRC.m". To use this encoder in "generatePaperFigures.m", we should call binaryCode instead of ICRC in line 21. In addition, the following lines should be added:
+
+global codingMode;
+codingMode = 'dense_binary';
+global encoderMode;
+encoderMode = 'N_feature_perm';
+
+For more information, please refer to our paper and cite it if you use the code:
+Abbas Rahimi, Simone Benatti, Pentti Kanerva, Luca Benini, and Jan M. Rabaey, 
+“Hyperdimensional Biosignal Processing: A Case Study for EMG-based Hand Gesture Recognition,” 
+in Proceeding IEEE International Conference on Rebooting Computing (ICRC), October 2016.
+
+Thanks!
+
+Abbas Rahimi
+email: abbas@eecs.berkeley.edu
+
+===== MATLAB / TOOLBOX / DEPENDENCY REFERENCES =====
+./README.md:1:We provide Matlab implementation of hyperdimensional (HD) computing 
+./README.md:4:with a multi-class Support Vector Machine (SVM) as the state-of-the-art method for EMG classification. 
+./README.md:13:4. "svmtrain.mexa64": SVM train function from LIBSVM v3.21 (a Library for Support Vector Machines available in https://www.csie.ntu.edu.tw/~cjlin/libsvm/)
+./README.md:14:5. "svmpredict.mexa64": SVM predict function from LIBSVM v3.21, too
+./README.md:15:6. "errorbar_groups.m" : a grouped bar plot with error bars available in Matlab fileexchange/29702.  
+./README.md:16:7. "binaryCode.m": We also provided another version of the EMG encoder using the binary seed hypervectors as opposed to the bipolar codes used in our paper. This MATLAB file can be used instead of "ICRC.m". To use this encoder in "generatePaperFigures.m", we should call binaryCode instead of ICRC in line 21. In addition, the following lines should be added:
+./binaryCode.m:7:% the Free Software Foundation, either version 3 of the License, or
+./binaryCode.m:8:% (at your option) any later version.
+./binaryCode.m:166:    % Here we form N*4 features, hence we require N*4 orthogonal initial vectors        
+./binaryCode.m:206:    % Discretization of EMG signal based on required percision
+./binaryCode.m:487:%   accuracy    : classification accuracy when using sliced windows
+./errorbar_groups.m:103:% Holy. http://www.mathworks.com/matlabcentral/fileexchange/29702
+./errorbar_groups.m:110:% 2014/07/16 -- first uploaded to the MATLAB File Exchange. Does not
+./errorbar_groups.m:119:% Modified by Ariel Tankus: 08.04.2015. Fit to Matlab R2014b.
+./errorbar_groups.m:239:    if verLessThan('matlab', '8.4.0')
+./errorbar_groups.m:250:        if verLessThan('matlab', '8.4.0')
+./errorbar_groups.m:259:        if verLessThan('matlab', '8.4.0')
+./ICRC.m:7:% the Free Software Foundation, either version 3 of the License, or
+./ICRC.m:8:% (at your option) any later version.
+./ICRC.m:358:%   perOverLap  : percentage of overlapping between adjacent windows
+./ICRC.m:361:%   accuracy    : classification accuracy when using sliced windows
+./generatePaperFigures.m:7:% the Free Software Foundation, either version 3 of the License, or
+./generatePaperFigures.m:8:% (at your option) any later version.
+./generatePaperFigures.m:59:svm_model_1 = svmtrain (L_SAMPL_DATA_1, SAMPL_DATA_1, ' -c 500 -h 0');
+./generatePaperFigures.m:60:[a, acc_svm_1, b] = svmpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, svm_model_1); 
+./generatePaperFigures.m:62:svm_model_2 = svmtrain (L_SAMPL_DATA_2, SAMPL_DATA_2, ' -c 500 -h 0');
+./generatePaperFigures.m:63:[a, acc_svm_2, b] = svmpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, svm_model_2); 
+./generatePaperFigures.m:65:svm_model_3 = svmtrain (L_SAMPL_DATA_3, SAMPL_DATA_3, ' -c 500 -h 0');
+./generatePaperFigures.m:66:[a, acc_svm_3, b] = svmpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, svm_model_3); 
+./generatePaperFigures.m:68:svm_model_4 = svmtrain (L_SAMPL_DATA_4, SAMPL_DATA_4, ' -c 500 -h 0');
+./generatePaperFigures.m:69:[a, acc_svm_4, b] = svmpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, svm_model_4); 
+./generatePaperFigures.m:71:svm_model_5 = svmtrain (L_SAMPL_DATA_5, SAMPL_DATA_5, ' -c 500 -h 0');
+./generatePaperFigures.m:72:[a, acc_svm_5, b] = svmpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, svm_model_5); 
+./generatePaperFigures.m:74:Y_svm = [acc_svm_1(1) acc_svm_2(1) acc_svm_3(1) acc_svm_4(1) acc_svm_5(1)];
+./generatePaperFigures.m:75:Y_svm = [Y_svm mean(Y_svm)];
+./generatePaperFigures.m:79:errorbar_groups ([Y_svm; 100*Y_hdc], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:83:legend('SVM', 'HDC', 'location', 'best'); 
+./generatePaperFigures.m:90:%[meanWin_1 , stdWin_1] = measure_windowSize (L_TS_COMPLETE_1, TS_COMPLETE_1);
+./generatePaperFigures.m:146:	svm_model_1 = svmtrain (L_TR_EXTENDED_1, TR_EXTENDED_1, ' -c 500 -h 0');
+./generatePaperFigures.m:147:	num_sv_n_1 (N) = svm_model_1.totalSV;
+./generatePaperFigures.m:158:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_1, TS_EXTENDED_1, svm_model_1);
+./generatePaperFigures.m:159:	acc_svm_n_1 (N) = accs(1)/100;
+./generatePaperFigures.m:171:	svm_model_2 = svmtrain (L_TR_EXTENDED_2, TR_EXTENDED_2, ' -c 500 -h 0');
+./generatePaperFigures.m:172:	num_sv_n_2 (N) = svm_model_2.totalSV;
+./generatePaperFigures.m:183:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_2, TS_EXTENDED_2, svm_model_2);
+./generatePaperFigures.m:184:	acc_svm_n_2 (N) = accs(1)/100;
+./generatePaperFigures.m:195:	svm_model_3 = svmtrain (L_TR_EXTENDED_3, TR_EXTENDED_3, ' -c 500 -h 0');
+./generatePaperFigures.m:196:	num_sv_n_3 (N) = svm_model_3.totalSV;
+./generatePaperFigures.m:207:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_3, TS_EXTENDED_3, svm_model_3);
+./generatePaperFigures.m:208:	acc_svm_n_3 (N) = accs(1)/100;
+./generatePaperFigures.m:220:	svm_model_4 = svmtrain (L_TR_EXTENDED_4, TR_EXTENDED_4, ' -c 500 -h 0');
+./generatePaperFigures.m:221:	num_sv_n_4 (N) = svm_model_4.totalSV;
+./generatePaperFigures.m:232:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_4, TS_EXTENDED_4, svm_model_4);
+./generatePaperFigures.m:233:	acc_svm_n_4 (N) = accs(1)/100;
+./generatePaperFigures.m:244:	svm_model_5 = svmtrain (L_TR_EXTENDED_5, TR_EXTENDED_5, ' -c 500 -h 0');
+./generatePaperFigures.m:245:	num_sv_n_5 (N) = svm_model_5.totalSV;
+./generatePaperFigures.m:256:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_5, TS_EXTENDED_5, svm_model_5);
+./generatePaperFigures.m:257:	acc_svm_n_5 (N) = accs(1)/100;		
+./generatePaperFigures.m:260:Y_svm = acc_svm_n_1;
+./generatePaperFigures.m:264:errorbar_groups (100*[acc_svm_n_1; acc_hdc_n_1], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:271:legend('SVM', 'HDC', 'location', 'southeast'); 
+./generatePaperFigures.m:274:errorbar_groups (100*[acc_svm_n_2; acc_hdc_n_2], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:281:legend('SVM', 'HDC', 'location', 'southeast'); 
+./generatePaperFigures.m:284:errorbar_groups (100*[acc_svm_n_3; acc_hdc_n_3], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:291:legend('SVM', 'HDC', 'location', 'southeast'); 
+./generatePaperFigures.m:294:errorbar_groups (100*[acc_svm_n_4; acc_hdc_n_4], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:301:legend('SVM', 'HDC', 'location', 'southeast'); 
+./generatePaperFigures.m:304:errorbar_groups (100*[acc_svm_n_5; acc_hdc_n_5], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+./generatePaperFigures.m:311:legend('SVM', 'HDC', 'location', 'southeast'); 
+./generatePaperFigures.m:448:%EXPLORE TRAINING SIZE; SVM HAS N=1 (to have its best accurcay)
+./generatePaperFigures.m:464:	svm_model_1 = svmtrain (L_SAMPL_DATA_1, SAMPL_DATA_1, ' -c 500 -h 0');
+./generatePaperFigures.m:465:	num_sv_LF_1 (LF) = svm_model_1.totalSV;
+./generatePaperFigures.m:466:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, svm_model_1);
+./generatePaperFigures.m:467:	acc_svm_LF_1 (LF) = accs(1)/100;
+./generatePaperFigures.m:476:    svm_model_2 = svmtrain (L_SAMPL_DATA_2, SAMPL_DATA_2, ' -c 500 -h 0');
+./generatePaperFigures.m:477:	num_sv_LF_2 (LF) = svm_model_2.totalSV;
+./generatePaperFigures.m:478:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, svm_model_2);
+./generatePaperFigures.m:479:	acc_svm_LF_2 (LF) = accs(1)/100;
+./generatePaperFigures.m:488:    svm_model_3 = svmtrain (L_SAMPL_DATA_3, SAMPL_DATA_3, ' -c 500 -h 0');
+./generatePaperFigures.m:489:	num_sv_LF_3 (LF) = svm_model_3.totalSV;
+./generatePaperFigures.m:490:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, svm_model_3);
+./generatePaperFigures.m:491:	acc_svm_LF_3 (LF) = accs(1)/100;
+./generatePaperFigures.m:499:    svm_model_4 = svmtrain (L_SAMPL_DATA_4, SAMPL_DATA_4, ' -c 500 -h 0');
+./generatePaperFigures.m:500:	num_sv_LF_4 (LF) = svm_model_4.totalSV;
+./generatePaperFigures.m:501:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, svm_model_4);
+./generatePaperFigures.m:502:	acc_svm_LF_4 (LF) = accs(1)/100;
+./generatePaperFigures.m:510:    svm_model_5 = svmtrain (L_SAMPL_DATA_5, SAMPL_DATA_5, ' -c 500 -h 0');
+./generatePaperFigures.m:511:	num_sv_LF_5 (LF) = svm_model_5.totalSV;
+./generatePaperFigures.m:512:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, svm_model_5);
+./generatePaperFigures.m:513:	acc_svm_LF_5 (LF) = accs(1)/100;
+./generatePaperFigures.m:520:    acc_svm_LF_mean(LF) = mean([acc_svm_LF_1(LF) acc_svm_LF_2(LF) acc_svm_LF_3(LF) acc_svm_LF_4(LF) acc_svm_LF_5(LF)]);  
+./generatePaperFigures.m:521:    acc_svm_LF_std(LF) = std([acc_svm_LF_1(LF) acc_svm_LF_2(LF) acc_svm_LF_3(LF) acc_svm_LF_4(LF) acc_svm_LF_5(LF)]);  
+./generatePaperFigures.m:533:errorbar_groups (100*[acc_svm_LF_mean(st:res:sp); acc_hdc_LF_mean(st:res:sp)], 100*[acc_svm_LF_std(st:res:sp); acc_hdc_LF_std(st:res:sp)])
+./generatePaperFigures.m:543:legend('SVM', 'HDC', 'location', 'best'); 
+
+===== MEX FILE TYPE =====
+svmtrain.mexa64: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=174f604f0336b674495b8addd15b17492b191cd6, not stripped
+svmpredict.mexa64: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=eb85fd7cdd0c9c241cf441e143da7327720fa037, not stripped
+
+===== MEX DYNAMIC DEPENDENCIES =====
+	linux-vdso.so.1 (0x0000777d8fb56000)
+	libmx.so => not found
+	libmex.so => not found
+	libmat.so => not found
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000777d8f400000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000777d8fa51000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000777d8fa21000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000777d8fa1c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000777d8f000000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000777d8fb58000)
+
+	linux-vdso.so.1 (0x0000763a8950f000)
+	libmx.so => not found
+	libmex.so => not found
+	libmat.so => not found
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000763a88e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000763a89117000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000763a894c3000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000763a894be000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000763a88a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000763a89511000)

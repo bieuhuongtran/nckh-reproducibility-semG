@@ -1,0 +1,8 @@
+===== R10-A06 BUNDLED LIBSVM MEX SMOKE =====
+TIME: 2026-08-23T13:36:48+07:00
+COMMIT: 0b51ae2d67f4502319b0593a870ced3e0937b550
+RUNTIME: GNU Octave 8.4.0
+
+QSocketNotifier: Can only be used with threads started with QThread
+error: source: error sourcing file '/home/bieuhuong/nckh_reproducibility/external/R10/run_a06.m'
+EXIT_CODE=1

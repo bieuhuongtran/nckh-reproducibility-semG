@@ -1,0 +1,94 @@
+===== R10 ICRC FUNCTION VISIBILITY =====
+
+===== ICRC TOP =====
+% This program implements the use of hyperdimensional (HD) computing to 
+% classify electromyography (EMG) signals for hand gesture recognition. 
+% Copyright (C) 2016 Abbas Rahimi (e-mail:abbas@eecs.berkeley.edu).
+
+% This program is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+function message = ICRC
+  assignin('base','lookupItemMemeory', @lookupItemMemeory);
+  assignin('base','initItemMemories', @initItemMemories);
+  assignin('base','genRandomHV', @genRandomHV);
+  assignin('base','cosAngle', @cosAngle);
+  assignin('base','normDot', @normDot);
+  assignin('base','computeSumHV', @computeSumHV);
+  assignin('base','computeNgram', @computeNgram);
+  assignin('base','hdctrain', @hdctrain); 
+  assignin('base','downSampling', @downSampling);
+  assignin('base','hdcpredict', @hdcpredict);
+  assignin('base','genTrainData', @genTrainData);
+  assignin('base','test_slicing', @test_slicing);
+  assignin('base','findbestN', @findbestN);
+  message='Importing all HD computing functions to workspace is done';
+end
+
+function [L_SAMPL_DATA, SAMPL_DATA] = genTrainData (data, labels, trainingFrac, order)
+%
+% DESCRIPTION   : generate a dataset useful for training using a fraction of input data 
+%
+% INPUTS:
+%   data        : input data
+%   labels      : input labels
+%   trainingFrac: the fraction of data we shouls use to output a training dataset
+%   order       : whether preserve the order of inputs (inorder) or randomly select
+%   donwSampRate: the rate or stride of downsampling
+% OUTPUTS:
+%   SAMPL_DATA  : dataset for training
+%   L_SAMPL_DATA: corresponding labels
+%    
+
+	rng('default');
+    rng(1);
+    L1 = find (labels == 1);
+    L2 = find (labels == 2);
+    L3 = find (labels == 3);
+    L4 = find (labels == 4);
+    L5 = find (labels == 5);
+	L6 = find (labels == 6);
+	L7 = find (labels == 7);
+   
+    L1 = L1 (1 : floor(length(L1) * trainingFrac));
+    L2 = L2 (1 : floor(length(L2) * trainingFrac));
+    L3 = L3 (1 : floor(length(L3) * trainingFrac));
+    L4 = L4 (1 : floor(length(L4) * trainingFrac));
+    L5 = L5 (1 : floor(length(L5) * trainingFrac));
+	L6 = L6 (1 : floor(length(L6) * trainingFrac));
+	L7 = L7 (1 : floor(length(L7) * trainingFrac));
+ 
+    if order == 'inorder'
+		Inx1 = 1:1:length(L1);
+		Inx2 = 1:1:length(L2);
+		Inx3 = 1:1:length(L3);
+		Inx4 = 1:1:length(L4);
+		Inx5 = 1:1:length(L5);
+		Inx6 = 1:1:length(L6);
+		Inx7 = 1:1:length(L7);
+
+===== BEFORE CALLING ICRC =====
+QSocketNotifier: Can only be used with threads started with QThread
+ICRC=2
+initItemMemories=0
+downSampling=0
+genTrainData=0
+hdctrain=0
+hdcpredict=0
+CALLING_ICRC
+AFTER_ICRC
+initItemMemories=1
+downSampling=1
+genTrainData=1
+hdctrain=1
+hdcpredict=1

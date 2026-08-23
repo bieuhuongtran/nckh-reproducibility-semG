@@ -1,0 +1,33 @@
+===== R10 L1 CODE IDENTITY =====
+
+===== REMOTE =====
+origin	https://github.com/abbas-rahimi/HDC-EMG.git (fetch)
+origin	https://github.com/abbas-rahimi/HDC-EMG.git (push)
+
+===== COMMIT =====
+0b51ae2d67f4502319b0593a870ced3e0937b550
+
+===== BRANCH =====
+master
+
+===== STATUS =====
+
+===== TAGS =====
+
+===== TOP LEVEL =====
+total 19408
+drwxrwxr-x 3 bieuhuong bieuhuong     4096 Aug 23 11:27 .
+drwxrwxr-x 6 bieuhuong bieuhuong     4096 Aug 23 11:27 ..
+-rw-rw-r-- 1 bieuhuong bieuhuong    20224 Aug 23 11:27 binaryCode.m
+-rw-rw-r-- 1 bieuhuong bieuhuong 19590340 Aug 23 11:27 dataset.mat
+-rw-rw-r-- 1 bieuhuong bieuhuong    11049 Aug 23 11:27 errorbar_groups.m
+-rw-rw-r-- 1 bieuhuong bieuhuong    28436 Aug 23 11:27 generatePaperFigures.m
+drwxrwxr-x 8 bieuhuong bieuhuong     4096 Aug 23 11:27 .git
+-rw-rw-r-- 1 bieuhuong bieuhuong    14991 Aug 23 11:27 ICRC.m
+-rw-rw-r-- 1 bieuhuong bieuhuong    35813 Aug 23 11:27 LICENSE
+-rw-rw-r-- 1 bieuhuong bieuhuong     1794 Aug 23 11:27 README.md
+-rw-rw-r-- 1 bieuhuong bieuhuong    73339 Aug 23 11:27 svmpredict.mexa64
+-rw-rw-r-- 1 bieuhuong bieuhuong    76607 Aug 23 11:27 svmtrain.mexa64
+
+===== LICENSE =====
+./LICENSE

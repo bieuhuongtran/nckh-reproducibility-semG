@@ -1,0 +1,193 @@
+===== R10 SCIENTIFIC EXECUTION PATH =====
+
+===== GENERATE PAPER FIGURES START =====
+% This program implements the use of hyperdimensional (HD) computing to 
+% classify electromyography (EMG) signals for hand gesture recognition. 
+% Copyright (C) 2016 Abbas Rahimi (e-mail:abbas@eecs.berkeley.edu).
+
+% This program is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+
+% This program is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+%load EMG dataset and set HD parameters
+clear;
+load('dataset.mat');
+ICRC;
+learningFrac = 0.25;
+downSampRate = 1;
+D = 10000;
+percision = 1;
+[iMch, chAM] = initItemMemories (D, 21);
+cuttingAngle = 0.9;
+
+[TS_COMPLETE_1, L_TS_COMPLETE_1] = downSampling (COMPLETE_1, LABEL_1, downSampRate);
+[TS_COMPLETE_2, L_TS_COMPLETE_2] = downSampling (COMPLETE_2, LABEL_2, downSampRate);
+[TS_COMPLETE_3, L_TS_COMPLETE_3] = downSampling (COMPLETE_3, LABEL_3, downSampRate);
+[TS_COMPLETE_4, L_TS_COMPLETE_4] = downSampling (COMPLETE_4, LABEL_4, downSampRate);
+[TS_COMPLETE_5, L_TS_COMPLETE_5] = downSampling (COMPLETE_5, LABEL_5, downSampRate);
+
+[L_SAMPL_DATA_1, SAMPL_DATA_1] = genTrainData (TS_COMPLETE_1, L_TS_COMPLETE_1, learningFrac, '-------');
+[L_SAMPL_DATA_2, SAMPL_DATA_2] = genTrainData (TS_COMPLETE_2, L_TS_COMPLETE_2, learningFrac, '-------');
+[L_SAMPL_DATA_3, SAMPL_DATA_3] = genTrainData (TS_COMPLETE_3, L_TS_COMPLETE_3, learningFrac, '-------');
+[L_SAMPL_DATA_4, SAMPL_DATA_4] = genTrainData (TS_COMPLETE_4, L_TS_COMPLETE_4, learningFrac, '-------');
+[L_SAMPL_DATA_5, SAMPL_DATA_5] = genTrainData (TS_COMPLETE_5, L_TS_COMPLETE_5, learningFrac, '-------');
+
+%=====================================================================================================================================
+%SAMPLE-BY-SAMPLE
+N = 1;
+[numpat_1, hdc_model_1] = hdctrain (L_SAMPL_DATA_1, SAMPL_DATA_1, iMch, chAM, D, N, percision, cuttingAngle);
+[accExcTrnz, acc_hdc_1] = hdcpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, hdc_model_1, iMch, chAM, D, N, percision)
+
+[numpat_2, hdc_model_2] = hdctrain (L_SAMPL_DATA_2, SAMPL_DATA_2, iMch, chAM, D, N, percision, cuttingAngle);
+[accExcTrnz, acc_hdc_2] = hdcpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, hdc_model_2, iMch, chAM, D, N, percision)
+
+[numpat_3, hdc_model_3] = hdctrain (L_SAMPL_DATA_3, SAMPL_DATA_3, iMch, chAM, D, N, percision, cuttingAngle);
+[accExcTrnz, acc_hdc_3] = hdcpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, hdc_model_3, iMch, chAM, D, N, percision)
+
+[numpat_4, hdc_model_4] = hdctrain (L_SAMPL_DATA_4, SAMPL_DATA_4, iMch, chAM, D, N, percision, cuttingAngle);
+[accExcTrnz, acc_hdc_4] = hdcpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, hdc_model_4, iMch, chAM, D, N, percision)
+
+[numpat_5, hdc_model_5] = hdctrain (L_SAMPL_DATA_5, SAMPL_DATA_5, iMch, chAM, D, N, percision, cuttingAngle);
+[accExcTrnz, acc_hdc_5] = hdcpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, hdc_model_5, iMch, chAM, D, N, percision)
+
+svm_model_1 = svmtrain (L_SAMPL_DATA_1, SAMPL_DATA_1, ' -c 500 -h 0');
+[a, acc_svm_1, b] = svmpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, svm_model_1); 
+
+svm_model_2 = svmtrain (L_SAMPL_DATA_2, SAMPL_DATA_2, ' -c 500 -h 0');
+[a, acc_svm_2, b] = svmpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, svm_model_2); 
+
+svm_model_3 = svmtrain (L_SAMPL_DATA_3, SAMPL_DATA_3, ' -c 500 -h 0');
+[a, acc_svm_3, b] = svmpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, svm_model_3); 
+
+svm_model_4 = svmtrain (L_SAMPL_DATA_4, SAMPL_DATA_4, ' -c 500 -h 0');
+[a, acc_svm_4, b] = svmpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, svm_model_4); 
+
+svm_model_5 = svmtrain (L_SAMPL_DATA_5, SAMPL_DATA_5, ' -c 500 -h 0');
+[a, acc_svm_5, b] = svmpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, svm_model_5); 
+
+Y_svm = [acc_svm_1(1) acc_svm_2(1) acc_svm_3(1) acc_svm_4(1) acc_svm_5(1)];
+Y_svm = [Y_svm mean(Y_svm)];
+Y_hdc = [acc_hdc_1 acc_hdc_2 acc_hdc_3 acc_hdc_4 acc_hdc_5];
+Y_hdc = [Y_hdc mean(Y_hdc)];
+% It produces Figure 5 of the paper
+errorbar_groups ([Y_svm; 100*Y_hdc], [Y_svm-Y_svm; Y_hdc-Y_hdc]);
+ax = gca;
+ax.YLabel.String = 'Accuracy (%)';
+ax.YLim = [50 101];
+legend('SVM', 'HDC', 'location', 'best'); 
+ax.XTickLabel ={'S1', 'S2', 'S3', 'S4', 'S5', 'Mean'};
+ax.XLabel.String = 'Different subjects';
+ax.FontWeight = 'Bold';
+ax.FontName = 'Helvetica';
+%================================================================================================
+%Measuring gestures statistics
+%[meanWin_1 , stdWin_1] = measure_windowSize (L_TS_COMPLETE_1, TS_COMPLETE_1);
+
+%================================================================================================
+%EXPLORING N-grams
+downSampRate = 250;
+overlap = 0;
+[TS_COMPLETE_1, L_TS_COMPLETE_1] = downSampling (COMPLETE_1, LABEL_1, downSampRate);
+[TS_COMPLETE_2, L_TS_COMPLETE_2] = downSampling (COMPLETE_2, LABEL_2, downSampRate);
+[TS_COMPLETE_3, L_TS_COMPLETE_3] = downSampling (COMPLETE_3, LABEL_3, downSampRate);
+[TS_COMPLETE_4, L_TS_COMPLETE_4] = downSampling (COMPLETE_4, LABEL_4, downSampRate);
+[L_SAMPL_DATA_1, SAMPL_DATA_1] = genTrainData (TS_COMPLETE_1, L_TS_COMPLETE_1, learningFrac, '-------');
+[L_SAMPL_DATA_2, SAMPL_DATA_2] = genTrainData (TS_COMPLETE_2, L_TS_COMPLETE_2, learningFrac, '-------');
+[L_SAMPL_DATA_3, SAMPL_DATA_3] = genTrainData (TS_COMPLETE_3, L_TS_COMPLETE_3, learningFrac, '-------');
+[L_SAMPL_DATA_4, SAMPL_DATA_4] = genTrainData (TS_COMPLETE_4, L_TS_COMPLETE_4, learningFrac, '-------');
+
+downSampRate = 50;
+[TS_COMPLETE_5, L_TS_COMPLETE_5] = downSampling (COMPLETE_5, LABEL_5, downSampRate);
+[L_SAMPL_DATA_5, SAMPL_DATA_5] = genTrainData (TS_COMPLETE_5, L_TS_COMPLETE_5, learningFrac, '-------');
+
+for N = 1:1:7
+	[numpat, hdc_model_1] = hdctrain (L_SAMPL_DATA_1, SAMPL_DATA_1, iMch, chAM, D, N, percision, cuttingAngle);
+	[acch] = test_slicing (L_TS_COMPLETE_1, TS_COMPLETE_1, hdc_model_1, iMch, chAM, D, N, percision, overlap/100);
+	acc_hdc_n_1 (N) = acch;
+	numpat_n_1 (N,:) = [numpat sum(numpat)];
+	
+	[numpat, hdc_model_2] = hdctrain (L_SAMPL_DATA_2, SAMPL_DATA_2, iMch, chAM, D, N, percision, cuttingAngle);
+	[acch] = test_slicing (L_TS_COMPLETE_2, TS_COMPLETE_2, hdc_model_2, iMch, chAM, D, N, percision, overlap/100);
+	acc_hdc_n_2 (N) = acch;
+	numpat_n_2 (N,:) = [numpat sum(numpat)];
+
+	[numpat, hdc_model_3] = hdctrain (L_SAMPL_DATA_3, SAMPL_DATA_3, iMch, chAM, D, N, percision, cuttingAngle);
+	[acch] = test_slicing (L_TS_COMPLETE_3, TS_COMPLETE_3, hdc_model_3, iMch, chAM, D, N, percision, overlap/100);
+	acc_hdc_n_3 (N) = acch;
+	numpat_n_3 (N,:) = [numpat sum(numpat)];
+	
+	[numpat, hdc_model_4] = hdctrain (L_SAMPL_DATA_4, SAMPL_DATA_4, iMch, chAM, D, N, percision, cuttingAngle);
+	[acch] = test_slicing (L_TS_COMPLETE_4, TS_COMPLETE_4, hdc_model_4, iMch, chAM, D, N, percision, overlap/100);
+	acc_hdc_n_4 (N) = acch;
+	numpat_n_4 (N,:) = [numpat sum(numpat)];
+	
+	[numpat, hdc_model_5] = hdctrain (L_SAMPL_DATA_5, SAMPL_DATA_5, iMch, chAM, D, N, percision, cuttingAngle);
+
+===== ICRC CALLS =====
+21:ICRC;
+
+===== SVM CALLS =====
+59:svm_model_1 = svmtrain (L_SAMPL_DATA_1, SAMPL_DATA_1, ' -c 500 -h 0');
+60:[a, acc_svm_1, b] = svmpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, svm_model_1); 
+62:svm_model_2 = svmtrain (L_SAMPL_DATA_2, SAMPL_DATA_2, ' -c 500 -h 0');
+63:[a, acc_svm_2, b] = svmpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, svm_model_2); 
+65:svm_model_3 = svmtrain (L_SAMPL_DATA_3, SAMPL_DATA_3, ' -c 500 -h 0');
+66:[a, acc_svm_3, b] = svmpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, svm_model_3); 
+68:svm_model_4 = svmtrain (L_SAMPL_DATA_4, SAMPL_DATA_4, ' -c 500 -h 0');
+69:[a, acc_svm_4, b] = svmpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, svm_model_4); 
+71:svm_model_5 = svmtrain (L_SAMPL_DATA_5, SAMPL_DATA_5, ' -c 500 -h 0');
+72:[a, acc_svm_5, b] = svmpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, svm_model_5); 
+146:	svm_model_1 = svmtrain (L_TR_EXTENDED_1, TR_EXTENDED_1, ' -c 500 -h 0');
+158:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_1, TS_EXTENDED_1, svm_model_1);
+171:	svm_model_2 = svmtrain (L_TR_EXTENDED_2, TR_EXTENDED_2, ' -c 500 -h 0');
+183:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_2, TS_EXTENDED_2, svm_model_2);
+195:	svm_model_3 = svmtrain (L_TR_EXTENDED_3, TR_EXTENDED_3, ' -c 500 -h 0');
+207:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_3, TS_EXTENDED_3, svm_model_3);
+220:	svm_model_4 = svmtrain (L_TR_EXTENDED_4, TR_EXTENDED_4, ' -c 500 -h 0');
+232:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_4, TS_EXTENDED_4, svm_model_4);
+244:	svm_model_5 = svmtrain (L_TR_EXTENDED_5, TR_EXTENDED_5, ' -c 500 -h 0');
+256:	[v1, accs, v2] = svmpredict (L_TS_EXTENDED_5, TS_EXTENDED_5, svm_model_5);
+464:	svm_model_1 = svmtrain (L_SAMPL_DATA_1, SAMPL_DATA_1, ' -c 500 -h 0');
+466:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_1, TS_COMPLETE_1, svm_model_1);
+476:    svm_model_2 = svmtrain (L_SAMPL_DATA_2, SAMPL_DATA_2, ' -c 500 -h 0');
+478:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_2, TS_COMPLETE_2, svm_model_2);
+488:    svm_model_3 = svmtrain (L_SAMPL_DATA_3, SAMPL_DATA_3, ' -c 500 -h 0');
+490:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_3, TS_COMPLETE_3, svm_model_3);
+499:    svm_model_4 = svmtrain (L_SAMPL_DATA_4, SAMPL_DATA_4, ' -c 500 -h 0');
+501:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_4, TS_COMPLETE_4, svm_model_4);
+510:    svm_model_5 = svmtrain (L_SAMPL_DATA_5, SAMPL_DATA_5, ' -c 500 -h 0');
+512:	[v1, accs, v2] = svmpredict (L_TS_COMPLETE_5, TS_COMPLETE_5, svm_model_5);
+
+===== SCRIPT SECTIONS / FIGURES =====
+78:% It produces Figure 5 of the paper
+263:% These produce the set of plots for 5 subjects in Figure 7
+338:% These produce a set of plots for 5 subjects in Figure 8
+433:% It produces Figure 9 in the paper
+529:% These produce the two plots in Figure 10
+
+===== ICRC FUNCTION DEFINITIONS =====
+18:function message = ICRC
+35:function [L_SAMPL_DATA, SAMPL_DATA] = genTrainData (data, labels, trainingFrac, order)
+104:function [downSampledData, downSampledLabels] = downSampling (data, labels, donwSampRate)
+126:function randomHV = genRandomHV(D)
+145:function [CiM, iM] = initItemMemories (D, MAXL)
+183:function randomHV = lookupItemMemeory (itemMemory, rawKey, D, percision)
+206:function Ngram = computeNgram (buffer, CiM, D, N, percision, iM)
+239:function sumHV = computeSumHV (buffer, CiM, D, N, percision, iM)
+247:function [numPat, AM] = hdctrain (labelTrainSet, trainSet, CiM, iM, D, N, percision, cuttingAngle) 
+294:function [accExcTrnz, accuracy] = hdcpredict (labelTestSet, testSet, AM, CiM, iM, D, N, percision)
+345:function [accuracy] = test_slicing (labels, data, AM, CiM, iM, D, N, percision, perOverLap)
+397:function [maxAngle, predicLabel] = hdcpredict_window_max (testSet, AM, CiM, iM, D, N, percision)
+428:function cosAngle = cosAngle (u, v)
+434:function [meanAngles, stdAngles] = findbestN (labels, data, emgAM, iMch, chAM, D, percision, maxN)
+
+===== ICRC POSSIBLE TOOLBOX CALLS =====

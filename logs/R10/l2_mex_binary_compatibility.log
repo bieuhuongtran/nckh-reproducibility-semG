@@ -1,0 +1,18 @@
+===== R10 MATLAB MEX / OCTAVE BINARY COMPATIBILITY =====
+
+===== BUNDLED FILES =====
+-rw-rw-r-- 1 bieuhuong bieuhuong 72K Aug 23 11:27 svmpredict.mexa64
+-rw-rw-r-- 1 bieuhuong bieuhuong 75K Aug 23 11:27 svmtrain.mexa64
+svmtrain.mexa64:   ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=174f604f0336b674495b8addd15b17492b191cd6, not stripped
+svmpredict.mexa64: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=eb85fd7cdd0c9c241cf441e143da7327720fa037, not stripped
+
+===== OCTAVE MEX EXTENSION =====
+QSocketNotifier: Can only be used with threads started with QThread
+mexext=mex
+literal_svmtrain_mexa64=2
+callable_svmtrain=0
+
+===== MATLAB LIBRARY LINKS =====
+	libmx.so => not found
+	libmex.so => not found
+	libmat.so => not found

@@ -1,0 +1,37 @@
+===== R10-A02 TINY END-TO-END =====
+TIME: 2026-08-23T11:58:42+07:00
+COMMIT: 0b51ae2d67f4502319b0593a870ced3e0937b550
+DOWNSAMPLE_RATE: 500
+D: 10000
+
+QSocketNotifier: Can only be used with threads started with QThread
+===== R10-A02 TINY END-TO-END =====
+TEST_SAMPLES=298
+TRAIN_SAMPLES=74
+Total traning samples size = 74
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a02.m at line 29 column 20
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a02.m at line 29 column 20
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a02.m at line 29 column 20
+
+Class= 1 	 mean= 0 	 created 
+Class= 2 	 mean= 0 	 created 
+Class= 3 	 mean= 0 	 created 
+Class= 4 	 mean= 0 	 created 
+Class= 5 	 mean= 0 	 created 
+TRAINING_FINISHED_SEC=0.283731
+PREDICTION_FINISHED_SEC=1.416737
+ACC_EXCLUDING_TRAINING=0.956375838926
+HDC_ACCURACY=0.956375838926
+R10_A02_RESULT=PASS
+EXIT_CODE=0

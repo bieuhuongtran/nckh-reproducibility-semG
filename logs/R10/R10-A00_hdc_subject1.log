@@ -1,0 +1,900 @@
+===== R10-A00 HDC SUBJECT-1 REAL DATA =====
+TIME: 2026-08-23T11:44:01+07:00
+COMMIT: 0b51ae2d67f4502319b0593a870ced3e0937b550
+RUNTIME: GNU Octave 8.4.0
+SOURCE_CODE_CHANGED: NO
+DATA_CHANGED: NO
+
+QSocketNotifier: Can only be used with threads started with QThread
+===== R10-A00 HDC SUBJECT-1 =====
+RAW_DATA_SIZE=148831x4
+RAW_LABEL_SIZE=148831x1
+TRAIN_SIZE=37206x4
+TEST_SIZE=148831x4
+Total traning samples size = 37206
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m at line 31 column 24
+
+Class= 1 	 mean= 0 	 created 
+Class= 2 	 mean= 0 	 created 
+Class= 3 	 mean= 0 	 created 
+Class= 4 	 mean= 6 	 created 
+Class= 5 	 mean= 0 	 created 
+EXIT_CODE=1

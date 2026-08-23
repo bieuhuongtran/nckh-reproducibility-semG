@@ -1,0 +1,15 @@
+===== ARTIFACT =====
+0b51ae2d67f4502319b0593a870ced3e0937b550
+
+f4512bf0b85ba6b8b6a192127b6c3ad24d897fc332333b249e259ecff3882b94  dataset.mat
+
+b2f0600745406b63e92a30aa4e3ff13f19353984ce1817c223138f0c1d65b61c  svmtrain.mexa64
+fa788b59b24442eb03638281a273679d8fb2e31612132664008d17864bfca179  svmpredict.mexa64
+
+===== REPRODUCTION RUNNERS =====
+692f7dfcef5bb8d1e30d063aeb31a65c071a2489f966e06ace58ac9a86fd8533  /home/bieuhuong/nckh_reproducibility/external/R10/run_a00.m
+977fd947be9b86e67f1b944618807cdd90c3a6a71a9656a636319bcdc3418adc  /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m
+fe4d438562f8fa10f61a70c738196f1f40346882592cf1cf3b0f42da95f4987f  /home/bieuhuong/nckh_reproducibility/external/R10/run_a02.m
+8bbc1d934c96d9ad88696e055b8c4945328a15484ca6261800f0f91ecfb8c265  /home/bieuhuong/nckh_reproducibility/external/R10/run_a03.m
+e3cae7e4983a9f581ba81fc38aabae0b83840099cbb96faf148325cb7864a97c  /home/bieuhuong/nckh_reproducibility/external/R10/run_a05.m
+1dbfe1a76647e79f32869064fc76a260963fc0e7feac811e8d41094d8ab42040  /home/bieuhuong/nckh_reproducibility/external/R10/run_a07.m

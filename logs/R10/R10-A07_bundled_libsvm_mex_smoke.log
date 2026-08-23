@@ -1,0 +1,23 @@
+===== R10-A07 BUNDLED LIBSVM MEX SMOKE =====
+TIME: 2026-08-23T13:46:00+07:00
+COMMIT: 0b51ae2d67f4502319b0593a870ced3e0937b550
+RUNTIME: GNU Octave 8.4.0
+
+QSocketNotifier: Can only be used with threads started with QThread
+===== R10-A07 BUNDLED LIBSVM MEX SMOKE =====
+PWD=/home/bieuhuong/nckh_artifacts/R10_HDC_EMG
+svmtrain_exist=0
+svmpredict_exist=0
+svmtrain_path=
+svmpredict_path=
+CALLING_SVMTRAIN
+R10_A07_CAUGHT_ERROR='svmtrain' undefined near line 23, column 13
+
+The 'svmtrain' function belongs to the statistics package from Octave
+Forge which you have installed but not loaded.  To load the package, run
+'pkg load statistics' from the Octave prompt.
+
+Please read <https://www.octave.org/missing.html> to learn how you can
+contribute missing functionality.
+STACK=/home/bieuhuong/nckh_reproducibility/external/R10/run_a07.m:23
+EXIT_CODE=2

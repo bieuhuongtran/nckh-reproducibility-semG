@@ -1,0 +1,18 @@
+===== R10 DATASET INSPECTION =====
+
+===== FILE =====
+-rw-rw-r-- 1 bieuhuong bieuhuong 19M Aug 23 11:27 dataset.mat
+f4512bf0b85ba6b8b6a192127b6c3ad24d897fc332333b249e259ecff3882b94  dataset.mat
+
+===== OCTAVE MAT VARIABLES =====
+QSocketNotifier: Can only be used with threads started with QThread
+COMPLETE_1 | double | 148831x4x
+COMPLETE_2 | double | 139135x4x
+COMPLETE_3 | double | 137573x4x
+COMPLETE_4 | double | 134335x4x
+COMPLETE_5 | double | 98130x4x
+LABEL_1 | double | 148831x1x
+LABEL_2 | double | 139135x1x
+LABEL_3 | double | 137573x1x
+LABEL_4 | double | 134335x1x
+LABEL_5 | double | 98130x1x

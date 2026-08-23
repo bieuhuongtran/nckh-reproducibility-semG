@@ -1,0 +1,115 @@
+===== R10 RANDOMNESS / DETERMINISM INSPECTION =====
+
+===== genRandomHV =====
+function randomHV = genRandomHV(D)
+%
+% DESCRIPTION   : generate a random vector with zero mean 
+%
+% INPUTS:
+%   D           : Dimension of vectors
+% OUTPUTS:
+%   randomHV    : generated random vector
+
+    if mod(D,2)
+        disp ('Dimension is odd!!');
+    else
+        randomIndex = randperm (D);
+        randomHV (randomIndex(1 : D/2)) = 1;
+        randomHV (randomIndex(D/2+1 : D)) = -1;
+    end
+end
+
+
+function [CiM, iM] = initItemMemories (D, MAXL)
+%
+% DESCRIPTION   : initialize the item Memory  
+%
+% INPUTS:
+%   D           : Dimension of vectors
+%   MAXL        : Maximum amplitude of EMG signal
+% OUTPUTS:
+%   iM          : item memory for IDs of channels
+%   CiM         : continious item memory for value of a channel
+ 
+    % MAXL = 21;
+	CiM = containers.Map ('KeyType','double','ValueType','any');
+	iM  = containers.Map ('KeyType','double','ValueType','any');
+    rng('default');
+    rng(1);
+        
+	%init 4 orthogonal vectors for the 4 channels
+	iM(1) = genRandomHV (D);
+	iM(2) = genRandomHV (D);
+	iM(3) = genRandomHV (D);
+	iM(4) = genRandomHV (D);
+
+    initHV = genRandomHV (D);
+	currentHV = initHV;
+	randomIndex = randperm (D);
+	
+    for i = 0:1:MAXL
+        CiM(i) = currentHV;
+		%D / 2 / MAXL = 238
+        SP = floor(D/2/MAXL);
+		startInx = (i*SP) + 1;
+		endInx = ((i+1)*SP) + 1;
+		currentHV (randomIndex(startInx : endInx)) = currentHV (randomIndex(startInx: endInx)) * -1;
+    end
+end
+
+
+
+===== RNG CALLS =====
+ICRC.m:43:%   order       : whether preserve the order of inputs (inorder) or randomly select
+ICRC.m:50:	rng('default');
+ICRC.m:51:    rng(1);
+ICRC.m:77:		Inx1 = randperm (length(L1));
+ICRC.m:78:		Inx2 = randperm (length(L2));
+ICRC.m:79:		Inx3 = randperm (length(L3));
+ICRC.m:80:		Inx4 = randperm (length(L4));
+ICRC.m:81:		Inx5 = randperm (length(L5));
+ICRC.m:82:		Inx6 = randperm (length(L6));
+ICRC.m:83:		Inx7 = randperm (length(L7));
+ICRC.m:126:function randomHV = genRandomHV(D)
+ICRC.m:128:% DESCRIPTION   : generate a random vector with zero mean 
+ICRC.m:133:%   randomHV    : generated random vector
+ICRC.m:138:        randomIndex = randperm (D);
+ICRC.m:139:        randomHV (randomIndex(1 : D/2)) = 1;
+ICRC.m:140:        randomHV (randomIndex(D/2+1 : D)) = -1;
+ICRC.m:159:    rng('default');
+ICRC.m:160:    rng(1);
+ICRC.m:170:	randomIndex = randperm (D);
+ICRC.m:178:		currentHV (randomIndex(startInx : endInx)) = currentHV (randomIndex(startInx: endInx)) * -1;
+ICRC.m:183:function randomHV = lookupItemMemeory (itemMemory, rawKey, D, percision)
+ICRC.m:194:%   randomHV    : return the related vector
+ICRC.m:199:        randomHV = itemMemory (key);
+
+===== initItemMemories CALL ORDER =====
+% GNU General Public License for more details.
+
+% You should have received a copy of the GNU General Public License
+% along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+%load EMG dataset and set HD parameters
+clear;
+load('dataset.mat');
+ICRC;
+learningFrac = 0.25;
+downSampRate = 1;
+D = 10000;
+percision = 1;
+[iMch, chAM] = initItemMemories (D, 21);
+cuttingAngle = 0.9;
+
+[TS_COMPLETE_1, L_TS_COMPLETE_1] = downSampling (COMPLETE_1, LABEL_1, downSampRate);
+[TS_COMPLETE_2, L_TS_COMPLETE_2] = downSampling (COMPLETE_2, LABEL_2, downSampRate);
+[TS_COMPLETE_3, L_TS_COMPLETE_3] = downSampling (COMPLETE_3, LABEL_3, downSampRate);
+[TS_COMPLETE_4, L_TS_COMPLETE_4] = downSampling (COMPLETE_4, LABEL_4, downSampRate);
+[TS_COMPLETE_5, L_TS_COMPLETE_5] = downSampling (COMPLETE_5, LABEL_5, downSampRate);
+
+[L_SAMPL_DATA_1, SAMPL_DATA_1] = genTrainData (TS_COMPLETE_1, L_TS_COMPLETE_1, learningFrac, '-------');
+[L_SAMPL_DATA_2, SAMPL_DATA_2] = genTrainData (TS_COMPLETE_2, L_TS_COMPLETE_2, learningFrac, '-------');
+[L_SAMPL_DATA_3, SAMPL_DATA_3] = genTrainData (TS_COMPLETE_3, L_TS_COMPLETE_3, learningFrac, '-------');
+[L_SAMPL_DATA_4, SAMPL_DATA_4] = genTrainData (TS_COMPLETE_4, L_TS_COMPLETE_4, learningFrac, '-------');
+[L_SAMPL_DATA_5, SAMPL_DATA_5] = genTrainData (TS_COMPLETE_5, L_TS_COMPLETE_5, learningFrac, '-------');
+

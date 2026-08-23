@@ -1,0 +1,83 @@
+===== R10-A01 HDC END-TO-END SMOKE =====
+TIME: 2026-08-23T11:54:27+07:00
+COMMIT: 0b51ae2d67f4502319b0593a870ced3e0937b550
+DOWNSAMPLE_RATE: 50
+D: 10000
+
+QSocketNotifier: Can only be used with threads started with QThread
+===== R10-A01 HDC END-TO-END SMOKE =====
+DOWNSAMPLED_SAMPLES=2977
+TRAIN_SAMPLES=742
+Total traning samples size = 742
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+warning: Matlab-style short-circuit operation performed for operator |
+warning: called from
+    ICRC>hdctrain at line 279 column 28
+    /home/bieuhuong/nckh_reproducibility/external/R10/run_a01.m at line 26 column 16
+
+Class= 1 	 mean= 0 	 created 
+Class= 2 	 mean= 0 	 created 
+Class= 3 	 mean= 0 	 created 
+Class= 4 	 mean= 0 	 created 
+Class= 5 	 mean= 0 	 created 
+TRAINING_FINISHED
+EXIT_CODE=1
