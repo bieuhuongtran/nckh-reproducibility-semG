@@ -1,0 +1,28 @@
+docker.io/answeror/sigr:2016 09 21      	fetching image content	
+application/vnd.docker.distribution.manifest.v2+json sha256:04d97356b92ca819ca9cbe0842c0876624117921408bbfa5bdfc6b07e209afac
+Pulling from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 3.0 s	total:   0.0 B	(0.0 B/s)	
+[1A[2K[1A[2K[1A[2K[1A[2K[1A[2Kdocker.io/answeror/sigr:2016 09 21      	fetching image content	
+└──manifest (04d97356b92c)              	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:04d97356b92ca819ca9cbe0842c0876624117921408bbfa5bdfc6b07e209afac
+Pulling from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 3.0 s	total:   0.0 B	(0.0 B/s)	
+[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2Kdocker.io/answeror/sigr:2016 09 21      	fetching image content	
+└──manifest (04d97356b92c)              	waiting    	|[32m[0m--------------------------------------|	
+   └──unknown (d4ba3cdad88f)            	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:04d97356b92ca819ca9cbe0842c0876624117921408bbfa5bdfc6b07e209afac
+Pulling from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 6.6 s	total:   0.0 B	(0.0 B/s)	
+[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2Kdocker.io/answeror/sigr:2016 09 21      	saved	
+└──manifest (04d97356b92c)              	waiting    	|[32m[0m--------------------------------------|	
+   └──unknown (d4ba3cdad88f)            	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769
+Pulling from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 6.6 s	total:   0.0 B	(0.0 B/s)	
+[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2Kdocker.io/answeror/sigr:2016 09 21      	saved	
+└──manifest (04d97356b92c)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──unknown (d4ba3cdad88f)            	waiting    	|[32m[0m--------------------------------------|	
+application/vnd.docker.distribution.manifest.v2+json sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769
+Completed pull from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 6.6 s	total:  5.2 Ki	(803.0 B/s)	
+[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2K[1A[2Kdocker.io/answeror/sigr:2016 09 21      	saved	
+└──manifest (04d97356b92c)              	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+   └──unknown (d4ba3cdad88f)            	complete   	|[32m++++++++++++++++++++++++++++++++++++++[0m|	
+application/vnd.docker.distribution.manifest.v2+json sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769
+Completed pull from OCI Registry (docker.io/answeror/sigr:2016-09-21)	elapsed: 6.6 s	total:  23.1 K	(3.5 KiB/s)	
+CTR_ISOLATED_PULL_EXIT_CODE=0

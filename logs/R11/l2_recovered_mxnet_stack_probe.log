@@ -1,0 +1,22 @@
+===== PYTHON =====
+stdin: is not a tty
+Python 2.7.6
+
+===== MXNET IMPORT =====
+libdc1394 error: Failed to initialize libdc1394
+MXNET_IMPORT=PASS
+MXNET_MODULE=/mxnet/python/mxnet/__init__.py
+MXNET_VERSION=0.7.0
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AttributeError: 'module' object has no attribute 'num_gpus'
+
+===== KEY PACKAGES =====
+numpy=PASS version=1.8.2
+scipy=PASS version=0.13.3
+sklearn=PASS version=0.17.1
+pandas=PASS version=0.18.1
+click=PASS version=6.6
+logbook=PASS version=1.0.0
+joblib=PASS version=0.9.4
+MXNET_STACK_PROBE_EXIT_CODE=0

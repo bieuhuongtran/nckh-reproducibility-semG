@@ -1,0 +1,102 @@
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   25G   13G  67% /
+
+===== DOCKER ROOT =====
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Docker Root Dir: /var/lib/docker
+
+===== DOCKER SPACE =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          4         3         3.928GB   23.68kB (0%)
+Containers      6         4         65.54kB   8.192kB (12%)
+Local Volumes   2         2         56.86MB   0B (0%)
+Build Cache     0         0         0B        0B
+
+===== IMAGE AFTER FAILED PULL =====
+[
+    {
+        "Id": "sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769",
+        "RepoTags": [
+            "answeror/sigr:2016-09-21"
+        ],
+        "RepoDigests": [
+            "answeror/sigr@sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769"
+        ],
+        "Created": "2016-09-21T11:59:21.142074927Z",
+        "Author": "answeror <answeror@gmail.com>",
+        "Config": {
+            "ExposedPorts": {
+                "8888/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NVIDIA_GPGKEY_SUM=bd841d59a27a406e513db7d405550894188a4c1cd96bf8aa4f82f1b39e0b5c1c",
+                "NVIDIA_GPGKEY_FPR=889bee522da690103c4b085ed88c3d385c37d3be",
+                "CUDA_VERSION=7.5",
+                "CUDA_PKG_VERSION=7-5=7.5-18",
+                "LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:",
+                "LIBRARY_PATH=/usr/local/cuda/lib64/stubs:",
+                "CUDNN_VERSION=5",
+                "PYTHONPATH=/mxnet/python"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "jupyter notebook"
+            ],
+            "WorkingDir": "/code",
+            "Labels": {
+                "com.nvidia.cuda.version": "7.5",
+                "com.nvidia.cudnn.version": "5",
+                "com.nvidia.volumes.needed": "nvidia_driver"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1260258414,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7394707b3914f5b790ab676160cf44bc8987afaf6cff498644e65dd464e5a7bf",
+                "sha256:1822b2b471224231a3897509de16ee85cfa62e2141fd56adf3d90b83d11af4fd",
+                "sha256:4e2fee1e7083e29fd2b6186410a40f334acfdcf0ad49343cfb19c728a971fd6d",
+                "sha256:5b5be35aaec46eb9b8099c062436783f071b8d87bf039c4fc0b0748939ca71c8",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:4df55b9b7a675c9dba4374683b219e7d10593c918b1fafd0d69423ff6e2a2f4e",
+                "sha256:374102a2485f42c30fc235e226b40de8e245f8629def1c19288766eae583c1ee",
+                "sha256:27fb0cf9df2f4f666ea56a891acb2ba1935f650114fd68f6023dacf2be140231",
+                "sha256:80e24f1b4f4542d468f740b068ec8f270b1283b01cd8e0b3b283988697036256",
+                "sha256:12c5ad737ded271e1b21d6f1cd70a9b3e403270735be65579327f3f26f99b2e6",
+                "sha256:22e3fc92da6c2f979f00c113965c9b489a9a8663489425597989582414c46845",
+                "sha256:26923cbf975577527847d00ba0f2f76862710b33e2de69e7787636e6dc72baff",
+                "sha256:159d075a1a9ad6c55d6902d4ce12f59dcfdcb2f2e6b64f7ca471c0d80f426ba6",
+                "sha256:fda3ca43c8b66ae04d6f3b324eb22578a1a6e39358f5fa43ce6f4bc1285474ea",
+                "sha256:c86f8d4c35f3108bcad5487df5374faa80a3c3ae9777f7c26d82710d334e9daf",
+                "sha256:4ebb498282d7e4137bf3dc3a7dc411c71db9bef67968365ffd002925d2126db2",
+                "sha256:9ea1862292be4b2f87a8bd92be24be6f36ac436a4f8ad113c198e27c52215310",
+                "sha256:5e63b3660aa9d21bf898009842615de834c7f180debd1bcc0edb2d83f62a11ee",
+                "sha256:e7982699945ac32c60b90c6d5d942778c81f0c0f736faa089ba9944426d77567",
+                "sha256:0b6876e81dd8800911aff1fc6a34414a251b9a22a78f9c2309ad92546c81273f",
+                "sha256:5557f19c878069156af0a02392f07052093720a3e3ac31ed761a4766271d9765",
+                "sha256:21198ba92888c921b7079e191c39449b82f557aa6c9351926683d5f6bb5bd629",
+                "sha256:f7de9aedf9f1b76f24a3f2074c94f16959006c734c30eb6b8b2dbf9a0d7aae49",
+                "sha256:184236826a966fa5a83ecdad9b27ebe89f9f34c21a1798af1c12a44d05f1f183"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-08-23T07:17:29.824920464Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "digest": "sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769",
+            "size": 5355
+        }
+    }
+]
+
+===== IMAGE LIST MATCH =====
+REPOSITORY      TAG          IMAGE ID                                                                  CREATED        SIZE
+answeror/sigr   2016-09-21   sha256:ce9950cf24e48536d1d5e45544f22b4bb935692df51f1b9bd7bc7d76aa7bd769   9 years ago    23.7kB

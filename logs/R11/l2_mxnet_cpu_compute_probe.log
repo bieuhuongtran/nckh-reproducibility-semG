@@ -1,0 +1,6 @@
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+MXNET_VERSION=0.7.0
+MXNET_CPU_RESULT=[ 5.  7.  9.]
+MXNET_CPU_COMPUTE=PASS
+MXNET_CPU_PROBE_EXIT_CODE=0

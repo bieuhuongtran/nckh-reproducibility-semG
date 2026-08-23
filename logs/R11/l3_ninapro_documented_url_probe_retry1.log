@@ -1,0 +1,5 @@
+===== DOCUMENTED NINAPRO URL =====
+curl: (6) Could not resolve host: zju-capg.org
+
+CURL_EXIT_CODE=6
+URL_PROBE_EXIT_CODE=6

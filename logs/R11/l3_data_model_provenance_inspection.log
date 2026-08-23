@@ -1,0 +1,300 @@
+===== TEST SCRIPT =====
+     1	from __future__ import print_function, division
+     2	import os
+     3	import sys
+     4	sys.path.insert(0, os.getcwd())
+     5	import numpy as np
+     6	import mxnet as mx
+     7	from sigr.evaluation import CrossValEvaluation as CV, Exp
+     8	from sigr.data import Preprocess, Dataset
+     9	from sigr import Context
+    10	
+    11	
+    12	inter_subject_eval = CV(crossval_type='inter-subject', batch_size=1000)
+    13	inter_session_eval = CV(crossval_type='inter-session', batch_size=1000)
+    14	one_fold_intra_subject_eval = CV(crossval_type='one-fold-intra-subject', batch_size=1000)
+    15	
+    16	print('Inter-session CSL-HDEMG')
+    17	print('============')
+    18	
+    19	with Context(parallel=True, level='DEBUG'):
+    20	    acc = inter_session_eval.accuracies(
+    21	        [Exp(dataset=Dataset.from_name('csl'), vote=-1,
+    22	             dataset_args=dict(preprocess=Preprocess.parse('(csl-bandpass,csl-cut,median)')),
+    23	             Mod=dict(num_gesture=27,
+    24	                      adabn=True,
+    25	                      num_adabn_epoch=10,
+    26	                      context=[mx.gpu(0)],
+    27	                      symbol_kargs=dict(dropout=0, num_semg_row=24, num_semg_col=7, num_filter=64),
+    28	                      params='.cache/sensors-csl-inter-session-%d/model-0028.params'))],
+    29	        folds=np.arange(25))
+    30	    print('Per-trial majority voting accuracy: %f' % acc.mean())
+    31	
+    32	print('')
+    33	print('Inter-subject CapgMyo DB-b')
+    34	print('============')
+    35	
+    36	with Context(parallel=True, level='DEBUG'):
+    37	    acc = inter_subject_eval.vote_accuracy_curves(
+    38	        [Exp(dataset=Dataset.from_name('dbb'),
+    39	             Mod=dict(num_gesture=8,
+    40	                      adabn=True,
+    41	                      num_adabn_epoch=10,
+    42	                      context=[mx.gpu(0)],
+    43	                      symbol_kargs=dict(dropout=0, num_semg_row=16, num_semg_col=8, num_filter=64),
+    44	                      params='.cache/sensors-dbb-inter-subject-%d/model-0028.params'))],
+    45	        folds=np.arange(10),
+    46	        windows=[1, 150])
+    47	    acc = acc.mean(axis=(0, 1))
+    48	    print('Single frame accuracy: %f' % acc[0])
+    49	    print('150 frames (150 ms) majority voting accuracy: %f' % acc[1])
+    50	
+    51	print('')
+    52	print('Inter-session CapgMyo DB-b')
+    53	print('============')
+    54	
+    55	with Context(parallel=True, level='DEBUG'):
+    56	    acc = inter_session_eval.vote_accuracy_curves(
+    57	        [Exp(dataset=Dataset.from_name('dbb'),
+    58	             Mod=dict(num_gesture=8,
+    59	                      adabn=True,
+    60	                      num_adabn_epoch=10,
+    61	                      context=[mx.gpu(0)],
+    62	                      symbol_kargs=dict(dropout=0, num_semg_row=16, num_semg_col=8, num_filter=64),
+    63	                      params='.cache/sensors-dbb-inter-session-%d/model-0028.params'))],
+    64	        folds=np.arange(10),
+    65	        windows=[1, 150])
+    66	    acc = acc.mean(axis=(0, 1))
+    67	    print('Single frame accuracy: %f' % acc[0])
+    68	    print('150 frames (150 ms) majority voting accuracy: %f' % acc[1])
+    69	
+    70	print('')
+    71	print('Inter-subject CapgMyo DB-c')
+    72	print('============')
+    73	
+    74	with Context(parallel=True, level='DEBUG'):
+    75	    acc = inter_subject_eval.vote_accuracy_curves(
+    76	        [Exp(dataset=Dataset.from_name('dbc'),
+    77	             Mod=dict(num_gesture=12,
+    78	                      adabn=True,
+    79	                      num_adabn_epoch=10,
+    80	                      context=[mx.gpu(0)],
+    81	                      symbol_kargs=dict(dropout=0, num_semg_row=16, num_semg_col=8, num_filter=64),
+    82	                      params='.cache/sensors-dbc-inter-subject-%d/model-0028.params'))],
+    83	        folds=np.arange(10),
+    84	        windows=[1, 150])
+    85	    acc = acc.mean(axis=(0, 1))
+    86	    print('Single frame accuracy: %f' % acc[0])
+    87	    print('150 frames (150 ms) majority voting accuracy: %f' % acc[1])
+    88	
+    89	print('')
+    90	print('Inter-subject NinaPro DB1')
+    91	print('===========')
+    92	with Context(parallel=True, level='DEBUG'):
+    93	    acc = one_fold_intra_subject_eval.vote_accuracy_curves(
+    94	        [Exp(dataset=Dataset.from_name('ninapro-db1/caputo'),
+    95	             Mod=dict(num_gesture=52,
+    96	                      context=[mx.gpu(0)],
+    97	                      symbol_kargs=dict(dropout=0, num_semg_row=1, num_semg_col=10, num_filter=64),
+    98	                      params='.cache/sensors-ninapro-one-fold-intra-subject-%d/model-0028.params'))],
+    99	        folds=np.arange(27),
+   100	        windows=[1, 40])
+   101	    acc = acc.mean(axis=(0, 1))
+   102	    print('Single frame accuracy: %f' % acc[0])
+   103	    print('40 frames (400 ms) majority voting accuracy: %f' % acc[1])
+
+===== DATASET SOURCE FILES =====
+sigr/data/capgmyo/dba.py
+sigr/data/capgmyo/dbb.py
+sigr/data/capgmyo/dbc.py
+sigr/data/capgmyo/__init__.py
+sigr/data/csl.py
+sigr/data/__init__.py
+sigr/data/ninapro/caputo.py
+sigr/data/ninapro/db1_g12.py
+sigr/data/ninapro/db1_g53.py
+sigr/data/ninapro/db1_g5.py
+sigr/data/ninapro/db1_g8.py
+sigr/data/ninapro/db1_matlab_lowpass.py
+sigr/data/ninapro/db1.py
+sigr/data/ninapro/__init__.py
+sigr/data/preprocess.py
+sigr/data/s21.py
+sigr/data/s21_soft_label.scv
+
+===== DATA / MODEL REFERENCES =====
+README.md:7:* [Docker](http://docker.io/)
+README.md:14:(2) train ConvNets on the training sets of CSL-HDEMG, CapgMyo and NinaPro DB1, respectively;
+README.md:18:mkdir .cache
+README.md:19:# put NinaPro DB1 in .cache/ninapro-db1
+README.md:20:# put CapgMyo DB-a in .cache/dba
+README.md:21:# put CapgMyo DB-b in .cache/dbb
+README.md:22:# put CapgMyo DB-c in .cache/dbc
+README.md:23:# put CSL-HDEMG in .cache/csl
+README.md:29:Training on NinaPro and CapgMyo will take 1 to 2 hours depending on your GPU.
+README.md:30:Training on CSL-HDEMG will take several days.
+README.md:33:The NinaPro DB1 should be segmented according to the gesture labels and stored in Matlab format as follows.
+README.md:34:`.cache/ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` (frames x channels) represents the trial `ttt` of gesture `ggg` of subject `sss`.
+README.md:36:For example, `.cache/ninapro-db1/data/000/001/000_001_000.mat` is the 0th trial of 1st gesture of 0th subject,
+README.md:37:and `.cache/ninapro-db1/data/002/003/002_003_004.mat` is the 4th trial of 3th gesture of 2nd subject.
+README.md:38:You can download the prepared dataset from <http://zju-capg.org/myo/data/ninapro-db1.zip> or prepare it by yourself.
+scripts/train.sh:3:# Inter-subjet recognition of 8 gestures in CapgMyo DB-b
+scripts/train.sh:5:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:6:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:7:    --root .cache/sensors-dbb-inter-subject-$i \
+scripts/train.sh:15:# Inter-session recognition of 8 gestures in CapgMyo DB-b
+scripts/train.sh:17:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:18:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:19:    --root .cache/sensors-dbb-universal-inter-session-$i \
+scripts/train.sh:27:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:28:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:29:    --root .cache/sensors-dbb-inter-session-$i \
+scripts/train.sh:33:    --params .cache/sensors-dbb-universal-inter-session-1/model-0028.params \
+scripts/train.sh:39:# Inter-subjet recognition of 12 gestures in CapgMyo DB-c
+scripts/train.sh:41:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:42:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:43:    --root .cache/sensors-dbc-inter-subject-$i \
+scripts/train.sh:51:# Inter-session recognition of 27 gestures in CSL-HDEMG
+scripts/train.sh:53:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:54:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:55:    --root .cache/sensors-csl-universal-inter-session-$i \
+scripts/train.sh:57:    --batch-size 1000 --decay-all --adabn --minibatch --dataset csl \
+scripts/train.sh:58:    --preprocess '(csl-bandpass,csl-cut,downsample-5,median)' \
+scripts/train.sh:64:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:65:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:66:    --root .cache/sensors-csl-inter-session-$i \
+scripts/train.sh:68:    --batch-size 1000 --decay-all --adabn --minibatch --dataset csl \
+scripts/train.sh:69:    --preprocess '(csl-bandpass,csl-cut,median)' \
+scripts/train.sh:72:    --params .cache/sensors-csl-universal-inter-session-$(($i % 5))/model-0028.params \
+scripts/train.sh:76:# Inter-subject recognition of 52 gestures in NinaPro DB1 with calibration data
+scripts/train.sh:78:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:79:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:80:    --root .cache/sensors-ninapro-universal-one-fold-intra-subject-$i \
+scripts/train.sh:82:    --batch-size 1000 --decay-all --adabn --minibatch --dataset ninapro-db1/caputo \
+scripts/train.sh:88:  scripts/rundocker.sh python -m sigr.app exp --log log --snapshot model \
+scripts/train.sh:89:    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+scripts/train.sh:90:    --root .cache/sensors-ninapro-one-fold-intra-subject-$i \
+scripts/train.sh:92:    --batch-size 1000 --decay-all --dataset ninapro-db1/caputo \
+scripts/train.sh:94:    --params .cache/sensors-ninapro-universal-one-fold-intra-subject-0/model-0028.params \
+scripts/test.py:16:print('Inter-session CSL-HDEMG')
+scripts/test.py:21:        [Exp(dataset=Dataset.from_name('csl'), vote=-1,
+scripts/test.py:22:             dataset_args=dict(preprocess=Preprocess.parse('(csl-bandpass,csl-cut,median)')),
+scripts/test.py:28:                      params='.cache/sensors-csl-inter-session-%d/model-0028.params'))],
+scripts/test.py:33:print('Inter-subject CapgMyo DB-b')
+scripts/test.py:44:                      params='.cache/sensors-dbb-inter-subject-%d/model-0028.params'))],
+scripts/test.py:52:print('Inter-session CapgMyo DB-b')
+scripts/test.py:63:                      params='.cache/sensors-dbb-inter-session-%d/model-0028.params'))],
+scripts/test.py:71:print('Inter-subject CapgMyo DB-c')
+scripts/test.py:82:                      params='.cache/sensors-dbc-inter-subject-%d/model-0028.params'))],
+scripts/test.py:90:print('Inter-subject NinaPro DB1')
+scripts/test.py:94:        [Exp(dataset=Dataset.from_name('ninapro-db1/caputo'),
+scripts/test.py:98:                      params='.cache/sensors-ninapro-one-fold-intra-subject-%d/model-0028.params'))],
+sigr/__init__.py:14:CACHE = os.path.join(ROOT, '.cache')
+sigr/data/preprocess.py:74:class CSLBandpass(Preprocess):
+sigr/data/preprocess.py:78:        if re.search('csl-bandpass', text):
+sigr/data/preprocess.py:86:        return 'CSLBandpass()'
+sigr/data/preprocess.py:89:class NinaProLowpass(Preprocess):
+sigr/data/preprocess.py:93:        if re.search('ninapro-lowpass', text):
+sigr/data/preprocess.py:100:        return 'NinaProLowpass()'
+sigr/data/preprocess.py:218:class NinaProPeakCut(Cut):
+sigr/data/preprocess.py:222:        matched = re.search('^ninapro-peak-(\d+)$', text)
+sigr/data/preprocess.py:233:        begin = np.argmax(_get_ninapro_amp(data, framerate)
+sigr/data/preprocess.py:239:        return 'NinaProPeakCut(window=%d)' % self.window
+sigr/data/preprocess.py:242:class CSLCut(Cut):
+sigr/data/preprocess.py:246:        if re.search('csl-cut', text):
+sigr/data/preprocess.py:250:        begin, end = _csl_cut(data, framerate)
+sigr/data/preprocess.py:254:        return 'CSLCut()'
+sigr/data/preprocess.py:257:def _csl_cut(data, framerate):
+sigr/data/preprocess.py:281:def _get_ninapro_amp(data, framerate):
+sigr/data/__init__.py:51:        if name == 'csl':
+sigr/data/__init__.py:52:            from . import csl
+sigr/data/__init__.py:53:            return csl
+sigr/data/__init__.py:821:@utils.cached
+sigr/data/__init__.py:835:from . import capgmyo, ninapro
+sigr/data/__init__.py:836:assert capgmyo, ninapro
+sigr/data/capgmyo/__init__.py:52:@utils.cached
+sigr/data/ninapro/db1_g8.py:7:    name = 'ninapro-db1/g8'
+sigr/data/ninapro/__init__.py:76:@utils.cached
+sigr/data/ninapro/db1_matlab_lowpass.py:7:    name = 'ninapro-db1-matlab-lowpass'
+sigr/data/ninapro/db1_g12.py:7:    name = 'ninapro-db1/g12'
+sigr/data/ninapro/db1_g53.py:7:    name = 'ninapro-db1/g53'
+sigr/data/ninapro/db1_g5.py:7:    name = 'ninapro-db1/g5'
+sigr/data/ninapro/db1.py:7:    name = 'ninapro-db1'
+sigr/data/ninapro/caputo.py:7:    name = 'ninapro-db1/caputo'
+sigr/data/csl.py:15:ROOT = os.path.join(ROOT, '.cache/csl')
+sigr/data/csl.py:36:logger = Logger('csl')
+sigr/data/s21.py:8:ROOT = os.path.join(ROOT, '.cache/mat.s21.bandstop-45-55.s1000m.scale-01')
+sigr/app.py:38:@click.option('--snapshot', type=click.Path(), help='Snapshot prefix')
+sigr/app.py:81:@click.option('--fft', is_flag=True, help='Deprecaded. Perform FFT and use spectrum amplitude as image channels. Cannot be used on non-uniform (segment length) dataset like NinaPro')
+sigr/app.py:98:@click.option('--snapshot-period', type=int, default=1)
+sigr/app.py:123:@click.option('--dataset', type=click.Choice(['s21', 'csl',
+sigr/app.py:125:                                              'ninapro-db1-matlab-lowpass',
+sigr/app.py:126:                                              'ninapro-db1/caputo',
+sigr/app.py:127:                                              'ninapro-db1',
+sigr/app.py:128:                                              'ninapro-db1/g53',
+sigr/app.py:129:                                              'ninapro-db1/g5',
+sigr/app.py:130:                                              'ninapro-db1/g8',
+sigr/app.py:131:                                              'ninapro-db1/g12']), required=True)
+sigr/app.py:160:        if args.snapshot:
+sigr/app.py:161:            args.snapshot = os.path.join(args.root, args.snapshot)
+sigr/app.py:173:            path = args.snapshot + '-%04d.params' % (i + 1)
+sigr/app.py:175:                logger.info('Found snapshot {}, exit', path)
+sigr/app.py:215:            snapshot_period=args.snapshot_period,
+sigr/app.py:281:            snapshot=args.snapshot,
+sigr/app.py:282:            params=args.params,
+sigr/app.py:295:        if args.snapshot:
+sigr/app.py:296:            args.snapshot = os.path.join(args.root, args.snapshot)
+sigr/app.py:304:            path = args.snapshot + '-%04d.params' % (i + 1)
+sigr/app.py:306:                logger.info('Found snapshot {}, exit', path)
+sigr/app.py:309:        from .data import csl
+sigr/app.py:311:        train, val = csl.get_general_data(
+sigr/app.py:339:            snapshot_period=args.snapshot_period,
+sigr/app.py:404:            snapshot=args.snapshot,
+sigr/app.py:405:            params=args.params,
+sigr/app.py:427:@click.option('--snapshot', type=click.Path(), help='Snapshot prefix')
+sigr/app.py:473:@click.option('--fft', is_flag=True, help='Deprecaded. Perform FFT and use spectrum amplitude as image channels. Cannot be used on non-uniform (segment length) dataset like NinaPro')
+sigr/app.py:490:@click.option('--snapshot-period', type=int, default=1)
+sigr/app.py:519:        if args.snapshot:
+sigr/app.py:520:            args.snapshot = os.path.join(args.root, args.snapshot)
+sigr/app.py:528:            path = args.snapshot + '-%04d.params' % (i + 1)
+sigr/app.py:530:                logger.info('Found snapshot {}, exit', path)
+sigr/app.py:533:            '.cache/mat.s21.bandstop-45-55.s1000m.scale-01',
+sigr/app.py:580:            snapshot_period=args.snapshot_period,
+sigr/app.py:645:            snapshot=args.snapshot,
+sigr/app.py:646:            params=args.params,
+sigr/app.py:660:@click.option('--snapshot', type=click.Path())
+sigr/app.py:672:    snapshot,
+sigr/app.py:681:        if snapshot:
+sigr/app.py:682:            snapshot = os.path.join(root, snapshot)
+sigr/app.py:694:            '.cache/mat.s21.bandstop-45-55.s1000m.scale-01',
+sigr/app.py:708:            snapshot=snapshot
+sigr/app.py:743:            '.cache/sigr-inter-adabn-%d-v403/model-0060.params' % fold,
+sigr/app.py:748:        # mod.load_params('.cache/sigr-inter-%d-final/model-0060.params' % fold)
+sigr/evaluation.py:18:@utils.cached(ignore=['context'])
+sigr/evaluation.py:33:@utils.cached(ignore=['context'])
+sigr/utils/__init__.py:55:    return memo.cache(*args, **kargs)
+sigr/sklearn_module.py:31:        snapshot = kargs.pop('snapshot')
+sigr/sklearn_module.py:33:        jb.dump(self.clf, snapshot + '-0001.params')
+sigr/module.py:147:        if self.params_initialized and not force_init:
+sigr/module.py:181:        self.params_initialized = True
+sigr/module.py:432:        assert self.binded and self.params_initialized
+sigr/module.py:542:                and shared_module.binded and shared_module.params_initialized
+sigr/module.py:570:            self.params_initialized = True
+sigr/module.py:574:        if self.params_initialized:
+sigr/module.py:594:        assert self.binded and self.params_initialized
+sigr/module.py:631:        assert self.binded and self.params_initialized
+sigr/module.py:946:        self.snapshot_period = kargs.pop('snapshot_period', 1)
+sigr/module.py:994:        snapshot = kargs.pop('snapshot')
+sigr/module.py:1010:        if snapshot:
+sigr/module.py:1018:            checkpoint.append(do_checkpoint(snapshot, period=self.snapshot_period))
+sigr/module.py:1158:        assert self.binded and self.params_initialized
+sigr/module.py:1606:        self.params = kargs.pop('params')
+sigr/module.py:1619:        if not self.params_initialized:
+sigr/module.py:1620:            self.init_params(Load(self.params, default_init=self._get_init(), mod=self))
+sigr/module.py:1631:        if not self.params_initialized:
+sigr/module.py:1632:            self.init_params(Load(self.params, default_init=self._get_init(), mod=self))
+sigr/module.py:1640:@utils.cached
+
+===== REPOSITORY MODEL FILES =====
+
+===== REPOSITORY DATA FILES =====

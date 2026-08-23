@@ -1,0 +1,139 @@
+===== ALL DOCUMENTED URLS =====
+http://docker.io/
+http://mirrors.zju.edu.cn/ubuntu/
+https://github.com/ddtm/caffe/commit/7a2c1967b4ec54d771d1e746887be4b07a7a4975
+https://github.com/dmlc/mxnet
+https://github.com/dmlc/mxnet/
+https://github.com/NVIDIA/nvidia-docker
+http://zju-capg.org/myo/data/ninapro-db1.zip
+
+===== DATASET-RELATED DOCUMENTATION =====
+README.md:14:(2) train ConvNets on the training sets of CSL-HDEMG, CapgMyo and NinaPro DB1, respectively;
+README.md:19:# put NinaPro DB1 in .cache/ninapro-db1
+README.md:20:# put CapgMyo DB-a in .cache/dba
+README.md:21:# put CapgMyo DB-b in .cache/dbb
+README.md:22:# put CapgMyo DB-c in .cache/dbc
+README.md:23:# put CSL-HDEMG in .cache/csl
+README.md:29:Training on NinaPro and CapgMyo will take 1 to 2 hours depending on your GPU.
+README.md:30:Training on CSL-HDEMG will take several days.
+README.md:33:The NinaPro DB1 should be segmented according to the gesture labels and stored in Matlab format as follows.
+README.md:34:`.cache/ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` (frames x channels) represents the trial `ttt` of gesture `ggg` of subject `sss`.
+README.md:36:For example, `.cache/ninapro-db1/data/000/001/000_001_000.mat` is the 0th trial of 1st gesture of 0th subject,
+README.md:37:and `.cache/ninapro-db1/data/002/003/002_003_004.mat` is the 4th trial of 3th gesture of 2nd subject.
+README.md:38:You can download the prepared dataset from <http://zju-capg.org/myo/data/ninapro-db1.zip> or prepare it by yourself.
+scripts/train.sh:3:# Inter-subjet recognition of 8 gestures in CapgMyo DB-b
+scripts/train.sh:9:    --batch-size 1000 --decay-all --dataset dbb \
+scripts/train.sh:15:# Inter-session recognition of 8 gestures in CapgMyo DB-b
+scripts/train.sh:21:    --batch-size 1000 --decay-all --dataset dbb \
+scripts/train.sh:31:    --batch-size 1000 --decay-all --dataset dbb \
+scripts/train.sh:39:# Inter-subjet recognition of 12 gestures in CapgMyo DB-c
+scripts/train.sh:45:    --batch-size 1000 --decay-all --dataset dbc \
+scripts/train.sh:51:# Inter-session recognition of 27 gestures in CSL-HDEMG
+scripts/train.sh:57:    --batch-size 1000 --decay-all --adabn --minibatch --dataset csl \
+scripts/train.sh:68:    --batch-size 1000 --decay-all --adabn --minibatch --dataset csl \
+scripts/train.sh:76:# Inter-subject recognition of 52 gestures in NinaPro DB1 with calibration data
+scripts/train.sh:80:    --root .cache/sensors-ninapro-universal-one-fold-intra-subject-$i \
+scripts/train.sh:82:    --batch-size 1000 --decay-all --adabn --minibatch --dataset ninapro-db1/caputo \
+scripts/train.sh:90:    --root .cache/sensors-ninapro-one-fold-intra-subject-$i \
+scripts/train.sh:92:    --batch-size 1000 --decay-all --dataset ninapro-db1/caputo \
+scripts/train.sh:94:    --params .cache/sensors-ninapro-universal-one-fold-intra-subject-0/model-0028.params \
+scripts/test.py:8:from sigr.data import Preprocess, Dataset
+scripts/test.py:16:print('Inter-session CSL-HDEMG')
+scripts/test.py:21:        [Exp(dataset=Dataset.from_name('csl'), vote=-1,
+scripts/test.py:22:             dataset_args=dict(preprocess=Preprocess.parse('(csl-bandpass,csl-cut,median)')),
+scripts/test.py:33:print('Inter-subject CapgMyo DB-b')
+scripts/test.py:38:        [Exp(dataset=Dataset.from_name('dbb'),
+scripts/test.py:52:print('Inter-session CapgMyo DB-b')
+scripts/test.py:57:        [Exp(dataset=Dataset.from_name('dbb'),
+scripts/test.py:71:print('Inter-subject CapgMyo DB-c')
+scripts/test.py:76:        [Exp(dataset=Dataset.from_name('dbc'),
+scripts/test.py:90:print('Inter-subject NinaPro DB1')
+scripts/test.py:94:        [Exp(dataset=Dataset.from_name('ninapro-db1/caputo'),
+scripts/test.py:98:                      params='.cache/sensors-ninapro-one-fold-intra-subject-%d/model-0028.params'))],
+sigr/data/preprocess.py:89:class NinaProLowpass(Preprocess):
+sigr/data/preprocess.py:93:        if re.search('ninapro-lowpass', text):
+sigr/data/preprocess.py:100:        return 'NinaProLowpass()'
+sigr/data/preprocess.py:218:class NinaProPeakCut(Cut):
+sigr/data/preprocess.py:222:        matched = re.search('^ninapro-peak-(\d+)$', text)
+sigr/data/preprocess.py:233:        begin = np.argmax(_get_ninapro_amp(data, framerate)
+sigr/data/preprocess.py:239:        return 'NinaProPeakCut(window=%d)' % self.window
+sigr/data/preprocess.py:281:def _get_ninapro_amp(data, framerate):
+sigr/data/__init__.py:26:class Dataset(object):
+sigr/data/__init__.py:55:        assert inst is not None, 'Unknown dataset {}'.format(name)
+sigr/data/__init__.py:60:        if cls is Dataset:
+sigr/data/__init__.py:62:                if impl is not Dataset:
+sigr/data/__init__.py:835:from . import capgmyo, ninapro
+sigr/data/__init__.py:836:assert capgmyo, ninapro
+sigr/data/__init__.py:839:__all__ = ['Dataset', 'Preprocess', 'get_data']
+sigr/data/capgmyo/__init__.py:8:from .. import Dataset as Base, Combo, Trial, SingleSessionMixin
+sigr/data/capgmyo/__init__.py:66:class Dataset(SingleSessionMixin, Base):
+sigr/data/capgmyo/__init__.py:81:        if cls is not Dataset and text == cls.name:
+sigr/data/capgmyo/dbb.py:5:from . import Dataset as Base
+sigr/data/capgmyo/dbb.py:13:class Dataset(Base):
+sigr/data/capgmyo/dbc.py:2:from . import Dataset as Base
+sigr/data/capgmyo/dbc.py:5:class Dataset(Base):
+sigr/data/capgmyo/dba.py:2:from . import Dataset as Base
+sigr/data/capgmyo/dba.py:5:class Dataset(Base):
+sigr/data/ninapro/db1_g8.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1_g8.py:5:class Dataset(Base):
+sigr/data/ninapro/db1_g8.py:7:    name = 'ninapro-db1/g8'
+sigr/data/ninapro/__init__.py:8:from .. import Dataset as Base, Combo, Trial, SingleSessionMixin
+sigr/data/ninapro/__init__.py:23:class Dataset(SingleSessionMixin, Base):
+sigr/data/ninapro/__init__.py:43:        if cls is not Dataset and text == cls.name:
+sigr/data/ninapro/db1_matlab_lowpass.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1_matlab_lowpass.py:7:    name = 'ninapro-db1-matlab-lowpass'
+sigr/data/ninapro/db1_g12.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1_g12.py:5:class Dataset(Base):
+sigr/data/ninapro/db1_g12.py:7:    name = 'ninapro-db1/g12'
+sigr/data/ninapro/db1_g53.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1_g53.py:5:class Dataset(Base):
+sigr/data/ninapro/db1_g53.py:7:    name = 'ninapro-db1/g53'
+sigr/data/ninapro/db1_g5.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1_g5.py:5:class Dataset(Base):
+sigr/data/ninapro/db1_g5.py:7:    name = 'ninapro-db1/g5'
+sigr/data/ninapro/db1.py:2:from . import Dataset as Base
+sigr/data/ninapro/db1.py:5:class Dataset(Base):
+sigr/data/ninapro/db1.py:7:    name = 'ninapro-db1'
+sigr/data/ninapro/caputo.py:2:from . import Dataset as Base
+sigr/data/ninapro/caputo.py:5:class Dataset(Base):
+sigr/data/ninapro/caputo.py:7:    name = 'ninapro-db1/caputo'
+sigr/app.py:9:from .data import Preprocess, Dataset
+sigr/app.py:81:@click.option('--fft', is_flag=True, help='Deprecaded. Perform FFT and use spectrum amplitude as image channels. Cannot be used on non-uniform (segment length) dataset like NinaPro')
+sigr/app.py:123:@click.option('--dataset', type=click.Choice(['s21', 'csl',
+sigr/app.py:125:                                              'ninapro-db1-matlab-lowpass',
+sigr/app.py:126:                                              'ninapro-db1/caputo',
+sigr/app.py:127:                                              'ninapro-db1',
+sigr/app.py:128:                                              'ninapro-db1/g53',
+sigr/app.py:129:                                              'ninapro-db1/g5',
+sigr/app.py:130:                                              'ninapro-db1/g8',
+sigr/app.py:131:                                              'ninapro-db1/g12']), required=True)
+sigr/app.py:178:        dataset = Dataset.from_name(args.dataset)
+sigr/app.py:179:        get_crossval_data = getattr(dataset, 'get_%s_data' % args.crossval_type.replace('-', '_'))
+sigr/app.py:433:@click.option('--target-binary', is_flag=True, help='Make binary prediction of subject and upsampling target dataset')
+sigr/app.py:473:@click.option('--fft', is_flag=True, help='Deprecaded. Perform FFT and use spectrum amplitude as image channels. Cannot be used on non-uniform (segment length) dataset like NinaPro')
+sigr/app.py:515:    '''Inter-subject experiment on S21 dataset'''
+sigr/evaluation.py:19:def _crossval_predict_aux(self, Mod, get_crossval_val, fold, context, dataset_args=None):
+sigr/evaluation.py:28:        **(dataset_args or {})
+sigr/evaluation.py:34:def _crossval_predict_proba_aux(self, Mod, get_crossval_val, fold, context, dataset_args=None):
+sigr/evaluation.py:43:        **(dataset_args or {})
+sigr/evaluation.py:80:    def get_crossval_val_func(self, dataset):
+sigr/evaluation.py:81:        return getattr(dataset, 'get_%s_val' % self.crossval_type.replace('-', '_'))
+sigr/evaluation.py:89:    def transform(self, Mod, dataset, fold, dataset_args=None):
+sigr/evaluation.py:90:        get_crossval_val = self.get_crossval_val_func(dataset)
+sigr/evaluation.py:97:            dataset_args=dataset_args)
+sigr/evaluation.py:100:    def accuracy_mod(self, Mod, dataset, fold,
+sigr/evaluation.py:102:                     dataset_args=None,
+sigr/evaluation.py:104:        get_crossval_val = self.get_crossval_val_func(dataset)
+sigr/evaluation.py:110:            dataset_args=dataset_args)
+sigr/evaluation.py:117:        if hasattr(exp, 'Mod') and hasattr(exp, 'dataset'):
+sigr/evaluation.py:119:                                     dataset=exp.dataset,
+sigr/evaluation.py:122:                                     dataset_args=exp.get('dataset_args'))
+sigr/evaluation.py:147:            if hasattr(exp, 'Mod') and hasattr(exp, 'dataset'):
+sigr/evaluation.py:149:                                         dataset=exp.dataset,
+sigr/evaluation.py:152:                                         dataset_args=exp.get('dataset_args')))
+sigr/evaluation.py:166:                    dataset=exp.dataset,
+sigr/evaluation.py:169:                    dataset_args=exp.get('dataset_args'),
+sigr/evaluation.py:173:    def vote_accuracy_curve(self, Mod, dataset, fold, windows,
+sigr/evaluation.py:174:                            dataset_args=None,
+sigr/evaluation.py:176:        get_crossval_val = self.get_crossval_val_func(dataset)
+sigr/evaluation.py:182:            dataset_args=dataset_args)

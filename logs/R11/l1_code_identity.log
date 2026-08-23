@@ -1,0 +1,29 @@
+===== REMOTE =====
+origin	https://github.com/Answeror/adamyo (fetch)
+origin	https://github.com/Answeror/adamyo (push)
+
+===== COMMIT =====
+91508bc5230eb382f43848cc802219f1e9c764c2
+
+===== BRANCH =====
+master
+
+===== STATUS =====
+
+===== TAGS =====
+
+===== TOP LEVEL =====
+total 72
+drwxrwxr-x 6 bieuhuong bieuhuong  4096 Aug 23 14:11 .
+drwxrwxr-x 7 bieuhuong bieuhuong  4096 Aug 23 14:11 ..
+drwxrwxr-x 3 bieuhuong bieuhuong  4096 Aug 23 14:11 docker
+-rwxrwxr-x 1 bieuhuong bieuhuong     8 Aug 23 14:11 .dockerignore
+drwxrwxr-x 8 bieuhuong bieuhuong  4096 Aug 23 14:12 .git
+-rwxrwxr-x 1 bieuhuong bieuhuong    65 Aug 23 14:11 .gitignore
+-rwxrwxr-x 1 bieuhuong bieuhuong 35141 Aug 23 14:11 LICENSE
+-rwxrwxr-x 1 bieuhuong bieuhuong  2176 Aug 23 14:11 README.md
+drwxrwxr-x 2 bieuhuong bieuhuong  4096 Aug 23 14:11 scripts
+drwxrwxr-x 4 bieuhuong bieuhuong  4096 Aug 23 14:11 sigr
+
+===== LICENSE FILES =====
+./LICENSE

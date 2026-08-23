@@ -1,0 +1,75 @@
+===== docker/Dockerfile =====
+     1	FROM answeror/mxnet:f2684a6
+     2	MAINTAINER answeror <answeror@gmail.com>
+     3	
+     4	RUN apt-get install -y python-pip python-scipy
+     5	RUN pip install click logbook joblib nose
+     6	
+     7	RUN cd /mxnet && \
+     8	  git reset --hard && \
+     9	  git checkout master && \
+    10	  git pull
+    11	
+    12	RUN cd /mxnet && \
+    13	  git checkout 7a485bb && \
+    14	  git submodule update && \
+    15	  git checkout 887491d src/operator/elementwise_binary_broadcast_op-inl.h && \
+    16	  sed -i -e 's/CHECK(ksize_x <= dshape\[3\] && ksize_y <= dshape\[2\])/CHECK(ksize_x <= dshape[3] + 2 * param_.pad[1] \&\& ksize_y <= dshape[2] + 2 * param_.pad[0])/' src/operator/convolution-inl.h && \
+    17	  cp make/config.mk . && \
+    18	  echo "USE_CUDA=1" >>config.mk && \
+    19	  echo "USE_CUDA_PATH=/usr/local/cuda" >>config.mk && \
+    20	  echo "USE_CUDNN=1" >>config.mk && \
+    21	  echo "USE_BLAS=openblas" >>config.mk && \
+    22	  make clean && \
+    23	  make -j8 ADD_LDFLAGS=-L/usr/local/cuda/lib64/stubs
+    24	
+    25	ADD elementwise_binary_broadcast_op-inl.h /mxnet/src/operator/elementwise_binary_broadcast_op-inl.h
+    26	RUN cd /mxnet && \
+    27	  make clean && \
+    28	  make -j8 ADD_LDFLAGS=-L/usr/local/cuda/lib64/stubs
+    29	
+    30	RUN pip install jupyter pandas matplotlib seaborn scikit-learn
+    31	RUN mkdir -p -m 700 /root/.jupyter/ && \
+    32	  echo "c.NotebookApp.ip = '*'" >> /root/.jupyter/jupyter_notebook_config.py
+    33	EXPOSE 8888
+    34	CMD ["sh", "-c", "jupyter notebook"]
+    35	
+    36	WORKDIR /code
+
+===== docker/mxnet/Dockerfile =====
+     1	FROM nvidia/cuda:7.5-cudnn5-devel
+     2	MAINTAINER answeror <answeror@gmail.com>
+     3	
+     4	RUN echo "deb http://mirrors.zju.edu.cn/ubuntu/ trusty main restricted universe multiverse" > /etc/apt/sources.list && \
+     5	  echo "deb http://mirrors.zju.edu.cn/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list && \
+     6	  echo "deb http://mirrors.zju.edu.cn/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
+     7	  echo "deb http://mirrors.zju.edu.cn/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list && \
+     8	  echo "deb http://mirrors.zju.edu.cn/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
+     9	  echo "deb-src http://mirrors.zju.edu.cn/ubuntu/ trusty main restricted universe multiverse" >> /etc/apt/sources.list && \
+    10	  echo "deb-src http://mirrors.zju.edu.cn/ubuntu/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list && \
+    11	  echo "deb-src http://mirrors.zju.edu.cn/ubuntu/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
+    12	  echo "deb-src http://mirrors.zju.edu.cn/ubuntu/ trusty-proposed main restricted universe multiverse" >> /etc/apt/sources.list && \
+    13	  echo "deb-src http://mirrors.zju.edu.cn/ubuntu/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
+    14	  apt-get -qqy update
+    15	
+    16	# mxnet
+    17	RUN apt-get update && apt-get install -y \
+    18	  build-essential \
+    19	  git \
+    20	  libopenblas-dev \
+    21	  libopencv-dev \
+    22	  python-numpy \
+    23	  wget \
+    24	  unzip
+    25	RUN git clone --recursive https://github.com/dmlc/mxnet/ && cd mxnet && \
+    26	  git checkout f2684a6 && \
+    27	  sed -i -e 's/CHECK(ksize_x <= dshape\[3\] && ksize_y <= dshape\[2\])/CHECK(ksize_x <= dshape[3] + 2 * param_.pad[1] \&\& ksize_y <= dshape[2] + 2 * param_.pad[0])/' src/operator/convolution-inl.h && \
+    28	  cp make/config.mk . && \
+    29	  echo "USE_CUDA=1" >>config.mk && \
+    30	  echo "USE_CUDA_PATH=/usr/local/cuda" >>config.mk && \
+    31	  echo "USE_CUDNN=1" >>config.mk && \
+    32	  echo "USE_BLAS=openblas" >>config.mk && \
+    33	  make -j8 ADD_LDFLAGS=-L/usr/local/cuda/lib64/stubs
+    34	ENV LD_LIBRARY_PATH /usr/local/cuda/lib64:$LD_LIBRARY_PATH 
+    35	
+    36	ENV PYTHONPATH /mxnet/python

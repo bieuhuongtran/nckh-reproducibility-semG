@@ -1,0 +1,70 @@
+===== R11 A01 =====
+ATTEMPT_ID=A01
+REPAIR=replace legacy nvidia-docker launcher with recovered containerd runtime path
+SCIENTIFIC_COMMAND=python scripts/test.py
+START_TIME=2026-08-23T14:52:45+07:00
+
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+Inter-session CSL-HDEMG
+============
+Traceback (most recent call last):
+  File "scripts/test.py", line 29, in <module>
+    folds=np.arange(25))
+  File "/code/sigr/evaluation.py", line 141, in accuracies
+    acc.append(self.accuracy(exp=exp, fold=fold))
+  File "/code/sigr/evaluation.py", line 131, in accuracy
+    return self.accuracy_exp(**kargs)
+  File "/code/sigr/evaluation.py", line 122, in accuracy_exp
+    dataset_args=exp.get('dataset_args'))
+  File "/code/sigr/evaluation.py", line 110, in accuracy_mod
+    dataset_args=dataset_args)
+  File "/code/sigr/evaluation.py", line 65, in _crossval_predict
+    return func.call_and_shelve(self, Mod=Mod, fold=fold, context=context, **kargs).get()
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 476, in call_and_shelve
+    _, argument_hash, metadata = self._cached_call(args, kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 430, in _cached_call
+    out, metadata = self.call(*args, **kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 675, in call
+    output = self.func(*args, **kwargs)
+  File "/code/sigr/evaluation.py", line 30, in _crossval_predict_aux
+    return mod.predict(utils.LazyProxy(Val))
+  File "/code/sigr/module.py", line 1613, in predict
+    return _predict(utils.LazyProxy(self.Clone), eval_data)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 483, in __call__
+    return self._cached_call(args, kwargs)[0]
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 430, in _cached_call
+    out, metadata = self.call(*args, **kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 675, in call
+    output = self.func(*args, **kwargs)
+  File "/code/sigr/module.py", line 1644, in _predict
+    val.reset()
+  File "/code/sigr/utils/proxy.py", line 10, in __getattr__
+    return getattr(self._inst, name)
+  File "/code/sigr/utils/proxy.py", line 8, in __getattr__
+    self._inst = self._make()
+  File "/code/sigr/data/csl.py", line 211, in get_inter_session_val
+    shuffle=False)
+  File "/code/sigr/data/__init__.py", line 330, in get_data
+    trial = get_trial(root=root, combo=combo)
+  File "/code/sigr/data/csl.py", line 297, in __call__
+    data = _get_data(path, self.preprocess)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 483, in __call__
+    return self._cached_call(args, kwargs)[0]
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 430, in _cached_call
+    out, metadata = self.call(*args, **kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 675, in call
+    output = self.func(*args, **kwargs)
+  File "/code/sigr/data/csl.py", line 311, in _get_data
+    data = sio.loadmat(path)['gestures']
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 125, in loadmat
+    MR = mat_reader_factory(file_name, appendmat, **kwargs)
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 54, in mat_reader_factory
+    byte_stream = _open_file(file_name, appendmat)
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 28, in _open_file
+    raise IOError(e)
+IOError: [Errno 2] No such file or directory: '/code/.cache/csl/subject1/session1/gest1.mat'
+
+SCIENTIFIC_COMMAND_EXIT_CODE=1
+END_TIME=2026-08-23T14:52:48+07:00
+ATTEMPT_EXIT_CODE=1

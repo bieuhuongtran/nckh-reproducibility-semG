@@ -1,0 +1,15 @@
+===== SKOPEO =====
+
+===== PODMAN =====
+
+===== NERDCTL =====
+
+===== CTR =====
+/usr/bin/ctr
+
+===== RUNNING DOCKER CONTAINERS =====
+NAMES              IMAGE         STATUS
+odoo19_01-odoo-1   odoo:19       Up 3 hours
+odoo19_01-db-1     postgres:16   Up 3 hours
+odoo19_02-odoo-1   odoo:19       Up 3 hours
+odoo19_02-db-1     postgres:16   Up 3 hours

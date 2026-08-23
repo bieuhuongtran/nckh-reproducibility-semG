@@ -1,0 +1,4 @@
+2016-09-21: Pulling from answeror/sigr
+d4ba3cdad88f: Download complete
+failed to unpack image on snapshotter overlayfs: apply layer error for "docker.io/answeror/sigr:2016-09-21": failed to extract layer sha256:7394707b3914f5b790ab676160cf44bc8987afaf6cff498644e65dd464e5a7bf: NotFound: failed to get reader from content store: content digest sha256:6599cadaf950a71af51aa84b85e6cdb1990287b79f8e71a78f6986b318d4c4a0: not found
+DOCKER_PULL_EXIT_CODE=1

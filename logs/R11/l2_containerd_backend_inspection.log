@@ -1,0 +1,28 @@
+===== CTR VERSION =====
+Client:
+  Version:  v2.3.3
+  Revision: aad11006b869517fcd3009450b6f82da282e1a9b
+  Go version: go1.26.3
+
+time="2026-08-23T14:24:40+07:00" level=warning msg="Failed to check deprecations" error="connection error: desc = \"transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""
+ctr: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied"
+
+===== CONTAINERD PROCESSES =====
+root        1406       1  0 11:25 ?        00:00:17 /usr/bin/containerd
+root        1451       1  0 11:25 ?        00:00:11 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root        2202       1  0 11:25 ?        00:00:02 /usr/bin/containerd-shim-runc-v2 -namespace moby -id f376b296e26f091a758afb08e70576c51d1259d4f7efb1a5b5afb5e98dfbc127 -address /run/containerd/containerd.sock
+root        2204       1  0 11:25 ?        00:00:02 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 4fd9294105ea6ddc4aee3efec9e1d6300e3d8b22c4378d01ff8525f051347cc3 -address /run/containerd/containerd.sock
+root        2206       1  0 11:25 ?        00:00:01 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 4e8a6ad353da49ea20a64e8a067eccdad01ac86c0ed9c979b6364bcb28ab6f47 -address /run/containerd/containerd.sock
+root        2239       1  0 11:25 ?        00:00:01 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 67239386aa5891ab3224cf6411681bc28afcd10c8dbe5f4ac3e1108b5cbecb63 -address /run/containerd/containerd.sock
+bieuhuo+    8799    7515  0 14:24 pts/0    00:00:00 tee /home/bieuhuong/nckh_reproducibility/logs/R11/l2_containerd_backend_inspection.log
+
+===== CONTAINERD SOCKETS =====
+ls: cannot access '/var/run/docker/containerd/containerd.sock': Permission denied
+srw-rw---- 1 root root 0 Aug 23 11:24 /run/containerd/containerd.sock
+
+===== DEFAULT CTR NAMESPACES =====
+time="2026-08-23T14:24:40+07:00" level=warning msg="Failed to check deprecations" error="connection error: desc = \"transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied\""
+ctr: connection error: desc = "transport: Error while dialing: dial unix /run/containerd/containerd.sock: connect: permission denied"
+
+===== DOCKER-MANAGED CTR NAMESPACES =====
+ctr: cannot access socket /var/run/docker/containerd/containerd.sock: stat /var/run/docker/containerd/containerd.sock: permission denied

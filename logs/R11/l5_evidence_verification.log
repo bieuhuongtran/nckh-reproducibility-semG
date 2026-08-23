@@ -1,0 +1,97 @@
+===== R11 EVIDENCE FILES =====
+logs/R11/A00_documented_test_workflow.log
+logs/R11/A01_container_runtime_repair_test.log
+logs/R11/.gitkeep
+logs/R11/l1_code_identity.log
+logs/R11/l2_alternative_container_runtime_inspection.log
+logs/R11/l2_containerd_backend_inspection.log
+logs/R11/l2_ctr_isolated_image_pull.log
+logs/R11/l2_ctr_local_pull.log
+logs/R11/l2_dockerfile_inspection.log
+logs/R11/l2_docker_storage_inspection.log
+logs/R11/l2_documented_image_pull.log
+logs/R11/l2_documented_image_pull_retry1.log
+logs/R11/l2_environment_documentation.log
+logs/R11/l2_exact_blob_read_error.log
+logs/R11/l2_image_materialization_probe.log
+logs/R11/l2_mxnet_cpu_compute_probe.log
+logs/R11/l2_mxnet_gpu_compute_probe.log
+logs/R11/l2_recovered_container_basic_probe.log
+logs/R11/l2_recovered_mxnet_stack_probe.log
+logs/R11/l2_registry_blob_probe.log
+logs/R11/l2_registry_manifest_inspection.log
+logs/R11/l2_runtime_availability.log
+logs/R11/l3_capgmyo_external_source_probe.log
+logs/R11/l3_csl_current_official_source_probe.log
+logs/R11/l3_data_model_provenance_inspection.log
+logs/R11/l3_dataset_source_documentation.log
+logs/R11/l3_ninapro_documented_url_probe.log
+logs/R11/l3_ninapro_documented_url_probe_retry1.log
+logs/R11/l5_evidence_verification.log
+metadata/R11/R11_RECORD.md
+
+===== R11 LOG COUNT =====
+29
+
+===== R11 SHA256 =====
+9f26193be6f43d1bba18a2aa442ef55042139f99a555aa0677eb47d2cdb32e43  logs/R11/A00_documented_test_workflow.log
+33730e60710c358b722a783af3d896c823c535921b4f1b2b14504b2deec1c89a  logs/R11/A01_container_runtime_repair_test.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  logs/R11/.gitkeep
+49b4eeed778143074028a1f84274b7388e7ab54925a84fd2b44819c0a06f07df  logs/R11/l1_code_identity.log
+663f89cf6cad4d273b464eaa1292c12fb1e5eefd65c5e0af66e2f8848bf57d83  logs/R11/l2_alternative_container_runtime_inspection.log
+f4b666939b1a10ce42da802ff0a139d3fa763f90f2202cca7d3c2761468612a8  logs/R11/l2_containerd_backend_inspection.log
+6f57724ffcfb2867853071ee353692f9f78a16392ab51ea0a79583d42f1da7ba  logs/R11/l2_ctr_isolated_image_pull.log
+2df10596165b93f81bb65e4c04a481b56ad90824267bf201e0e2ba48065d4b14  logs/R11/l2_ctr_local_pull.log
+b619a342006cae8e9658ece5a32a08cfe36c7f147dcd8ec415aebee2638dd728  logs/R11/l2_dockerfile_inspection.log
+e3529b6dcb8ed774e045cd7087aabc3ddacd928aa432c74f082871fbfbc89d94  logs/R11/l2_docker_storage_inspection.log
+5f397fdd8275b96969156942f72c090cfb2fca2aa8797c953010364115f90794  logs/R11/l2_documented_image_pull.log
+7b039050229b761f1ef8c8dbd3b5dfe823fa15a024c037b2d62a736b2cb3f5d4  logs/R11/l2_documented_image_pull_retry1.log
+b5cb7f1ed14f3a3184f2b1927bed0e442af6843452e7ea24ffe746951543db4a  logs/R11/l2_environment_documentation.log
+395e7c8b438da99347d7299a39695fadb4e05035bd7a81c0d3eb5ca960a7f668  logs/R11/l2_exact_blob_read_error.log
+8fbff81c791530d99947ad9452480d767c1e89679f764bea1cdf6421a87bb17f  logs/R11/l2_image_materialization_probe.log
+84378e0b9d56b3ba2c75aa0cb6775e38e28f839b218c7abaf1075570a185c911  logs/R11/l2_mxnet_cpu_compute_probe.log
+e4d00bb4101947284bc1220fe9bc44cc450719ecd5242de7f20a5142becb84fc  logs/R11/l2_mxnet_gpu_compute_probe.log
+8fdd4923b875a45c8b569c328820c36f3052b8a91edf135827245766b02748c5  logs/R11/l2_recovered_container_basic_probe.log
+952e160248354d66ef67e88326de9f01db124d6a5601406f14c9b41fe5e589b0  logs/R11/l2_recovered_mxnet_stack_probe.log
+f6f8b4025f01040b83d6d8695758deb1b2900ae24dedc080ca5032f4e6ba5018  logs/R11/l2_registry_blob_probe.log
+be7a7a4ec47e898a0117534ee313619f4b3c685d6515bba39220f17cf5cb2dc3  logs/R11/l2_registry_manifest_inspection.log
+8fd25518bf547057b8aa11ce95dfedeca524f5213bae80110751aee53b6b7155  logs/R11/l2_runtime_availability.log
+7e2bb54513c20ac3304ec42502368ebe94e3350f2c36a65afce0606cc747d1f7  logs/R11/l3_capgmyo_external_source_probe.log
+7b56931265f8311af711186f3491e63783df8007b484850bde6df46e5b8ba4c8  logs/R11/l3_csl_current_official_source_probe.log
+30c1b5d5fa15d47fae18434ab46082814a4e918a86a089f7681026cb1f45931f  logs/R11/l3_data_model_provenance_inspection.log
+78da7ef073b5084bcc5400e513cc393f5de7d0dd4886f41d072ad1ee5764cb7c  logs/R11/l3_dataset_source_documentation.log
+71278ab1739836d123e5f57d6afe1a43813c1613dc13fae61b0ff883f46df4a9  logs/R11/l3_ninapro_documented_url_probe.log
+ebc0179c5b8e5417288dbd0992f54cd8f2945de8f2a403d3086dd068a3b712e0  logs/R11/l3_ninapro_documented_url_probe_retry1.log
+b3c4e77c47ae4cd19fd59e3366a0dbfd653ab67510195ef7d60acb09b9faf5cd  logs/R11/l5_evidence_verification.log
+d7b87ff284703c9676d096f69fbbf3053bfc41699fd7a97455e92acbf717b9a1  metadata/R11/R11_RECORD.md
+
+===== GIT STATUS =====
+?? logs/R11/A00_documented_test_workflow.log
+?? logs/R11/A01_container_runtime_repair_test.log
+?? logs/R11/l1_code_identity.log
+?? logs/R11/l2_alternative_container_runtime_inspection.log
+?? logs/R11/l2_containerd_backend_inspection.log
+?? logs/R11/l2_ctr_isolated_image_pull.log
+?? logs/R11/l2_ctr_local_pull.log
+?? logs/R11/l2_docker_storage_inspection.log
+?? logs/R11/l2_dockerfile_inspection.log
+?? logs/R11/l2_documented_image_pull.log
+?? logs/R11/l2_documented_image_pull_retry1.log
+?? logs/R11/l2_environment_documentation.log
+?? logs/R11/l2_exact_blob_read_error.log
+?? logs/R11/l2_image_materialization_probe.log
+?? logs/R11/l2_mxnet_cpu_compute_probe.log
+?? logs/R11/l2_mxnet_gpu_compute_probe.log
+?? logs/R11/l2_recovered_container_basic_probe.log
+?? logs/R11/l2_recovered_mxnet_stack_probe.log
+?? logs/R11/l2_registry_blob_probe.log
+?? logs/R11/l2_registry_manifest_inspection.log
+?? logs/R11/l2_runtime_availability.log
+?? logs/R11/l3_capgmyo_external_source_probe.log
+?? logs/R11/l3_csl_current_official_source_probe.log
+?? logs/R11/l3_data_model_provenance_inspection.log
+?? logs/R11/l3_dataset_source_documentation.log
+?? logs/R11/l3_ninapro_documented_url_probe.log
+?? logs/R11/l3_ninapro_documented_url_probe_retry1.log
+?? logs/R11/l5_evidence_verification.log
+?? metadata/R11/

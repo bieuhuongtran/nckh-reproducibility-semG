@@ -1,0 +1,7 @@
+===== EXTERNAL CAPGMYO SOURCE =====
+Source: http://zju-capg.org/myo/data
+
+curl: (6) Could not resolve host: zju-capg.org
+
+CURL_EXIT_CODE=6
+CAPGMYO_SOURCE_PROBE_EXIT_CODE=6

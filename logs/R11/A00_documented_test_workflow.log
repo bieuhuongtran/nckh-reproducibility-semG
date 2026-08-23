@@ -1,0 +1,10 @@
+===== R11 A00 =====
+ATTEMPT_ID=A00
+COMMAND=scripts/test.sh
+START_TIME=2026-08-23T14:50:45+07:00
+
+scripts/rundocker.sh: line 3: nvidia-docker: command not found
+
+SCIENTIFIC_COMMAND_EXIT_CODE=127
+END_TIME=2026-08-23T14:50:45+07:00
+ATTEMPT_EXIT_CODE=127
