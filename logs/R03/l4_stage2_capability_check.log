@@ -1,0 +1,54 @@
+===== R03 STAGE 2 CAPABILITY CHECK =====
+
+===== GPU / CUDA =====
+nvidia-smi NOT FOUND
+Command 'nvidia-smi' not found, but can be installed with:
+sudo apt install nvidia-utils-525         # version 525.147.05-0ubuntu1, or
+sudo apt install nvidia-utils-525-server  # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-470-server  # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535         # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535-server  # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-565-server  # version 565.57.01-0ubuntu0.24.04.3
+sudo apt install nvidia-utils-580         # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-580-server  # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-470         # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-550-server  # version 550.163.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595         # version 595.71.05-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595-server  # version 595.71.05-0ubuntu0.24.04.1
+
+===== NVIDIA DEVICES =====
+NO /dev/nvidia DEVICES
+
+===== PCI NVIDIA =====
+00:0f.0 VGA compatible controller: VMware SVGA II Adapter
+
+===== EXISTING TORCH CHECK =====
+--- r03_stage1 ---
+torch ABSENT: ModuleNotFoundError("No module named 'torch'")
+
+--- conda base ---
+torch ABSENT: ModuleNotFoundError("No module named 'torch'")
+
+===== ADANN TRANSITIVE IMPORTS =====
+
+----- LearnFeatures/train_network_with_TL.py -----
+fatal: path 'LearnFeatures/train_network_with_TL.py' does not exist in 'a935b31774407fb823714a672dfd713322a8371c'
+
+----- Models/rawConvNet.py -----
+fatal: path 'Models/rawConvNet.py' does not exist in 'a935b31774407fb823714a672dfd713322a8371c'
+
+----- Models/model_training.py -----
+fatal: path 'Models/model_training.py' does not exist in 'a935b31774407fb823714a672dfd713322a8371c'
+
+----- LearnFeatures/utils_learn_features.py -----
+fatal: path 'LearnFeatures/utils_learn_features.py' does not exist in 'a935b31774407fb823714a672dfd713322a8371c'
+
+----- PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py -----
+fatal: path 'PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py' does not exist in 'a935b31774407fb823714a672dfd713322a8371c'
+
+===== CUDA ASSUMPTIONS =====
+fatal: unable to parse object: a935b31774407fb823714a672dfd713322a8371c
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  1.5G  97% /

@@ -1,0 +1,56 @@
+===== R03 STAGE 2 CAPABILITY CHECK NOTE =====
+
+Raw_Log:
+logs/R03/l4_stage2_capability_check.log
+
+The raw capability-check log contains two distinct parts.
+
+===== VALID HOST-CAPABILITY EVIDENCE =====
+
+The following observations are valid:
+
+nvidia-smi:
+NOT FOUND
+
+/dev/nvidia*:
+ABSENT
+
+PCI graphics device:
+VMware SVGA II Adapter
+
+PyTorch in r03_stage1:
+ABSENT
+
+PyTorch in conda base:
+ABSENT
+
+These observations establish that the current VMware audit host does
+not expose an NVIDIA CUDA-capable GPU.
+
+===== INVALID STATIC GIT SUBSECTION =====
+
+The same diagnostic command was accidentally launched from the
+nckh_reproducibility repository because the intended initial `cd`
+command was mistyped.
+
+Therefore messages such as:
+
+fatal: path ... does not exist in a935b31
+fatal: unable to parse object: a935b31
+
+are DIAGNOSTIC_HARNESS_ERRORS.
+
+They are not R03 artifact failures and are not used to assess the
+scientific source.
+
+The static source inspection was subsequently rerun correctly using
+git -C against the R03 artifact repository and preserved in:
+
+logs/R03/l4_stage2_static_check_corrected.log
+
+Classification:
+
+RAW_LOG_PRESERVED = YES
+HARNESS_ERROR = YES
+ARTIFACT_FAILURE_FROM_GIT_ERRORS = NO
+A04_STARTED = NO
