@@ -1,0 +1,620 @@
+===== EXECUTION COMMIT =====
+Commit: a935b31774407fb823714a672dfd713322a8371c
+Date: 2019-12-03 16:51:30 -0400
+Subject: Update README.md
+
+===== TORCH IMPORTS =====
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:4:import torch
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:5:import torch
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:6:import torch.nn as nn
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:7:import torch.optim as optim
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:5:import torch
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:6:import torch.nn as nn
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:7:import torch.optim as optim
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:5:import torch
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:6:import torch.nn as nn
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:8:from torch.autograd import Variable
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:4:import torch
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:5:import torch.nn as nn
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:6:import torch.nn.functional as F
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:1:from torch.autograd import Function
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:4:import torch
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:5:from torch.utils.data import TensorDataset
+
+===== POTENTIALLY VERSION-SENSITIVE TORCH APIS =====
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:22:    best_weights = torch.load(path_weights)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:24:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:47:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:20:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:23:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:24:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:33:    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:42:    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:43:    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:54:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:55:    best_weights = torch.load(path_weights)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:57:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:69:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:71:                _, predicted = torch.max(output.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:24:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:33:    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:41:    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:52:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:53:    best_weights = torch.load(path_weights)
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:65:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:67:                _, predicted = torch.max(output.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:8:from torch.autograd import Variable
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:21:def batch_norm_requires_grad(model, requires_grad):
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:29:                                param.requires_grad = requires_grad
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:32:                        param.requires_grad = requires_grad
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:36:                    param.requires_grad = requires_grad
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:69:                inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:71:                optimizer.zero_grad()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:77:                    loss.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:98:                scheduler.step(epoch_loss)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:151:                inputs, labels = Variable(inputs.cuda()), Variable(labels.cuda())
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:153:                optimizer.zero_grad()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:158:                    _, predictions = torch.max(outputs.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:160:                    loss.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:170:                        _, predictions = torch.max(outputs.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:177:                running_corrects += torch.sum(predictions == labels.data)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:186:                scheduler.step(epoch_loss)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:248:                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:253:                optimizer_class.zero_grad()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:255:                                                                                        torch.zeros(
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:257:                                                                                            device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:261:                loss_source.backward(retain_graph=True)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:281:                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:284:                    cross_entropy_loss_for_domain(output_domain_target, torch.ones(len(output_domain_target),
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:285:                                                                                   device='cuda', dtype=torch.long)))
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:290:                loss_target.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:302:                _, predictions_class = torch.max(output_class_source.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:304:                _, predictions_domain_source = torch.max(output_domain_source.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:306:                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:309:                _, prediction_domain_target = torch.max(output_domain_target.data, 1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:310:                accuracy_target_domain += torch.sum(prediction_domain_target == torch.ones_like(
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:311:                    prediction_domain_target, device='cuda', dtype=torch.long)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:331:                        inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:345:                scheduler.step(epoch_validation_loss)
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:49:        model_parameters = filter(lambda p: p.requires_grad, self.parameters())
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:67:        #features_extracted = F.adaptive_avg_pool2d(x, (self._number_of_channel_input, 1)).view(
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:74:            reversed_layer = ReversalGradientLayerF.grad_reverse(features_extracted, lambda_value)
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:118:                param.requires_grad = False
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:1:from torch.autograd import Function
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:4:class ReversalGradientLayerF(Function):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:11:    def backward(ctx, grad_output):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:17:        return ReversalGradientLayerF.apply(x, constant)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:5:from torch.utils.data import TensorDataset
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:55:        examplesloader = torch.utils.data.DataLoader(train, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:64:            validationloader = torch.utils.data.DataLoader(validation, batch_size=len(X_valid), shuffle=shuffle,
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:150:    examplesloader = torch.utils.data.DataLoader(train, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:156:        validationloader = torch.utils.data.DataLoader(validation, batch_size=batch_size, shuffle=shuffle,
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:185:        examplesloader = torch.utils.data.DataLoader(train, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:192:            validationloader = torch.utils.data.DataLoader(validation, batch_size=len(X_valid), shuffle=shuffle,
+
+===== MODEL TRAINING FUNCTIONS =====
+     1	import time
+     2	import copy
+     3	import numpy as np
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	
+     8	from torch.autograd import Variable
+     9	
+    10	
+    11	def get_inputs_domain(dataloaders, current_domain_index):
+    12	    random_vector_index_domain = np.arange(len(dataloaders))
+    13	    np.random.shuffle(random_vector_index_domain)
+    14	    for i in random_vector_index_domain:
+    15	        if i != current_domain_index:
+    16	            for _, data in enumerate(dataloaders[i]):
+    17	                inputs, labels = data
+    18	                return inputs, i
+    19	
+    20	
+    21	def batch_norm_requires_grad(model, requires_grad):
+    22	    for child in model.children():
+    23	        if isinstance(child, nn.ModuleList) is True:
+    24	            for child_child in child.children():
+    25	                if isinstance(child_child, nn.ModuleList):
+    26	                    for child_child_child in child_child.children():
+    27	                        if isinstance(child_child_child, nn.BatchNorm2d):
+    28	                            for param in child_child_child.parameters():
+    29	                                param.requires_grad = requires_grad
+    30	                if isinstance(child_child, nn.BatchNorm2d):
+    31	                    for param in child_child.parameters():
+    32	                        param.requires_grad = requires_grad
+    33	        else:
+    34	            if isinstance(child, nn.BatchNorm2d) is True:
+    35	                for param in child.parameters():
+    36	                    param.requires_grad = requires_grad
+    37	                print(child)
+    38	
+    39	    return model
+    40	
+    41	def train_regressor(model, criterion, optimizer, scheduler, dataloaders, num_epochs=500, precision=1e-8):
+    42	    since = time.time()
+    43	
+    44	    best_loss = float('inf')
+    45	
+    46	    patience = 30
+    47	    patience_increase = 10
+    48	
+    49	    best_weights = copy.deepcopy(model.state_dict())
+    50	    for epoch in range(num_epochs):
+    51	        epoch_start = time.time()
+    52	        print('Epoch {}/{}'.format(epoch, num_epochs - 1))
+    53	        print('-' * 10)
+    54	
+    55	        # Each epoch has a training and validation phase
+    56	        for phase in ['train', 'val']:
+    57	            if phase == 'train':
+    58	                model.train(True)  # Set model to training mode
+    59	            else:
+    60	                model.train(False)  # Set model to evaluate mode
+    61	
+    62	            running_loss = 0.
+    63	            total = 0
+    64	
+    65	            for i, data in enumerate(dataloaders[phase], 0):
+    66	                # get the inputs
+    67	                inputs, labels = data
+    68	
+    69	                inputs, labels = inputs.cuda(), labels.cuda()
+    70	                # zero the parameter gradients
+    71	                optimizer.zero_grad()
+    72	                if phase == 'train':
+    73	                    model.train()
+    74	                    # forward
+    75	                    outputs = model(inputs, use_regressor_forward=True).view(-1)
+    76	                    loss = criterion(outputs, labels)
+    77	                    loss.backward()
+    78	                    optimizer.step()
+    79	                    loss = loss.item()
+    80	
+    81	                else:
+    82	                    with torch.no_grad():
+    83	                        model.eval()
+    84	                        # forward
+    85	                        outputs = model(inputs, use_regressor_forward=True).view(-1)
+    86	                        loss = criterion(outputs, labels)
+    87	                        loss = loss.item()
+    88	
+    89	                # statistics
+    90	                running_loss += loss
+    91	                total += labels.size(0)
+    92	
+    93	            epoch_loss = running_loss / total
+    94	            print('{} Loss: {:.8f}'.format(phase, epoch_loss))
+    95	
+    96	            # deep copy the model
+    97	            if phase == 'val':
+    98	                scheduler.step(epoch_loss)
+    99	                if epoch_loss + precision < best_loss:
+   100	                    print("New best validation loss:", epoch_loss)
+   101	                    best_loss = epoch_loss
+   102	                    best_weights = copy.deepcopy(model.state_dict())
+   103	                    patience = patience_increase + epoch
+   104	        print("Epoch {} of {} took {:.3f}s".format(
+   105	            epoch + 1, num_epochs, time.time() - epoch_start))
+   106	        if epoch > patience:
+   107	            break
+   108	
+   109	    print()
+   110	
+   111	    time_elapsed = time.time() - since
+   112	
+   113	    print('Training complete in {:.0f}m {:.0f}s'.format(
+   114	        time_elapsed // 60, time_elapsed % 60))
+   115	    print('Best val loss: {:4f}'.format(best_loss))
+   116	    # load best model weights
+   117	    model.load_state_dict(copy.deepcopy(best_weights))
+   118	    model.eval()
+   119	    return model
+   120	
+   121	
+   122	def train_model_no_TL(model, criterion, optimizer, scheduler, dataloaders, num_epochs=500, precision=1e-8):
+   123	    since = time.time()
+   124	
+   125	    best_loss = float('inf')
+   126	
+   127	    patience = 30
+   128	    patience_increase = 30
+   129	
+   130	    best_weights = copy.deepcopy(model.state_dict())
+   131	    for epoch in range(num_epochs):
+   132	        epoch_start = time.time()
+   133	        print('Epoch {}/{}'.format(epoch, num_epochs - 1))
+   134	        print('-' * 10)
+   135	
+   136	        # Each epoch has a training and validation phase
+   137	        for phase in ['train', 'val']:
+   138	            if phase == 'train':
+   139	                model.train(True)  # Set model to training mode
+   140	            else:
+   141	                model.train(False)  # Set model to evaluate mode
+   142	
+   143	            running_loss = 0.
+   144	            running_corrects = 0
+   145	            total = 0
+   146	
+   147	            for i, data in enumerate(dataloaders[phase], 0):
+   148	                # get the inputs
+   149	                inputs, labels = data
+   150	
+   151	                inputs, labels = Variable(inputs.cuda()), Variable(labels.cuda())
+   152	                # zero the parameter gradients
+   153	                optimizer.zero_grad()
+   154	                if phase == 'train':
+   155	                    model.train()
+   156	                    # forward
+   157	                    outputs, _ = model(inputs)
+   158	                    _, predictions = torch.max(outputs.data, 1)
+   159	                    loss = criterion(outputs, labels)
+   160	                    loss.backward()
+   161	                    optimizer.step()
+   162	                    loss = loss.item()
+   163	
+   164	                else:
+   165	                    model.eval()
+   166	                    with torch.no_grad():
+   167	
+   168	                        # forward
+   169	                        outputs, _ = model(inputs)
+   170	                        _, predictions = torch.max(outputs.data, 1)
+   171	
+   172	                        loss = criterion(outputs, labels)
+   173	                        loss = loss.item()
+   174	
+   175	                # statistics
+   176	                running_loss += loss
+   177	                running_corrects += torch.sum(predictions == labels.data)
+   178	                total += labels.size(0)
+   179	
+   180	            epoch_loss = running_loss / total
+   181	            epoch_acc = running_corrects.item() / total
+   182	            print('{} Loss: {:.8f} Acc: {:.8}'.format(phase, epoch_loss, epoch_acc))
+   183	
+   184	            # deep copy the model
+   185	            if phase == 'val':
+   186	                scheduler.step(epoch_loss)
+   187	                if epoch_loss + precision < best_loss:
+   188	                    print("New best validation loss:", epoch_loss)
+   189	                    best_loss = epoch_loss
+   190	                    best_weights = copy.deepcopy(model.state_dict())
+   191	                    patience = patience_increase + epoch
+   192	        print("Epoch {} of {} took {:.3f}s".format(
+   193	            epoch + 1, num_epochs, time.time() - epoch_start))
+   194	        if epoch > patience:
+   195	            break
+   196	    print()
+   197	
+   198	    time_elapsed = time.time() - since
+   199	
+   200	    print('Training complete in {:.0f}m {:.0f}s'.format(
+   201	        time_elapsed // 60, time_elapsed % 60))
+   202	    print('Best val loss: {:4f}'.format(best_loss))
+   203	    return best_weights
+   204	
+   205	def pre_train_model(model, cross_entropy_loss_for_class, cross_entropy_loss_for_domain, optimizer_class, scheduler,
+   206	                    dataloaders, num_epochs=500, precision=1e-8, weight_domain_loss=1e-1):
+   207	    since = time.time()
+   208	    # Create a list of dictionaries that will hold the weights of the batch normalisation layers for each dataset
+   209	    #  (i.e. each participants)
+   210	    list_dictionaries_BN_weights = []
+   211	    for index_BN_weights in range(len(dataloaders['val'])):
+   212	        state_dict = model.state_dict()
+   213	        batch_norm_dict = {}
+   214	        for key in state_dict:
+   215	            if "batchNorm" in key:
+   216	                batch_norm_dict.update({key: state_dict[key]})
+   217	        list_dictionaries_BN_weights.append(copy.deepcopy(batch_norm_dict))
+   218	
+   219	    best_loss = float('inf')
+   220	    best_weights = copy.deepcopy(model.state_dict())
+   221	    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+   222	
+   223	    patience = 30
+   224	    patience_increase = 30
+   225	    for epoch in range(num_epochs):
+   226	        epoch_start = time.time()
+   227	        print('Epoch {}/{}'.format(epoch, num_epochs - 1))
+   228	        print('-' * 10)
+   229	
+   230	        'Training'
+   231	        loss_main_sum, n_total = 0, 0
+   232	        loss_domain_sum, loss_source_class_sum = 0, 0
+   233	        accuracy_source_class_sum, accuracy_source_domain, accuracy_target_domain = 0., 0., 0.
+   234	
+   235	        # Get a random order for the training dataset
+   236	        random_vec = np.arange(len(dataloaders['train']))
+   237	        np.random.shuffle(random_vec)
+   238	
+   239	        lambda_value = 1.
+   240	        for dataset_index in random_vec:
+   241	            # Retrieves the BN weights calculated so far for this dataset
+   242	            BN_weights = list_dictionaries_BN_weights[dataset_index]
+   243	            model.load_state_dict(BN_weights, strict=False)
+   244	            model.train()
+   245	            for i, data in enumerate(dataloaders['train'][dataset_index], 0):
+   246	                # get the source inputs
+   247	                inputs_source, labels_source = data
+   248	                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+   249	
+   250	                # pass the source input through the model
+   251	                output_class_source, output_domain_source, _ = model(inputs_source, lambda_value)
+   252	                loss_classification_source = cross_entropy_loss_for_class(output_class_source, labels_source)
+   253	                optimizer_class.zero_grad()
+   254	                loss_domain_discrimination_source = 0.5 * cross_entropy_loss_for_domain(output_domain_source,
+   255	                                                                                        torch.zeros(
+   256	                                                                                            len(output_domain_source),
+   257	                                                                                            device='cuda',
+   258	                                                                                            dtype=torch.long))
+   259	
+   260	                loss_source = loss_classification_source
+   261	                loss_source.backward(retain_graph=True)
+   262	                optimizer_class.step()
+   263	
+   264	                # Save the BN statistics for this dataset
+   265	                state_dict = model.state_dict()
+   266	                batch_norm_dict = {}
+   267	                for key in state_dict:
+   268	                    if "batchNorm" in key:
+   269	                        batch_norm_dict.update({key: state_dict[key]})
+   270	                list_dictionaries_BN_weights[dataset_index] = copy.deepcopy(batch_norm_dict)
+   271	                'Handle the target data'
+   272	                # get the target input
+   273	                inputs_from_adversarial_domain, adversarial_domain_index = get_inputs_domain(dataloaders['train'],
+   274	                                                                                             current_domain_index=
+   275	                                                                                             dataset_index)
+   276	                # Load the BN statistics for the domain
+   277	                BN_weights = copy.deepcopy(list_dictionaries_BN_weights[adversarial_domain_index])
+   278	                model.load_state_dict(BN_weights, strict=False)
+   279	
+   280	                # pass the target input through the model
+   281	                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+   282	
+   283	                loss_domain_discrimination_target = 0.5 * (
+   284	                    cross_entropy_loss_for_domain(output_domain_target, torch.ones(len(output_domain_target),
+   285	                                                                                   device='cuda', dtype=torch.long)))
+   286	
+   287	                loss_target = weight_domain_loss * (loss_domain_discrimination_target
+   288	                                                    + loss_domain_discrimination_source)
+   289	
+   290	                loss_target.backward()
+   291	                optimizer_class.step()
+   292	
+   293	
+   294	                # Get back to the right BN statistics for the current domain
+   295	                BN_weights = list_dictionaries_BN_weights[dataset_index]
+   296	                model.load_state_dict(BN_weights, strict=False)
+   297	                # Track the losses
+   298	                loss_main_sum += loss_source.item() + loss_target.item()
+   299	                loss_source_class_sum += loss_classification_source.item()
+   300	                loss_domain_sum += (loss_domain_discrimination_source.item() + loss_domain_discrimination_target.item())
+   301	                # Track the accuracies
+   302	                _, predictions_class = torch.max(output_class_source.data, 1)
+   303	                accuracy_source_class_sum += torch.sum(predictions_class == labels_source).item()/labels_source.size(0)
+   304	                _, predictions_domain_source = torch.max(output_domain_source.data, 1)
+   305	                accuracy_source_domain += torch.sum(predictions_domain_source ==
+   306	                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+   307	                                                                     dtype=torch.long)
+   308	                                                    ).item()/predictions_domain_source.size(0)
+   309	                _, prediction_domain_target = torch.max(output_domain_target.data, 1)
+   310	                accuracy_target_domain += torch.sum(prediction_domain_target == torch.ones_like(
+   311	                    prediction_domain_target, device='cuda', dtype=torch.long)
+   312	                                                    ).item()/prediction_domain_target.size(0)
+   313	                n_total += 1
+   314	
+   315	        print("Training phase: Main Loss: {:.5f}, Accuracy class: {:.5f}, Loss class {:.5f}, Accuracy domain source: "
+   316	              "{:.5f}, Accuracy domain target: {:.5f}, Loss domain: {:.5f}"
+   317	              "".format(loss_main_sum/n_total, accuracy_source_class_sum/n_total, loss_source_class_sum/n_total,
+   318	                        accuracy_source_domain/n_total, accuracy_target_domain/n_total, loss_domain_sum/n_total))
+   319	
+   320	        'Validation step'
+   321	        if epoch % 1 == 0:
+   322	            with torch.no_grad():
+   323	                prediction_accuracy = 0.
+   324	                validation_loss, n_total = 0, 0
+   325	                for dataset_index, dataset in enumerate(dataloaders['val']):
+   326	                    BN_weights = list_dictionaries_BN_weights[dataset_index]
+   327	                    model.load_state_dict(BN_weights, strict=False)
+   328	                    model.eval()
+   329	                    for i, data in enumerate(dataset):
+   330	                        inputs, labels = data
+   331	                        inputs, labels = inputs.cuda(), labels.cuda()
+   332	                        outputs, _ = model(inputs)
+   333	                        _, predictions = torch.max(outputs, 1)
+   334	                        prediction_accuracy += torch.sum(predictions ==
+   335	                                                         labels).item()/labels.size(0)
+   336	                        validation_loss += cross_entropy_loss_for_class(outputs, labels)
+   337	                        n_total += 1
+   338	
+   339	                print("\nValidation Accuracy: {:.5f}, Loss Accuracy {:.5f}\n".format(
+   340	                    prediction_accuracy/n_total, validation_loss.item()/n_total
+   341	                ))
+   342	                epoch_validation_loss = validation_loss.item()/n_total
+   343	
+   344	                # deep copy the model
+   345	                scheduler.step(epoch_validation_loss)
+   346	                if epoch_validation_loss + precision < best_loss:
+   347	                    print("New best validation loss:", epoch_validation_loss)
+   348	                    best_loss = epoch_validation_loss
+   349	                    best_weights = copy.deepcopy(model.state_dict())
+   350	                    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+   351	                    patience = patience_increase + epoch
+   352	
+   353	        print("Epoch {} of {} took {:.3f}s".format(
+   354	            epoch + 1, num_epochs, time.time() - epoch_start))
+   355	
+   356	        if epoch > patience:
+   357	            break
+   358	    print()
+   359	
+   360	    time_elapsed = time.time() - since
+   361	
+   362	    print('Training complete in {:.0f}m {:.0f}s'.format(
+   363	        time_elapsed // 60, time_elapsed % 60))
+   364	    print('Best val loss: {:4f}'.format(best_loss))
+   365	
+   366	    return best_weights, best_bn_statistics
+   367	
+   368	
+   369	if __name__ == '__main__':
+   370	    from Models.rawConvNet import Model
+   371	    model = Model(number_of_class=11, number_of_blocks=6)
+   372	
+
+===== MODEL ARCHITECTURE =====
+     1	import numpy as np
+     2	from collections import OrderedDict
+     3	
+     4	import torch
+     5	import torch.nn as nn
+     6	import torch.nn.functional as F
+     7	
+     8	from Models.utils import ReversalGradientLayerF
+     9	
+    10	
+    11	class Model(nn.Module):
+    12	    def __init__(self, number_of_class, number_of_blocks, number_of_channels=10, number_of_features_output=64,
+    13	                 filter_size=(1, 26), dropout_rate=0.5):
+    14	        super(Model, self).__init__()
+    15	        self._number_of_channel_input = number_of_channels
+    16	        self._number_of_features_output = number_of_features_output
+    17	
+    18	        list_blocks = []
+    19	        for i in range(number_of_blocks):
+    20	            if i == 0:
+    21	                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=1,
+    22	                                                      number_of_features_output=self._number_of_features_output,
+    23	                                                      filter_size=filter_size, dropout_rate=dropout_rate))
+    24	            else:
+    25	                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=self._number_of_features_output,
+    26	                                                      number_of_features_output=self._number_of_features_output,
+    27	                                                      filter_size=filter_size, dropout_rate=dropout_rate))
+    28	
+    29	        self._features_extractor = nn.ModuleList(list_blocks)
+    30	
+    31	        self._output = nn.Linear(self._number_of_channel_input*self._number_of_features_output, number_of_class)
+    32	        self._output_domain = nn.Linear(self._number_of_channel_input*self._number_of_features_output, 2)
+    33	
+    34	        self._number_of_blocks = number_of_blocks
+    35	
+    36	        'Regressor related variables'
+    37	        self._output_regressor = None
+    38	        self._layers_to_regress_from = None
+    39	        self._size_feature_maps = [126, 101, 76, 51, 26, 1]
+    40	        self._channel_to_use = None
+    41	
+    42	        print(self)
+    43	        print("Number Parameters: ", self.get_n_params())
+    44	
+    45	    def get_number_of_blocks(self):
+    46	        return self._number_of_blocks
+    47	
+    48	    def get_n_params(self):
+    49	        model_parameters = filter(lambda p: p.requires_grad, self.parameters())
+    50	        number_params = sum([np.prod(p.size()) for p in model_parameters])
+    51	        return number_params
+    52	
+    53	    def forward(self, x, lambda_value=None, use_regressor_forward=False, use_forward_visualization=False):
+    54	        if use_regressor_forward:
+    55	            return self.regressor_forward(x)
+    56	
+    57	        if use_forward_visualization:
+    58	            return self.forward_visualization(x)
+    59	        features_calculated = {}
+    60	        for i, block in enumerate(self._features_extractor):
+    61	            for _, layer in enumerate(block):
+    62	                x = layer(x)
+    63	                if isinstance(layer, nn.LeakyReLU):
+    64	                    features_calculated['layer_' + str(i)] = torch.mean(x, dim=(3)).detach().cpu().numpy()
+    65	        # Perform the average pooling channel wise (i.e. for each channel of the armband), take the average output of
+    66	        # the features_data
+    67	        #features_extracted = F.adaptive_avg_pool2d(x, (self._number_of_channel_input, 1)).view(
+    68	        #    -1, self._number_of_channel_input * self._number_of_features_output)
+    69	        features_extracted = x.view(-1, self._number_of_channel_input * self._number_of_features_output)
+    70	        output = self._output(features_extracted)
+    71	        if lambda_value is None:
+    72	            return output, features_calculated
+    73	        else:
+    74	            reversed_layer = ReversalGradientLayerF.grad_reverse(features_extracted, lambda_value)
+    75	            output_domain = self._output_domain(reversed_layer)
+    76	            return output, output_domain, features_calculated
+    77	
+    78	    def generate_bloc(self, block_id, number_features_input=64, number_of_features_output=64, filter_size=(1, 26),
+    79	                      dropout_rate=0.5):
+    80	        block = nn.Sequential(OrderedDict([
+    81	            ("conv2D_" + str(block_id), nn.Conv2d(in_channels=number_features_input, out_channels=
+    82	            number_of_features_output, kernel_size=filter_size, stride=1)),
+    83	            ("batchNorm_" + str(block_id), nn.BatchNorm2d(num_features=number_of_features_output, momentum=0.99,
+    84	                                                          eps=1e-3)),
+    85	            ("leakyRelu_" + str(block_id), nn.LeakyReLU(negative_slope=0.1, inplace=True)),
+    86	            ("dropout2D_" + str(block_id), nn.Dropout2d(p=dropout_rate))
+    87	        ]))
+    88	
+    89	        return block
+    90	
+    91	    def regressor_feature_extraction_forward(self, x):
+    92	        for i, block in enumerate(self._features_extractor):
+    93	            for j, layer in enumerate(block):
+    94	                x = layer(x)
+    95	                if isinstance(layer, nn.LeakyReLU) and i == self._layers_to_regress_from:
+    96	                    return x
+    97	        return x
+    98	
+    99	    def regressor_forward(self, x):
+   100	        # Only keep the electrode that is being regressed on
+   101	        x = x.narrow(2, self._channel_to_use, self._channel_to_use + 1)
+   102	
+   103	        x = self.regressor_feature_extraction_forward(x)
+   104	        flatten_x = x.reshape(-1, self._number_of_features_output *
+   105	                              self._size_feature_maps[self._layers_to_regress_from])
+   106	        output_regressor = self._output_regressor(flatten_x)
+   107	        return output_regressor
+   108	
+   109	    def transform_to_regressor(self, layer_to_regress_from, freeze_features_extraction=True, channel_to_use=0):
+   110	        assert 0 <= layer_to_regress_from <= self._number_of_blocks
+   111	
+   112	        self._layers_to_regress_from = layer_to_regress_from
+   113	        self._size_feature_maps = [126, 101, 76, 51, 26, 1]
+   114	        self._channel_to_use = channel_to_use
+   115	        if freeze_features_extraction:
+   116	            # Remove the possibility of changing the weights of the network
+   117	            for param in self.parameters():
+   118	                param.requires_grad = False
+   119	
+   120	        self._output_regressor = nn.Linear(self._number_of_features_output *
+   121	                                           self._size_feature_maps[self._layers_to_regress_from], 1)
+
+===== CUSTOM GRADIENT / REVERSAL CODE =====
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:74:                    # forward
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:75:                    outputs = model(inputs, use_regressor_forward=True).view(-1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:77:                    loss.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:84:                        # forward
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:85:                        outputs = model(inputs, use_regressor_forward=True).view(-1)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:156:                    # forward
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:160:                    loss.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:168:                        # forward
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:261:                loss_source.backward(retain_graph=True)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:290:                loss_target.backward()
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:8:from Models.utils import ReversalGradientLayerF
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:53:    def forward(self, x, lambda_value=None, use_regressor_forward=False, use_forward_visualization=False):
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:54:        if use_regressor_forward:
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:55:            return self.regressor_forward(x)
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:57:        if use_forward_visualization:
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:58:            return self.forward_visualization(x)
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:74:            reversed_layer = ReversalGradientLayerF.grad_reverse(features_extracted, lambda_value)
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:91:    def regressor_feature_extraction_forward(self, x):
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:99:    def regressor_forward(self, x):
+a935b31774407fb823714a672dfd713322a8371c:Models/rawConvNet.py:103:        x = self.regressor_feature_extraction_forward(x)
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:1:from torch.autograd import Function
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:4:class ReversalGradientLayerF(Function):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:6:    def forward(ctx, input, lambda_hyper_parameter):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:11:    def backward(ctx, grad_output):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:16:    def grad_reverse(x, constant):
+a935b31774407fb823714a672dfd713322a8371c:Models/utils.py:17:        return ReversalGradientLayerF.apply(x, constant)

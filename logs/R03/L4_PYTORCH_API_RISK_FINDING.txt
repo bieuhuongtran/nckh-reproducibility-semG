@@ -1,0 +1,115 @@
+===== R03 PYTORCH API / AUTOGRAD RISK FINDING =====
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Stage:
+STAGE_2_ADANN_AND_STANDARD_CONVNET
+
+Exact_Publication_PyTorch_Version:
+UNKNOWN
+
+===== STATIC OBSERVATIONS =====
+
+The released neural-network code uses legacy-era PyTorch constructs,
+including:
+
+torch.autograd.Variable
+Tensor.data
+hard-coded CUDA execution
+ReduceLROnPlateau
+custom torch.autograd.Function
+
+The custom gradient-reversal implementation subclasses:
+
+torch.autograd.Function
+
+and invokes the function using:
+
+ReversalGradientLayerF.apply(...)
+
+No static evidence alone establishes that this component is
+incompatible with a modern PyTorch runtime.
+
+===== HIGH-RISK ADANN AUTOGRAD PATTERN =====
+
+The ADANN training loop performs the following sequence:
+
+1. Compute source classification and source domain losses.
+
+2. Execute:
+
+loss_source.backward(retain_graph=True)
+
+3. Execute:
+
+optimizer_class.step()
+
+4. Compute the target-domain loss.
+
+5. Construct:
+
+loss_target =
+weight_domain_loss *
+(loss_domain_discrimination_target +
+ loss_domain_discrimination_source)
+
+The source-domain loss included in loss_target originates from the
+graph constructed before the preceding optimizer step.
+
+6. Execute:
+
+loss_target.backward()
+
+and then another:
+
+optimizer_class.step()
+
+This retained-graph / optimizer-step / second-backward sequence is
+potentially sensitive to PyTorch autograd version semantics.
+
+===== CLASSIFICATION =====
+
+PYTORCH_API_COMPATIBILITY:
+UNKNOWN
+
+AUTOGRAD_RUNTIME_COMPATIBILITY:
+UNKNOWN
+
+STATIC_RUNTIME_RISK:
+PRESENT
+
+CONFIRMED_FAILURE:
+NO
+
+Artifact_Failure_Recorded:
+NO
+
+A04_Started:
+NO
+
+Interpretation:
+Static inspection is insufficient to determine whether the released
+ADANN training loop executes under the current GPU-host PyTorch runtime.
+
+A small synthetic GPU smoke test should therefore be performed before
+transferring the approximately 2.46 GB processed dataset.
+
+The smoke test must preserve the released scientific source and should
+exercise:
+
+- model construction
+- CUDA transfer
+- gradient reversal
+- source backward
+- optimizer step
+- target backward
+- scheduler construction
+
+without modifying the artifact repository.
+
+Scientific_Source_Changed:
+NO
+
+Scientific_Method_Changed:
+NO
