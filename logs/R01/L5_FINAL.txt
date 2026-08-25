@@ -1,0 +1,54 @@
+===== R01 L5_PRESERVATION_VERIFICATION =====
+
+Status: PRESENT
+
+Artifact repository:
+https://github.com/computer-animation-perception-group/sEMG-based-mvcnn
+
+Exact artifact commit:
+60cd17b114951950e7a0909bc300c5f90e4964cc
+
+Artifact working tree:
+Unmodified during scientific audit.
+
+Documented Docker image:
+zjucapg/semg:latest
+
+Observed audit-time image digest:
+sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9
+
+Observed image creation time:
+2017-10-13T02:33:25.34866036Z
+
+Caveat:
+The README specifies a mutable "latest" tag.
+Therefore the exact publication-time immutable image identity remains UNKNOWN.
+
+Preserved evidence includes:
+- code identity inspection
+- README/workflow inspection
+- historical environment inspection
+- GPU compute probe
+- external data/model availability probes
+- prepared-feature archive inspection
+- pretrained-model archive inspection
+- A00-A04 raw execution logs
+- attempt metadata and outcomes
+- external compatibility shim
+- checkpoint-path diagnostics
+- final L3 and L4 findings
+
+Critical evidence files were SHA-256 hashed before commit.
+
+Evidence commit:
+d57ac43deba66d6ecb8a5f3f4ea25b3e9a2cc953
+
+Raw execution logs were preserved without modification.
+
+Compatibility intervention:
+Maintained outside the artifact repository under:
+logs/R01/shims/
+
+No scientific source-code modification was made to the audited artifact.
+
+L5_PRESERVATION_VERIFICATION = PRESENT
