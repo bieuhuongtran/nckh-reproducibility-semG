@@ -1,0 +1,31 @@
+Attempt_ID: A02
+Outcome: FAIL
+Failed_Layer: L4_EXPERIMENT_EXECUTION
+Failure_Category: DOCUMENTATION
+Failure_Subtype: INVALID_DOCUMENTED_FUSION_ARGUMENT
+
+Intervention:
+Correct README test-script path.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Exit_Code: 2
+
+Observed_Failure:
+argument --fusion: invalid choice: 'single'
+
+Valid choices reported by released code:
+- single_no_imu
+- single_with_imu
+- multi_no_imu
+- multi_with_imu
+
+Artifact_Script_Reached: YES
+Scientific_Computation_Reached: NO
+
+Interpretation:
+After repairing the launcher and script path, the released test program
+starts successfully but rejects the README-documented fusion value "single".

@@ -1,0 +1,22 @@
+Attempt_ID: A00
+Outcome: FAIL
+Failed_Layer: L4_EXPERIMENT_EXECUTION
+Failure_Category: DEPENDENCY
+Failure_Subtype: NVIDIA_DOCKER_COMMAND_UNAVAILABLE
+
+Intervention: NONE
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: NO
+
+Exit_Code: 127
+
+Observed_Failure:
+nvidia-docker: command not found
+
+Scientific_Code_Reached: NO
+
+Interpretation:
+The exact README-documented workflow cannot start because the historical
+nvidia-docker launcher is unavailable in the current audit environment.

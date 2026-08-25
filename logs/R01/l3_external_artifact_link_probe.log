@@ -1,0 +1,103 @@
+===== R01 L3 EXTERNAL ARTIFACT LINKS =====
+
+===== PREPARED NINAPRO DB1 FEATURES =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+HTTP/2 303 
+content-type: application/binary
+vary: Origin
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:31:49 GMT
+location: https://drive.usercontent.google.com/download?id=1fHPnRfuejZniy7rS5uJDIsrMm0y9IkCw&export=download
+content-length: 0
+strict-transport-security: max-age=31536000
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
+accept-ch: Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version
+cross-origin-opener-policy: same-origin
+content-security-policy: require-trusted-types-for 'script';report-uri /_/DriveUntrustedContentHttp/cspreport
+content-security-policy: script-src 'nonce-vuCW_ZFXpomJo6OkYhhbXA' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveUntrustedContentHttp/cspreport;worker-src 'self'
+server: ESF
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+x-guploader-uploadid: AJjja9YmZG9ipa4N4er5nUUQmGiT7blWHmxKfTwPUhFu0uSGvg7-C0EQDVczr-NT5Gfdapjc
+vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
+content-security-policy: sandbox allow-scripts allow-forms allow-downloads
+content-security-policy: require-trusted-types-for 'script';report-uri /_/DriveUntrustedContentHttp/cspreport
+content-security-policy: script-src 'nonce-2VD8cB3bQDjTJuoGlzwFIQ' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveUntrustedContentHttp/cspreport;worker-src 'self'
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:31:50 GMT
+content-length: 0
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
+accept-ch: Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-site
+reporting-endpoints: default="/_/DriveUntrustedContentHttp/web-reports?context=eJzjEtDikmII1pBi6PHYxTQBiIW4Odoebr7CJjBjytpYJdWk_ML4lKLMstSMkpKCxILM4tSistSieCMDIzMDC0NjPQOj-AIDAAC8Fpg"
+server: UploadServer
+set-cookie: NID=534=BblKfe6OpLaAFebelJjYZw5_-qe4sSnHIGVcN1rKKXC5UcOcN0mLQdBJ69gfZDu9gojmtdfg1cOCAVTZalzDvipyvtRvld-Ieps-NNv8Q-uAeJVcY3kjKrrBh58PdKTjPtDXz9kgmrO-qc3wFQDLZm5CY4xSaAui2O1F6yz4LQCyr6_C6prgakDIqR7J5oC03r5mSw; expires=Wed, 24-Feb-2027 01:31:50 GMT; path=/; domain=.google.com; HttpOnly
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+FEATURE_DATA_EXIT_CODE=0
+
+===== TRAINED MODEL DB1 =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 307 
+content-type: application/binary
+vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:31:50 GMT
+location: https://drive.google.com/file/d/1sxbrq2ubGgLcrCwq-AUAauLkIuvACQ7-/view?usp=drive_open
+content-length: 0
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+strict-transport-security: max-age=31536000
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
+cross-origin-opener-policy: unsafe-none
+accept-ch: Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version
+content-security-policy: require-trusted-types-for 'script';report-uri /_/DriveOpenHttp/cspreport
+content-security-policy: script-src 'nonce-TpARxr7lMqVZXIjBMqwn2w' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveOpenHttp/cspreport;worker-src 'self'
+cross-origin-resource-policy: same-site
+server: ESF
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+set-cookie: NID=534=hLSmzP6gBNI6GbGJT_YTUC5mlPlSnetq3sf5jxJBRSg487bJfyHVWgB-ckaGrJbvWkqHEXX2ifsmsEh3AK6e8BuEPYUfHf2v1qw3aObVt9vjmQFKXdEIgRRLoI1zPYGpjIq9dvA6TwWvz_fO4kMC9wBWZ6jEE8vgOwP845OTpy4kCUPw6_lUZnvuVDymEIJ8rIssOTr6PKf0tSZb; expires=Wed, 24-Feb-2027 01:31:50 GMT; path=/; domain=.google.com; HttpOnly
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
+x-robots-tag: noindex, nofollow, nosnippet
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:31:51 GMT
+content-length: 77709
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+content-security-policy: require-trusted-types-for 'script';report-uri https://csp.withgoogle.com/csp/docs-tt
+reporting-endpoints: default="/file/d/1sxbrq2ubGgLcrCwq-AUAauLkIuvACQ7-/web-reports?bl=apps-fileview.texmex_20260813.00_p1&app=15&clss=1&context=eJwV1nlczekXB_Dr3u_3nOpW7tJyW9S9t_WmmyJ7IqEwGGuyJaPGmoxkZ8Jk32PsShhr9n3fiWiKifBDq0oloo36ffzxfj3P-Tzn_Hf-eMwOaveYhEmOycMkX8FgHiZJVYRJ5mnCJKfcwyRrDWGSJq8wCbcMk7Q0hkmW-IZJxowfLon5yatMGg-D8z5LR0Lvvl-kA-Gi31fpTTid8FV6GVIm10gPQUpArfQQmEXXSlWQv7JWWgbx6XXSheChqpe2grzkemkpPGlqlP4H2hZNUk8wmdMkVUBBajPZR7C5K5U5wbwEmWwJ7E6UyQ7A3kKZ7DDcMxVkT0BS2UkwgZV_BwgbIbZDF2E20MRugiXEhQYJ88HYN0hoC4YtQUJH6Dq_uxACU2ODhZlwPz5YeAqnjgcLl-Cvs8HCGlBM6iloYMX0nsIGCL3WU_gVFMXIIaltL2EnjBnfS4iB6zUhwn1InxwqZMESdW9hFXhyH8EXVg3eI26CZRP2iOtg5_k94j4o7JQslsO26mQxBQao9ooRkNp-r3gaLt1OFdNh271UMQWUr1NFOxhamSqOhqwp-8RcWFiwT0yEi_0PiDdBdvWAKAej80GxLawOPygmQZ-jB8XcksNiHnwpPSw2QKX3EbEGwvsfESOhZM1RsQ4eRh8TX0JS4zFxH2SNSxNzITu-VHwF1YEfxe_w962P4h5QhpeLdpC9vVx8BaG5cuoHg-vlNByO7DCnE5Cx05yyYNlBc1oHd5pb0GPodMGCusOqMgtaD53vWlIwZEQ3pyx4vrs5vYHlhxS0BtYdVlASWDcoyA0un1LSbUjvrKKncCBNRWnQ-YyKgmGOXk0JMKu9mhaBdwc1-YNsnJrkkPfaikrB0N-a_CBzjjW9gANzrSkNHqXYUDbMem1Di2AI2dIoMHGyJQXETLGleLCXaEgPJ7UauggPjmkoE35JtaMh0G-RPQ2F0yvt6TJ4T3Igf5ie6EDxMHy9A42F04sd6QI8vONI_8IAVycaAmFHnWhBtDMthgbSkoy1dCZCS1dAPUlL0otaMoO1ah1tguabdWQLb1N1VAwWeTqyBm9vPfmDSSs9KaB9op66Qv5yPZXBpmQ97YCBjXoKhw1xLrQNsp-50CtYUutCq6BouytVgOS4G11wdacbcG2YO92D7oIn9YFn5EmvobslanBUepIONsLfIEv1JDmkFXnSOXA42plc4PrJznQHXsN7KDzVmUoh5zQycNcEUPMBAWQLLxcG0FvIux9AxbB1SxdKhuIFgfQRslcE0is4btqVzkMzv65EMONON5oHGXXdKAva7QqiQHieGURvILw0iCLhzZRgKoTkGcF0EObMDqYEOLM4mK7ASesedBHW_dGDkoAqe5Al2LTpSQ5gnN-T2sItVS9Kh0d_9qJs6LCvF3WDgNgQCoIOcSHUDSyPhpANeLwMoVaQ9C6EdsIin1BaBgPehVIYTL6eR7EQnZNP8XCzIp8ewuHP-XQcDH0KyAdKfy2gzyAbVEBy2PqhgHZBdEkBTYYtdQW0G1rNKyR_WLS4kJbCkuuFtBzWQRLsgGQ4JS2iCmMRVcPAQ0UUDp8PF1E92FUUkRMY-xZTWwgfUEyRUHC-mEpg5INiGguSJ8VkAhb7P5A15F79QG_hwIkSOgJ9M0toIByoK6U0uKYso3uwwK-MlkDFhDKaev4jzYS60HJq1rucrkWV0z1Y86KcNkO4aQWNgRUBFbQBYl5WUOSZ  0 77709    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+SpoIlg8rSQ0LAj9R0ehPVAEcVkXNhlfR4JNV2KUq7FIVLXtTRWtgrvCZhgd8prHQftAX6grTVdUUD322VNMA-PdQNeVAx5PVFAQdfb5SVwiBfjAURsJvMBGmwyxYBH9B6E70wb2HX-kxfHvxjRrg-ZdvlAvzZ9ZQAlxZUEO34U51Dcm5lu4519IjSK2vpSMwwa6OYmFljzraCAU5dfQRSovqqBJWR9bTBrA4Uk8_vBtIMDbQtdkNdBtUaxpIA29PfadiMHP4Qc1BHPeDLCDnnx_0FpzO_iB3yMj6QVmwuOkHrQQvWSO1hqzWjbTpSiNtA9_3jdQOVmmaaBOEtGqifrA9WMJ7YeJSCcdAl2oJ9wSHOgm7wMC9zTgcVnSS8lqITpTyZHBIl7IOYm1lPBsO2sn4BNwfKHAG9Bsv8FC4vknguyC_KbASHPoQa6FwGHEZzDxFPBcefCbOhBHzmCNgntqEE8BoZcKt4UGoCWdAyncT_gc--JtyOSwINeWl8PskU54KH16acgXktjDjt7C4oxmvhBmjzHgO-M8z447w5aoZ14LjDTN2hfHFZjwZHsG_8MZNzq395dweLPrLWQ3Lk-S8FnS75OwHMdfkPAOyHsk5BzZKzXkrbPIw5x3g3sacvaH9NHMOgNVxeIOA_eYcBPOzzXkpuDehD_yhE2SFWnAOWLhZshq2uVtyCkzxsuQ4-F5sycIHS7b8bMlWEKxszr1BUdScNVCnVXATyH5XsClUxCq4GuL-VPCcn_YruGOGgoNgbY6CNwN-N3wEDuuV_KGVkqthmJ-Sx0DUMCUHj1NyKJxKUfJ5UB5Xsh3sOaPkRZYqXgZDW6h4NDxfreJciF2n4pmw9p6Kk6CqSMWSWhWLUOOs5u8w5B81h0PMTTXHwQO24kwYNdOKI-HuCivOgIqjVlwNaY-s-AwUtbBmhbM1W0N9pjVXZFuzUwcbdoG-U214IDTk2nCzVzY8VG3Lo0HqbctmoG1jy56wK9gWu2_Lr7Ns-T3ENdjyXHim1_BrWDhSw4kQmabhaKi_qmHpNQ2PK9DwBPCr0XA7aF-n4a5QMcuOv4F-nx17QPkYe_aMsmcjOCTaszoFJ7ikIYdOZ-25K1Tdsedv0CfPngdBfpU9l8Dkb_Y8HU66OPA5-PibA1dB6BQH7gexcQ4spDuwObQ3OnKXnwIcuTsoeziyDVwKceTrcHYw7kCrHFkOY8oc-Te47NKCb0DAvBbcHZwSWrArrPzQgtdDvrUTb_B14i1QCz9gw1gnjtjuxFGguOTE1rAOkmDlDSfeCBHvnXg8TDJz5j-ge6Qzh8CIWc4cASZPndkCil45cwUMFLQ8HC57avkWXIjR8g3YMV3LKXBtkZZvw-utWs6H93e1XAQen7ScyzrOg8VqHS-HEm8dV4LSV8c2cLWDjp1663gQdNui41Bw2aVjAxzy0fMJcAjWsw4ez9fzM4haquep0C1Rz6FwK1vP9yGqWM-TfprgwtPgyQwX_g-eb3ThN7C81IXXwCeFK9fCDHdXng2FA1x5_e-uvBneJLvyg_2u_ATs37qyM9y1d-MMOBjgxsfgzwdunAjlWW78FZY3uvEaGMHuHAEb9e68HWKsPHgmmBk8WAU1Rg9ugu3TPXgP9M3w4MFwzMeTT8M4X0-eAD0GeHJv-N86T86Hc6YGvgJ3IB2y4AXs8TfwPojtbOBZsDbAwJthZKCBI8F2uIEdYctSA--A4tUG_gieuwxshKR9Bt4J065gHqTpBjaBsBwDj4KbBQa-DxUlBv4CQ6oNHA4W9QZWgc7Ziy_FevF1yJ_uxa8SvPg9pJ_14izo-M6LA6F_jRcPgYR2Lbk0qCVXQvrUlvwUHu325kx4GGLkJz_FGfk55MAb6LDWyIHQC36BITACxsEEmATTYCEshdWwEbZDMgw_Z-Qx0PmOkbtBF9GHu0NNpg83woZ3rfi-zI8fQ0tXP_aFwL_8WGVusuz96WekyLxcfL6ZvTBsYtQsvUtkbOwMY_TEKVHxKH3iomZPjZod0dq3dTvfDn5tfHx9I2L9_g9uNoiI&build-label=apps-fileview.texmex_20260813.00_p1&imp-sid=CN6OtYnRupYDFXDFzgAd6z0eUA&is-cached-offline=false"
+document-policy: include-js-call-stacks-in-crash-reports
+referrer-policy: origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+server: GSE
+set-cookie: NID=534=ecnCYtdVcovzIeZurYCJ3I9CRRrhcqgV4Ix-IbQfcuYZMyRt4le4Yf709KKzCCYSSgW_7JBi2_2yic4ErVxVKH3g-4BeW5g5Xu-vPKev7au8Z7znY7B0-vyetiZ2EJ0EbtXmdXkwTtWhoAKZFDBC6YHXHkjY4rX7BOt_y1ZQvUKWaUBgYoHsIzgBSH5KCEsGn0H0IYQ; expires=Wed, 24-Feb-2027 01:31:51 GMT; path=/; domain=.google.com; HttpOnly
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+DB1_MODEL_EXIT_CODE=0

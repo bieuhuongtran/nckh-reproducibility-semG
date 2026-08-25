@@ -1,0 +1,53 @@
+===== TEST CHECKPOINT PATH LOGIC =====
+   220	    if args.crossval.find('4') != -1:
+   221	        num_subject = 4
+   222	    fusion_type = args.fusion
+   223	
+   224	    params_path = '.cache/{f}-{c}-flip-{d}-win-{w}-stride-{s}/{c}-%d/model-0028.params'.format(f=fusion_type.replace('_', '-'),
+   225	                                                                                              c=args.crossval,
+   226	                                                                                              d=args.dataset,
+   227	                                                                                              w=W,
+   228	                                                                                              s=S)
+   229	    if fusion_type.find('single') != -1:
+   230	        fusion_type = 'single'
+   231	
+   232	    with Context(parallel=True, level='DEBUG'):
+   233	        acc = eval_type.vote_accuracy_curves(
+   234	            [Exp(dataset=Dataset.from_name(args.dataset),
+   235	                 dataset_args=dict(imu_preprocess=Preprocess.parse('downsample-20')) if args.fusion.find('imu')!=0 else None,
+   236	                 Mod=dict(num_gesture=num_gesture,
+   237	                          context=[mx.gpu(args.gpu)],
+   238	                          multi_stream=True if args.fusion.find('multi') != -1 else False,
+   239	                          num_stream=1 if isinstance(num_ch, int) else len(num_ch),
+   240	                          symbol_kargs=dict(dropout=0, zscore=True, num_pixel=2, num_stream=len(semg_col), fusion_type=fusion_type, num_semg_row=semg_row, num_semg_col=semg_col, num_channel=num_ch, num_filter=64) if fusion_type.find('multi') != -1 else
+   241	                          dict(dropout=0, fusion_type=fusion_type, num_semg_row=semg_row, num_semg_col=semg_col, num_channel=num_ch, num_filter=64),
+   242	                          #params='.cache/single-intra-subject-flip-ninapro-db6-with-imu-win-20-stride-1/one-fold-intra-subject-%d/model-0028.params'))],
+   243	                          params=params_path))],
+   244	            folds=np.arange(num_subject),
+   245	            windows=np.arange(1, 5),
+   246	            window=window,
+   247	            num_semg_row = num_raw_semg_row,
+   248	            num_semg_col = num_raw_semg_col,
+   249	            feature_name = feature_name,
+   250	            feature_list = [] if args.featurelist is None else args.featurelist,
+   251	            balance=True)
+   252	        acc = acc.mean(axis=(0, 1))
+   253	        print('Single frame accuracy: %f' % acc[0])
+   254	
+   255	
+   256	if __name__ == '__main__':
+   257	    main()
+
+===== README MODEL / PARAM INSTRUCTIONS =====
+25:    In this work, handcrafted features of sEMG are used as different views of multiview deep learning. Thus, we will do feature extraction for sEMG data.
+28:        All the datasets metioned above need to be segmented by gesture labels and stored in Matlab format. Take NinaPro DB1 as an exmaple. `ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` represents the trial `ttt` of gesture `ggg` of subject `sss`. And numbers start from zero. Gesture 0 is the rest gesture.
+29:    - **Feature Extraction**
+31:        After segmentation, we will do handcrafted feature extraction for all the datasets metioned above. The features we used in the paper are `Mean Absolute Value (MAV)`, `Waveform Length(WL)`, `Willison Amplitude(WAMP)`, `Zero Crossing(ZC)`, `Mean Absolute` `Value Slope(MAVS)`, `Autoregressive Coefficients(ARC)`, `Mean Frequency(MNF)`, `Power Spectrum Ratio(PSR)`, `Discrete Wavelet Transform Coefficients(DWTC)`, `Discrete Wavelet Packet Transform Coefficients(DWPTC)`. To accelerate training and testing, we save the feature data as .mat file. For example, `ninapro-db1/data/001/002/001_002_003_mav.mat` represents the `MAV` feature of 3th trial of 2rd gesture of 1st subject. There are two ways to access the feature datasets.
+33:        One way is extracting features using the command line in the repo as follows
+35:        cd extract_features
+36:        # You can change the dataset you want to  extract in this script
+37:        sh feature_extract.sh  
+39:        The other way is to download prepared feature dataset on [Google drive](https://drive.google.com/uc?export=download&id=1fHPnRfuejZniy7rS5uJDIsrMm0y9IkCw), which only contains features of NinaPro DB1 due to the huge amount of data.
+54:python test_ninapro_db3-4-6-7.py -d ninapro-db1 -c one-fold-intra-subject --fusion single 
+56:- **Trained Model**
+58:We provide trained models on datasets [NinaPro DB1](https://drive.google.com/open?id=1sxbrq2ubGgLcrCwq-AUAauLkIuvACQ7-), [NinaPro DB2](https://drive.google.com/open?id=1aqjUFAhcZ1D2Jby6m8M6VLglXWiy-ePv) and [NinaPro DB5](https://drive.google.com/open?id=1_h4o6fLY3lajlSOVwkm-I56qBMcAqGSm) without imu data. We also provide [trained models](https://drive.google.com/open?id=1CzT3Xa6ktKr748OtuqI91sK8WdzLN-sN) with imu data on NinaPro DB5.

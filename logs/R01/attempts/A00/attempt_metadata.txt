@@ -1,0 +1,17 @@
+Attempt_ID: A00
+Layer: L4_EXPERIMENT_EXECUTION
+Type: DOCUMENTED_WORKFLOW
+Intervention: NONE
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: NO
+
+Target:
+README-documented NinaPro DB1 test workflow.
+
+Documented launcher:
+nvidia-docker
+
+Documented test command:
+python test_ninapro_db3-4-6-7.py -d ninapro-db1 -c one-fold-intra-subject --fusion single

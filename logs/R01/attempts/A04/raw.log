@@ -1,0 +1,78 @@
+===== R01 ATTEMPT A04 =====
+External DB1 configuration shim
+
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+R01_COMPAT_SHIM_APPLIED
+ninapro-db1 config = {'num_ch': 82, 'num_subject': 27, 'stride': 1, 'semg_row': 50, 'semg_col': 1, 'num_raw_semg_col': 10, 'window': 20, 'num_raw_semg_row': 1, 'num_gesture': 52}
+ninapro-db1-single_no_imu-one-fold-intra-subject-None
+=======================
+[2026-08-25 02:07:34.901642] INFO: sigr: single
+[2026-08-25 02:07:34.909371] INFO: sigr: single
+[2026-08-25 02:07:34.915586] INFO: sigr.data.ninapro.ninapro_dataset: Use featuresigimg_v2, semg row = 1, semg col = 10, window=1
+[2026-08-25 02:07:34.915899] DEBUG: sigr.data.ninapro.ninapro_dataset: Load subject feature data 0
+[2026-08-25 02:07:34.918470] DEBUG: sigr.data.ninapro.ninapro_dataset: Load /feature/000/001/000_001_000
+[2026-08-25 02:07:34.920606] INFO: sigr.data.ninapro.ninapro_dataset: Use featuresigimg_v2, semg row = 1, semg col = 10, window=1
+[2026-08-25 02:07:34.920900] DEBUG: sigr.data.ninapro.ninapro_dataset: Load subject feature data 0
+[2026-08-25 02:07:34.922058] DEBUG: sigr.data.ninapro.ninapro_dataset: Load /feature/000/001/000_001_000
+[2026-08-25 02:07:34.922512] INFO: sigr.data.ninapro.ninapro_dataset: Use featuresigimg_v2, semg row = 1, semg col = 10, window=1
+[2026-08-25 02:07:34.922705] DEBUG: sigr.data.ninapro.ninapro_dataset: Load subject feature data 0
+[2026-08-25 02:07:34.923784] DEBUG: sigr.data.ninapro.ninapro_dataset: Load /feature/000/001/000_001_000
+Traceback (most recent call last):
+  File "/audit_shims/r01_db1_test_config_shim.py", line 27, in <module>
+('zscore before convnet\n{}', '')
+dict
+('zscore before convnet\n{}', '')
+dict
+    mod.main()
+  File "/code/scripts/test_ninapro_db3-4-6-7.py", line 112, in main
+    run(args)
+  File "/code/scripts/test_ninapro_db3-4-6-7.py", line 251, in run
+    balance=True)
+  File "/code/sigr/evaluation.py", line 205, in vote_accuracy_curves
+    balance=balance))
+  File "/code/sigr/evaluation.py", line 223, in vote_accuracy_curve
+    dataset_args=dataset_args)
+  File "/code/sigr/evaluation.py", line 95, in _crossval_predict
+    feature_list=feature_list, **kargs).get()
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 476, in call_and_shelve
+    _, argument_hash, metadata = self._cached_call(args, kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 430, in _cached_call
+    out, metadata = self.call(*args, **kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 675, in call
+    output = self.func(*args, **kwargs)
+  File "/code/sigr/evaluation.py", line 42, in _crossval_predict_aux
+    return mod.predict(utils.LazyProxy(Val))
+  File "/code/sigr/module.py", line 972, in predict
+    return _predict(utils.LazyProxy(self.Clone), eval_data)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 483, in __call__
+    return self._cached_call(args, kwargs)[0]
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 430, in _cached_call
+    out, metadata = self.call(*args, **kwargs)
+  File "/usr/local/lib/python2.7/dist-packages/joblib/memory.py", line 675, in call
+    output = self.func(*args, **kwargs)
+  File "/code/sigr/module.py", line 1021, in _predict
+    val.reset()
+  File "/code/sigr/utils/proxy.py", line 10, in __getattr__
+    return getattr(self._inst, name)
+  File "/code/sigr/utils/proxy.py", line 8, in __getattr__
+    self._inst = self._make()
+  File "/code/sigr/data/ninapro/ninapro_dataset.py", line 525, in get_one_fold_intra_subject_val
+    num_semg_col=num_semg_col)
+  File "/code/sigr/data/ninapro/ninapro_dataset.py", line 87, in get_dataiter
+    trial = get_trial(self.semg_root, self.feature_root, self.imu_root, combo=combo)
+  File "/code/sigr/data/ninapro/ninapro_dataset.py", line 796, in __call__
+    zip(paths, _get_feature(paths, self.feature_names, self.preprocess))})
+  File "/code/sigr/data/ninapro/ninapro_dataset.py", line 901, in _get_feature
+    return [_get_feature_aux(path, feature_names, preprocess) for path in paths]
+  File "/code/sigr/data/ninapro/ninapro_dataset.py", line 910, in _get_feature_aux
+    mat = sio.loadmat(input_dir)
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 125, in loadmat
+    MR = mat_reader_factory(file_name, appendmat, **kwargs)
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 54, in mat_reader_factory
+    byte_stream = _open_file(file_name, appendmat)
+  File "/usr/lib/python2.7/dist-packages/scipy/io/matlab/mio.py", line 28, in _open_file
+    raise IOError(e)
+IOError: [Errno 2] No such file or directory: '/feature/000/001/000_001_000_dwpt.mat'
+
+A04_EXIT_CODE=1

@@ -1,0 +1,24 @@
+Attempt_ID: A04
+Layer: L4_EXPERIMENT_EXECUTION
+Type: MINIMAL_REPAIR
+
+Intervention:
+Apply external compatibility shim supplying missing NinaPro DB1 test config:
+- num_gesture = 52
+- num_subject = 27
+- window = 20
+- stride = 1
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Shim_Location:
+logs/R01/shims/r01_db1_test_config_shim.py
+
+Cumulative repairs:
+1. nvidia-docker -> docker
+2. Correct README test-script path
+3. --fusion single -> --fusion single_no_imu
+4. External DB1 configuration shim

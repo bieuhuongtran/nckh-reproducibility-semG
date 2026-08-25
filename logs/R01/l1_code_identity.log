@@ -1,0 +1,33 @@
+===== R01 L1 CODE IDENTITY =====
+AUDIT_TIME=2026-08-25T08:23:22+07:00
+
+===== REMOTE =====
+origin	https://github.com/computer-animation-perception-group/sEMG-based-mvcnn.git (fetch)
+origin	https://github.com/computer-animation-perception-group/sEMG-based-mvcnn.git (push)
+
+===== EXACT COMMIT =====
+60cd17b114951950e7a0909bc300c5f90e4964cc
+
+===== BRANCH =====
+master
+
+===== WORKING TREE =====
+
+===== TAGS =====
+
+===== TOP LEVEL =====
+.dockerignore
+.gitignore
+imu-multi-intra-subject.sh
+imu-single-intra-subject.sh
+LICENSE
+noimu-multi-intra-subject.sh
+noimu-single-intra-subject.sh
+README.md
+run.py
+
+===== README / LICENSE =====
+./LICENSE
+./README.md
+
+===== DATA / CHECKPOINT CANDIDATES =====

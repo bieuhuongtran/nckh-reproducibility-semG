@@ -1,0 +1,32 @@
+===== R01 CHECKPOINT PATH MAPPING FINDINGS =====
+
+Released test-script expected checkpoint path:
+
+.cache/{fusion}-{crossval}-flip-{dataset}-win-{window}-stride-{stride}/
+{crossval}-%d/model-0028.params
+
+For repaired README command using single_no_imu and NinaPro DB1:
+
+.cache/single-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/
+one-fold-intra-subject-%d/model-0028.params
+
+The released test script explicitly uses:
+mx.gpu(args.gpu)
+
+README model documentation:
+- provides external trained-model links
+- does not document an explicit extraction / relocation / rename procedure
+  mapping the downloaded archive into the .cache path required by test code.
+
+Previously observed downloaded DB1 model archive entries use a checkpoint
+family containing:
+
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1
+
+This name indicates the released multiview feature configuration.
+
+Current question:
+Whether the same archive also contains the single-no-imu checkpoint family
+or an exact .cache-compatible directory layout remains unverified.
+
+No new scientific attempt is created by this diagnostic.

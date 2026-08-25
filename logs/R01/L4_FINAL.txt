@@ -1,0 +1,213 @@
+===== R01 L4_EXPERIMENT_EXECUTION =====
+
+Status: PARTIAL
+
+Principal workflow:
+NinaPro DB1 multiview no-IMU workflow
+
+Principal training script:
+noimu-multi-intra-subject.sh
+
+Scientific configuration:
+- dataset: ninapro-db1
+- feature-name: rawsemg_feature_multisource_multistream_sigimgv2
+- fusion-type: multi_no_imu
+- feature extraction window: 20
+- stride: 1
+- num-filter: 64
+- epochs: 28
+- GPU: 0
+- universal model followed by 27 subject-specific folds
+
+===== ATTEMPT HISTORY =====
+
+A00
+Outcome: FAIL
+Category: DEPENDENCY
+Subtype: NVIDIA_DOCKER_COMMAND_UNAVAILABLE
+Exit code: 127
+
+Exact README workflow failed before scientific code because:
+nvidia-docker: command not found
+
+A01
+Outcome: FAIL
+Category: DOCUMENTATION
+Subtype: TEST_SCRIPT_PATH_MISMATCH
+Exit code: 2
+
+Minimal repair:
+nvidia-docker -> docker
+
+Observed failure:
+README references test_ninapro_db3-4-6-7.py,
+but released file is scripts/test_ninapro_db3-4-6-7.py.
+
+A02
+Outcome: FAIL
+Category: DOCUMENTATION
+Subtype: INVALID_DOCUMENTED_FUSION_ARGUMENT
+Exit code: 2
+
+Minimal repair:
+correct test-script path.
+
+Observed failure:
+README specifies --fusion single,
+but released parser accepts only:
+single_no_imu
+single_with_imu
+multi_no_imu
+multi_with_imu
+
+A03
+Outcome: FAIL
+Category: CODE
+Subtype: INCOMPLETE_NINAPRO_DB1_TEST_CONFIGURATION
+Exit code: 1
+
+Minimal repair:
+--fusion single -> --fusion single_no_imu
+
+Observed failure:
+KeyError: 'num_gesture'
+
+Released NinaPro DB1 test configuration omitted:
+- num_gesture
+- num_subject
+- window
+- stride
+
+The required values were recoverable elsewhere in the released repository:
+- num_gesture = 52
+- num_subject = 27
+- window = 20
+- stride = 1
+
+A04
+Outcome: BLOCKED
+Category: DATA
+Subtype: DOCUMENTED_EXTERNAL_FEATURE_ARCHIVE_NOT_MATERIALIZED
+Exit code: 1
+
+Minimal repair:
+external compatibility shim supplied the missing DB1 configuration.
+
+The released workflow then reached the dataset loader and attempted:
+
+/feature/000/001/000_001_000_dwpt.mat
+
+Observed failure:
+file not present in the placeholder /feature mount.
+
+Attribution:
+AUDIT_PROVISIONING_BLOCKER
+
+This is NOT an artifact-availability failure because the prepared feature
+archive was independently verified as downloadable and containing the
+required feature family.
+
+===== PRETRAINED MODEL MAPPING =====
+
+The provided model archive contains the scientific checkpoint family:
+
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1
+
+Observed archive contents include:
+- universal-one-fold-intra-subject/model-0028.params
+- subject-specific one-fold checkpoints
+- model-symbol.json
+
+This configuration corresponds scientifically to the principal released
+multiview training workflow:
+
+feature-name:
+rawsemg_feature_multisource_multistream_sigimgv2
+
+fusion-type:
+multi_no_imu
+
+However, the released training/test code expects checkpoints under:
+
+.cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/
+
+while the downloadable archive uses a different params/ directory naming
+scheme.
+
+README does not document the relocation / renaming / mapping required to
+convert the provided archive layout into the .cache layout required by the
+execution scripts.
+
+Failure_Category:
+DOCUMENTATION
+
+Failure_Subtype:
+PRETRAINED_MODEL_TO_RUNTIME_PATH_MAPPING_UNDOCUMENTED
+
+===== INDEPENDENT GPU BLOCKER =====
+
+Historical software stack:
+- Python 2.7.6
+- MXNet 0.7.0
+- CUDA 8.0
+- cuDNN 5
+
+GPU allocation probe:
+FAIL
+
+Observed error:
+CUDA driver version is insufficient for CUDA runtime version
+
+The principal training script explicitly requires:
+--gpu 0
+
+The released test script explicitly constructs:
+mx.gpu(args.gpu)
+
+Therefore the documented scientific GPU execution path cannot execute in the
+present audit environment.
+
+===== STOPPING DECISION =====
+
+No A05 scientific retry is performed.
+
+Reason:
+Advancing A04 requires materializing approximately:
+
+Prepared feature archive:
+16178426310 bytes (~15.07 GiB)
+
+Pretrained model archive:
+3907597280 bytes (~3.64 GiB)
+
+Total external artifacts:
+approximately 18.7 GiB
+
+Both archives have already been verified as recoverable, while an independent
+GPU diagnostic has established that the documented MXNet/CUDA execution path
+cannot perform GPU computation in the present audit environment.
+
+Downloading and reorganizing approximately 18.7 GiB solely to advance toward
+an already established GPU blocker is not considered a proportionate
+additional artifact-preserving intervention.
+
+No CPU substitution is attempted because the released principal workflow
+explicitly specifies GPU execution and CPU substitution would alter the
+documented execution condition.
+
+===== L4 CONCLUSION =====
+
+L4_EXPERIMENT_EXECUTION = PARTIAL
+
+The artifact progresses through:
+- historical environment startup
+- released code import
+- argument parsing
+- repaired DB1 configuration
+- evaluation setup
+- dataset-loader invocation
+
+The principal scientific evaluation does not complete.
+
+No scientific source-code modification was performed.
+All compatibility intervention was maintained outside the artifact repository.

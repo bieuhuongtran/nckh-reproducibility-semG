@@ -1,0 +1,49 @@
+===== MODEL ARCHIVE PATH FAMILY CHECK =====
+
+--- single-no-imu ---
+
+--- multi-no-imu ---
+
+--- .cache paths ---
+
+--- rawsemg multiview family ---
+params/ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-universal-one-fold-intra-subject/model-symbol.json
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-0-1.0.0.1/upd
+>ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-0-1.0.0.1/PK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-0-1.0.0.1/logupg
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-0-1.0.0.1/logPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-1-1.0.0.1/upd
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-1-1.0.0.1/PK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-1-1.0.0.1/logupg
+uninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-inter-subject-fold-1-1.0.0.1/logPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/upn
+Oninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/PK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/logupq
+0ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/logPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-0001.paramsup
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-0001.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-0028.paramsup
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-0028.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-symbol.jsonup
+Fninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-0-v1.0.0.1/model-symbol.jsonPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/upn
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/PK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/logupq
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/logPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-0001.paramsup
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-0001.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-0028.paramsup
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-0028.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-symbol.jsonup
+M//Gninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-1-v1.0.0.1/model-symbol.jsonPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/upo
+\ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/PK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/logupr
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/logPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-0001.paramsup
+\ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-0001.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-0028.paramsup
+mninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-0028.paramsPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-symbol.jsonup
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-10-v1.0.0.1/model-symbol.jsonPK
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1-one-fold-intra-subject-fold-11-v1.0.0.1/upo

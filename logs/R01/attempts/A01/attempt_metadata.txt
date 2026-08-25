@@ -1,0 +1,16 @@
+Attempt_ID: A01
+Layer: L4_EXPERIMENT_EXECUTION
+Type: MINIMAL_REPAIR
+
+Intervention:
+Replace obsolete nvidia-docker launcher with docker.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Command_Change:
+nvidia-docker -> docker
+
+All other documented command elements preserved.

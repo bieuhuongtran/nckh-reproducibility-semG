@@ -1,0 +1,41 @@
+Attempt_ID: A03
+Outcome: FAIL
+Failed_Layer: L4_EXPERIMENT_EXECUTION
+
+Failure_Category: CODE
+Failure_Subtype: INCOMPLETE_NINAPRO_DB1_TEST_CONFIGURATION
+
+Intervention:
+Replace invalid documented fusion token:
+single -> single_no_imu
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Exit_Code: 1
+
+Observed_Failure:
+KeyError: 'num_gesture'
+
+Missing NinaPro DB1 configuration keys required by released test code:
+- num_gesture
+- num_subject
+- window
+- stride
+
+Released repository evidence establishes:
+- num_subject = 27
+- num_gesture = 52
+- window = 20
+- stride = 1
+
+Artifact_Script_Reached: YES
+Scientific_Computation_Reached: NO
+
+Interpretation:
+The released NinaPro DB1 test configuration is internally incomplete.
+The required values are recoverable from other released repository components,
+so a bounded external compatibility shim is permissible without modifying
+the artifact source tree.

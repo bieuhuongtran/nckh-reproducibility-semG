@@ -1,0 +1,44 @@
+===== R01 MULTIVIEW TRAINING WORKFLOW =====
+     1	
+     2	python -m sigr.train exp --log log --snapshot model \
+     3	    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject \
+     4	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+     5	    --num-filter 64 \
+     6	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+     7	    --balance-gesture 1 \
+     8	    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+     9	    --fusion-type 'multi_no_imu' \
+    10	    --window 1 \
+    11	    --num-semg-row 1 --num-semg-col 10 \
+    12	    --gpu 0 \
+    13	    crossval --crossval-type universal-one-fold-intra-subject --fold 0
+    14	
+    15	for i in $(seq 0 26); do
+    16	    python -m sigr.train exp --log log --snapshot model \
+    17	    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/one-fold-intra-subject-$i \
+    18	    --params .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+    19	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+    20	    --num-filter 64 \
+    21	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    22	    --balance-gesture 1 \
+    23	    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+    24	    --fusion-type 'multi_no_imu' \
+    25	    --window 1 \
+    26	    --num-semg-row 1 --num-semg-col 10 \
+    27	    --gpu 0 \
+    28	    crossval --crossval-type one-fold-intra-subject --fold $i
+    29	done
+    30	
+
+===== MULTIVIEW PATH / PARAM SUMMARY =====
+3:    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject \
+8:    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+9:    --fusion-type 'multi_no_imu' \
+12:    --gpu 0 \
+13:    crossval --crossval-type universal-one-fold-intra-subject --fold 0
+17:    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/one-fold-intra-subject-$i \
+18:    --params .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+23:    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+24:    --fusion-type 'multi_no_imu' \
+27:    --gpu 0 \
+28:    crossval --crossval-type one-fold-intra-subject --fold $i

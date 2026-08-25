@@ -1,0 +1,111 @@
+===== R01 L3_DATA_MODEL_PROVENANCE =====
+
+Status: PARTIAL
+
+===== PREPARED FEATURE DATA =====
+
+Prepared archive:
+ninapro-db1-var-raw-prepro-lowpass-win-20-stride-1.zip
+
+Availability:
+PRESENT / DOWNLOADABLE
+
+Observed size:
+16178426310 bytes
+
+Byte-range retrieval:
+VERIFIED
+
+Archive-content inspection:
+VERIFIED
+
+Observed prepared feature family:
+- dwpt
+- dwt
+- mav
+- wl
+- wamp
+- mavslpframewise
+- arc
+- mnf_MEDIAN_POWER
+- psr
+- tdd_cor
+
+The observed archive feature names match the active training
+constant.FEATURE_LIST.
+
+Observed archive paths include subject / gesture / trial structured
+feature .mat files.
+
+===== FEATURE GENERATION CODE =====
+
+Feature implementations:
+PRESENT
+
+NinaPro DB1 feature-generation script:
+PRESENT
+
+Feature writing to MATLAB .mat:
+PRESENT
+
+Training configuration:
+- feature extraction window = 20 frames
+- stride = 1 frame
+- feature preprocessing = lowpass
+
+Configuration caveat:
+The currently active feature_list in
+extract_features/NINAPRODB1-feature-extraction.py is:
+
+['ssc', 'var']
+
+The 10-feature list used by the released training pipeline is present in
+the same file but commented out.
+
+Failure / provenance issue:
+CONFIGURATION_DRIFT
+
+Interpretation:
+The transformation implementations survive, but the released raw-to-feature
+script is not immediately configured to regenerate the exact feature family
+used by the principal training workflow.
+
+===== PRETRAINED MODEL =====
+
+Archive:
+ninapro-db1.zip
+
+Availability:
+PRESENT / DOWNLOADABLE
+
+Observed size:
+3907597280 bytes
+
+Byte-range retrieval:
+VERIFIED
+
+Observed checkpoint family:
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1
+
+Observed archive contents include:
+- subject-specific one-fold-intra-subject checkpoints
+- model-0001.params
+- model-0028.params
+- model-symbol.json
+- universal-one-fold-intra-subject/model-0028.params
+
+Interpretation:
+The pretrained multiview NinaPro DB1 checkpoint family required by the
+released workflow remains recoverable.
+
+===== L3 CONCLUSION =====
+
+L3_DATA_MODEL_PROVENANCE = PARTIAL
+
+Reason:
+Data and model artifacts remain externally recoverable and the feature
+transformation implementations survive, but the released DB1 preprocessing
+script exhibits configuration drift relative to the training feature set.
+
+No scientific source-code repair has been performed.
+No scientific attempt ID has been consumed by these diagnostics.

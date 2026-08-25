@@ -1,0 +1,6 @@
+===== R01 ATTEMPT A00 =====
+Exact documented workflow; no repair applied.
+
+nvidia-docker: command not found
+
+A00_EXIT_CODE=127

@@ -1,0 +1,17 @@
+===== R01 ATTEMPT A03 =====
+Repair: fusion single -> single_no_imu
+
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+ninapro-db1-single_no_imu-one-fold-intra-subject-None
+=======================
+Traceback (most recent call last):
+  File "scripts/test_ninapro_db3-4-6-7.py", line 257, in <module>
+    main()
+  File "scripts/test_ninapro_db3-4-6-7.py", line 112, in main
+    run(args)
+  File "scripts/test_ninapro_db3-4-6-7.py", line 216, in run
+    num_gesture = dataset_config['num_gesture']
+KeyError: 'num_gesture'
+
+A03_EXIT_CODE=1

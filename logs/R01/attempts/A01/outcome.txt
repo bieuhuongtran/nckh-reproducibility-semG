@@ -1,0 +1,25 @@
+Attempt_ID: A01
+Outcome: FAIL
+Failed_Layer: L4_EXPERIMENT_EXECUTION
+Failure_Category: DOCUMENTATION
+Failure_Subtype: TEST_SCRIPT_PATH_MISMATCH
+
+Intervention:
+nvidia-docker -> docker
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Exit_Code: 2
+
+Observed_Failure:
+python: can't open file 'test_ninapro_db3-4-6-7.py':
+[Errno 2] No such file or directory
+
+Scientific_Code_Reached: NO
+
+Interpretation:
+After repairing only the obsolete launcher, the documented test command
+fails because the README omits the scripts/ directory prefix.

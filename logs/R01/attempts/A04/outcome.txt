@@ -1,0 +1,46 @@
+Attempt_ID: A04
+Outcome: BLOCKED
+Failed_Layer: L4_EXPERIMENT_EXECUTION
+
+Failure_Category: DATA
+Failure_Subtype: DOCUMENTED_EXTERNAL_FEATURE_ARCHIVE_NOT_MATERIALIZED
+
+Intervention:
+External compatibility shim supplying missing NinaPro DB1 test configuration.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Exit_Code: 1
+
+Observed_Failure:
+IOError: [Errno 2] No such file or directory:
+'/feature/000/001/000_001_000_dwpt.mat'
+
+Artifact_Script_Reached: YES
+Dataset_Loader_Reached: YES
+Scientific_Computation_Reached: NO
+
+Attribution:
+AUDIT_PROVISIONING_BLOCKER
+NOT AN ARTIFACT-AVAILABILITY FAILURE
+
+Reason:
+The documented prepared feature archive has already been independently
+verified as PRESENT, DOWNLOADABLE, and containing the required feature family.
+It was intentionally not materialized into /feature for A04.
+
+Prepared feature archive size:
+16178426310 bytes (~15.07 GiB)
+
+Independent environment blocker already established:
+The documented historical MXNet/CUDA execution path cannot allocate GPU
+memory on the present audit environment because of CUDA driver/runtime
+incompatibility.
+
+Interpretation:
+Downloading the full prepared feature archive solely to advance toward an
+already independently established GPU blocker may exceed reasonable audit
+effort. Final stopping decision remains pending checkpoint-path inspection.

@@ -1,0 +1,81 @@
+===== R01 MODEL ARCHIVE / TEST WORKFLOW MAPPING =====
+
+ZIP archive:
+ninapro-db1.zip
+
+ZIP entries:
+281
+
+Central directory size:
+82369 bytes
+
+Central directory offset:
+3907514889
+
+Audit tail size:
+4194304 bytes
+
+Full central directory covered by inspected tail:
+YES
+
+Therefore archive path-family inspection is exhaustive with respect to
+ZIP entry names.
+
+===== OBSERVED CHECKPOINT FAMILY =====
+
+The provided NinaPro DB1 model archive contains paths based on:
+
+ninapro-db1-rawsemg_feature_multisource_multistream_sigimgv2-20-1
+
+Observed contents include:
+- universal-one-fold-intra-subject
+- one-fold-intra-subject-fold-* checkpoints
+- model-0001.params
+- model-0028.params
+- model-symbol.json
+
+This corresponds to the released multiview feature configuration.
+
+===== ABSENT PATH FAMILIES =====
+
+No ZIP entry name containing:
+single-no-imu
+
+No ZIP entry name containing:
+multi-no-imu
+
+No ZIP entry name containing:
+.cache/
+
+===== RELEASED TEST SCRIPT EXPECTATION =====
+
+For the repaired README test command using:
+
+--fusion single_no_imu
+
+the released test code constructs:
+
+.cache/single-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/
+one-fold-intra-subject-%d/model-0028.params
+
+This path does not directly correspond to the layout or naming of the
+provided pretrained-model archive.
+
+===== INTERPRETATION =====
+
+The pretrained NinaPro DB1 checkpoint artifact survives and is recoverable,
+but the README test workflow does not document the transformation,
+relocation, or naming convention required to map the downloaded checkpoint
+archive into the path expected by the released test program.
+
+Failure_Category:
+DOCUMENTATION
+
+Failure_Subtype:
+PRETRAINED_MODEL_TO_TEST_PATH_MAPPING_UNDOCUMENTED
+
+This is distinct from checkpoint loss:
+the model artifact itself is PRESENT.
+
+No source-code modification was performed.
+No new scientific attempt ID was consumed by this diagnostic.

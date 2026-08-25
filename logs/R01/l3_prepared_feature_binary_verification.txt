@@ -1,0 +1,42 @@
+===== R01 PREPARED FEATURE ARCHIVE VERIFICATION =====
+
+Artifact:
+ninapro-db1-var-raw-prepro-lowpass-win-20-stride-1.zip
+
+Source:
+Google Drive link documented by the released artifact.
+
+HTTP result:
+206 Partial Content
+
+Content-Type:
+application/octet-stream
+
+Content-Disposition:
+attachment; filename="ninapro-db1-var-raw-prepro-lowpass-win-20-stride-1.zip"
+
+Observed total size:
+16178426310 bytes
+
+Approximate size:
+15.07 GiB
+
+Byte-range support:
+VERIFIED
+
+Binary retrieval:
+VERIFIED
+
+Last-Modified observed:
+Wed, 15 May 2019 16:51:28 GMT
+
+Interpretation:
+The externally released prepared NinaPro DB1 feature archive remains
+recoverable at audit time.
+
+The filename is consistent with the released training configuration:
+- preprocessing: lowpass
+- feature extraction window: 20 frames
+- stride: 1 frame
+
+Archive internal contents have not yet been inspected exhaustively.

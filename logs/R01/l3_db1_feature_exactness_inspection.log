@@ -1,0 +1,88 @@
+===== DB1 FEATURE EXTRACTOR CONFIG =====
+4:import emg_features
+16:#input_path = '/home/weiwentao/public/duyu/misc/ninapro-db1'
+17:#output_path = '/home/weiwentao/public/semg/ninapro-feature/ninapro-db1-var-raw'
+20:input_path = '/home/weiwentao/public-2/data/ninapro-db1'
+26:window_length_ms = 200
+27:window_stride_ms = 10
+29:window = window_length_ms*framerate/1000
+30:stride = window_stride_ms*framerate/1000
+32:output_path = ('/home/weiwentao/public-2/wwt/ninapro-feature/ninapro-db1-var-raw-prepro-%s-win-%d-stride-%d' % (filtering_type, window, stride))
+37:#feature_list = ['dwt','dwpt','dwpt_mean','dwpt_sd','mav','mavslpphinyomark','wl','sscbestninapro1','rms','hemg20','mdwtdb1ninapro']
+40:#feature_list = ['aac','afb9','apen','dwpt_energy','dwpt_kurtosis','dwpt_m2','dwpt_m3','dwpt_m4','dwpt_skewness',
+45:#feature_list = ['mnp', 'mtw_energy', 'myop', 'pkf', 'smn1', 'smn2', 'smn3', 'ssc']            
+47:#feature_list =  ['dwpt', 'dwt', 'mav','wl','wamp','mavslpframewise','arc','mnf_MEDIAN_POWER','psr','tdd_cor']
+49:feature_list = ['ssc', 'var']
+77:def get_segments(data, window, stride):
+78:    return windowed_view(
+80:        window * data.shape[1],
+81:        (window-stride)* data.shape[1]
+84:def windowed_view(arr, window, overlap):
+85:    from numpy.lib.stride_tricks import as_strided
+87:    window_step = window - overlap
+88:    new_shape = arr.shape[:-1] + ((arr.shape[-1] - overlap) // window_step,
+89:                                  window)
+90:    new_strides = (arr.strides[:-1] + (window_step * arr.strides[-1],) +
+91:                   arr.strides[-1:])
+92:    return as_strided(arr, shape=new_shape, strides=new_strides)
+106:#    window = np.hanning(n)
+107:#    windowed = data * window
+108:#    spectrum = np.fft.fft(windowed)
+112:def feature_map(x):
+117:        for j in range(len(feature_list)):
+118:            func = 'emg_features.emg_'+feature_list[j]
+126:def extract_emg_feature(x, feature_name):
+127:    if feature_name == 'tsd_v1':
+129:        func = 'emg_features.emg_tdd_cor'
+139:            func = 'emg_features.emg_'+feature_name
+144:def emg_feature_extraction_parallel(out_dir, combo, data, feature_name):
+145:     feature = [np.transpose(extract_emg_feature(seg.T, feature_name)) for seg in data]
+146:     feature = np.array(feature)
+147:     out_path = os.path.join(
+149:                              '{0.subject:03d}_{0.gesture:03d}_{0.trial:03d}_{1}.mat').format(combo, feature_name)  
+150:     sio.savemat(out_path, {'data': feature, 'label': combo.gesture, 'subject': combo.subject, 'trial':combo.trial})                        
+151:     print ("Subject %d Gesture %d Trial %d %s saved!" % (combo.subject, combo.gesture, combo.trial, feature_name))
+154:def creating_dir_parallel(input_path, output_path, combo):
+158:                output_path,
+169:def emg_feature_extraction_parallel_2(input_path, output_path, combo, feature_list):
+171:                input_path, 'data',
+177:                output_path,
+201:      data = get_segments(data, window, stride)
+202:      data = data.reshape(-1, window, chnum)
+204:      for feature_name in feature_list:
+205:          feature = [np.transpose(extract_emg_feature(seg.T, feature_name)) for seg in data]
+206:          feature = np.array(feature)
+207:          out_path = os.path.join(
+209:                                  '{0.subject:03d}_{0.gesture:03d}_{0.trial:03d}_{1}.mat').format(combo, feature_name)  
+210:          sio.savemat(out_path, {'data': feature, 'label': combo.gesture, 'subject': combo.subject, 'trial':combo.trial})                        
+211:          print ("Subject %d Gesture %d Trial %d %s saved!" % (combo.subject, combo.gesture, combo.trial, feature_name))
+216:    print ("NinaPro feature map generation, use window = %d frames, stride = %d frames" % (window, stride)) 
+225:#    feature_dim = 0          
+226:#    for i in range(len(feature_list)):
+227:#        input_dir = os.path.join(output_path,
+231:#                           ).format(feature_list[i])                          
+232:#        mat = sio.loadmat(input_dir)
+234:#        feature_dim = feature_dim + data.shape[1]          
+237:#    feature_dim = pre_data.shape[1]
+239:#    Parallel(n_jobs=8)(delayed(creating_dir_parallel)(input_path, output_path, combo) for combo in combos)     
+241:    Parallel(n_jobs=8)(delayed(emg_feature_extraction_parallel_2)(input_path, output_path, combo, feature_list) for combo in combos)     
+246:#                input_path, 'data',
+252:#                output_path,
+274:#        data = get_segments(data, window, stride)
+275:#        data = data.reshape(-1, window, chnum)
+277:#        Parallel(n_jobs=4)(delayed(emg_feature_extraction_parallel)(out_dir, combo, data, feature_list[i]) for i in range(len(feature_list)))        
+279:##        for i in range(len(feature_list)):   
+280:##            feature = [np.transpose(extract_emg_feature(seg.T, feature_list[i])) for seg in data]
+281:##            feature = np.array(feature)
+282:##            out_path = os.path.join(
+284:##                                    '{0.subject:03d}_{0.gesture:03d}_{0.trial:03d}_{1}.mat').format(combo, feature_list[i])  
+285:##            sio.savemat(out_path, {'data': feature, 'label': combo.gesture, 'subject': combo.subject, 'trial':combo.trial})                        
+286:##            print ("Subject %d Gesture %d Trial %d %s saved!" % (combo.subject, combo.gesture, combo.trial, feature_list[i]))
+
+===== TDD_COR IMPLEMENTATION =====
+extract_features/emg_features.py:1300:def emg_tdd_cor(signal):
+extract_features/emg_features.py:1310:        res.append(emg_tdd_cor(signal[i,:]))
+extract_features/emg_features.py:1313:            res.append(emg_tdd_cor(signal[i,:]-signal[j,:]))
+extract_features/feature_extract.py:225:        func = 'emg_features.emg_tdd_cor'
+extract_features/NINAPRODB1-feature-extraction.py:47:#feature_list =  ['dwpt', 'dwt', 'mav','wl','wamp','mavslpframewise','arc','mnf_MEDIAN_POWER','psr','tdd_cor']
+extract_features/NINAPRODB1-feature-extraction.py:129:        func = 'emg_features.emg_tdd_cor'

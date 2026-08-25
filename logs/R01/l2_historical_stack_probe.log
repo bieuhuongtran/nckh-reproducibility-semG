@@ -1,0 +1,23 @@
+===== R01 HISTORICAL STACK =====
+stdin: is not a tty
+===== PYTHON =====
+Python 2.7.6
+
+===== NUMPY / SCIPY / MXNET =====
+libdc1394 error: Failed to initialize libdc1394
+('numpy =', '1.13.1')
+('scipy =', '0.13.3')
+('mxnet =', '0.7.0')
+('mxnet_path =', '/mxnet/python/mxnet/__init__.pyc')
+
+===== CUDA =====
+lrwxrwxrwx 1 root root 8 Nov 18  2016 /usr/local/cuda -> cuda-8.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2016 NVIDIA Corporation
+Built on Sun_Sep__4_22:14:01_CDT_2016
+Cuda compilation tools, release 8.0, V8.0.44
+
+===== CUDNN =====
+CUDNN_VERSION=5
+
+STACK_PROBE_EXIT_CODE=0

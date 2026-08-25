@@ -1,0 +1,7 @@
+===== R01 ATTEMPT A01 =====
+Repair: nvidia-docker -> docker only
+
+stdin: is not a tty
+python: can't open file 'test_ninapro_db3-4-6-7.py': [Errno 2] No such file or directory
+
+A01_EXIT_CODE=2

@@ -1,0 +1,134 @@
+===== CONSTANT FEATURE LIST CONTEXT =====
+    45	FEATURE_EXTRACTION_WIN_LEN = 20
+    46	FEATURE_EXTRACTION_WIN_STRIDE = 1
+    47	USE_IMU = True
+    48	IFMULTIVIEW = False
+    49	ACTIVITY_IMAGE_PREPROCESS = 'lowpass'
+    50	FEATURE_MAP_PREPROCESS = 'lowpass'
+    51	#FEATURE_LIST = ['mav','wl','wamp','mavslpphinyomark','arc','mnf_MEDIAN_POWER','psr']
+    52	
+    53	#FEATURE_LIST = ['iemg','mav','log','rms','vorder','mav1','mav2',
+    54	#                'arr_Range', 'arr_H', 'arr_meanraise', 'arr_stdraise', 'arr_mean', 'arr_std', 'arr_Rangen', 'arr_offon', 'arr_offset',
+    55	#                'mrwa', 'dwpt_sd', 'dwpt_mean']
+    56	
+    57	#FEATURE_LIST = ['dwpt']
+    58	
+    59	#FEATURE_LIST = ['dwpt_energy','dwpt_kurtosis','dwpt_m2','dwpt_m3','dwpt_m4','dwpt_skewness','dwpt_mean','dwpt_sd']
+    60	
+    61	#FEATURE_LIST = ['fft_power_db1', 'mdf_MEDIAN_POWER', 'mnf_MEDIAN_POWER', 'pkf', 'mnp', 'ttp', 'smn1', 'smn2', 'smn3', 'fr', 'psr', 'vcf', 'hos']
+    62	
+    63	#FEATURE_LIST = ['arr29']
+    64	
+    65	FEATURE_LIST = ['dwpt', 'dwt', 'mav','wl','wamp','mavslpframewise','arc','mnf_MEDIAN_POWER','psr', 'tdd_cor']
+    66	
+    67	#FEATURE_LIST = ['dwpt', 'dwt']
+    68	
+    69	
+    70	#FEATURE_LIST = ['mav','wl','wamp','mavslpframewise','arc','mnf_MEDIAN_POWER','psr']
+    71	
+    72	#FEATURE_LIST = ['mavslpframewise']
+
+===== FEATURESIGIMG_V2 LOADER =====
+   145	                imu = imu.reshape(imu.shape[0], 1, 1, -1)
+   146	            else:
+   147	                imu = imu.reshape(imu.shape[0], 1, -1, self.num_imu_row * self.num_imu_col)
+   148	            logger.debug('Reshaped imu shape: {}', imu.shape)
+   149	            print('imu shape:', imu.shape)
+   150	
+   151	        logger.debug('Data and feature stacked')
+   152	
+   153	        gesture = get_index(np.hstack(gesture))
+   154	        subject = get_index(np.hstack(subject))
+   155	        segment = np.hstack(segment)
+   156	
+   157	        label = []
+   158	
+   159	        label.append(('gesture_softmax_label', gesture))
+   160	
+   161	        logger.debug('Make data iter')
+   162	
+   163	        if feature_name == 'featuresigimg_v2':
+   164	            # Single view
+   165	            assert self.semg_root is None and self.imu_root is None
+   166	            return FeatureSigImgData_v2(
+   167	                data=OrderedDict([('data', data)]),
+   168	                label=OrderedDict(label),
+   169	                gesture=gesture.copy(),
+   170	                subject=subject.copy(),
+   171	                segment=segment.copy(),
+   172	                index=index,
+   173	                adabn=adabn,
+   174	                window=window,
+   175	                num_gesture=gesture.max() + 1,
+   176	                num_subject=subject.max() + 1,
+   177	                **kargs)
+   178	        elif feature_name == 'rawsemg_feature_multisource_multistream_sigimgv2':
+   179	            # Multi view
+   180	            #assert self.semg_root is not None and self.imu_root is None
+   181	            return Feature_RawSEMG_Multistream_SigImg_Iter(
+   182	                data=OrderedDict([('feature', feature)]),
+   183	                label=OrderedDict(label),
+   184	                gesture=gesture.copy(),
+   185	                subject=subject.copy(),
+   186	                segment=segment.copy(),
+   187	                index=index,
+   188	                adabn=adabn,
+   189	                window=window,
+   190	                num_gesture=gesture.max() + 1,
+   191	                num_subject=subject.max() + 1,
+   192	                **kargs)
+   193	        elif feature_name == 'featuresigimg_imuactimg':
+   194	            # Single view with activity image of imu
+   195	            assert self.imu_root is not None and self.semg_root is None
+   196	            #data = np.concatenate((data, imu), axis=2)
+   197	            return FeatureSigImg_ImuData_v1(
+   198	                data=OrderedDict([('data', data), ('imu', imu)]),
+   199	                label=OrderedDict(label),
+   200	                gesture=gesture.copy(),
+   201	                subject=subject.copy(),
+   202	                segment=segment.copy(),
+   203	                index=index,
+   204	                adabn=adabn,
+   205	                window=window,
+
+===== DB1 FEATURE DATASET CONFIG =====
+     1	from .ninapro_dataset import Dataset as Base
+     2	from ... import constant
+     3	from logbook import Logger
+     4	
+     5	
+     6	logger = Logger(__name__)
+     7	
+     8	WINDOW = constant.FEATURE_EXTRACTION_WIN_LEN
+     9	STRIDE = constant.FEATURE_EXTRACTION_WIN_STRIDE
+    10	USE_IMU = constant.USE_IMU
+    11	# Need to switch to False for single-view
+    12	IFMULTI = constant.IFMULTIVIEW
+    13	
+    14	
+    15	class Dataset(Base):
+    16	    name = 'ninapro-db1'
+    17	
+    18	    num_semg_row = 1
+    19	    num_semg_col = 10
+    20	
+    21	    feature_extraction_winlength = WINDOW
+    22	    feature_extraction_winstride = STRIDE
+    23	
+    24	    feature_names = constant.FEATURE_LIST
+    25	
+    26	    #semg_root = '/home/weiwentao/public-2/data/ninapro-db1/data' if IFMULTI else None
+    27	    semg_root = None
+    28	
+    29	    feature_root = '/feature'
+    30	
+    31	    # NinaPro DB1 doesn't have IMU Data
+    32	    imu_root = None
+    33	
+    34	    subjects = list(range(27))
+    35	    gestures = list(range(1, 53))
+    36	    trials = list(range(10))
+    37	
+    38	
+    39	
+    40	

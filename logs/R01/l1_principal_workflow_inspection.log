@@ -1,0 +1,245 @@
+===== NOIMU SINGLE =====
+     1	
+     2	python -m sigr.train exp --log log --snapshot model \
+     3	    --root .cache/single-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject \
+     4	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+     5	    --num-filter 64 \
+     6	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+     7	    --balance-gesture 1 \
+     8	    --feature-name 'featuresigimg_v2' \
+     9	    --fusion-type 'single' \
+    10	    --window 1 \
+    11	    --num-semg-row 1 --num-semg-col 10 \
+    12	    --gpu 0 \
+    13	    crossval --crossval-type universal-one-fold-intra-subject --fold 0
+    14	
+    15	for i in $(seq 0 26); do
+    16	    python -m sigr.train exp --log log --snapshot model \
+    17	    --root .cache/single-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/one-fold-intra-subject-$i \
+    18	    --params .cache/single-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+    19	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+    20	    --num-filter 64 \
+    21	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    22	    --balance-gesture 1 \
+    23	    --feature-name 'featuresigimg_v2' \
+    24	    --fusion-type 'single' \
+    25	    --window 1 \
+    26	    --num-semg-row 1 --num-semg-col 10 \
+    27	    --gpu 0 \
+    28	    crossval --crossval-type one-fold-intra-subject --fold $i
+    29	done
+    30	
+
+===== NOIMU MULTI =====
+     1	
+     2	python -m sigr.train exp --log log --snapshot model \
+     3	    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject \
+     4	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+     5	    --num-filter 64 \
+     6	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+     7	    --balance-gesture 1 \
+     8	    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+     9	    --fusion-type 'multi_no_imu' \
+    10	    --window 1 \
+    11	    --num-semg-row 1 --num-semg-col 10 \
+    12	    --gpu 0 \
+    13	    crossval --crossval-type universal-one-fold-intra-subject --fold 0
+    14	
+    15	for i in $(seq 0 26); do
+    16	    python -m sigr.train exp --log log --snapshot model \
+    17	    --root .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/one-fold-intra-subject-$i \
+    18	    --params .cache/multi-no-imu-one-fold-intra-subject-flip-ninapro-db1-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+    19	    --batch-size 1000 --decay-all --dataset ninapro-db1 \
+    20	    --num-filter 64 \
+    21	    --num-epoch 28 --lr-step 16 --lr-step 24 --snapshot-period 28 \
+    22	    --balance-gesture 1 \
+    23	    --feature-name 'rawsemg_feature_multisource_multistream_sigimgv2' \
+    24	    --fusion-type 'multi_no_imu' \
+    25	    --window 1 \
+    26	    --num-semg-row 1 --num-semg-col 10 \
+    27	    --gpu 0 \
+    28	    crossval --crossval-type one-fold-intra-subject --fold $i
+    29	done
+    30	
+
+===== TEST SCRIPT HEAD =====
+     1	from __future__ import print_function, division
+     2	import os
+     3	import sys
+     4	sys.path.insert(0, os.getcwd())
+     5	import numpy as np
+     6	import mxnet as mx
+     7	from sigr.evaluation import CrossValEvaluation as CV, Exp
+     8	from sigr.data import Preprocess, Dataset
+     9	from sigr import Context
+    10	import argparse
+    11	
+    12	config = {}
+    13	config['ninapro-db1'] = dict(
+    14	    semg_row = 50,
+    15	    semg_col = 1,
+    16	    num_raw_semg_row=1,
+    17	    num_raw_semg_col=10,
+    18	    num_ch = 82
+    19	)
+    20	config['ninapro-db3'] = dict(
+    21	    semg_row = 72,
+    22	    semg_col = 1,
+    23	    num_raw_semg_row = 1,
+    24	    num_raw_semg_col = 12,
+    25	    num_ch = 82,
+    26	    num_chs = [32, 22, 28],
+    27	    num_subject = 6,
+    28	    num_gesture = 50,
+    29	    window=20,
+    30	    stride=1
+    31	)
+    32	config['ninapro-db4'] = dict(
+    33	    semg_row = 72,
+    34	    semg_col = 1,
+    35	    num_raw_semg_row = 1,
+    36	    num_raw_semg_col = 12,
+    37	    num_ch = 82,
+    38	    num_chs = [32, 22, 28],
+    39	    num_subject = 10,
+    40	    num_gesture = 52
+    41	)
+    42	config['ninapro-db6'] = dict(
+    43	    semg_row = 98,
+    44	    semg_col = 1,
+    45	    num_raw_semg_row = 1,
+    46	    num_raw_semg_col = 14,
+    47	    num_ch = 82,
+    48	    num_chs = [32, 22, 28],
+    49	    num_subject = 8,
+    50	    num_gesture = 7,
+    51	    window=20,
+    52	    stride=1
+    53	)
+    54	config['ninapro-db7'] = dict(
+    55	    semg_row = 72,
+    56	    semg_col = 1,
+    57	    num_raw_semg_row = 1,
+    58	    num_raw_semg_col = 12,
+    59	    num_ch = 82,
+    60	    num_chs = [32, 22, 28],
+    61	    num_subject = 21,
+    62	    num_gesture = 41,
+    63	    window=20,
+    64	    stride=1
+    65	)
+    66	
+    67	
+    68	
+    69	one_fold_intra_subject_eval = CV(crossval_type='one-fold-intra-subject', batch_size=1000)
+    70	one_fold_inter_subject_eval = CV(crossval_type='inter-subject', batch_size=1000)
+    71	four_fold_inter_subject_eval = CV(crossval_type='4-fold-inter-subject', batch_size=1000)
+    72	four_fold_intra_subject_eval = CV(crossval_type='4-fold-intra-subject', batch_size=1000)
+    73	one_fold_intra_subject_adabn_eval = CV(crossval_type='one-fold-intra-subject-adabn', batch_size=1000)
+    74	
+    75	def main():
+    76	    parser = argparse.ArgumentParser(description='Test')
+    77	    parser.add_argument(
+    78	        '-d',
+    79	        '--dataset',
+    80	        choices=['ninapro-db1', 'ninapro-db2', 'ninapro-db3', 'ninapro-db4',
+    81	                 'ninapro-db5', 'ninapro-db6', 'ninapro-db7', 'biopatrec-db1',
+    82	                 'biopatrec-db2', 'biopatrec-db3', 'biopatrec-db4'],
+    83	        help='Dataset choices',
+    84	        required=True)
+    85	    parser.add_argument(
+    86	        '--fusion',
+    87	        choices=['single_no_imu', 'single_with_imu',
+    88	                 'multi_no_imu', 'multi_with_imu'],
+    89	        help='Fusion type',
+    90	        default='single_no_imu')
+    91	    parser.add_argument(
+    92	        '-c',
+    93	        '--crossval',
+    94	        choices=['one-fold-intra-subject', 'inter-subject',
+    95	                 'one-fold-intra-subject-adabn',
+    96	                 '4-fold-inter-subject', '4-fold-intra-subject'],
+    97	        default='one-fold-intra-subject',
+    98	        help='Crossval type')
+    99	    parser.add_argument(
+   100	        '-f',
+   101	        '--featurelist',
+   102	        nargs='+',
+   103	        help='Features to use, None means using constant.Feature_list')
+   104	    parser.add_argument(
+   105	        '--gpu',
+   106	        default=0,
+   107	        type=int,
+   108	        help='Gpu to use')
+   109	
+   110	    args = parser.parse_args()
+   111	
+   112	    run(args)
+   113	
+   114	
+   115	def run(args):
+   116	
+   117	    print('{0}-{1}-{2}-{3}'.format(args.dataset, args.fusion, args.crossval, args.featurelist))
+   118	    print('=======================')
+   119	
+   120	    if args.crossval == 'one-fold-intra-subject':
+   121	        eval_type = one_fold_intra_subject_eval
+   122	    elif args.crossval == 'inter-subject':
+   123	        eval_type = one_fold_inter_subject_eval
+   124	    elif args.crossval == '4-fold-inter-subject':
+   125	        eval_type = four_fold_inter_subject_eval
+   126	    elif args.crossval == '4-fold-intra-subject':
+   127	        eval_type = four_fold_intra_subject_eval
+   128	    elif args.crossval == 'one-fold-intra-subject-adabn':
+   129	        eval_type = one_fold_intra_subject_adabn_eval
+   130	
+   131	    dataset_config = config[args.dataset]
+   132	    window = 1
+   133	    if args.fusion == 'single_no_imu' or args.fusion == 'single_with_imu':
+   134	        semg_row = dataset_config['semg_row']
+   135	        semg_col = dataset_config['semg_col']
+   136	        num_ch = dataset_config['num_ch']
+   137	        if args.fusion == 'single_no_imu':
+   138	            feature_name = 'featuresigimg_v2'
+   139	        elif args.fusion == 'single_with_imu':
+   140	            feature_name = 'featuresigimg_imuactimg'
+   141	            if args.dataset == 'ninapro-db6' or args.dataset == 'ninapro-db3':
+   142	                num_ch = num_ch + 60
+   143	            elif args.dataset == 'ninapro-db7':
+   144	                num_ch = num_ch + 180
+   145	        if args.featurelist == ['tdd_cor']:
+   146	            # TSD
+   147	            num_ch = 7
+   148	        elif args.featurelist == ['dwt']:
+   149	            # DWTC
+   150	            num_ch = 42
+   151	        elif args.featurelist == ['dwpt']:
+   152	            # DWPTC
+   153	            num_ch = 64
+   154	        elif args.featurelist == ['mav', 'wl', 'ssc', 'zc', 'rms', 'mdwt', 'hemg15']:
+   155	            # Atzori
+   156	            num_ch = 25
+   157	        elif args.featurelist == ['iemg', 'var', 'wamp', 'wl', 'ssc']:
+   158	            # Du
+   159	            num_ch = 5
+   160	        elif args.featurelist == ['mav', 'wl', 'ssc', 'zc']:
+   161	            # Hudgins
+   162	            num_ch = 4
+   163	        elif args.featurelist == ['mav', 'wl', 'wamp', 'mavslpframewise', 'arc', 'mnf_MEDIAN_POWER', 'psr']:
+   164	            # Phin1
+   165	            num_ch = 48
+   166	        elif args.featurelist == ['cc', 'rms', 'wl']:
+   167	            # Phin2
+   168	            num_ch = 6
+   169	        elif args.featurelist == ['mav', 'zc', 'ssc', 'wl', 'var', 'wamp', 'arc']:
+   170	            # TDAR
+   171	            num_ch = 10
+   172	        elif args.featurelist == ['cwt']:
+   173	            # CWT
+   174	            num_ch = 320
+   175	        elif args.featurelist == ['hht58', 'arr29', 'mnf', 'mav', 'wl', 'wamp', 'zc', 'mavslpframewise', 'arc', 'mnf_MEDIAN_POWER', 'psr']:
+   176	            # Doswald
+   177	            num_ch = 251
+   178	    elif args.fusion == 'multi_no_imu':
+   179	        semg_row = []
+   180	        semg_col = []

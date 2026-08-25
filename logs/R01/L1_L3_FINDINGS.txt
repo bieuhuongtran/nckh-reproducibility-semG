@@ -1,0 +1,139 @@
+===== R01 CURRENT AUDIT FINDINGS =====
+
+Artifact:
+Surface Electromyography-based Gesture Recognition by Multi-view Deep Learning
+
+Repository:
+https://github.com/computer-animation-perception-group/sEMG-based-mvcnn
+
+Exact artifact commit:
+60cd17b114951950e7a0909bc300c5f90e4964cc
+
+===== L1_CODE_IDENTITY =====
+
+Status: PRESENT
+
+Evidence:
+- Repository successfully recovered.
+- Exact Git commit identified.
+- Working tree clean at initial audit.
+- README present.
+- GPLv3 LICENSE present.
+- No release tag identified.
+- Repository does not contain the prepared datasets or pretrained checkpoints directly.
+
+===== L2_EXECUTION_ENVIRONMENT =====
+
+Status: PARTIAL
+
+Documented image:
+zjucapg/semg:latest
+
+Observed current image digest:
+sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9
+
+Observed image creation time:
+2017-10-13T02:33:25.34866036Z
+
+Historical software stack recovered:
+- Python 2.7.6
+- NumPy 1.13.1
+- SciPy 0.13.3
+- MXNet 0.7.0
+- CUDA 8.0
+- cuDNN 5
+
+Caveat:
+README specifies mutable Docker tag "latest".
+Therefore publication-time immutable image identity remains UNKNOWN.
+
+GPU probe:
+FAIL
+
+Failure_Category:
+HARDWARE
+
+Failure_Subtype:
+CUDA_DRIVER_RUNTIME_INCOMPATIBILITY_OR_UNAVAILABLE_GPU_RUNTIME
+
+Observed error:
+CUDA driver version is insufficient for CUDA runtime version
+
+Interpretation:
+Historical CPU software environment is recoverable, but the documented GPU execution path cannot execute on the present audit hardware/runtime.
+
+===== L3_DATA_MODEL_PROVENANCE =====
+
+Provisional Status: PARTIAL
+
+NinaPro DB1 feature-generation code:
+PRESENT
+
+Feature implementations identified:
+- DWPT
+- DWT
+- MAV
+- WL
+- WAMP
+- MAVSLPFRAMEWISE
+- ARC
+- MNF_MEDIAN_POWER
+- PSR
+- TDD_COR
+
+Training feature list:
+['dwpt', 'dwt', 'mav', 'wl', 'wamp',
+ 'mavslpframewise', 'arc', 'mnf_MEDIAN_POWER',
+ 'psr', 'tdd_cor']
+
+Feature extraction configuration:
+- window = 20 frames
+- stride = 1 frame
+- preprocessing = lowpass
+
+DB1 released extractor configuration caveat:
+The currently active feature_list in
+extract_features/NINAPRODB1-feature-extraction.py is:
+['ssc', 'var']
+
+The 10-feature configuration required by the training pipeline is present
+in the same released file but commented out.
+
+Interpretation:
+Feature implementations and transformation logic survive, but the released
+ready-to-run preprocessing configuration exhibits CONFIGURATION_DRIFT.
+
+Prepared NinaPro DB1 feature archive:
+ninapro-db1-var-raw-prepro-lowpass-win-20-stride-1.zip
+
+Prepared-feature Google Drive link:
+REACHABLE
+Binary retrieval:
+NOT YET VERIFIED
+
+Pretrained NinaPro DB1 model archive:
+ninapro-db1.zip
+
+Model archive:
+PRESENT / DOWNLOADABLE
+
+Observed archive size:
+3907597280 bytes
+
+HTTP byte-range retrieval:
+VERIFIED
+
+Archive contents observed from ZIP central-directory tail include:
+- subject-specific multiview one-fold checkpoints
+- model-0001.params
+- model-0028.params
+- model-symbol.json
+- universal-one-fold-intra-subject/model-0028.params
+
+Checkpoint family:
+rawsemg_feature_multisource_multistream_sigimgv2
+
+Interpretation:
+The externally released pretrained multiview DB1 checkpoint family remains recoverable.
+
+L3 is not final until prepared-feature binary retrieval is verified.

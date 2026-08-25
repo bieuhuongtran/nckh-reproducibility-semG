@@ -1,0 +1,14 @@
+===== R01 ATTEMPT A02 =====
+Repair: correct test-script path only
+
+stdin: is not a tty
+libdc1394 error: Failed to initialize libdc1394
+usage: test_ninapro_db3-4-6-7.py [-h] -d
+                                 {ninapro-db1,ninapro-db2,ninapro-db3,ninapro-db4,ninapro-db5,ninapro-db6,ninapro-db7,biopatrec-db1,biopatrec-db2,biopatrec-db3,biopatrec-db4}
+                                 [--fusion {single_no_imu,single_with_imu,multi_no_imu,multi_with_imu}]
+                                 [-c {one-fold-intra-subject,inter-subject,one-fold-intra-subject-adabn,4-fold-inter-subject,4-fold-intra-subject}]
+                                 [-f FEATURELIST [FEATURELIST ...]]
+                                 [--gpu GPU]
+test_ninapro_db3-4-6-7.py: error: argument --fusion: invalid choice: 'single' (choose from 'single_no_imu', 'single_with_imu', 'multi_no_imu', 'multi_with_imu')
+
+A02_EXIT_CODE=2

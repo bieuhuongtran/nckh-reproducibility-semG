@@ -1,0 +1,269 @@
+===== SEARCH DB1 CONFIG ELSEWHERE =====
+scripts/train_bio_db2_feature_set.sh:3:    --root .cache/Feature_selection/DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_feature_set.sh:21:    --root .cache/Feature_selection/DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_feature_set.sh:22:    --params .cache/Feature_selection/DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_cwt.sh:3:#    --root .cache/Feature_selection_pretrain/CWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_cwt.sh:20:#    --root .cache/Feature_selection_pretrain/CWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_cwt.sh:21:#    --params .cache/Feature_selection_pretrain/CWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_cwt.sh:39:    --root .cache/Feature_selection_AfterPretrain/CWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_cwt.sh:40:    --params .cache/Feature_selection_pretrain/CWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_ninapro_db5_doswald.sh:39:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_doswald.sh:40:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_ninapro_db5_tdar.sh:41:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_tdar.sh:42:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_atzori.sh:3:#    --root .cache/Feature_selection_pretrain/ATZORI-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_atzori.sh:20:#    --root .cache/Feature_selection_pretrain/ATZORI-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_atzori.sh:21:#    --params .cache/Feature_selection_pretrain/ATZORI-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_atzori.sh:39:    --root .cache/Feature_selection_AfterPretrain/ATZORI-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_atzori.sh:40:    --params .cache/Feature_selection_pretrain/ATZORI-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_hudgins.sh:3:#    --root .cache/Feature_selection_pretrain/HUDGINS-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_hudgins.sh:20:#    --root .cache/Feature_selection_pretrain/HUDGINS-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_hudgins.sh:21:#    --params .cache/Feature_selection_pretrain/HUDGINS-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_hudgins.sh:39:    --root .cache/Feature_selection_AfterPretrain/HUDGINS-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_hudgins.sh:40:    --params .cache/Feature_selection_pretrain/HUDGINS-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db1.sh:4:#    --root .cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db1.sh:19:#        --root .cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db1.sh:20:#        --params .cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db1.sh:37:#        --root .cache/single-dropout0.5-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_bio_db1.sh:53:#        --root .cache/multi-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_bio_db1.sh:70:#    --root .cache/single-adabn-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db1.sh:85:#        --root .cache/single-adabn-dropout0.5-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/4-fold-inter-subject-fold-$i \
+scripts/train_bio_db1.sh:86:#        --params .cache/single-adabn-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db1.sh:101:    --root .cache/multi-adabn-ver1.1-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db1.sh:116:        --root .cache/multi-adabn-ver.1-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/4-fold-inter-subject-fold-$i \
+scripts/train_bio_db1.sh:117:        --params .cache/multi-adabn-ver1.1-inter-subject-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db1.sh:133:#        --root .cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db1.sh:134:#        --params .cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db1.sh:150:#    --root .cache/multi-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db1.sh:165:#        --root .cache/multi-biopatrec-db1-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db1.sh:166:#        --params .cache/multi-biopatrec-db1-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db3_3fs.sh:5:#    --root .cache/3FS-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db3_3fs.sh:20:#    --root .cache/3FS-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db3_3fs.sh:21:#    --params .cache/3FS-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db3_3fs.sh:36:    --root .cache/multi-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db3_3fs.sh:51:    --root .cache/multi-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db3_3fs.sh:52:    --params .cache/multi-ninapro-db3-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/test_bio_db4.py:37:                      params='.cache/single-biopatrec-db4-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-%d/model-0028.params'))],
+scripts/train_ninapro_db7_3fs.sh:3:#    --root .cache/3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db7_3fs.sh:18:#    --root .cache/3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:19:#    --params .cache/3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db7_3fs.sh:35:#    --root .cache/multi-3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db7_3fs.sh:50:#    --root .cache/multi-3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:51:#    --params .cache/multi-3FS-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db7_3fs.sh:67:#    --root .cache/single-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:83:#    --root .cache/multi-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:102:    --root .cache/single-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db7_3fs.sh:117:    --root .cache/multi-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db7_3fs.sh:134:#    --root .cache/single-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:135:#		--params .cache/single-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db7_3fs.sh:151:#    --root .cache/single-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:152:#    --params .cache/single-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db7_3fs.sh:169:#    --root .cache/multi-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:170:#    --params .cache/multi-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db7_3fs.sh:186:#    --root .cache/multi-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db7_3fs.sh:187:#    --params .cache/multi-adabn-inter-subject-ninapro-db7-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/test_bio_db3.py:37:                      params='.cache/single-biopatrec-db3-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-%d/model-0028.params'))],
+scripts/train_bio_db2_tsd.sh:3:    --root .cache/Feature_selection/TSD-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_tsd.sh:20:    --root .cache/Feature_selection/TSD-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_tsd.sh:21:    --params .cache/Feature_selection/TSD-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/test_bio_db2.py:194:                          params='.cache/multi-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/dropout0.7-wd0.001/4-fold-inter-subject-%d/model-0028.params'))],
+scripts/train_ninapro_db5_tsd.sh:41:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_tsd.sh:42:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train.sh:36:#    --root .cache/ninapro-db2-semg-downsample20-single-win-20-stride-1-one-fold-intra-subject \
+scripts/train_inter_bio_db3.sh:4:        --root .cache/single-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db3.sh:19:#    --root .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db3.sh:35:#    --root .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db3.sh:36:#    --params .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_inter_bio_db3.sh:52:        --root .cache/multi-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db3.sh:68:#    --root .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db3.sh:84:#    --root .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db3.sh:85:#    --params .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db5_atzori.sh:41:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_atzori.sh:42:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_dwpt.sh:3:    --root .cache/Feature_selection_pretrain/lr0.25-DWPTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_dwpt.sh:21:    --root .cache/Feature_selection_pretrain/lr0.25-DWPTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_dwpt.sh:22:    --params .cache/Feature_selection_pretrain/lr0.25-DWPTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0050.params \
+scripts/train_bio_db2_dwpt.sh:40:    --root .cache/Feature_selection_AfterPretrain/lr0.25-DWPTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_dwpt.sh:41:    --params .cache/Feature_selection_pretrain/lr0.25-DWPTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_dwtc.sh:4:    --root .cache/Feature_selection_pretrain/lr0.25-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_dwtc.sh:22:    --root .cache/Feature_selection_pretrain/lr0.25-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_dwtc.sh:23:    --params .cache/Feature_selection_pretrain/lr0.25-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0050.params \
+scripts/train_bio_db2_dwtc.sh:42:    --root .cache/Feature_selection_AfterPretrain/lr0.25-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_dwtc.sh:43:    --params .cache/Feature_selection_pretrain/lr0.25-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0050.params \
+scripts/train_bio_db4.sh:3:#    --root .cache/single-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db4.sh:18:#        --root .cache/single-biopatrec-db4-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db4.sh:19:#        --params .cache/single-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db4.sh:35:#    --root .cache/v1.1-multi-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db4.sh:49:#        --root .cache/v1.1-multi-biopatrec-db4-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db4.sh:50:#        --params .cache/v1.1-multi-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db4.sh:67:#    --root .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db4.sh:82:#        --root .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/true-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db4.sh:83:#        --params .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db4.sh:99:#    --root .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db4.sh:114:        --root .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/true-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db4.sh:115:        --params .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_tdar.sh:3:#    --root .cache/Feature_selection_pretrain/TDAR-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_tdar.sh:20:#    --root .cache/Feature_selection_pretrain/TDAR-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_tdar.sh:21:#    --params .cache/Feature_selection_pretrain/TDAR-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_tdar.sh:38:    --root .cache/Feature_selection_AfterPretrain/TDAR-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_tdar.sh:39:    --params .cache/Feature_selection_pretrain/TDAR-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_ninapro_db2_3fs.sh:7:#        --root .cache/multi-inter-subject-ninapro-db2-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db2_3fs.sh:22:        --root .cache/single-inter-subject-ninapro-db2-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db5_cwt.sh:40:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_cwt.sh:41:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_phin2.sh:3:#    --root .cache/Feature_selection_pretrain/PHIN2-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_phin2.sh:20:#    --root .cache/Feature_selection_pretrain/PHIN2-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_phin2.sh:21:#    --params .cache/Feature_selection_pretrain/PHIN2-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_phin2.sh:38:    --root .cache/Feature_selection_AfterPretrain/PHIN2-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_phin2.sh:39:    --params .cache/Feature_selection_pretrain/PHIN2-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/test_ninapro_db3-4-6-7.py:29:    window=20,
+scripts/test_ninapro_db3-4-6-7.py:30:    stride=1
+scripts/test_ninapro_db3-4-6-7.py:40:    num_gesture = 52
+scripts/test_ninapro_db3-4-6-7.py:51:    window=20,
+scripts/test_ninapro_db3-4-6-7.py:52:    stride=1
+scripts/test_ninapro_db3-4-6-7.py:63:    window=20,
+scripts/test_ninapro_db3-4-6-7.py:64:    stride=1
+scripts/test_ninapro_db3-4-6-7.py:242:                          #params='.cache/single-intra-subject-flip-ninapro-db6-with-imu-win-20-stride-1/one-fold-intra-subject-%d/model-0028.params'))],
+scripts/train_ninapro_db6_3fs.sh:4:    --root .cache/multi-intra-ninapro-db6-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db6_3fs.sh:19:    --root .cache/multi-intra-ninapro-db6-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db6_3fs.sh:20:    --params .cache/multi-intra-ninapro-db6-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_doswald.sh:3:#    --root .cache/Feature_selection_pretrain/Doswald-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_doswald.sh:21:#    --root .cache/Feature_selection_pretrain/Doswald-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_doswald.sh:22:#    --params .cache/Feature_selection_pretrain/Doswald-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_doswald.sh:41:    --root .cache/Feature_selection_AfterPretrain/lr0.1-Doswald-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_doswald.sh:42:    --params .cache/Feature_selection_pretrain/Doswald-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/test_bio_db1.py:37:                      params='.cache/single-biopatrec-db1-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-%d/model-0028.params'))],
+scripts/train_bio_db2.sh:3:#    --root .cache/single-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2.sh:18:#        --root .cache/pretrain/single-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db2.sh:19:#        --params .cache/single-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2.sh:34:#        --root .cache/afterpretrain-single-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db2.sh:35:#        --params .cache/pretrain/single-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i/model-0028.params \
+scripts/train_bio_db2.sh:50:##        --root .cache/single-biopatrec-db2-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_bio_db2.sh:66:#    --root .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2.sh:81:        --root .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/true-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db2.sh:82:        --params .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2.sh:98:#    --root .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2.sh:113:        --root .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/true-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db2.sh:114:        --params .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db5_dwtc.sh:41:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_dwtc.sh:42:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_bio_db2_du.sh:3:#    --root .cache/Feature_selection_pretrain/DU-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_du.sh:21:#    --root .cache/Feature_selection_pretrain/DU-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_du.sh:22:#    --params .cache/Feature_selection_pretrain/DU-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_du.sh:40:    --root .cache/Feature_selection_AfterPretrain/DU-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_du.sh:41:    --params .cache/Feature_selection_pretrain/DU-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/test.py:194:                          params='.cache/multi-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/dropout0.5-wd0.001/4-fold-inter-subject-%d/model-0028.params'))],
+scripts/train_inter_bio_db2.sh:6:#        --root .cache/single-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db2.sh:22:#    --root .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db2.sh:38:#    --root .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db2.sh:39:#    --params .cache/single-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_inter_bio_db2.sh:60:                --root .cache/multi-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/dropout$j-wd$l/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db2.sh:79:#    --root .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db2.sh:95:#    --root .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db2.sh:96:#    --params .cache/multi-adabn-inter-subject-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db2_phin1.sh:3:    --root .cache/Feature_selection_pretrain/lr0.5-PHIN1-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db2_phin1.sh:21:    --root .cache/Feature_selection_pretrain/lr0.5-PHIN1-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_phin1.sh:22:    --params .cache/Feature_selection_pretrain/lr0.5-PHIN1-biopatrec-db2-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0050.params \
+scripts/train_bio_db2_phin1.sh:40:    --root .cache/Feature_selection_AfterPretrain/lr0.5-PHIN1-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_bio_db2_phin1.sh:41:    --params .cache/Feature_selection_pretrain/lr0.5-PHIN1-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_ninapro_db5_du.sh:41:#    --root .cache/Feature_selection_AfterPretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i \
+scripts/train_ninapro_db5_du.sh:42:#    --params .cache/Feature_selection_pretrain/lr0.2-DWTC-biopatrec-db2-3FSsigimg-win-300-stride-100/one-fold-intra-subject-$i/model-0028.params \
+scripts/train_ninapro_db4_3fs.sh:3:#    --root .cache/3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db4_3fs.sh:18:#    --root .cache/3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:19:#    --params .cache/3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db4_3fs.sh:35:#    --root .cache/multi-3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db4_3fs.sh:50:#    --root .cache/multi-3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:51:#    --params .cache/multi-3FS-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0040.params \
+scripts/train_ninapro_db4_3fs.sh:68:#    --root .cache/single-inter-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:84:#    --root .cache/multi-inter-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:100:    --root .cache/single-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db4_3fs.sh:116:    --root .cache/single-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:117:    --params .cache/single-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db4_3fs.sh:133:    --root .cache/single-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:134:    --params .cache/single-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db4_3fs.sh:150:#    --root .cache/multi-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject \
+scripts/train_ninapro_db4_3fs.sh:166:#    --root .cache/multi-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/4-fold-inter-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:167:#    --params .cache/multi-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_ninapro_db4_3fs.sh:183:#    --root .cache/multi-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/one-fold-intra-subject-$i \
+scripts/train_ninapro_db4_3fs.sh:184:#    --params .cache/multi-inter-subject-adabn-ninapro-db4-downsample20-featuresigimg-win-20-stride-1/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_inter_bio_db4.sh:4:        --root .cache/single-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db4.sh:19:#    --root .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db4.sh:35:#    --root .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db4.sh:36:#    --params .cache/single-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_inter_bio_db4.sh:52:        --root .cache/multi-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/4-fold-inter-subject-$i \
+scripts/train_inter_bio_db4.sh:68:#    --root .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_inter_bio_db4.sh:84:#    --root .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_inter_bio_db4.sh:85:#    --params .cache/multi-adabn-inter-subject-biopatrec-db4-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db3.sh:3:#    --root .cache/single-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db3.sh:18:#        --root .cache/single-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db3.sh:19:#        --params .cache/single-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db3.sh:35:#    --root .cache/multi-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db3.sh:52:#        --root .cache/multi-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/one-fold-intra-subject-fold-$i \
+scripts/train_bio_db3.sh:53:#        --params .cache/multi-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db3.sh:69:#        --root .cache/single-inter-subject-dropout0.65-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/one-fold-inter-subject-fold-$i \
+scripts/train_bio_db3.sh:86:#        --root .cache/multi-inter-subject-biopatrec-db3-INTAN-3FSsigimg-win-300-stride-100/one-fold-inter-subject-fold-$i \
+scripts/train_bio_db3.sh:102:    --root .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject \
+scripts/train_bio_db3.sh:117:        --root .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/true-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db3.sh:118:        --params .cache/single-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/universal-one-fold-intra-subject/model-0028.params \
+scripts/train_bio_db3.sh:134:    --root .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/true-universal-one-fold-intra-subject \
+scripts/train_bio_db3.sh:150:        --root .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/true_v2-4-fold-inter-subject-fold-$i \
+scripts/train_bio_db3.sh:151:        --params .cache/multi-adabn-inter-subject-biopatrec-db3-3FSsigimg-win-300-stride-100/true-universal-one-fold-intra-subject/model-0028.params \
+sigr/data/preprocess.py:308:    window = int(np.round(150 * framerate / 2048))
+sigr/data/ninapro/ninapro_dataset.py:27:WINDOW = 20
+sigr/data/ninapro/ninapro_dataset.py:28:STRIDE = 1
+sigr/data/ninapro/ninapro_dataset.py:947:        (window - stride) * data.shape[1])
+sigr/data/ninapro/ninapro_dataset.py:955:    new_strides = (arr.strides[:-1] + (window_step * arr.strides[-1],) + arr.strides[-1:])
+sigr/data/ninapro/biopatrec_db1.py:12:STRIDE = 100
+sigr/data/ninapro/biopatrec_db4.py:11:STRIDE = 100
+sigr/data/ninapro/ninapro_db7.py:8:WINDOW = 20
+sigr/data/ninapro/ninapro_db7.py:9:STRIDE = 1
+sigr/data/ninapro/db1_rawdata_semgfeature.py:1106:        (window-stride)* data.shape[1]
+sigr/data/ninapro/db1_rawdata_semgfeature.py:1116:    new_strides = (arr.strides[:-1] + (window_step * arr.strides[-1],) +
+
+===== ALL TEST SCRIPTS WITH DB1 CONFIG =====
+scripts/test_bio_db2.py
+scripts/test_ninapro_db3-4-6-7.py
+scripts/test_ninapro_db5.py
+scripts/test.py
+
+===== DB1 DATASET CLASS =====
+     1	from .ninapro_dataset import Dataset as Base
+     2	from ... import constant
+     3	from logbook import Logger
+     4	
+     5	
+     6	logger = Logger(__name__)
+     7	
+     8	WINDOW = constant.FEATURE_EXTRACTION_WIN_LEN
+     9	STRIDE = constant.FEATURE_EXTRACTION_WIN_STRIDE
+    10	USE_IMU = constant.USE_IMU
+    11	# Need to switch to False for single-view
+    12	IFMULTI = constant.IFMULTIVIEW
+    13	
+    14	
+    15	class Dataset(Base):
+    16	    name = 'ninapro-db1'
+    17	
+    18	    num_semg_row = 1
+    19	    num_semg_col = 10
+    20	
+    21	    feature_extraction_winlength = WINDOW
+    22	    feature_extraction_winstride = STRIDE
+    23	
+    24	    feature_names = constant.FEATURE_LIST
+    25	
+    26	    #semg_root = '/home/weiwentao/public-2/data/ninapro-db1/data' if IFMULTI else None
+    27	    semg_root = None
+    28	
+    29	    feature_root = '/feature'
+    30	
+    31	    # NinaPro DB1 doesn't have IMU Data
+    32	    imu_root = None
+    33	
+    34	    subjects = list(range(27))
+    35	    gestures = list(range(1, 53))
+    36	    trials = list(range(10))
+    37	
+    38	
+    39	
+    40	

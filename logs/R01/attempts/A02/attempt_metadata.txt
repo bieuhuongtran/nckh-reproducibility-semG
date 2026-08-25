@@ -1,0 +1,18 @@
+Attempt_ID: A02
+Layer: L4_EXPERIMENT_EXECUTION
+Type: MINIMAL_REPAIR
+
+Intervention:
+Correct README test-script path.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+Command_Changed: YES
+
+Cumulative command repairs:
+1. nvidia-docker -> docker
+2. test_ninapro_db3-4-6-7.py -> scripts/test_ninapro_db3-4-6-7.py
+
+Fusion argument remains exactly as documented:
+--fusion single

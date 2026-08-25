@@ -1,0 +1,97 @@
+===== R01 L5 PRE-COMMIT VERIFICATION =====
+
+===== ARTIFACT IDENTITY =====
+60cd17b114951950e7a0909bc300c5f90e4964cc
+
+===== DOCKER IMAGE IDENTITY =====
+ID=sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9 CREATED=2017-10-13T02:33:25.34866036Z DIGESTS=["zjucapg/semg@sha256:cbe7f81348dcb6aa391fce7a7b236558db11afacdf1c3bdcd7ca05e90f04b4c9"]
+
+===== R01 EVIDENCE FILES =====
+logs/R01/attempts/A00/attempt_metadata.txt
+logs/R01/attempts/A00/outcome.txt
+logs/R01/attempts/A00/raw.log
+logs/R01/attempts/A01/attempt_metadata.txt
+logs/R01/attempts/A01/outcome.txt
+logs/R01/attempts/A01/raw.log
+logs/R01/attempts/A02/attempt_metadata.txt
+logs/R01/attempts/A02/outcome.txt
+logs/R01/attempts/A02/raw.log
+logs/R01/attempts/A03/attempt_metadata.txt
+logs/R01/attempts/A03/outcome.txt
+logs/R01/attempts/A03/raw.log
+logs/R01/attempts/A04/attempt_metadata.txt
+logs/R01/attempts/A04/outcome.txt
+logs/R01/attempts/A04/raw.log
+logs/R01/.gitkeep
+logs/R01/l1_code_identity.log
+logs/R01/L1_L3_FINDINGS.txt
+logs/R01/l1_principal_workflow_inspection.log
+logs/R01/l1_readme_workflow_inspection.log
+logs/R01/l1_repository_tree_workflow_paths.log
+logs/R01/l2_documented_image_inspection.log
+logs/R01/l2_historical_stack_probe.log
+logs/R01/l2_mxnet_gpu_compute_probe.log
+logs/R01/l3_db1_feature_archive_listing_probe.log
+logs/R01/l3_db1_feature_binary_probe.log
+logs/R01/l3_db1_feature_exactness_inspection.log
+logs/R01/l3_db1_model_archive_listing_probe.log
+logs/R01/l3_db1_model_binary_probe.log
+logs/R01/l3_db1_model_file_probe.log
+logs/R01/l3_external_artifact_link_probe.log
+logs/R01/l3_feature_pipeline_inspection.log
+logs/R01/L3_FINAL.txt
+logs/R01/l3_prepared_feature_binary_verification.txt
+logs/R01/l3_training_feature_mapping.log
+logs/R01/l4_a03_dataset_config_diagnostic.log
+logs/R01/l4_a03_db1_missing_config_diagnostic.log
+logs/R01/l4_checkpoint_path_mapping_diagnostic.log
+logs/R01/l4_checkpoint_path_mapping_findings.txt
+logs/R01/L4_FINAL.txt
+logs/R01/l4_model_archive_mapping_final.txt
+logs/R01/l4_model_archive_path_family_probe.log
+logs/R01/l4_multiview_training_checkpoint_mapping.log
+logs/R01/l5_preservation_precommit_verification.log
+logs/R01/shims/r01_db1_test_config_shim.py
+
+===== CRITICAL EVIDENCE HASHES =====
+61618d69389e3304f95bc28bc88b83081b1097d46d7c148bc2a1beb9a838e2e4  logs/R01/L1_L3_FINDINGS.txt
+19c84f67a554b0dbdfb67f027b37ba1bf6ccf02a764b81a0a433728f50297f5a  logs/R01/L3_FINAL.txt
+90910a0e1bf9859ca6e5edd81c2a6ad15a10d4403099348696ec0bf82e1813cd  logs/R01/L4_FINAL.txt
+f5d84d449735525cc32192dc3e3912e5dcfbcc20aecfd18ea3d319f06240dc5f  logs/R01/attempts/A00/raw.log
+5dae28ddc8d6ff324ada5d8e04d80d458c30022dc165c57ef73581df719d68d3  logs/R01/attempts/A01/raw.log
+46c93a28326f49502db36e92e8807dd70d5c897d61990241b208cd27460682c4  logs/R01/attempts/A02/raw.log
+10559ca428e0afe2002df29f8c39e6c7c3a26d36816db18f3728b0aeed501949  logs/R01/attempts/A03/raw.log
+d62e975bc73e71fd2e2f9164716f86a119648fc2c9be7e3bbaefc4b13fee2841  logs/R01/attempts/A04/raw.log
+1b2f0458d3e2f00d21c89fc75c83cbaacd78ad1889b403d5610a9fc5d005a45e  logs/R01/shims/r01_db1_test_config_shim.py
+
+===== EVIDENCE REPO STATUS =====
+?? logs/R01/L1_L3_FINDINGS.txt
+?? logs/R01/L3_FINAL.txt
+?? logs/R01/L4_FINAL.txt
+?? logs/R01/attempts/
+?? logs/R01/l1_code_identity.log
+?? logs/R01/l1_principal_workflow_inspection.log
+?? logs/R01/l1_readme_workflow_inspection.log
+?? logs/R01/l1_repository_tree_workflow_paths.log
+?? logs/R01/l2_documented_image_inspection.log
+?? logs/R01/l2_historical_stack_probe.log
+?? logs/R01/l2_mxnet_gpu_compute_probe.log
+?? logs/R01/l3_db1_feature_archive_listing_probe.log
+?? logs/R01/l3_db1_feature_binary_probe.log
+?? logs/R01/l3_db1_feature_exactness_inspection.log
+?? logs/R01/l3_db1_model_archive_listing_probe.log
+?? logs/R01/l3_db1_model_binary_probe.log
+?? logs/R01/l3_db1_model_file_probe.log
+?? logs/R01/l3_external_artifact_link_probe.log
+?? logs/R01/l3_feature_pipeline_inspection.log
+?? logs/R01/l3_prepared_feature_binary_verification.txt
+?? logs/R01/l3_training_feature_mapping.log
+?? logs/R01/l4_a03_dataset_config_diagnostic.log
+?? logs/R01/l4_a03_db1_missing_config_diagnostic.log
+?? logs/R01/l4_checkpoint_path_mapping_diagnostic.log
+?? logs/R01/l4_checkpoint_path_mapping_findings.txt
+?? logs/R01/l4_model_archive_mapping_final.txt
+?? logs/R01/l4_model_archive_path_family_probe.log
+?? logs/R01/l4_multiview_training_checkpoint_mapping.log
+?? logs/R01/l5_preservation_precommit_verification.log
+?? logs/R01/shims/

@@ -1,0 +1,104 @@
+===== README =====
+     1	# Surface Electromyography-based Gesture Recognition by Multi-view Deep Learning
+     2	This repo contains the contains the code of our latest paper on sEMG: Wentao Wei,Qingfeng Dai,Yongkang Wong,Yu Du,Kankanhalli,Weidong Geng."[Surface Electromyography-based Gesture Recognition by Multi-view Deep Learning](https://ieeexplore.ieee.org/abstract/document/8641445/)"
+     3	
+     4	## Requirements
+     5	- A CUDA compatible GPU
+     6	- Ubuntu >= 14.04 or any other Linux/Unix that can run Docker
+     7	- [Docker](http://docker.io/)
+     8	- [Nvidia Docker](https://github.com/NVIDIA/nvidia-docker)
+     9	
+    10	## Usage
+    11	- **Pull docker image**
+    12	
+    13	    We have uploaded our docker image to the [docker hub](https://hub.docker.com/). You can pull the docker image using the command line as follows:
+    14	    ```
+    15	    docker pull zjucapg/semg:latest
+    16	    ```
+    17	    Use command line below to get into the docker container
+    18	    ```
+    19	    nvidia-docker run -ti -v your_prodjectdir:/code your_featuredir:/feature your_imudir:/imu zjucapg/semg /bin/bash
+    20	    ```
+    21	- **Dataset**
+    22	
+    23	    The original datasets used in the paper consists of 11 categories including [NinaPro Databases](https://www.idiap.ch/project/ninapro/database)(**DB1-DB7**) and [BiopatRec Databases](https://github.com/biopatrec/biopatrec/wiki/Data_Repository.md)(**10mov4chUntargetedForearm, 6mov8chUFS, 10mov4chUF_AFEs, 8mov16chLowerLimb**).
+    24	
+    25	    In this work, handcrafted features of sEMG are used as different views of multiview deep learning. Thus, we will do feature extraction for sEMG data.
+    26	    - **Segmentation**
+    27	
+    28	        All the datasets metioned above need to be segmented by gesture labels and stored in Matlab format. Take NinaPro DB1 as an exmaple. `ninapro-db1/data/sss/ggg/sss_ggg_ttt.mat` contains a field `data` represents the trial `ttt` of gesture `ggg` of subject `sss`. And numbers start from zero. Gesture 0 is the rest gesture.
+    29	    - **Feature Extraction**
+    30	
+    31	        After segmentation, we will do handcrafted feature extraction for all the datasets metioned above. The features we used in the paper are `Mean Absolute Value (MAV)`, `Waveform Length(WL)`, `Willison Amplitude(WAMP)`, `Zero Crossing(ZC)`, `Mean Absolute` `Value Slope(MAVS)`, `Autoregressive Coefficients(ARC)`, `Mean Frequency(MNF)`, `Power Spectrum Ratio(PSR)`, `Discrete Wavelet Transform Coefficients(DWTC)`, `Discrete Wavelet Packet Transform Coefficients(DWPTC)`. To accelerate training and testing, we save the feature data as .mat file. For example, `ninapro-db1/data/001/002/001_002_003_mav.mat` represents the `MAV` feature of 3th trial of 2rd gesture of 1st subject. There are two ways to access the feature datasets.
+    32	
+    33	        One way is extracting features using the command line in the repo as follows
+    34	        ```
+    35	        cd extract_features
+    36	        # You can change the dataset you want to  extract in this script
+    37	        sh feature_extract.sh  
+    38	        ```
+    39	        The other way is to download prepared feature dataset on [Google drive](https://drive.google.com/uc?export=download&id=1fHPnRfuejZniy7rS5uJDIsrMm0y9IkCw), which only contains features of NinaPro DB1 due to the huge amount of data.
+    40	    - **IMU data**
+    41	
+    42	        We also use IMU as a type of different views. For the datasets contains IMU data such as NinaPro DB2, the IMU data should be segmented like sEMG data in the section Segmentation. And IMU data is stored as .mat file such as `ninapro-db2/imu/001/002/001_002_003.mat`. For this part, you have to make it by yourself.
+    43	- **Quick Start**
+    44	```
+    45	# Train singleview intra-subject without imu
+    46	./noimu-single-intra-subject.sh
+    47	# Train multiview intra-subject
+    48	./noimu-multi-intra-subject.sh
+    49	# Train singleview intra-subject with imu
+    50	./imu-single-intra-subject.sh
+    51	# Train multiview intra-subject with imu
+    52	./imu-multi-intra-subject.sh
+    53	# Test with parameters
+    54	python test_ninapro_db3-4-6-7.py -d ninapro-db1 -c one-fold-intra-subject --fusion single 
+    55	```
+    56	- **Trained Model**
+    57	
+    58	We provide trained models on datasets [NinaPro DB1](https://drive.google.com/open?id=1sxbrq2ubGgLcrCwq-AUAauLkIuvACQ7-), [NinaPro DB2](https://drive.google.com/open?id=1aqjUFAhcZ1D2Jby6m8M6VLglXWiy-ePv) and [NinaPro DB5](https://drive.google.com/open?id=1_h4o6fLY3lajlSOVwkm-I56qBMcAqGSm) without imu data. We also provide [trained models](https://drive.google.com/open?id=1CzT3Xa6ktKr748OtuqI91sK8WdzLN-sN) with imu data on NinaPro DB5.
+    59	## License
+    60	Licensed under an GPL v3.0 license.
+    61	
+    62	## Bibtex
+    63	```
+    64	@article{wei2019surface,
+    65	 title={Surface Electromyography-based Gesture Recognition by Multi-view Deep Learning},
+    66	 author={Wei, Wentao and Dai, Qingfeng and Wong, Yongkang and Hu, Yu and Kankanhalli, Mohan and Geng, Weidong},
+    67	 journal={IEEE Transactions on Biomedical Engineering},
+    68	 year={2019},
+    69	 publisher={IEEE}
+    70	}
+    71	```
+
+===== LICENSE HEAD =====
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have

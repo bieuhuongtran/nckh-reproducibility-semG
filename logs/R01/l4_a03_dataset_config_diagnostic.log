@@ -1,0 +1,204 @@
+===== DATASET CONFIG DEFINITIONS =====
+     1	from __future__ import print_function, division
+     2	import os
+     3	import sys
+     4	sys.path.insert(0, os.getcwd())
+     5	import numpy as np
+     6	import mxnet as mx
+     7	from sigr.evaluation import CrossValEvaluation as CV, Exp
+     8	from sigr.data import Preprocess, Dataset
+     9	from sigr import Context
+    10	import argparse
+    11	
+    12	config = {}
+    13	config['ninapro-db1'] = dict(
+    14	    semg_row = 50,
+    15	    semg_col = 1,
+    16	    num_raw_semg_row=1,
+    17	    num_raw_semg_col=10,
+    18	    num_ch = 82
+    19	)
+    20	config['ninapro-db3'] = dict(
+    21	    semg_row = 72,
+    22	    semg_col = 1,
+    23	    num_raw_semg_row = 1,
+    24	    num_raw_semg_col = 12,
+    25	    num_ch = 82,
+    26	    num_chs = [32, 22, 28],
+    27	    num_subject = 6,
+    28	    num_gesture = 50,
+    29	    window=20,
+    30	    stride=1
+    31	)
+    32	config['ninapro-db4'] = dict(
+    33	    semg_row = 72,
+    34	    semg_col = 1,
+    35	    num_raw_semg_row = 1,
+    36	    num_raw_semg_col = 12,
+    37	    num_ch = 82,
+    38	    num_chs = [32, 22, 28],
+    39	    num_subject = 10,
+    40	    num_gesture = 52
+    41	)
+    42	config['ninapro-db6'] = dict(
+    43	    semg_row = 98,
+    44	    semg_col = 1,
+    45	    num_raw_semg_row = 1,
+    46	    num_raw_semg_col = 14,
+    47	    num_ch = 82,
+    48	    num_chs = [32, 22, 28],
+    49	    num_subject = 8,
+    50	    num_gesture = 7,
+    51	    window=20,
+    52	    stride=1
+    53	)
+    54	config['ninapro-db7'] = dict(
+    55	    semg_row = 72,
+    56	    semg_col = 1,
+    57	    num_raw_semg_row = 1,
+    58	    num_raw_semg_col = 12,
+    59	    num_ch = 82,
+    60	    num_chs = [32, 22, 28],
+    61	    num_subject = 21,
+    62	    num_gesture = 41,
+    63	    window=20,
+    64	    stride=1
+    65	)
+    66	
+    67	
+    68	
+    69	one_fold_intra_subject_eval = CV(crossval_type='one-fold-intra-subject', batch_size=1000)
+    70	one_fold_inter_subject_eval = CV(crossval_type='inter-subject', batch_size=1000)
+    71	four_fold_inter_subject_eval = CV(crossval_type='4-fold-inter-subject', batch_size=1000)
+    72	four_fold_intra_subject_eval = CV(crossval_type='4-fold-intra-subject', batch_size=1000)
+    73	one_fold_intra_subject_adabn_eval = CV(crossval_type='one-fold-intra-subject-adabn', batch_size=1000)
+    74	
+    75	def main():
+    76	    parser = argparse.ArgumentParser(description='Test')
+    77	    parser.add_argument(
+    78	        '-d',
+    79	        '--dataset',
+    80	        choices=['ninapro-db1', 'ninapro-db2', 'ninapro-db3', 'ninapro-db4',
+    81	                 'ninapro-db5', 'ninapro-db6', 'ninapro-db7', 'biopatrec-db1',
+    82	                 'biopatrec-db2', 'biopatrec-db3', 'biopatrec-db4'],
+    83	        help='Dataset choices',
+    84	        required=True)
+    85	    parser.add_argument(
+    86	        '--fusion',
+    87	        choices=['single_no_imu', 'single_with_imu',
+    88	                 'multi_no_imu', 'multi_with_imu'],
+    89	        help='Fusion type',
+    90	        default='single_no_imu')
+    91	    parser.add_argument(
+    92	        '-c',
+    93	        '--crossval',
+    94	        choices=['one-fold-intra-subject', 'inter-subject',
+    95	                 'one-fold-intra-subject-adabn',
+    96	                 '4-fold-inter-subject', '4-fold-intra-subject'],
+    97	        default='one-fold-intra-subject',
+    98	        help='Crossval type')
+    99	    parser.add_argument(
+   100	        '-f',
+   101	        '--featurelist',
+   102	        nargs='+',
+   103	        help='Features to use, None means using constant.Feature_list')
+   104	    parser.add_argument(
+   105	        '--gpu',
+   106	        default=0,
+   107	        type=int,
+   108	        help='Gpu to use')
+   109	
+   110	    args = parser.parse_args()
+   111	
+   112	    run(args)
+   113	
+   114	
+   115	def run(args):
+   116	
+   117	    print('{0}-{1}-{2}-{3}'.format(args.dataset, args.fusion, args.crossval, args.featurelist))
+   118	    print('=======================')
+   119	
+   120	    if args.crossval == 'one-fold-intra-subject':
+   121	        eval_type = one_fold_intra_subject_eval
+   122	    elif args.crossval == 'inter-subject':
+   123	        eval_type = one_fold_inter_subject_eval
+   124	    elif args.crossval == '4-fold-inter-subject':
+   125	        eval_type = four_fold_inter_subject_eval
+   126	    elif args.crossval == '4-fold-intra-subject':
+   127	        eval_type = four_fold_intra_subject_eval
+   128	    elif args.crossval == 'one-fold-intra-subject-adabn':
+   129	        eval_type = one_fold_intra_subject_adabn_eval
+   130	
+   131	    dataset_config = config[args.dataset]
+   132	    window = 1
+   133	    if args.fusion == 'single_no_imu' or args.fusion == 'single_with_imu':
+   134	        semg_row = dataset_config['semg_row']
+   135	        semg_col = dataset_config['semg_col']
+   136	        num_ch = dataset_config['num_ch']
+   137	        if args.fusion == 'single_no_imu':
+   138	            feature_name = 'featuresigimg_v2'
+   139	        elif args.fusion == 'single_with_imu':
+   140	            feature_name = 'featuresigimg_imuactimg'
+   141	            if args.dataset == 'ninapro-db6' or args.dataset == 'ninapro-db3':
+   142	                num_ch = num_ch + 60
+   143	            elif args.dataset == 'ninapro-db7':
+   144	                num_ch = num_ch + 180
+   145	        if args.featurelist == ['tdd_cor']:
+   146	            # TSD
+   147	            num_ch = 7
+   148	        elif args.featurelist == ['dwt']:
+   149	            # DWTC
+   150	            num_ch = 42
+
+===== FAILURE CONTEXT =====
+   190	        semg_col.append(dataset_config['semg_col'])
+   191	        feature_name = 'rawsemg_feature_multisource_multistream_sigimgv2'
+   192	    elif args.fusion == 'multi_with_imu':
+   193	        semg_row = []
+   194	        semg_col = []
+   195	        num_ch = dataset_config['num_chs']
+   196	        if args.dataset == 'ninapro-db6' or args.dataset == 'ninapro-db3':
+   197	            num_ch.append(60)
+   198	        elif args.dataset == 'ninapro-db7':
+   199	            num_ch.append(180)
+   200	
+   201	        semg_row.append(dataset_config['semg_row'])
+   202	        semg_col.append(dataset_config['semg_col'])
+   203	
+   204	        semg_row.append(dataset_config['semg_row'])
+   205	        semg_col.append(dataset_config['semg_col'])
+   206	
+   207	        semg_row.append(dataset_config['semg_row'])
+   208	        semg_col.append(dataset_config['semg_col'])
+   209	
+   210	        semg_row.append(dataset_config['semg_row'])
+   211	        semg_col.append(dataset_config['semg_col'])
+   212	        feature_name = 'rawsemg_feature_imu_multisource_multistream_sigimgv1'
+   213	
+   214	    num_raw_semg_row = dataset_config['num_raw_semg_row']
+   215	    num_raw_semg_col = dataset_config['num_raw_semg_col']
+   216	    num_gesture = dataset_config['num_gesture']
+   217	    num_subject = dataset_config['num_subject']
+   218	    W = dataset_config['window']
+   219	    S = dataset_config['stride']
+   220	    if args.crossval.find('4') != -1:
+   221	        num_subject = 4
+   222	    fusion_type = args.fusion
+   223	
+   224	    params_path = '.cache/{f}-{c}-flip-{d}-win-{w}-stride-{s}/{c}-%d/model-0028.params'.format(f=fusion_type.replace('_', '-'),
+   225	                                                                                              c=args.crossval,
+   226	                                                                                              d=args.dataset,
+   227	                                                                                              w=W,
+   228	                                                                                              s=S)
+   229	    if fusion_type.find('single') != -1:
+   230	        fusion_type = 'single'
+   231	
+   232	    with Context(parallel=True, level='DEBUG'):
+   233	        acc = eval_type.vote_accuracy_curves(
+   234	            [Exp(dataset=Dataset.from_name(args.dataset),
+   235	                 dataset_args=dict(imu_preprocess=Preprocess.parse('downsample-20')) if args.fusion.find('imu')!=0 else None,
+   236	                 Mod=dict(num_gesture=num_gesture,
+   237	                          context=[mx.gpu(args.gpu)],
+   238	                          multi_stream=True if args.fusion.find('multi') != -1 else False,
+   239	                          num_stream=1 if isinstance(num_ch, int) else len(num_ch),
+   240	                          symbol_kargs=dict(dropout=0, zscore=True, num_pixel=2, num_stream=len(semg_col), fusion_type=fusion_type, num_semg_row=semg_row, num_semg_col=semg_col, num_channel=num_ch, num_filter=64) if fusion_type.find('multi') != -1 else

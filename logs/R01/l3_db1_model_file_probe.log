@@ -1,0 +1,50 @@
+===== R01 DB1 MODEL FILE PROBE =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0HTTP/2 303 
+content-type: application/binary
+vary: Origin
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:37:03 GMT
+location: https://drive.usercontent.google.com/download?id=1sxbrq2ubGgLcrCwq-AUAauLkIuvACQ7-&export=download
+strict-transport-security: max-age=31536000
+cross-origin-opener-policy: same-origin
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
+accept-ch: Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version
+content-security-policy: script-src 'nonce-P2-6s0FrqO3XYJdF6qyxcg' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveUntrustedContentHttp/cspreport;worker-src 'self'
+content-security-policy: require-trusted-types-for 'script';report-uri /_/DriveUntrustedContentHttp/cspreport
+server: ESF
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+x-guploader-uploadid: AJjja9aI9Zsf0-mzX4rsOwrvGuOKHVrbmW2Enuo8LSbfJcc1sWlruQyAezbUbO6qFy8meR0_
+vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
+content-security-policy: sandbox allow-scripts allow-forms allow-downloads
+content-security-policy: script-src 'nonce-0qkzI2dSydCILTJO_VbXnw' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveUntrustedContentHttp/cspreport;worker-src 'self'
+content-security-policy: require-trusted-types-for 'script';report-uri /_/DriveUntrustedContentHttp/cspreport
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Tue, 25 Aug 2026 01:37:04 GMT
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+cross-origin-resource-policy: same-site
+accept-ch: Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
+cross-origin-opener-policy: same-origin
+reporting-endpoints: default="/_/DriveUntrustedContentHttp/web-reports?context=eJzjEtDikmLw1JBi6PHYxTQBiIW4OQ483nyFTeDFsdOxSqpJ-YXxKUWZZakZJSUFiQWZxalFZalF8UYGRmYGFobGegZG8QUGACQoF2o"
+content-length: 2432
+server: UploadServer
+set-cookie: NID=534=LNkaB9tI6zFa6JtGVe1ibxJa6ZhwtcXO7w05UDymEDjzQ3zQflAwoJ8Ftcm_3s1uKEi2px3TaDaVApU0zTCwCYOBaP8l5pnLrb2Sivt_LRUIYK1nLDceGwwpi6WRxUDky2ARiG_cwEd0gdJkoR1pG550pBaMznA-N0piCg_EEkouZA0t397dssJz4zbvJ09i4a6DJnM; expires=Wed, 24-Feb-2027 01:37:04 GMT; path=/; domain=.google.com; HttpOnly
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+100  2432  100  2432    0     0   1614      0  0:00:01  0:00:01 --:--:--  1614
+
+DB1_MODEL_RANGE_PROBE_EXIT_CODE=0
