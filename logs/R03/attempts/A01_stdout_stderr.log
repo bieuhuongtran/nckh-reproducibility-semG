@@ -1,0 +1,62 @@
+===== R03 A01 STAGE 1 PREPROCESSING =====
+
+===== EXECUTION COMMIT =====
+a935b31774407fb823714a672dfd713322a8371c
+
+===== WORKING TREE =====
+
+===== ENVIRONMENT =====
+/home/bieuhuong/nckh_envs/r03_stage1/bin/python
+Python 3.10.20
+
+===== COMMAND =====
+python load_raw_data_and_prepare_dataset.py
+
+===== DISK BEFORE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  2.1G  95% /
+
+===== OUTPUT =====
+Loading and preparing datasets...
+Taking care of the training data...
+Preparing data of: Participant7
+Preparing data of: Participant15
+Preparing data of: Participant4
+Preparing data of: Participant13
+Preparing data of: Participant14
+Preparing data of: Participant22
+Preparing data of: Participant17
+Preparing data of: Participant20
+Preparing data of: Participant6
+Preparing data of: Participant12
+Preparing data of: Participant18
+Preparing data of: Participant21
+Preparing data of: Participant9
+Preparing data of: Participant1
+Preparing data of: Participant5
+Preparing data of: Participant11
+Preparing data of: Participant8
+Preparing data of: Participant2
+Preparing data of: Participant16
+Preparing data of: Participant3
+Preparing data of: Participant10
+Preparing data of: Participant19
+Traceback (most recent call last):
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 94, in <module>
+    read_data(path="../Dataset/3DC_dataset", window_size=151)
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 79, in read_data
+    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/numpy/lib/npyio.py", line 545, in save
+    arr = np.asanyarray(arr)
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 3 dimensions. The detected shape was (2, 22, 4) + inhomogeneous part.
+
+===== EXIT CODE =====
+1
+
+===== GENERATED OUTPUTS =====
+-rw-rw-r-- 1 bieuhuong bieuhuong 0 Aug 25 11:19 ../Dataset/processed_dataset/RAW_3DC_train.npy
+
+===== DISK AFTER =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  2.1G  95% /
+exit

@@ -1,0 +1,139 @@
+===== R03 ATTEMPT A02 RESULT =====
+
+Attempt_ID:
+A02
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Environment:
+AUDITOR_CREATED_COMPATIBILITY_ENVIRONMENT
+
+Python:
+3.10.20
+
+NumPy:
+1.23.5
+
+SciPy:
+1.11.4
+
+Matplotlib:
+3.7.5
+
+Exit_Code:
+130
+
+Outcome:
+INTERRUPTED_RESOURCE_PROTECTION
+
+Artifact_Failure:
+NO
+
+Scientific_Execution_Reached:
+YES
+
+===== SCIENTIFIC PROGRESS =====
+
+Training_Data_Preprocessing:
+COMPLETED
+
+Training_Data_Serialization:
+COMPLETED
+
+Evidence:
+The raw log contains:
+"Finished with the training data..."
+followed by:
+"Starting with the test data..."
+
+Generated_Training_Output:
+Dataset/processed_dataset/RAW_3DC_train.npy
+
+Generated_Training_Output_Size:
+Approximately 1.2 GB
+
+Test_Data_Preprocessing:
+STARTED
+
+Test_Data_Preprocessing_Completed:
+NO
+
+Test_Data_Progress:
+Processing reached Participant10 before interruption.
+
+Test_Data_Serialization:
+NOT_REACHED
+
+Generated_Test_Output:
+NONE
+
+===== A01 FAILURE RESOLUTION =====
+
+A01_Failure:
+ValueError while serializing RAW_3DC_train.npy under NumPy 1.26.4.
+
+A02_Intervention:
+Downgrade NumPy from 1.26.4 to 1.23.5.
+
+Previous_Failure_Point_Passed:
+YES
+
+Observed_Behavior:
+NumPy 1.23.5 emitted a VisibleDeprecationWarning for the ragged nested
+sequence but allowed serialization to proceed.
+
+Compatibility_Hypothesis:
+CONFIRMED_FOR_OBSERVED_A01_FAILURE_POINT
+
+Important_Qualification:
+NumPy 1.23.5 is an auditor-selected compatibility version and is not
+claimed to be the original publication NumPy version.
+
+===== INTERRUPTION =====
+
+User_Initiated_Interruption:
+YES
+
+Signal:
+SIGINT
+
+Exit_Code_Interpretation:
+130 = process terminated by SIGINT
+
+Interruption_Reason:
+Host disk space fell below approximately 1 GB and continued generation
+of the test dataset risked exhausting the filesystem.
+
+KeyboardInterrupt_Attribution:
+AUDITOR_RESOURCE_PROTECTION
+
+Failed_Layer:
+NONE_FOR_INTERRUPTION
+
+Failure_Category:
+NONE_FOR_INTERRUPTION
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+YES
+
+Data_Changed:
+NO
+
+Command_Changed:
+NO
+
+Scientific_Code_Modified:
+NO
+
+Raw_Log:
+logs/R03/attempts/A02_stdout_stderr.log
+
+Exit_Code_File:
+logs/R03/attempts/A02_exit_code.txt

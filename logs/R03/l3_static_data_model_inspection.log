@@ -1,0 +1,527 @@
+===== R03 L3 DATA / MODEL PROVENANCE INSPECTION =====
+
+===== DATASET TREE =====
+Dataset/processed_dataset/The processed datasets goes here
+Dataset/TopologyResults/All/__init__.py
+Dataset/TopologyResults/__init__.py
+
+===== DATASET SIZE =====
+8.9M	Dataset/3DC_dataset/Participant16/train
+8.9M	Dataset/3DC_dataset/Participant18/test
+9.0M	Dataset/3DC_dataset/Participant12/train
+9.0M	Dataset/3DC_dataset/Participant18/train
+9.0M	Dataset/3DC_dataset/Participant22/train
+9.1M	Dataset/3DC_dataset/Participant22/test
+9.2M	Dataset/3DC_dataset/Participant8/test
+9.3M	Dataset/3DC_dataset/Participant8/train
+9.4M	Dataset/3DC_dataset/Participant2/train
+9.4M	Dataset/3DC_dataset/Participant6/test
+9.5M	Dataset/3DC_dataset/Participant6/train
+9.5M	Dataset/3DC_dataset/Participant9/train
+9.6M	Dataset/3DC_dataset/Participant2/test
+9.6M	Dataset/3DC_dataset/Participant9/test
+10M	Dataset/3DC_dataset/Participant7/test
+11M	Dataset/3DC_dataset/Participant7/train
+16M	Dataset/3DC_dataset/Participant5
+17M	Dataset/3DC_dataset/Participant10
+17M	Dataset/3DC_dataset/Participant14
+17M	Dataset/3DC_dataset/Participant17
+17M	Dataset/3DC_dataset/Participant19
+17M	Dataset/3DC_dataset/Participant21
+17M	Dataset/3DC_dataset/Participant3
+18M	Dataset/3DC_dataset/Participant1
+18M	Dataset/3DC_dataset/Participant11
+18M	Dataset/3DC_dataset/Participant12
+18M	Dataset/3DC_dataset/Participant13
+18M	Dataset/3DC_dataset/Participant15
+18M	Dataset/3DC_dataset/Participant16
+18M	Dataset/3DC_dataset/Participant18
+18M	Dataset/3DC_dataset/Participant20
+18M	Dataset/3DC_dataset/Participant4
+19M	Dataset/3DC_dataset/Participant2
+19M	Dataset/3DC_dataset/Participant22
+19M	Dataset/3DC_dataset/Participant6
+19M	Dataset/3DC_dataset/Participant8
+20M	Dataset/3DC_dataset/Participant7
+20M	Dataset/3DC_dataset/Participant9
+385M	Dataset
+385M	Dataset/3DC_dataset
+
+===== MODEL / WEIGHT FILES =====
+
+===== NUMPY / CSV ARTIFACTS =====
+./LearnFeatures/features_data/handcrafted_predictions.csv
+
+===== DATA SOURCE / DOWNLOAD CLUES =====
+PrepareAndLoadData/prepare_dataset_utils.py:19:def applies_high_pass_for_dataset(dataset, frequency):
+PrepareAndLoadData/prepare_dataset_utils.py:20:    dataset_to_return = []
+PrepareAndLoadData/prepare_dataset_utils.py:21:    for example in dataset:
+PrepareAndLoadData/prepare_dataset_utils.py:26:        dataset_to_return.append(example_formatted)
+PrepareAndLoadData/prepare_dataset_utils.py:27:    return dataset_to_return
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:6:def get_dataframe(examples_datasets, labels_datasets, number_of_cycle):
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:7:    participants_dataframes = []
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:8:    for participant_examples, participant_labels in zip(examples_datasets, labels_datasets):
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:13:            X.extend(participant_examples[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:14:            Y.extend(participant_labels[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:18:        participants_dataframes.append(df)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:19:    return participants_dataframes
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:23:    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy",allow_pickle=True)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:24:    examples_datasets_train, labels_datasets_train = datasets_train
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:26:    participants_dataframes_train = get_dataframe(examples_datasets_train, labels_datasets_train, number_of_cycle)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:28:    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy",allow_pickle=True)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:29:    examples_datasets_test, labels_datasets_test = datasets_test
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:31:    participants_dataframes_test = get_dataframe(examples_datasets_test, labels_datasets_test, number_of_cycle)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:33:    return participants_dataframes_train, participants_dataframes_test
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:37:    train_dataset, test_dataset = load_dataframe()
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:50:    for s in range(len(train_dataset)):
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:51:        subj_data = train_dataset[s]
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:65:    np.save("../Dataset/processed_dataset/FEATURES_train",train_features)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:66:    np.save("../Dataset/processed_dataset/CLASS_train",train_class)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:69:    for s in range(len(test_dataset)):
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:70:        subj_data = test_dataset[s]
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:83:    np.save("../Dataset/processed_dataset/FEATURES_test",test_features)
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:84:    np.save("../Dataset/processed_dataset/CLASS_test",test_class)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:4:#from PrepareAndLoadData.prepare_dataset_utils import butter_bandpass_filter
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:5:from prepare_dataset_utils import butter_bandpass_filter
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:37:    examples_datasets, labels_datasets = [], []
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:40:    participants_directories = os.listdir(path)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:41:    for participant_directory in participants_directories:
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:42:        print("Preparing data of: " + participant_directory)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:44:        examples_participants, labels_participant = [], []
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:47:            path_emg = path + "/" + participant_directory + "/" + "%s/EMG/3dc_EMG_gesture_%d_" % (train_or_test_str,
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:61:            examples_participants.append(examples)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:62:            labels_participant.append(labels)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:64:        examples_datasets.append(examples_participants)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:65:        labels_datasets.append(labels_participant)
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:67:    return examples_datasets, labels_datasets
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:70:    print("Loading and preparing datasets...")
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:73:    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=True, path=path,
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:79:    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:83:    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=False, path=path,
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:89:    np.save("../Dataset/processed_dataset/RAW_3DC_test", (list_dataset_train_emg, list_labels_train_emg))
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:94:    read_data(path="../Dataset/3DC_dataset", window_size=151)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:4:from PrepareAndLoadData import load_prepared_dataset_in_dataframe
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:6:def extract_fetures_from_dataset():
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:7:    train_dataset, test_dataset = load_prepared_dataset_in_dataframe.load_dataframe()
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:20:    for s in range(len(train_dataset)):
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:21:        subj_data = train_dataset[s]
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:22:        print("Current subject: ", s)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:35:    np.save("../Dataset/processed_dataset/FEATURES_train", train_features)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:36:    np.save("../Dataset/processed_dataset/CLASS_train", train_class)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:38:    for s in range(len(test_dataset)):
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:40:        subj_data = test_dataset[s]
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:53:    np.save("../Dataset/processed_dataset/FEATURES_test", test_features)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:54:    np.save("../Dataset/processed_dataset/CLASS_test", test_class)
+PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:61:    extract_fetures_from_dataset()
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:5:from torch.utils.data import TensorDataset
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:20:def get_dataloader_for_regression(examples_datasets, feature_calculator, number_of_cycle,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:23:    participants_dataloaders = []
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:24:    participants_dataloaders_validation = []
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:26:    for participant_examples in examples_datasets:
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:30:            for example in participant_examples[cycle]:
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:53:        train = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:56:        participants_dataloaders.append(examplesloader)
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:62:            validation = TensorDataset(torch.from_numpy(np.array(X_valid, dtype=np.float32)),
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:66:            participants_dataloaders_validation.append(validationloader)
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:69:        return participants_dataloaders, pca
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:71:        return participants_dataloaders, participants_dataloaders_validation, pca
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:76:    participants_dataloaders_test = []
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:78:    'Get training dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:79:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:80:    examples_datasets_train, _ = datasets_train
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:82:        participants_dataloaders_train, pca = get_dataloader_for_regression(examples_datasets_train,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:90:            'Get testing dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:92:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:93:                examples_datasets_test, _ = datasets_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:95:                participants_dataloaders_test, _ = get_dataloader_for_regression(examples_datasets_test,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:104:            return participants_dataloaders_train, participants_dataloaders_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:106:            return participants_dataloaders_train
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:108:        participants_dataloaders_train, participants_dataloaders_validation, pca = get_dataloader_for_regression(
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:109:            examples_datasets_train, feature_calculator=feature, number_of_cycle=number_of_cycle,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:113:            'Get testing dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:115:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:116:                examples_datasets_test, _ = datasets_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:118:                participants_dataloaders_test, _ = get_dataloader_for_regression(examples_datasets_test,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:127:            return participants_dataloaders_train, participants_dataloaders_validation, participants_dataloaders_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:129:            return participants_dataloaders_train, participants_dataloaders_validation
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:132:def get_dataloader(examples_datasets, labels_datasets, cycle_used, batch_size=128,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:135:    # aggre is used to specify if data is saved by participants (=False) or not (=True)
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:140:        for participant_examples, participant_labels in zip(examples_datasets, labels_datasets):
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:142:                X.extend(participant_examples[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:143:                Y.extend(participant_labels[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:145:        data = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:149:        for participant_examples, participant_labels in zip(examples_datasets, labels_datasets):
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:152:                X.extend(participant_examples[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:153:                Y.extend(participant_labels[cycle])
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:154:            X = np.expand_dims(X, axis=1)  # Save each dataset by participant index
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:155:            data = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:170:    participants_dataloaders_test = []
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:172:        'Get testing dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:173:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:174:        examples_datasets_test, labels_datasets_test = datasets_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:176:        participants_dataloaders_test = get_dataloader(examples_datasets_test, labels_datasets_test, test_cycles,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:179:    'Get training dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:180:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:181:    examples_datasets_train, labels_datasets_train = datasets_train
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:190:    participants_dataloaders_train = get_dataloader(examples_datasets_train, labels_datasets_train, train_cycles,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:193:    participants_dataloaders_valid = []
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:195:        'Get validation dataset'
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:196:        participants_dataloaders_valid = get_dataloader(examples_datasets_train, labels_datasets_train,
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:201:    return participants_dataloaders_train, participants_dataloaders_validation, participants_dataloaders_test
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:205:    train_dataset, validation_dataset, test_dataset = load_dataloaders("../Dataset/processed_dataset")
+LearnFeatures/features_set/load_features_and_classify.py:53:        test_features = load_learned_features(str(layer) + "_TEST_dataset")
+LearnFeatures/features_set/load_features_and_classify.py:110:    dataset_training, dataset_test = load_handcrafted_features(handcraft_features_to_use)
+LearnFeatures/features_set/load_features_and_classify.py:111:    labels_train = dataset_training['TrueLabel']
+LearnFeatures/features_set/load_features_and_classify.py:112:    labels_test = dataset_test['TrueLabel']
+LearnFeatures/features_set/load_features_and_classify.py:113:    train_examples_handcrafted = dataset_training.drop('TrueLabel', axis=1)
+LearnFeatures/features_set/load_features_and_classify.py:114:    test_examples_handcrafted = dataset_test.drop('TrueLabel', axis=1)
+LearnFeatures/extract_learned_features.py:7:from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+LearnFeatures/extract_learned_features.py:9:def extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+LearnFeatures/extract_learned_features.py:12:                                     get_test_dataset=False):
+LearnFeatures/extract_learned_features.py:14:    if get_test_dataset:
+LearnFeatures/extract_learned_features.py:15:        _, participants_dataloaders = load_dataloaders(path_dataset, batch_size=512, validation_cycle=None,
+LearnFeatures/extract_learned_features.py:16:                                                       get_test_set=get_test_dataset, drop_last=False, shuffle=False)
+LearnFeatures/extract_learned_features.py:18:        participants_dataloaders = load_dataloaders(path_dataset, batch_size=512, validation_cycle=None,
+LearnFeatures/extract_learned_features.py:26:    'Generate the features_data from the training dataset and'
+LearnFeatures/extract_learned_features.py:27:    'Format the features_data in a dictionary in the shape: Layers x Participant x Examples. with Layers being the keys of'
+LearnFeatures/extract_learned_features.py:35:    labels_across_all_participants = []
+LearnFeatures/extract_learned_features.py:38:        for dataset_index, dataset in enumerate(participants_dataloaders):
+LearnFeatures/extract_learned_features.py:39:            BN_weights = list_dictionaries_bn_weights[dataset_index]
+LearnFeatures/extract_learned_features.py:42:            features_participant = {}
+LearnFeatures/extract_learned_features.py:44:                features_participant['layer_' + str(i)] = []
+LearnFeatures/extract_learned_features.py:45:            for i, data in enumerate(dataset):
+LearnFeatures/extract_learned_features.py:50:                    features_participant[key].extend(features_batch[key])
+LearnFeatures/extract_learned_features.py:51:            for key in features_participant:
+LearnFeatures/extract_learned_features.py:52:                features_learned_per_layers[key].append(features_participant[key])
+LearnFeatures/extract_learned_features.py:54:        for dataset_index, dataset in enumerate(participants_dataloaders):
+LearnFeatures/extract_learned_features.py:55:            labels_participant = []
+LearnFeatures/extract_learned_features.py:56:            for data in dataset:
+LearnFeatures/extract_learned_features.py:58:                labels_participant.extend(labels.cpu().numpy())
+LearnFeatures/extract_learned_features.py:59:            labels_across_all_participants.append(labels_participant)
+LearnFeatures/extract_learned_features.py:63:        for participant in features_learned_per_layers[key_layer]:
+LearnFeatures/extract_learned_features.py:64:                print(np.shape(participant[0]))
+LearnFeatures/extract_learned_features.py:67:    ' Participant x Examples x Mean Output Feature Maps'
+LearnFeatures/extract_learned_features.py:70:        participant_label = []
+LearnFeatures/extract_learned_features.py:72:        participant_index = 0
+LearnFeatures/extract_learned_features.py:73:        for participant in features_learned_per_layers[key_layer]:
+LearnFeatures/extract_learned_features.py:74:            participant_label.extend(np.ones(len(participant))*participant_index)
+LearnFeatures/extract_learned_features.py:75:            feature_maps_mean.extend(participant)
+LearnFeatures/extract_learned_features.py:76:            participant_index += 1
+LearnFeatures/extract_learned_features.py:77:        data = {'Participant': participant_label,
+LearnFeatures/extract_learned_features.py:86:        if get_test_dataset:
+LearnFeatures/extract_learned_features.py:88:                                         "_TEST_dataset.csv")
+LearnFeatures/extract_learned_features.py:92:    participant_index_for_labels = []
+LearnFeatures/extract_learned_features.py:93:    labels_from_all_participants = []
+LearnFeatures/extract_learned_features.py:94:    for participant_index, labels_participant in enumerate(labels_across_all_participants):
+LearnFeatures/extract_learned_features.py:95:        labels_from_all_participants.extend(labels_participant)
+LearnFeatures/extract_learned_features.py:96:        participant_index_for_labels.extend(np.ones(len(labels_participant))*participant_index)
+LearnFeatures/extract_learned_features.py:97:    data = {'Participant': participant_index_for_labels,
+LearnFeatures/extract_learned_features.py:98:            'labels': labels_from_all_participants}
+LearnFeatures/extract_learned_features.py:101:    if get_test_dataset:
+LearnFeatures/extract_learned_features.py:110:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+LearnFeatures/extract_learned_features.py:113:                                     get_test_dataset=False)
+LearnFeatures/extract_learned_features.py:116:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+LearnFeatures/extract_learned_features.py:119:                                     get_test_dataset=True)
+LearnFeatures/train_network_with_TL.py:12:from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+LearnFeatures/train_network_with_TL.py:16:    participants_dataloaders_train, participants_dataloaders_validation = load_dataloaders(path, batch_size=512,
+LearnFeatures/train_network_with_TL.py:39:                                                  {"train": participants_dataloaders_train,
+LearnFeatures/train_network_with_TL.py:40:                                                   "val": participants_dataloaders_validation}, precision=precision)
+LearnFeatures/train_network_with_TL.py:45:def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+LearnFeatures/train_network_with_TL.py:51:    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+LearnFeatures/train_network_with_TL.py:62:    for participant_index, bn_weights in enumerate(list_dictionaries_bn_weights):
+LearnFeatures/train_network_with_TL.py:63:        predictions_participant = []
+LearnFeatures/train_network_with_TL.py:64:        ground_truth_participant = []
+LearnFeatures/train_network_with_TL.py:68:            for inputs, labels in participants_dataloaders_test[participant_index]:
+LearnFeatures/train_network_with_TL.py:72:                predictions_participant.extend(predicted.cpu().numpy())
+LearnFeatures/train_network_with_TL.py:73:                ground_truth_participant.extend(labels.numpy())
+LearnFeatures/train_network_with_TL.py:74:        print("Participant: ", participant_index, " Accuracy: ",
+LearnFeatures/train_network_with_TL.py:75:              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+LearnFeatures/train_network_with_TL.py:76:        predictions.append(predictions_participant)
+LearnFeatures/train_network_with_TL.py:77:        ground_truth.append(ground_truth_participant)
+LearnFeatures/train_network_with_TL.py:78:        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+LearnFeatures/train_network_with_TL.py:94:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+LearnFeatures/load_learned_and_perform_LDA.py:185:        test_features = load_learned_features(str(layer) + "_TEST_dataset")
+LearnFeatures/train_network_without_TL.py:12:from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloader_for_training_without_TL,\
+LearnFeatures/train_network_without_TL.py:17:    participants_dataloaders_train, participants_dataloaders_validation = load_dataloader_for_training_without_TL(
+LearnFeatures/train_network_without_TL.py:37:                                     scheduler=scheduler, dataloaders={"train": participants_dataloaders_train,
+LearnFeatures/train_network_without_TL.py:38:                                                                       "val": participants_dataloaders_validation},
+LearnFeatures/train_network_without_TL.py:44:def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+LearnFeatures/train_network_without_TL.py:49:    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+LearnFeatures/train_network_without_TL.py:59:    for participant_index, dataset_test in enumerate(participants_dataloaders_test):
+LearnFeatures/train_network_without_TL.py:60:        predictions_participant = []
+LearnFeatures/train_network_without_TL.py:61:        ground_truth_participant = []
+LearnFeatures/train_network_without_TL.py:64:            for inputs, labels in dataset_test:
+LearnFeatures/train_network_without_TL.py:68:                predictions_participant.extend(predicted.cpu().numpy())
+LearnFeatures/train_network_without_TL.py:69:                ground_truth_participant.extend(labels.numpy())
+LearnFeatures/train_network_without_TL.py:70:        print("Participant: ", participant_index, " Accuracy: ",
+LearnFeatures/train_network_without_TL.py:71:              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+LearnFeatures/train_network_without_TL.py:72:        predictions.append(predictions_participant)
+LearnFeatures/train_network_without_TL.py:73:        ground_truth.append(ground_truth_participant)
+LearnFeatures/train_network_without_TL.py:74:        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+LearnFeatures/train_network_without_TL.py:90:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+LearnFeatures/utils_learn_features.py:22:    participants_index = []
+LearnFeatures/utils_learn_features.py:27:        participants_index.append(i)
+LearnFeatures/utils_learn_features.py:31:        participants_index.append(i)
+LearnFeatures/utils_learn_features.py:33:                       "Participant": participants_index})
+LearnFeatures/utils_learn_features.py:37:        sns.catplot(x="Participant", y="Accuracy", hue="Training Method", ci="sd", data=df, legend_out=True, kind="bar")
+LearnFeatures/utils_learn_features.py:38:    plt.title("Accuracy per participant in respect to the training method")
+LearnFeatures/utils_learn_features.py:45:    participants_index = []
+LearnFeatures/utils_learn_features.py:50:        participants_index.append(i)
+LearnFeatures/utils_learn_features.py:54:        participants_index.append(i)
+LearnFeatures/utils_learn_features.py:56:                       "Participant": participants_index})
+LearnFeatures/utils_learn_features.py:87:    # Calculate the confusion matrix across all participants
+LearnFeatures/utils_learn_features.py:145:    accuracy_participants_ADANN = [0.873046875, 0.748779296875, 0.939208984375, 0.825927734375, 0.93505859375,
+LearnFeatures/utils_learn_features.py:150:    accuracy_participants_normal_training = [0.62060546875, 0.569580078125, 0.712646484375, 0.698974609375,
+LearnFeatures/utils_learn_features.py:157:    print(get_p_value(accuracy_participants_ADANN, accuracy_participants_normal_training))
+
+===== HARD-CODED DATA PATHS =====
+./FeaturesRegression/generate_regression_features.py:17:def get_regressor_and_test_it(feature, path_dataset='../Dataset/processed_dataset',
+./FeaturesRegression/generate_regression_features.py:18:                              path_weights='../weights/TL_best_weights.pt',
+./FeaturesRegression/generate_regression_features.py:19:                              path_bn_statistics="../weights/bn_statistics.pt",
+./FeaturesRegression/generate_regression_features.py:43:                model.transform_to_regressor(layer_to_regress_from=number_of_block, freeze_features_extraction=True,
+./FeaturesRegression/generate_regression_features.py:120:    for feature in features_data:
+./FeaturesRegression/generate_regression_features.py:121:        get_regressor_and_test_it(feature=feature, path_dataset='../Dataset/processed_dataset',
+./FeaturesRegression/generate_regression_features.py:122:                                  path_weights='../weights/TL_best_weights.pt',
+./FeaturesRegression/generate_regression_features.py:123:                                  path_bn_statistics="../weights/bn_statistics.pt",
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:150:        for pos, module in self.model._features_extractor._modules.items():
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:175:    path_dataset = '../Dataset/processed_dataset'
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:210:        path_weights = '../weights/TL_best_weights.pt'
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:211:        path_bn_statistics = "../weights/bn_statistics.pt"
+./FeaturesMapsAndKernelVisualization/misc_functions.py:52:def save_class_activation_images(org_img, activation_map, file_name):
+./FeaturesMapsAndKernelVisualization/grad_cam.py:13:from FeaturesMapsAndKernelVisualization.misc_functions import get_example_params, save_class_activation_images, \
+./FeaturesMapsAndKernelVisualization/grad_cam.py:20:        Extracts cam features_data from the model
+./FeaturesMapsAndKernelVisualization/grad_cam.py:35:        for module_pos, module in self.model._features_extractor._modules.items():
+./FeaturesMapsAndKernelVisualization/grad_cam.py:78:        self.model._features_extractor.zero_grad()
+./FeaturesMapsAndKernelVisualization/grad_cam.py:122:    path_dataset = '../Dataset/processed_dataset'
+./FeaturesMapsAndKernelVisualization/grad_cam.py:140:    path_weights = '../weights/TL_best_weights.pt'
+./FeaturesMapsAndKernelVisualization/grad_cam.py:141:    path_bn_statistics = "../weights/bn_statistics.pt"
+./FeaturesMapsAndKernelVisualization/grad_cam.py:168:    save_class_activation_images(sample_image, cam, gestures[label_found.item()])
+./FeaturesMapsAndKernelVisualization/visualize_kernels.py:12:def visualizeKernels(path_weights='../weights/TL_best_weights.pt', use_trained_weights=True):
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:15:def visualizeFeaturesMaps(path_dataset='../Dataset/processed_dataset', path_weights='../weights/TL_best_weights.pt',
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:16:                          path_bn_statistics="../weights/bn_statistics.pt"):
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:32:        model._features_extractor[i][0].register_forward_hook(get_activation('conv2D_' + str(i)))
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:34:    path_dataset = '../Dataset/processed_dataset'
+./LearnFeatures/features_set/load_features_and_classify.py:6:def load_handcrafted_features(handcraft_features_to_use,
+./LearnFeatures/features_set/load_features_and_classify.py:7:                              path_training="../features_data/handcrafted_trainfeatures_151.csv",
+./LearnFeatures/features_set/load_features_and_classify.py:8:                              path_test="../features_data/handcrafted_testfeatures_151.csv",
+./LearnFeatures/features_set/load_features_and_classify.py:13:    features_to_use = ['TrueLabel']
+./LearnFeatures/features_set/load_features_and_classify.py:14:    for feature in handcraft_features_to_use:
+./LearnFeatures/features_set/load_features_and_classify.py:16:            features_to_use.append(feature + str(channel_index))
+./LearnFeatures/features_set/load_features_and_classify.py:17:    return data_training[features_to_use], data_test[features_to_use]
+./LearnFeatures/features_set/load_features_and_classify.py:20:    layer_contents = pd.read_csv("../features_data/learned_features_layer_" + layer + ".csv")
+./LearnFeatures/features_set/load_features_and_classify.py:22:    learned_features_string = layer_contents.LearnFeatures.values
+./LearnFeatures/features_set/load_features_and_classify.py:23:    learned_features_list = [[]]
+./LearnFeatures/features_set/load_features_and_classify.py:25:    for w in range(len(learned_features_string)):
+./LearnFeatures/features_set/load_features_and_classify.py:27:        learned_features_list[w].extend(
+./LearnFeatures/features_set/load_features_and_classify.py:30:                    list(map(lambda foo: foo.replace('\n', ''), learned_features_string[w][2:-2].split(' '))))))))))])
+./LearnFeatures/features_set/load_features_and_classify.py:31:        learned_features_list.append(list())
+./LearnFeatures/features_set/load_features_and_classify.py:33:    del learned_features_list[-1]
+./LearnFeatures/features_set/load_features_and_classify.py:35:    return np.array(learned_features_list)
+./LearnFeatures/features_set/load_features_and_classify.py:47:def prepare_learned_features(layers_to_get, number_of_features_per_layer=14):
+./LearnFeatures/features_set/load_features_and_classify.py:50:    list_features_to_use = []
+./LearnFeatures/features_set/load_features_and_classify.py:68:        name_features = name_features[:number_of_features_per_layer]
+./LearnFeatures/features_set/load_features_and_classify.py:69:        features_to_use_for_this_layer = []
+./LearnFeatures/features_set/load_features_and_classify.py:72:                features_to_use_for_this_layer.append('layer_' + str(layer) + feature_name + str(channel))
+./LearnFeatures/features_set/load_features_and_classify.py:73:        list_features_to_use.extend(features_to_use_for_this_layer)
+./LearnFeatures/features_set/load_features_and_classify.py:74:        print(list_features_to_use)
+./LearnFeatures/features_set/load_features_and_classify.py:79:    pd_test.to_csv("../features_data/learned_features_TEST_pandas.csv")
+./LearnFeatures/features_set/load_features_and_classify.py:81:    test_examples = pd_test[list_features_to_use]
+./LearnFeatures/features_set/load_features_and_classify.py:83:    pd_train.to_csv("../features_data/learned_features_TRAIN_pandas.csv")
+./LearnFeatures/features_set/load_features_and_classify.py:84:    train_examples = pd_train[list_features_to_use]
+./LearnFeatures/features_set/load_features_and_classify.py:89:    test_labels = np.genfromtxt('../features_data/labels_for_learned_features_TEST.csv', delimiter=',')
+./LearnFeatures/features_set/load_features_and_classify.py:91:    train_labels = np.genfromtxt('../features_data/labels_for_learned_features.csv', delimiter=',')
+./LearnFeatures/features_set/load_features_and_classify.py:94:    list_features_to_use = []
+./LearnFeatures/features_set/load_features_and_classify.py:96:                                                             number_of_features_per_layer=64)
+./LearnFeatures/features_set/load_features_and_classify.py:105:    handcraft_features_to_use = ["AR_1_CH", "AR_3_CH", "DAR_1_CH", "DAR_3_CH", "CC_3_CH", "DCC_2_CH",
+./LearnFeatures/features_set/load_features_and_classify.py:110:    dataset_training, dataset_test = load_handcrafted_features(handcraft_features_to_use)
+./LearnFeatures/extract_learned_features.py:9:def extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+./LearnFeatures/extract_learned_features.py:10:                                     path_weights='../weights/TL_best_weights.pt',
+./LearnFeatures/extract_learned_features.py:11:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/extract_learned_features.py:26:    'Generate the features_data from the training dataset and'
+./LearnFeatures/extract_learned_features.py:27:    'Format the features_data in a dictionary in the shape: Layers x Participant x Examples. with Layers being the keys of'
+./LearnFeatures/extract_learned_features.py:31:    features_learned_per_layers = {}
+./LearnFeatures/extract_learned_features.py:33:        features_learned_per_layers['layer_' + str(i)] = []
+./LearnFeatures/extract_learned_features.py:42:            features_participant = {}
+./LearnFeatures/extract_learned_features.py:44:                features_participant['layer_' + str(i)] = []
+./LearnFeatures/extract_learned_features.py:48:                _, features_batch = model(inputs)
+./LearnFeatures/extract_learned_features.py:49:                for key in features_batch:
+./LearnFeatures/extract_learned_features.py:50:                    features_participant[key].extend(features_batch[key])
+./LearnFeatures/extract_learned_features.py:51:            for key in features_participant:
+./LearnFeatures/extract_learned_features.py:52:                features_learned_per_layers[key].append(features_participant[key])
+./LearnFeatures/extract_learned_features.py:62:    for key_layer in features_learned_per_layers:
+./LearnFeatures/extract_learned_features.py:63:        for participant in features_learned_per_layers[key_layer]:
+./LearnFeatures/extract_learned_features.py:69:    for key_layer in features_learned_per_layers:
+./LearnFeatures/extract_learned_features.py:73:        for participant in features_learned_per_layers[key_layer]:
+./LearnFeatures/extract_learned_features.py:87:            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) +
+./LearnFeatures/extract_learned_features.py:90:            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) + ".csv")
+./LearnFeatures/extract_learned_features.py:102:        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features_TEST.csv")
+./LearnFeatures/extract_learned_features.py:104:        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features.csv")
+./LearnFeatures/extract_learned_features.py:110:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+./LearnFeatures/extract_learned_features.py:111:                                     path_weights='../weights/TL_best_weights.pt',
+./LearnFeatures/extract_learned_features.py:112:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/extract_learned_features.py:116:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+./LearnFeatures/extract_learned_features.py:117:                                     path_weights='../weights/TL_best_weights.pt',
+./LearnFeatures/extract_learned_features.py:118:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/train_network_with_TL.py:15:def pretrain_raw_convNet(path, filter_size=(1, 11)):
+./LearnFeatures/train_network_with_TL.py:42:    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+./LearnFeatures/train_network_with_TL.py:43:    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+./LearnFeatures/train_network_with_TL.py:45:def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+./LearnFeatures/train_network_with_TL.py:46:                             path_weights = '../weights/TL_best_weights.pt',
+./LearnFeatures/train_network_with_TL.py:47:                             path_bn_statistics = "../weights/bn_statistics.pt",
+./LearnFeatures/train_network_with_TL.py:94:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+./LearnFeatures/train_network_with_TL.py:95:    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+./LearnFeatures/train_network_with_TL.py:104:                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+./LearnFeatures/load_learned_and_perform_LDA.py:15:    layer_contents = pd.read_csv("./features_data/learned_features_layer_" + layer + ".csv")
+./LearnFeatures/load_learned_and_perform_LDA.py:17:    learned_features_string = layer_contents.LearnFeatures.values
+./LearnFeatures/load_learned_and_perform_LDA.py:18:    learned_features_list = [[]]
+./LearnFeatures/load_learned_and_perform_LDA.py:20:    for w in range(len(learned_features_string)):
+./LearnFeatures/load_learned_and_perform_LDA.py:22:        learned_features_list[w].extend(
+./LearnFeatures/load_learned_and_perform_LDA.py:25:                    list(map(lambda foo: foo.replace('\n', ''), learned_features_string[w][2:-2].split(' '))))))))))])
+./LearnFeatures/load_learned_and_perform_LDA.py:26:        learned_features_list.append(list())
+./LearnFeatures/load_learned_and_perform_LDA.py:28:    del learned_features_list[-1]
+./LearnFeatures/load_learned_and_perform_LDA.py:30:    return np.array(learned_features_list)
+./LearnFeatures/load_learned_and_perform_LDA.py:43:    features_predictions = []
+./LearnFeatures/load_learned_and_perform_LDA.py:49:        features_predictions.append(predictions)
+./LearnFeatures/load_learned_and_perform_LDA.py:50:    return features_predictions
+./LearnFeatures/load_learned_and_perform_LDA.py:58:def plot_confusion_matrix(ground_truth, predictions, class_names,
+./LearnFeatures/load_learned_and_perform_LDA.py:64:    class_names = np.array(class_names)
+./LearnFeatures/load_learned_and_perform_LDA.py:82:        confusion_matrix_calculated, index=class_names, columns=class_names,
+./LearnFeatures/load_learned_and_perform_LDA.py:121:def handle_handcrafted_features(classes, path="./features_data/handcrafted_predictions.csv"):
+./LearnFeatures/load_learned_and_perform_LDA.py:124:    features_by_category = [["AFB_", "DAMV_", "DASDV_", "DLD_", "DTM_", "DVARV_", "DV_", "IEMG_", "LD_", "M2_",
+./LearnFeatures/load_learned_and_perform_LDA.py:144:            for j, features_category in enumerate(features_by_category):
+./LearnFeatures/load_learned_and_perform_LDA.py:146:                for feature in features_category:
+./LearnFeatures/load_learned_and_perform_LDA.py:175:    test_labels = np.genfromtxt('./features_data/labels_for_learned_features_TEST.csv', delimiter=',')
+./LearnFeatures/load_learned_and_perform_LDA.py:177:    train_labels = np.genfromtxt('./features_data/labels_for_learned_features.csv', delimiter=',')
+./LearnFeatures/load_learned_and_perform_LDA.py:196:    np.save("./lda_predictions/single_features_predictions.npy", layers_predictions_single_features)
+./LearnFeatures/load_learned_and_perform_LDA.py:197:    np.save("./lda_predictions/all_features_predictions.npy", layers_predictions_all_features)
+./LearnFeatures/load_learned_and_perform_LDA.py:199:    layers_predictions_single_features = np.load("./lda_predictions/single_features_predictions.npy")
+./LearnFeatures/load_learned_and_perform_LDA.py:200:    layers_predictions_all_features = np.load("./lda_predictions/all_features_predictions.npy")
+./LearnFeatures/load_learned_and_perform_LDA.py:206:                                  title="Block_" + str(block) + "_Features_" + str(feature))
+./LearnFeatures/load_learned_and_perform_LDA.py:217:        print("Accuracy single features_data, BLOCK: ", str(block), " is: ", np.mean(accuracies_single_feature), " STD is: ",
+./LearnFeatures/load_learned_and_perform_LDA.py:223:        print("Accuracy all features_data, BLOCK: ", str(block), " is: ", accuracy_score(test_labels, predictions))
+./LearnFeatures/train_network_without_TL.py:16:def pretrain_raw_convNet(path, filter_size=(1, 11)):
+./LearnFeatures/train_network_without_TL.py:41:    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+./LearnFeatures/train_network_without_TL.py:44:def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+./LearnFeatures/train_network_without_TL.py:45:                             path_weights='../weights/no_TL_best_weights.pt',
+./LearnFeatures/train_network_without_TL.py:90:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+./LearnFeatures/train_network_without_TL.py:92:    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+./LearnFeatures/train_network_without_TL.py:100:                                      class_names=classes, title="ConvNet standard training", fontsize=font_size)
+./LearnFeatures/utils_learn_features.py:65:def print_confusion_matrix(ground_truth, predictions, class_names, fontsize=24,
+./LearnFeatures/utils_learn_features.py:73:    class_names: list
+./LearnFeatures/utils_learn_features.py:105:        confusion_matrix_calculated, index=class_names, columns=class_names,
+./main_extract_features_from_convNet.py:10:def pretrain_raw_convNet(path):
+./main_extract_features_from_convNet.py:36:    torch.save(best_weights, f="weights/TL_best_weights.pt")
+./main_extract_features_from_convNet.py:39:    pretrain_raw_convNet(path="Dataset/processed_dataset")
+./PrepareAndLoadData/feature_extraction.py:17:    #    features_data.append(getApEn(vector[c]))
+./PrepareAndLoadData/feature_extraction.py:21:    #    features_data.append(getFuzzyEn(vector))
+./PrepareAndLoadData/feature_extraction.py:24:    #    features_data.append(getHOMYOP(vector))
+./PrepareAndLoadData/feature_extraction.py:25:    #    features_data.append(getHOSSC(vector))
+./PrepareAndLoadData/feature_extraction.py:26:    #    features_data.append(getHOWAMP(vector))
+./PrepareAndLoadData/feature_extraction.py:27:    #    features_data.append(getHOZC(vector))
+./PrepareAndLoadData/feature_extraction.py:32:    #    features_data.append(getLS(vector)) # LOOKUP LMOM function to implement this <--
+./PrepareAndLoadData/feature_extraction.py:49:        #features_data.append(getSampEn(vector[c]))
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:23:    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy",allow_pickle=True)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:28:    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy",allow_pickle=True)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:65:    np.save("../Dataset/processed_dataset/FEATURES_train",train_features)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:66:    np.save("../Dataset/processed_dataset/CLASS_train",train_class)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:83:    np.save("../Dataset/processed_dataset/FEATURES_test",test_features)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:84:    np.save("../Dataset/processed_dataset/CLASS_test",test_class)
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:86:    # Save test features_data
+./PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:79:    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+./PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:89:    np.save("../Dataset/processed_dataset/RAW_3DC_test", (list_dataset_train_emg, list_labels_train_emg))
+./PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:94:    read_data(path="../Dataset/3DC_dataset", window_size=151)
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:35:    np.save("../Dataset/processed_dataset/FEATURES_train", train_features)
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:36:    np.save("../Dataset/processed_dataset/CLASS_train", train_class)
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:53:    np.save("../Dataset/processed_dataset/FEATURES_test", test_features)
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:54:    np.save("../Dataset/processed_dataset/CLASS_test", test_class)
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:56:    # Save test features_data
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:79:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:92:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:115:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:173:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:180:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:205:    train_dataset, validation_dataset, test_dataset = load_dataloaders("../Dataset/processed_dataset")
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:36:    norm_features_nonan = norm_features[:,~np.isnan(norm_features).any(axis=0)]
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:39:    return norm_features_nonan, feature_names_nonan
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:44:    # 1: Load in learned features_data and prepare for analysis
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:45:    # 2: Label learned features_data with generic names
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:48:    layer_contents = pd.read_csv("../Dataset/processed_dataset/learned_features_layer_" + str(layer) + ".csv")
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:51:    #learned_features_string = layer_contents.LearnFeatures.values
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:52:    learned_features_string = layer_contents.values
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:53:    learned_features_list = [[]]
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:54:    for w in range(len(learned_features_string)):
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:56:        learned_features_list[w].extend([float(i) for i in (list(filter(None,list(map(lambda foo: foo.replace(']',''), list(map(lambda foo: foo.replace('[',''),list(map(lambda foo: foo.replace('\n',''), learned_features_string[w][2][2:-2].split(' '))))))))))])
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:58:        #learned_features_list[w].extend(# Add to inner list (window w)
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:61:        #                          learned_features_string[w][1:-1].split(' ')))))))]) # Split string every space
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:63:        learned_features_list.append(list())
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:65:    del learned_features_list[-1]
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:66:    learned_features = np.array(learned_features_list)
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:68:    # 2: zscore of deep features_data
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:70:    new_arr = np.zeros((handcrafted.shape[0], len(learned_features_list[0])))
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:76:    learned_features_names = []
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:79:            learned_features_names.append("LeF" + str(layer) + '_c' + str(j)+ '_n' + str(i))
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:81:    return learned_features, learned_features_names
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:89:    handcrafted_features, handcrafted_names = load_handcrafted_features("../Dataset/processed_dataset/FEATURES_train.npy")
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:127:                            path_html="../Dataset/TopologyResults/Handcrafted/MAP_" + str(NR) +"_" + str(PO) + "_"+ filt + ".html",
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:150:    # Determine amount of PCs needed for 95% variance of learned features_data
+./TopologicalDataAnalysis/load_and_perform_TDA.py:36:    norm_features_nonan = norm_features[:,~np.isnan(norm_features).any(axis=0)]
+./TopologicalDataAnalysis/load_and_perform_TDA.py:39:    return norm_features_nonan, feature_names_nonan
+./TopologicalDataAnalysis/load_and_perform_TDA.py:44:    # 1: Load in learned features_data and prepare for analysis
+./TopologicalDataAnalysis/load_and_perform_TDA.py:45:    # 2: Label learned features_data with generic names
+./TopologicalDataAnalysis/load_and_perform_TDA.py:48:    layer_contents = pd.read_csv("../Dataset/processed_dataset/learned_features_layer_" + str(layer) + ".csv")
+./TopologicalDataAnalysis/load_and_perform_TDA.py:51:    #learned_features_string = layer_contents.LearnFeatures.values
+./TopologicalDataAnalysis/load_and_perform_TDA.py:52:    learned_features_string = layer_contents.values
+./TopologicalDataAnalysis/load_and_perform_TDA.py:53:    learned_features_list = [[]]
+./TopologicalDataAnalysis/load_and_perform_TDA.py:54:    for w in range(len(learned_features_string)):
+./TopologicalDataAnalysis/load_and_perform_TDA.py:56:        learned_features_list[w].extend([float(i) for i in (list(filter(None,list(map(lambda foo: foo.replace(']',''), list(map(lambda foo: foo.replace('[',''),list(map(lambda foo: foo.replace('\n',''), learned_features_string[w][2][2:-2].split(' '))))))))))])
+./TopologicalDataAnalysis/load_and_perform_TDA.py:58:        #learned_features_list[w].extend(# Add to inner list (window w)
+./TopologicalDataAnalysis/load_and_perform_TDA.py:61:        #                          learned_features_string[w][1:-1].split(' ')))))))]) # Split string every space
+./TopologicalDataAnalysis/load_and_perform_TDA.py:63:        learned_features_list.append(list())
+./TopologicalDataAnalysis/load_and_perform_TDA.py:65:    del learned_features_list[-1]
+./TopologicalDataAnalysis/load_and_perform_TDA.py:66:    learned_features = np.array(learned_features_list)
+./TopologicalDataAnalysis/load_and_perform_TDA.py:68:    # 2: zscore of deep features_data
+./TopologicalDataAnalysis/load_and_perform_TDA.py:70:    new_arr = np.zeros((learned_features.shape[0], len(learned_features_list[0])))
+./TopologicalDataAnalysis/load_and_perform_TDA.py:76:    learned_features_names = []
+./TopologicalDataAnalysis/load_and_perform_TDA.py:79:            learned_features_names.append("LeF" + str(layer) + '_c' + str(j)+ '_n' + str(i))
+./TopologicalDataAnalysis/load_and_perform_TDA.py:81:    return learned_features, learned_features_names
+./TopologicalDataAnalysis/load_and_perform_TDA.py:86:    # SECTION: Load learned features_data
+./TopologicalDataAnalysis/load_and_perform_TDA.py:105:    handcrafted_features, handcrafted_names = load_handcrafted_features("../Dataset/processed_dataset/FEATURES_train.npy")
+./TopologicalDataAnalysis/load_and_perform_TDA.py:145:                            path_html="../Dataset/TopologyResults/All/MAP_" + str(NR) +"_" + str(PO) + "_"+ filt + "_" + str(nclusters) + ".html",
+./TopologicalDataAnalysis/load_and_perform_TDA.py:169:    # Determine amount of PCs needed for 95% variance of learned features_data
+./Models/model_training.py:232:        loss_domain_sum, loss_source_class_sum = 0, 0
+./Models/model_training.py:233:        accuracy_source_class_sum, accuracy_source_domain, accuracy_target_domain = 0., 0., 0.
+./Models/model_training.py:251:                output_class_source, output_domain_source, _ = model(inputs_source, lambda_value)
+./Models/model_training.py:252:                loss_classification_source = cross_entropy_loss_for_class(output_class_source, labels_source)
+./Models/model_training.py:299:                loss_source_class_sum += loss_classification_source.item()
+./Models/model_training.py:302:                _, predictions_class = torch.max(output_class_source.data, 1)
+./Models/model_training.py:303:                accuracy_source_class_sum += torch.sum(predictions_class == labels_source).item()/labels_source.size(0)
+./Models/model_training.py:317:              "".format(loss_main_sum/n_total, accuracy_source_class_sum/n_total, loss_source_class_sum/n_total,
+./Models/rawConvNet.py:12:    def __init__(self, number_of_class, number_of_blocks, number_of_channels=10, number_of_features_output=64,
+./Models/rawConvNet.py:16:        self._number_of_features_output = number_of_features_output
+./Models/rawConvNet.py:21:                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=1,
+./Models/rawConvNet.py:22:                                                      number_of_features_output=self._number_of_features_output,
+./Models/rawConvNet.py:25:                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=self._number_of_features_output,
+./Models/rawConvNet.py:26:                                                      number_of_features_output=self._number_of_features_output,
+./Models/rawConvNet.py:29:        self._features_extractor = nn.ModuleList(list_blocks)
+./Models/rawConvNet.py:31:        self._output = nn.Linear(self._number_of_channel_input*self._number_of_features_output, number_of_class)
+./Models/rawConvNet.py:32:        self._output_domain = nn.Linear(self._number_of_channel_input*self._number_of_features_output, 2)
+./Models/rawConvNet.py:59:        features_calculated = {}
+./Models/rawConvNet.py:60:        for i, block in enumerate(self._features_extractor):
+./Models/rawConvNet.py:64:                    features_calculated['layer_' + str(i)] = torch.mean(x, dim=(3)).detach().cpu().numpy()
+./Models/rawConvNet.py:66:        # the features_data
+./Models/rawConvNet.py:67:        #features_extracted = F.adaptive_avg_pool2d(x, (self._number_of_channel_input, 1)).view(
+./Models/rawConvNet.py:68:        #    -1, self._number_of_channel_input * self._number_of_features_output)
+./Models/rawConvNet.py:69:        features_extracted = x.view(-1, self._number_of_channel_input * self._number_of_features_output)
+./Models/rawConvNet.py:70:        output = self._output(features_extracted)
+./Models/rawConvNet.py:72:            return output, features_calculated
+./Models/rawConvNet.py:74:            reversed_layer = ReversalGradientLayerF.grad_reverse(features_extracted, lambda_value)
+./Models/rawConvNet.py:76:            return output, output_domain, features_calculated
+./Models/rawConvNet.py:78:    def generate_bloc(self, block_id, number_features_input=64, number_of_features_output=64, filter_size=(1, 26),
+./Models/rawConvNet.py:81:            ("conv2D_" + str(block_id), nn.Conv2d(in_channels=number_features_input, out_channels=
+./Models/rawConvNet.py:82:            number_of_features_output, kernel_size=filter_size, stride=1)),
+./Models/rawConvNet.py:83:            ("batchNorm_" + str(block_id), nn.BatchNorm2d(num_features=number_of_features_output, momentum=0.99,
+./Models/rawConvNet.py:92:        for i, block in enumerate(self._features_extractor):
+./Models/rawConvNet.py:104:        flatten_x = x.reshape(-1, self._number_of_features_output *
+./Models/rawConvNet.py:109:    def transform_to_regressor(self, layer_to_regress_from, freeze_features_extraction=True, channel_to_use=0):
+./Models/rawConvNet.py:115:        if freeze_features_extraction:
+./Models/rawConvNet.py:120:        self._output_regressor = nn.Linear(self._number_of_features_output *

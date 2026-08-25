@@ -1,0 +1,96 @@
+===== R03 PREPROCESSING DEPENDENCY CHECK =====
+
+===== PREPROCESSING IMPORTS =====
+1:import os
+2:import numpy as np
+5:from prepare_dataset_utils import butter_bandpass_filter
+
+===== prepare_dataset_utils.py =====
+     1	from scipy import signal
+     2	import matplotlib.pyplot as plt
+     3	
+     4	
+     5	def butter_bandpass(lowcut, highcut, fs, order=4):
+     6	    nyq = 0.5 * fs
+     7	    lowcut_normalized = lowcut / nyq
+     8	    highcut_normalized = highcut / nyq
+     9	    b, a = signal.butter(N=order, Wn=[lowcut_normalized, highcut_normalized], btype='band', output="ba")
+    10	    return b, a
+    11	
+    12	
+    13	def butter_bandpass_filter(data, lowcut, highcut, fs, order=4):
+    14	    b, a = butter_bandpass(lowcut, highcut, fs, order=order)
+    15	    y = signal.lfilter(b, a, data)
+    16	    return y
+    17	
+    18	
+    19	def applies_high_pass_for_dataset(dataset, frequency):
+    20	    dataset_to_return = []
+    21	    for example in dataset:
+    22	        example_formatted = []
+    23	        for vector_electrode in example:
+    24	            filtered_signal = butter_bandpass_filter(vector_electrode, 20, 495, frequency)
+    25	            example_formatted.append(filtered_signal)
+    26	        dataset_to_return.append(example_formatted)
+    27	    return dataset_to_return
+    28	
+    29	
+    30	def show_filtered_signal(noisy_signal, filtered_signal, fs=1000):
+    31	    plt.plot(noisy_signal, label='Noisy signal')
+    32	    plt.plot(filtered_signal, label='Filtered signal (%g Hz)' % fs)
+    33	    plt.xlabel('time (seconds)')
+    34	    plt.grid(True)
+    35	    plt.axis('tight')
+    36	    plt.legend(loc='upper left')
+    37	
+    38	    plt.show()
+
+===== TRANSITIVE IMPORTS =====
+1:from scipy import signal
+2:import matplotlib.pyplot as plt
+
+===== PYTHON VERSION CLUES =====
+<module type="PYTHON_MODULE" version="4">
+    <orderEntry type="jdk" jdkName="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" jdkType="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" project-jdk-type="Python SDK" />
+
+===== VERSION / ENVIRONMENT REFERENCES =====
+a935b31774407fb823714a672dfd713322a8371c:.idea/misc.xml:6:  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" project-jdk-type="Python SDK" />
+a935b31774407fb823714a672dfd713322a8371c:.idea/sEMG_handCraftedVsLearnedFeatures.iml:9:    <orderEntry type="jdk" jdkName="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" jdkType="Python SDK" />
+a935b31774407fb823714a672dfd713322a8371c:FeaturesRegression/generate_regression_features.py:45:                model.cuda()
+a935b31774407fb823714a672dfd713322a8371c:FeaturesRegression/generate_regression_features.py:64:                        inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:47:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:20:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:23:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:24:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:54:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:69:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:24:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:52:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:65:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:69:                inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:151:                inputs, labels = Variable(inputs.cuda()), Variable(labels.cuda())
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:248:                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:257:                                                                                            device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:281:                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:285:                                                                                   device='cuda', dtype=torch.long)))
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:306:                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:311:                    prediction_domain_target, device='cuda', dtype=torch.long)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:331:                        inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/feature_extraction.py:7:# Util function cmp (needed as we are in Python 3)
+a935b31774407fb823714a672dfd713322a8371c:main_extract_features_from_convNet.py:14:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+a935b31774407fb823714a672dfd713322a8371c:main_extract_features_from_convNet.py:17:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:main_extract_features_from_convNet.py:18:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+
+===== CURRENT BASE ENV PACKAGE STATE =====
+Python 3.10.20
+pip 26.1.2 from /home/bieuhuong/miniconda3/lib/python3.10/site-packages/pip (python 3.10)
+numpy ABSENT
+scipy ABSENT
+torch ABSENT
+pandas ABSENT
+sklearn ABSENT
+matplotlib ABSENT
+seaborn ABSENT

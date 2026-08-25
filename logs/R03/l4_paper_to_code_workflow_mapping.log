@@ -1,0 +1,1204 @@
+===== R03 PAPER-TO-CODE WORKFLOW MAPPING =====
+
+===== 1. PREPROCESSING ENTRY POINT =====
+     1	import os
+     2	import numpy as np
+     3	
+     4	#from PrepareAndLoadData.prepare_dataset_utils import butter_bandpass_filter
+     5	from prepare_dataset_utils import butter_bandpass_filter
+     6	
+     7	
+     8	def format_examples(emg_examples, window_size=150, size_non_overlap=50):
+     9	    examples_formatted = []
+    10	    example = []
+    11	    for emg_vector in emg_examples:
+    12	        if len(example) == 0:
+    13	            example = emg_vector
+    14	        else:
+    15	            example = np.row_stack((example, emg_vector))
+    16	
+    17	        if len(example) >= window_size:
+    18	            # The example is of the shape TIME x CHANNEL. Make it of the shape CHANNEL x TIME
+    19	            example = example.transpose()
+    20	            # Go over each channel and bandpass filter it between 20 and 495 Hz.
+    21	            example_filtered = []
+    22	            for channel in example:
+    23	                channel_filtered = butter_bandpass_filter(channel, lowcut=20, highcut=495, fs=1000, order=4)
+    24	                example_filtered.append(channel_filtered)
+    25	            # Add the filtered example to the list of examples to return and transpose the example array again to go
+    26	            # back to TIME x CHANNEL
+    27	            examples_formatted.append(example_filtered)
+    28	            example = example.transpose()
+    29	            # Remove part of the data of the example according to the size_non_overlap variable
+    30	            example = example[size_non_overlap:]
+    31	
+    32	    return examples_formatted
+    33	
+    34	
+    35	def get_data_and_process_it_from_file(get_train_data, path, number_of_gestures=11, number_of_cycles=4, window_size=150,
+    36	                                      size_non_overlap=50):
+    37	    examples_datasets, labels_datasets = [], []
+    38	    train_or_test_str = "train" if get_train_data else "test"
+    39	
+    40	    participants_directories = os.listdir(path)
+    41	    for participant_directory in participants_directories:
+    42	        print("Preparing data of: " + participant_directory)
+    43	
+    44	        examples_participants, labels_participant = [], []
+    45	
+    46	        for cycle in range(number_of_cycles):
+    47	            path_emg = path + "/" + participant_directory + "/" + "%s/EMG/3dc_EMG_gesture_%d_" % (train_or_test_str,
+    48	                                                                                                  cycle)
+    49	            examples, labels = [], []
+    50	            for gesture_index in range(number_of_gestures):
+    51	                examples_to_format = []
+    52	                for line in open(path_emg + '%d.txt' % gesture_index):
+    53	                    # strip() remove the "\n" character, split separate the data in a list. np.float_ transform
+    54	                    # each element of the list from a str to a float
+    55	                    emg_signal = np.float32(line.strip().split(","))
+    56	                    examples_to_format.append(emg_signal)
+    57	                examples_formatted = format_examples(examples_to_format, window_size=window_size,
+    58	                                                     size_non_overlap=size_non_overlap)
+    59	                examples.extend(examples_formatted)
+    60	                labels.extend(np.ones(len(examples_formatted)) * gesture_index)
+    61	            examples_participants.append(examples)
+    62	            labels_participant.append(labels)
+    63	
+    64	        examples_datasets.append(examples_participants)
+    65	        labels_datasets.append(labels_participant)
+    66	
+    67	    return examples_datasets, labels_datasets
+    68	
+    69	def read_data(path, number_of_gestures=11, number_of_cycles=4, window_size=151, size_non_overlap=50):
+    70	    print("Loading and preparing datasets...")
+    71	    'Get and process the train data'
+    72	    print("Taking care of the training data...")
+    73	    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=True, path=path,
+    74	                                                                                      number_of_gestures=
+    75	                                                                                      number_of_gestures,
+    76	                                                                                      number_of_cycles=number_of_cycles,
+    77	                                                                                      window_size=window_size,
+    78	                                                                                      size_non_overlap=size_non_overlap)
+    79	    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+    80	    print("Finished with the training data...")
+    81	    'Get and process the test data'
+    82	    print("Starting with the test data...")
+    83	    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=False, path=path,
+    84	                                                                                      number_of_gestures=
+    85	                                                                                      number_of_gestures,
+    86	                                                                                      number_of_cycles=number_of_cycles,
+    87	                                                                                      window_size=window_size,
+    88	                                                                                      size_non_overlap=size_non_overlap)
+    89	    np.save("../Dataset/processed_dataset/RAW_3DC_test", (list_dataset_train_emg, list_labels_train_emg))
+    90	    print("Finished with the test data")
+    91	    
+    92	
+    93	if __name__ == '__main__':
+    94	    read_data(path="../Dataset/3DC_dataset", window_size=151)
+
+===== 2. DATALOADER SPLIT / CYCLES =====
+21:                                  validations_cycles=None, batch_size=128, drop_last=True, shuffle=True,
+55:        examplesloader = torch.utils.data.DataLoader(train, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+64:            validationloader = torch.utils.data.DataLoader(validation, batch_size=len(X_valid), shuffle=shuffle,
+74:def load_dataloaders_for_regression(path, feature, number_of_cycle=4, batch_size=128, validation_cycle=3,
+81:    if validation_cycle is None:
+85:                                                                           validations_cycles=validation_cycle,
+86:                                                                           batch_size=batch_size, drop_last=drop_last,
+99:                                                                                 batch_size=batch_size,
+110:            validations_cycles=validation_cycle, batch_size=batch_size, drop_last=drop_last, shuffle=False,
+122:                                                                              batch_size=batch_size,
+132:def get_dataloader(examples_datasets, labels_datasets, cycle_used, batch_size=128,
+147:        dataloaders = torch.utils.data.DataLoader(data, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+157:            examplesloader = torch.utils.data.DataLoader(data, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+162:def load_dataloaders(path, number_of_cycle=4, batch_size=128, valid_cycle_num=1, get_test_set=True, drop_last=True, aggre_required=False):
+168:    #  valid_cycle_num = 1 is the same as the original variable 'validation_cycle'=3 here
+175:        test_cycles = list(range(number_of_cycle))
+176:        participants_dataloaders_test = get_dataloader(examples_datasets_test, labels_datasets_test, test_cycles,
+177:                                                       batch_size=batch_size, drop_last=drop_last, shuffle=False,
+182:    train_cycles = list(range(number_of_cycle))
+184:    for _ in range(validation_cycle):
+185:        valid_cycles.append(train_cycles.pop())
+188:    #  train_cycles = [0,1,2] and valid_cycles = [3] here
+190:    participants_dataloaders_train = get_dataloader(examples_datasets_train, labels_datasets_train, train_cycles,
+191:                                                    batch_size=batch_size, drop_last=drop_last, shuffle=True,
+197:                                                        valid_cycles, batch_size=batch_size, 
+
+===== 3. ADANN TRAIN / TEST =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import pre_train_model
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+    13	
+    14	
+    15	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    16	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloaders(path, batch_size=512,
+    17	                                                                                           get_test_set=False)
+    18	
+    19	    # Define Model
+    20	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    21	
+    22	    # Define Loss functions
+    23	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    24	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights, bn_statistics = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    37	                                                  cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer,
+    38	                                                  scheduler=scheduler, dataloaders=
+    39	                                                  {"train": participants_dataloaders_train,
+    40	                                                   "val": participants_dataloaders_validation}, precision=precision)
+    41	
+    42	    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+    43	    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+    44	
+    45	def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+    46	                             path_weights = '../weights/TL_best_weights.pt',
+    47	                             path_bn_statistics = "../weights/bn_statistics.pt",
+    48	                             filter_size=(1,26)):
+    49	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    50	        myfile.write("Test")
+    51	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    52	                                                        validation_cycle=None)
+    53	
+    54	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    55	    best_weights = torch.load(path_weights)
+    56	    model.load_state_dict(best_weights)
+    57	    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    58	
+    59	    predictions = []
+    60	    ground_truth = []
+    61	    accuracies = []
+    62	    for participant_index, bn_weights in enumerate(list_dictionaries_bn_weights):
+    63	        predictions_participant = []
+    64	        ground_truth_participant = []
+    65	        model.load_state_dict(bn_weights, strict=False)
+    66	        with torch.no_grad():
+    67	            model.eval()
+    68	            for inputs, labels in participants_dataloaders_test[participant_index]:
+    69	                inputs = inputs.cuda()
+    70	                output, _ = model(inputs)
+    71	                _, predicted = torch.max(output.data, 1)
+    72	                predictions_participant.extend(predicted.cpu().numpy())
+    73	                ground_truth_participant.extend(labels.numpy())
+    74	        print("Participant: ", participant_index, " Accuracy: ",
+    75	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    76	        predictions.append(predictions_participant)
+    77	        ground_truth.append(ground_truth_participant)
+    78	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    79	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    80	
+    81	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    82	        myfile.write("Predictions: \n")
+    83	        myfile.write(str(predictions) + '\n')
+    84	        myfile.write("Ground Truth: \n")
+    85	        myfile.write(str(ground_truth) + '\n')
+    86	        myfile.write("ACCURACIES: \n")
+    87	        myfile.write(str(accuracies) + '\n')
+    88	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    89	
+    90	    return predictions, ground_truth
+    91	
+    92	if __name__ == "__main__":
+    93	    filter_size = (1, 26)
+    94	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    95	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    96	
+    97	
+    98	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    99	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   100	    font_size = 36
+   101	    sns.set(style='dark')
+   102	
+   103	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   104	                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+   105	
+   106	    #fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   107	    mng = plt.get_current_fig_manager()
+   108	    #mng.window.state('zoomed')  # works fine on Windows!
+   109	    plt.tight_layout()
+   110	    plt.gcf().subplots_adjust(bottom=0.13)
+   111	    plt.gcf().subplots_adjust(top=0.90)
+   112	    plt.show()
+
+===== 4. STANDARD TRAIN / TEST =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import train_model_no_TL
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloader_for_training_without_TL,\
+    13	    load_dataloaders
+    14	
+    15	
+    16	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    17	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloader_for_training_without_TL(
+    18	        path, batch_size=512)
+    19	
+    20	    # Define Model
+    21	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    22	
+    23	    # Define Loss functions
+    24	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights = train_model_no_TL(model=model, criterion=cross_entropy_loss_classes, optimizer=optimizer,
+    37	                                     scheduler=scheduler, dataloaders={"train": participants_dataloaders_train,
+    38	                                                                       "val": participants_dataloaders_validation},
+    39	                                     precision=precision)
+    40	
+    41	    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+    42	
+    43	
+    44	def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+    45	                             path_weights='../weights/no_TL_best_weights.pt',
+    46	                             filter_size=(1, 26)):
+    47	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    48	        myfile.write("Test")
+    49	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    50	                                                        validation_cycle=None)
+    51	
+    52	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    53	    best_weights = torch.load(path_weights)
+    54	    model.load_state_dict(best_weights)
+    55	
+    56	    predictions = []
+    57	    ground_truth = []
+    58	    accuracies = []
+    59	    for participant_index, dataset_test in enumerate(participants_dataloaders_test):
+    60	        predictions_participant = []
+    61	        ground_truth_participant = []
+    62	        with torch.no_grad():
+    63	            model.eval()
+    64	            for inputs, labels in dataset_test:
+    65	                inputs = inputs.cuda()
+    66	                output, _ = model(inputs)
+    67	                _, predicted = torch.max(output.data, 1)
+    68	                predictions_participant.extend(predicted.cpu().numpy())
+    69	                ground_truth_participant.extend(labels.numpy())
+    70	        print("Participant: ", participant_index, " Accuracy: ",
+    71	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    72	        predictions.append(predictions_participant)
+    73	        ground_truth.append(ground_truth_participant)
+    74	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    75	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    76	
+    77	    with open("results/test_accuracy_no_TL_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    78	        myfile.write("Predictions: \n")
+    79	        myfile.write(str(predictions) + '\n')
+    80	        myfile.write("Ground Truth: \n")
+    81	        myfile.write(str(ground_truth) + '\n')
+    82	        myfile.write("ACCURACIES: \n")
+    83	        myfile.write(str(accuracies) + '\n')
+    84	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    85	
+    86	    return predictions, ground_truth
+    87	
+    88	if __name__ == "__main__":
+    89	    filter_size = (1, 26)
+    90	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    91	
+    92	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    93	
+    94	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    95	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+    96	    font_size = 36
+    97	    sns.set(style='dark')
+    98	
+    99	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   100	                                      class_names=classes, title="ConvNet standard training", fontsize=font_size)
+   101	
+   102	    # fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   103	    mng = plt.get_current_fig_manager()
+   104	    # mng.window.state('zoomed')  # works fine on Windows!
+   105	    plt.tight_layout()
+   106	    plt.gcf().subplots_adjust(bottom=0.13)
+   107	    plt.gcf().subplots_adjust(top=0.90)
+   108	    plt.show()
+   109	
+
+===== 5. MODEL ARCHITECTURE =====
+     1	import numpy as np
+     2	from collections import OrderedDict
+     3	
+     4	import torch
+     5	import torch.nn as nn
+     6	import torch.nn.functional as F
+     7	
+     8	from Models.utils import ReversalGradientLayerF
+     9	
+    10	
+    11	class Model(nn.Module):
+    12	    def __init__(self, number_of_class, number_of_blocks, number_of_channels=10, number_of_features_output=64,
+    13	                 filter_size=(1, 26), dropout_rate=0.5):
+    14	        super(Model, self).__init__()
+    15	        self._number_of_channel_input = number_of_channels
+    16	        self._number_of_features_output = number_of_features_output
+    17	
+    18	        list_blocks = []
+    19	        for i in range(number_of_blocks):
+    20	            if i == 0:
+    21	                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=1,
+    22	                                                      number_of_features_output=self._number_of_features_output,
+    23	                                                      filter_size=filter_size, dropout_rate=dropout_rate))
+    24	            else:
+    25	                list_blocks.append(self.generate_bloc(block_id=i, number_features_input=self._number_of_features_output,
+    26	                                                      number_of_features_output=self._number_of_features_output,
+    27	                                                      filter_size=filter_size, dropout_rate=dropout_rate))
+    28	
+    29	        self._features_extractor = nn.ModuleList(list_blocks)
+    30	
+    31	        self._output = nn.Linear(self._number_of_channel_input*self._number_of_features_output, number_of_class)
+    32	        self._output_domain = nn.Linear(self._number_of_channel_input*self._number_of_features_output, 2)
+    33	
+    34	        self._number_of_blocks = number_of_blocks
+    35	
+    36	        'Regressor related variables'
+    37	        self._output_regressor = None
+    38	        self._layers_to_regress_from = None
+    39	        self._size_feature_maps = [126, 101, 76, 51, 26, 1]
+    40	        self._channel_to_use = None
+    41	
+    42	        print(self)
+    43	        print("Number Parameters: ", self.get_n_params())
+    44	
+    45	    def get_number_of_blocks(self):
+    46	        return self._number_of_blocks
+    47	
+    48	    def get_n_params(self):
+    49	        model_parameters = filter(lambda p: p.requires_grad, self.parameters())
+    50	        number_params = sum([np.prod(p.size()) for p in model_parameters])
+    51	        return number_params
+    52	
+    53	    def forward(self, x, lambda_value=None, use_regressor_forward=False, use_forward_visualization=False):
+    54	        if use_regressor_forward:
+    55	            return self.regressor_forward(x)
+    56	
+    57	        if use_forward_visualization:
+    58	            return self.forward_visualization(x)
+    59	        features_calculated = {}
+    60	        for i, block in enumerate(self._features_extractor):
+    61	            for _, layer in enumerate(block):
+    62	                x = layer(x)
+    63	                if isinstance(layer, nn.LeakyReLU):
+    64	                    features_calculated['layer_' + str(i)] = torch.mean(x, dim=(3)).detach().cpu().numpy()
+    65	        # Perform the average pooling channel wise (i.e. for each channel of the armband), take the average output of
+    66	        # the features_data
+    67	        #features_extracted = F.adaptive_avg_pool2d(x, (self._number_of_channel_input, 1)).view(
+    68	        #    -1, self._number_of_channel_input * self._number_of_features_output)
+    69	        features_extracted = x.view(-1, self._number_of_channel_input * self._number_of_features_output)
+    70	        output = self._output(features_extracted)
+    71	        if lambda_value is None:
+    72	            return output, features_calculated
+    73	        else:
+    74	            reversed_layer = ReversalGradientLayerF.grad_reverse(features_extracted, lambda_value)
+    75	            output_domain = self._output_domain(reversed_layer)
+    76	            return output, output_domain, features_calculated
+    77	
+    78	    def generate_bloc(self, block_id, number_features_input=64, number_of_features_output=64, filter_size=(1, 26),
+    79	                      dropout_rate=0.5):
+    80	        block = nn.Sequential(OrderedDict([
+    81	            ("conv2D_" + str(block_id), nn.Conv2d(in_channels=number_features_input, out_channels=
+    82	            number_of_features_output, kernel_size=filter_size, stride=1)),
+    83	            ("batchNorm_" + str(block_id), nn.BatchNorm2d(num_features=number_of_features_output, momentum=0.99,
+    84	                                                          eps=1e-3)),
+    85	            ("leakyRelu_" + str(block_id), nn.LeakyReLU(negative_slope=0.1, inplace=True)),
+    86	            ("dropout2D_" + str(block_id), nn.Dropout2d(p=dropout_rate))
+    87	        ]))
+    88	
+    89	        return block
+    90	
+    91	    def regressor_feature_extraction_forward(self, x):
+    92	        for i, block in enumerate(self._features_extractor):
+    93	            for j, layer in enumerate(block):
+    94	                x = layer(x)
+    95	                if isinstance(layer, nn.LeakyReLU) and i == self._layers_to_regress_from:
+    96	                    return x
+    97	        return x
+    98	
+    99	    def regressor_forward(self, x):
+   100	        # Only keep the electrode that is being regressed on
+   101	        x = x.narrow(2, self._channel_to_use, self._channel_to_use + 1)
+   102	
+   103	        x = self.regressor_feature_extraction_forward(x)
+   104	        flatten_x = x.reshape(-1, self._number_of_features_output *
+   105	                              self._size_feature_maps[self._layers_to_regress_from])
+   106	        output_regressor = self._output_regressor(flatten_x)
+   107	        return output_regressor
+   108	
+   109	    def transform_to_regressor(self, layer_to_regress_from, freeze_features_extraction=True, channel_to_use=0):
+   110	        assert 0 <= layer_to_regress_from <= self._number_of_blocks
+   111	
+   112	        self._layers_to_regress_from = layer_to_regress_from
+   113	        self._size_feature_maps = [126, 101, 76, 51, 26, 1]
+   114	        self._channel_to_use = channel_to_use
+   115	        if freeze_features_extraction:
+   116	            # Remove the possibility of changing the weights of the network
+   117	            for param in self.parameters():
+   118	                param.requires_grad = False
+   119	
+   120	        self._output_regressor = nn.Linear(self._number_of_features_output *
+   121	                                           self._size_feature_maps[self._layers_to_regress_from], 1)
+
+===== 6. HANDCRAFTED FEATURE PIPELINE =====
+     1	import numpy as np
+     2	
+     3	import feature_extraction as fe
+     4	from PrepareAndLoadData import load_prepared_dataset_in_dataframe
+     5	
+     6	def extract_fetures_from_dataset():
+     7	    train_dataset, test_dataset = load_prepared_dataset_in_dataframe.load_dataframe()
+     8	
+     9	    num_subj = 22
+    10	    num_window = 4000
+    11	
+    12	    train_features = [[]]
+    13	    test_features = [[]]
+    14	
+    15	    train_class = []
+    16	    test_class = []
+    17	
+    18	    window = 0
+    19	
+    20	    for s in range(len(train_dataset)):
+    21	        subj_data = train_dataset[s]
+    22	        print("Current subject: ", s)
+    23	        for w in range(len(subj_data)):
+    24	            win_data = subj_data.values[w]
+    25	            # Collect the feature vector for window #
+    26	            train_features[window].append(fe.extract_features(win_data[0]))
+    27	            # Add list to list of list (make slot for next feature vector)
+    28	            train_features.append(list())
+    29	            train_class.append(win_data[1])
+    30	            window += 1
+    31	
+    32	    train_features = np.array(train_features)
+    33	    train_class = np.array(train_class)
+    34	
+    35	    np.save("../Dataset/processed_dataset/FEATURES_train", train_features)
+    36	    np.save("../Dataset/processed_dataset/CLASS_train", train_class)
+    37	    '''
+    38	    for s in range(len(test_dataset)):
+    39	
+    40	        subj_data = test_dataset[s]
+    41	
+    42	        for w in range(len(subj_data)):
+    43	            win_data = subj_data.values[w]
+    44	            # Collect the feature vector for window #
+    45	            test_features[window].append(fe.extract_features(win_data[0]))
+    46	            # Add list to list of list (make slot for next feature vector)
+    47	            test_features.append(list())
+    48	            test_class.append(win_data[1])
+    49	            window += 1
+    50	
+    51	    test_features = np.array(test_features)
+    52	    test_class = np.array(test_class)
+    53	    np.save("../Dataset/processed_dataset/FEATURES_test", test_features)
+    54	    np.save("../Dataset/processed_dataset/CLASS_test", test_class)
+    55	
+    56	    # Save test features_data
+    57	    # Save test class
+    58	    '''
+    59	
+    60	if __name__ == "__main__":
+    61	    extract_fetures_from_dataset()
+
+===== 7. LEARNED FEATURE EXTRACTION =====
+     1	import numpy as np
+     2	import pandas as pd
+     3	
+     4	import torch
+     5	
+     6	from Models.rawConvNet import Model
+     7	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+     8	
+     9	def extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+    10	                                     path_weights='../weights/TL_best_weights.pt',
+    11	                                     path_bn_statistics="../weights/bn_statistics.pt",
+    12	                                     get_test_dataset=False):
+    13	
+    14	    if get_test_dataset:
+    15	        _, participants_dataloaders = load_dataloaders(path_dataset, batch_size=512, validation_cycle=None,
+    16	                                                       get_test_set=get_test_dataset, drop_last=False, shuffle=False)
+    17	    else:
+    18	        participants_dataloaders = load_dataloaders(path_dataset, batch_size=512, validation_cycle=None,
+    19	                                                          get_test_set=False, drop_last=False, shuffle=False)
+    20	    # Define Model
+    21	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+    22	    best_weights = torch.load(path_weights)
+    23	    model.load_state_dict(best_weights)
+    24	    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    25	
+    26	    'Generate the features_data from the training dataset and'
+    27	    'Format the features_data in a dictionary in the shape: Layers x Participant x Examples. with Layers being the keys of'
+    28	    'the dictionary'
+    29	
+    30	    print(model.get_number_of_blocks())
+    31	    features_learned_per_layers = {}
+    32	    for i in range(model.get_number_of_blocks()):
+    33	        features_learned_per_layers['layer_' + str(i)] = []
+    34	
+    35	    labels_across_all_participants = []
+    36	    with torch.no_grad():
+    37	
+    38	        for dataset_index, dataset in enumerate(participants_dataloaders):
+    39	            BN_weights = list_dictionaries_bn_weights[dataset_index]
+    40	            model.load_state_dict(BN_weights, strict=False)
+    41	            model.eval()
+    42	            features_participant = {}
+    43	            for i in range(model.get_number_of_blocks()):
+    44	                features_participant['layer_' + str(i)] = []
+    45	            for i, data in enumerate(dataset):
+    46	                inputs, _ = data
+    47	                inputs = inputs.cuda()
+    48	                _, features_batch = model(inputs)
+    49	                for key in features_batch:
+    50	                    features_participant[key].extend(features_batch[key])
+    51	            for key in features_participant:
+    52	                features_learned_per_layers[key].append(features_participant[key])
+    53	
+    54	        for dataset_index, dataset in enumerate(participants_dataloaders):
+    55	            labels_participant = []
+    56	            for data in dataset:
+    57	                _, labels = data
+    58	                labels_participant.extend(labels.cpu().numpy())
+    59	            labels_across_all_participants.append(labels_participant)
+    60	
+    61	
+    62	    for key_layer in features_learned_per_layers:
+    63	        for participant in features_learned_per_layers[key_layer]:
+    64	                print(np.shape(participant[0]))
+    65	
+    66	    'Make number_of_blocks_dataframe (i.e. number of layers). The dataframe will be of the shape:'
+    67	    ' Participant x Examples x Mean Output Feature Maps'
+    68	    dataframes_grouped_by_layers = []
+    69	    for key_layer in features_learned_per_layers:
+    70	        participant_label = []
+    71	        feature_maps_mean = []
+    72	        participant_index = 0
+    73	        for participant in features_learned_per_layers[key_layer]:
+    74	            participant_label.extend(np.ones(len(participant))*participant_index)
+    75	            feature_maps_mean.extend(participant)
+    76	            participant_index += 1
+    77	        data = {'Participant': participant_label,
+    78	                'LearnFeatures': feature_maps_mean}
+    79	        df = pd.DataFrame(data)
+    80	        dataframes_grouped_by_layers.append(df)
+    81	        print(df)
+    82	
+    83	
+    84	    'Save the list of dataframes'
+    85	    for i, dataframe in enumerate(dataframes_grouped_by_layers):
+    86	        if get_test_dataset:
+    87	            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) +
+    88	                                         "_TEST_dataset.csv")
+    89	        else:
+    90	            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) + ".csv")
+    91	
+    92	    participant_index_for_labels = []
+    93	    labels_from_all_participants = []
+    94	    for participant_index, labels_participant in enumerate(labels_across_all_participants):
+    95	        labels_from_all_participants.extend(labels_participant)
+    96	        participant_index_for_labels.extend(np.ones(len(labels_participant))*participant_index)
+    97	    data = {'Participant': participant_index_for_labels,
+    98	            'labels': labels_from_all_participants}
+    99	    df = pd.DataFrame(data)
+   100	
+   101	    if get_test_dataset:
+   102	        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features_TEST.csv")
+   103	    else:
+   104	        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features.csv")
+   105	
+   106	
+   107	
+   108	if __name__ == "__main__":
+   109	
+   110	    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+   111	                                     path_weights='../weights/TL_best_weights.pt',
+   112	                                     path_bn_statistics="../weights/bn_statistics.pt",
+   113	                                     get_test_dataset=False)
+   114	
+   115	
+   116	    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+   117	                                     path_weights='../weights/TL_best_weights.pt',
+   118	                                     path_bn_statistics="../weights/bn_statistics.pt",
+   119	                                     get_test_dataset=True)
+
+===== 8. LDA =====
+     1	import pandas as pd
+     2	import numpy as np
+     3	from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+     4	from sklearn.utils.multiclass import unique_labels
+     5	from sklearn.metrics import confusion_matrix
+     6	from sklearn.utils import shuffle
+     7	from sklearn.metrics import accuracy_score
+     8	import matplotlib.pyplot as plt
+     9	import seaborn as sns
+    10	import time
+    11	import matplotlib.colors as colors
+    12	
+    13	
+    14	def load_learned_features(layer):
+    15	    layer_contents = pd.read_csv("./features_data/learned_features_layer_" + layer + ".csv")
+    16	    # All the info is in string format -> convert back to floats
+    17	    learned_features_string = layer_contents.LearnFeatures.values
+    18	    learned_features_list = [[]]
+    19	
+    20	    for w in range(len(learned_features_string)):
+    21	        # CODE FOR COMBINED CHANNEL AVERAGE
+    22	        learned_features_list[w].extend(
+    23	            [float(i) for i in (list(filter(None, list(map(lambda foo: foo.replace(']', ''), list(
+    24	                map(lambda foo: foo.replace('[', ''),
+    25	                    list(map(lambda foo: foo.replace('\n', ''), learned_features_string[w][2:-2].split(' '))))))))))])
+    26	        learned_features_list.append(list())
+    27	
+    28	    del learned_features_list[-1]
+    29	
+    30	    return np.array(learned_features_list)
+    31	
+    32	
+    33	def perform_LDA(test_features, training_features, test_labels, training_labels, layer, classes):
+    34	
+    35	    lda = LinearDiscriminantAnalysis()
+    36	    lda.fit(training_features, training_labels)
+    37	    predictions = lda.predict(test_features)
+    38	
+    39	    return predictions
+    40	
+    41	
+    42	def perform_LDA_single_feature(test_features, training_features, test_labels, training_labels, layer, classes):
+    43	    features_predictions = []
+    44	    for feature in range(int(test_features.shape[1] / 10)):
+    45	        examples_train = training_features[:, feature * 10:(feature + 1) * 10]
+    46	        examples_test = test_features[:, feature * 10:(feature + 1) * 10]
+    47	        clf = LinearDiscriminantAnalysis()
+    48	        predictions = np.array(clf.fit(examples_train, training_labels).predict(examples_test))
+    49	        features_predictions.append(predictions)
+    50	    return features_predictions
+    51	
+    52	def truncate_colormap(cmap, minval=0.0, maxval=1.0, n=100):
+    53	    new_cmap = colors.LinearSegmentedColormap.from_list(
+    54	        'trunc({n},{a:.2f},{b:.2f})'.format(n=cmap.name, a=minval, b=maxval),
+    55	        cmap(np.linspace(minval, maxval, n)))
+    56	    return new_cmap
+    57	
+    58	def plot_confusion_matrix(ground_truth, predictions, class_names,
+    59	                          normalize=False, title=None, fontsize=24):
+    60	    """
+    61	    This function prints and plots the confusion matrix.
+    62	    Normalization can be applied by setting `normalize=True`.
+    63	    """
+    64	    class_names = np.array(class_names)
+    65	    if not title:
+    66	        if normalize:
+    67	            title = 'Normalized confusion matrix'
+    68	        else:
+    69	            title = 'Confusion matrix, without normalization'
+    70	
+    71	    confusion_matrix_calculated = confusion_matrix(np.ravel(np.array(ground_truth)),
+    72	                                                            np.ravel(np.array(predictions)))
+    73	    if normalize:
+    74	        confusion_matrix_calculated = confusion_matrix_calculated.astype('float') / \
+    75	                                      confusion_matrix_calculated.sum(axis=1)[:, np.newaxis]
+    76	        fmt = '.2f'
+    77	        print("Normalized confusion matrix")
+    78	    else:
+    79	        fmt = 'd'
+    80	        print('Confusion matrix, without normalization')
+    81	    df_cm = pd.DataFrame(
+    82	        confusion_matrix_calculated, index=class_names, columns=class_names,
+    83	    )
+    84	    print(confusion_matrix_calculated)
+    85	    max_confusion_matrix = np.max(confusion_matrix_calculated)
+    86	    min_confusion_matrix = np.min(confusion_matrix_calculated)
+    87	    cmap = plt.get_cmap("magma")
+    88	    new_cmap = truncate_colormap(cmap, min_confusion_matrix, max_confusion_matrix)
+    89	    print(max_confusion_matrix, "  ", min_confusion_matrix)
+    90	
+    91	    plt.figure(figsize=(14, 12))  # Sample figsize in inches
+    92	    try:
+    93	        heatmap = sns.heatmap(df_cm, annot=False, fmt=fmt, cbar=False, annot_kws={"size": 28}, cmap=new_cmap)
+    94	    except ValueError:
+    95	        raise ValueError("Confusion matrix values must be integers.")
+    96	    #heatmap.yaxis.set_ticklabels(heatmap.yaxis.get_ticklabels(), fontsize=fontsize)
+    97	    heatmap.set(
+    98	        # ... and label them with the respective list entries
+    99	        #title="Accuracy: " + str(accuracy_score(ground_truth, predictions)),
+   100	        #ylabel='True label',
+   101	        #xlabel='Predicted label'
+   102	    )
+   103	
+   104	    #heatmap.xaxis.set_ticklabels(heatmap.xaxis.get_ticklabels(), rotation=30, ha='right', fontsize=fontsize)
+   105	    heatmap.xaxis.set_ticklabels([], rotation=30, ha='right', fontsize=fontsize)
+   106	    heatmap.yaxis.set_ticklabels([], fontsize=fontsize)
+   107	    '''
+   108	    heatmap.xaxis.label.set_size(fontsize + 4)
+   109	    heatmap.yaxis.label.set_size(fontsize + 4)
+   110	    heatmap.title.set_size(fontsize + 6)
+   111	    '''
+   112	    plt.tight_layout()
+   113	    plt.gcf().subplots_adjust(bottom=0.25)
+   114	    plt.gcf().subplots_adjust(top=0.90)
+   115	    heatmap.figure.tight_layout()
+   116	    heatmap.figure.savefig("./confusion_matrix/" + title + ".svg", dpi=1200)
+   117	    heatmap.figure.clf()
+   118	    plt.clf()
+   119	    plt.close()
+   120	
+   121	def handle_handcrafted_features(classes, path="./features_data/handcrafted_predictions.csv"):
+   122	    data = pd.read_csv(path)
+   123	
+   124	    features_by_category = [["AFB_", "DAMV_", "DASDV_", "DLD_", "DTM_", "DVARV_", "DV_", "IEMG_", "LD_", "M2_",
+   125	                             "MMAV1_", "MMAV2_", "MAV_", "MAX_", "MHW_", "MNP_", "MTW_", "RMS_", "SM_", "SSI_", "TM_",
+   126	                             "TTP_", "VAR_", "V_", "WL_"],
+   127	                            ["FR_", "MDF_", "MNF_", "SSC_", "ZC_"],
+   128	                            ["SAMPEN_", "APEN_", "WAMP_", "BC_", "KATZ_", "MFL_"],
+   129	                            ["AR_", "CC_", "DAR_", "DCC_", "DFA_", "PSR_", "SNR_"],
+   130	                            ["CE_", "DPR_", "HIST_", "KURT_", "MAVS_", "OHM_", "PKF_", "PSDFD_", "SKEW_", "SMR_",
+   131	                             "TSPSD_", "CVF_", "VFD_"],
+   132	                            ["UNIQUE"]]
+   133	
+   134	    category = ["SAP", "FI", "NLC", "TSM", "UNI", "UNIQUE"]
+   135	    accuracies_handcrafted = {"SAP": [], "FI": [], "NLC": [], "TSM": [], "UNI": [], "UNIQUE": []}
+   136	    true_labels = []
+   137	    for i, column_name in enumerate(data):
+   138	        if i == 0:
+   139	            true_labels = data[column_name]
+   140	        else:
+   141	            plot_confusion_matrix(data[column_name], true_labels, classes, normalize=True,
+   142	                                  title="Handcrafted_" + str(column_name))
+   143	            category_for_accuracy = 0
+   144	            for j, features_category in enumerate(features_by_category):
+   145	                found = False
+   146	                for feature in features_category:
+   147	                    if feature in column_name:
+   148	                        category_for_accuracy = j
+   149	                        found = True
+   150	                        break
+   151	                if found:
+   152	                    break
+   153	
+   154	            accuracies_handcrafted[category[category_for_accuracy]].append(accuracy_score(true_labels,
+   155	                                                                                          data[column_name]))
+   156	    print(accuracies_handcrafted)
+   157	    for category in accuracies_handcrafted:
+   158	        print(len(accuracies_handcrafted[category]))
+   159	        print(np.mean(accuracies_handcrafted[category]))
+   160	        print(np.std(accuracies_handcrafted[category]))
+   161	    #print(np.mean(accuracies_handcrafted))
+   162	
+   163	
+   164	if __name__ == '__main__':
+   165	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+   166	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   167	
+   168	    sns.set(font_scale=3.5)
+   169	    np.set_printoptions(precision=1)
+   170	
+   171	    #handle_handcrafted_features(classes=classes)
+   172	
+   173	    import os
+   174	    print(os.listdir("./"))
+   175	    test_labels = np.genfromtxt('./features_data/labels_for_learned_features_TEST.csv', delimiter=',')
+   176	    test_labels = np.array(test_labels[1:, 2]).astype(int)
+   177	    train_labels = np.genfromtxt('./features_data/labels_for_learned_features.csv', delimiter=',')
+   178	    train_labels = np.asarray(train_labels[1:, 2]).astype(int)
+   179	
+   180	    layers_predictions_single_features = []
+   181	    layers_predictions_all_features = []
+   182	
+   183	    for layer in range(6):
+   184	
+   185	        test_features = load_learned_features(str(layer) + "_TEST_dataset")
+   186	        print(np.shape(test_features))
+   187	        train_features = load_learned_features(str(layer))
+   188	
+   189	        #layers_predictions_single_features.append(perform_LDA_single_feature(test_features, train_features, test_labels,
+   190	        #                                                                     train_labels, layer, classes))
+   191	        layers_predictions_all_features.append(perform_LDA(test_features, train_features, test_labels, train_labels,
+   192	                                                           layer, classes))
+   193	        for predictions in layers_predictions_all_features:
+   194	            print(accuracy_score(test_labels, predictions))
+   195	    print(layers_predictions_all_features)
+   196	    np.save("./lda_predictions/single_features_predictions.npy", layers_predictions_single_features)
+   197	    np.save("./lda_predictions/all_features_predictions.npy", layers_predictions_all_features)
+   198	    '''
+   199	    layers_predictions_single_features = np.load("./lda_predictions/single_features_predictions.npy")
+   200	    layers_predictions_all_features = np.load("./lda_predictions/all_features_predictions.npy")
+   201	    
+   202	    for block in range(6):
+   203	        for feature in range(64):
+   204	            predictions = layers_predictions_single_features[block][feature]
+   205	            plot_confusion_matrix(test_labels, predictions, classes, normalize=True,
+   206	                                  title="Block_" + str(block) + "_Features_" + str(feature))
+   207	    for block in range(6):
+   208	        predictions = layers_predictions_all_features[block]
+   209	        plot_confusion_matrix(test_labels, predictions, classes, normalize=True,
+   210	                              title="Block_" + str(block) + "_All_Features")
+   211	     
+   212	    accuracies_single_feature = []
+   213	    for block in range(6):
+   214	        for feature in range(64):
+   215	            predictions = layers_predictions_single_features[block][feature]
+   216	            accuracies_single_feature.append(accuracy_score(test_labels, predictions))
+   217	        print("Accuracy single features_data, BLOCK: ", str(block), " is: ", np.mean(accuracies_single_feature), " STD is: ",
+   218	              np.std(accuracies_single_feature))
+   219	
+   220	    for block in range(6):
+   221	        accuracies_all_features = []
+   222	        predictions = layers_predictions_all_features[block]
+   223	        print("Accuracy all features_data, BLOCK: ", str(block), " is: ", accuracy_score(test_labels, predictions))
+   224	    '''
+
+===== 9. REGRESSION =====
+     1	import matplotlib
+     2	import numpy as np
+     3	import pandas as pd
+     4	import seaborn as sns
+     5	import matplotlib.pyplot as plt
+     6	
+     7	import torch
+     8	import torch.nn as nn
+     9	import torch.optim as optim
+    10	
+    11	from Models.rawConvNet import Model
+    12	from Models.model_training import train_regressor
+    13	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders_for_regression
+    14	from PrepareAndLoadData import feature_extraction
+    15	
+    16	
+    17	def get_regressor_and_test_it(feature, path_dataset='../Dataset/processed_dataset',
+    18	                              path_weights='../weights/TL_best_weights.pt',
+    19	                              path_bn_statistics="../weights/bn_statistics.pt",
+    20	                              number_of_repetitions=1):
+    21	    participants_train, participants_validation, participants_test = load_dataloaders_for_regression(path_dataset,
+    22	                                                                                                     feature=feature,
+    23	                                                                                                     batch_size=512,
+    24	                                                                                                     validation_cycle=3,
+    25	                                                                                                     get_test_set=True,
+    26	                                                                                                     drop_last=True,
+    27	                                                                                                     shuffle=True)
+    28	
+    29	    mean_error_layer = []
+    30	    for number_of_block in range(6):
+    31	        mean_error_participant = []
+    32	        for i in range(len(participants_train)):
+    33	            mean_error_repetition = []
+    34	            for _ in range(number_of_repetitions):
+    35	                # Define Model
+    36	                model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35)
+    37	                best_weights = torch.load(path_weights)
+    38	                model.load_state_dict(best_weights)
+    39	                list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    40	                BN_weights = list_dictionaries_bn_weights[i]
+    41	                model.load_state_dict(BN_weights, strict=False)
+    42	
+    43	                model.transform_to_regressor(layer_to_regress_from=number_of_block, freeze_features_extraction=True,
+    44	                                             channel_to_use=0)
+    45	                model.cuda()
+    46	
+    47	                criterion = nn.MSELoss()
+    48	                optimizer = optim.Adam(model.parameters(), lr=0.0404709)
+    49	
+    50	                precision = 1e-8
+    51	                scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=5,
+    52	                                                                 verbose=True, eps=precision)
+    53	
+    54	                model = train_regressor(model, criterion, optimizer, scheduler, dataloaders={
+    55	                    "train": participants_train[i], "val": participants_validation[i]}, precision=precision)
+    56	
+    57	                average_mean = 0
+    58	                loss = nn.MSELoss()
+    59	                total = 0
+    60	                with torch.no_grad():
+    61	                    model.eval()
+    62	                    for _, data in enumerate(participants_validation[i], 0):
+    63	                        inputs, labels = data
+    64	                        inputs, labels = inputs.cuda(), labels.cuda()
+    65	                        output = model(inputs, use_regressor_forward=True).view(-1)
+    66	                        average_mean += loss(output, labels).item()
+    67	                        total += labels.size(0)
+    68	                    print("AVERAGE MEAN : ", average_mean/total)
+    69	                    mean_error_repetition.append(average_mean / total)
+    70	            mean_error_participant.append(np.mean(mean_error_repetition))
+    71	        print("BLOCK INDEX: ", number_of_block, "  MEAN ERROR PARTICIPANT : ", mean_error_participant)
+    72	        mean_error_layer.append(mean_error_participant)
+    73	    #print(mean_error_layer)
+    74	    mean_error_layer = np.array(mean_error_layer)
+    75	    np.save("ResultsRegression/data_for_feature_" + feature.__name__ + ".npy", mean_error_layer)
+    76	
+    77	
+    78	def generate_regression_graph(data, feature, colors):
+    79	    font = {'family': 'normal',
+    80	            'size': 64}
+    81	
+    82	    matplotlib.rc('font', **font)
+    83	    sns.set(font_scale=2, rc={'figure.figsize': (10, 3), "lines.linewidth":3.})
+    84	    sns.set_palette(sns.color_palette([colors]))
+    85	    sns.set_style("whitegrid")
+    86	
+    87	
+    88	    print(data)
+    89	    print(np.shape(data))
+    90	    layers = []
+    91	    participants = []
+    92	    mseloss = []
+    93	    for i, layer in enumerate(data):
+    94	        for j, participants_mse in enumerate(layer):
+    95	            mseloss.append(participants_mse)
+    96	            layers.append(i + 1)
+    97	            participants.append(j)
+    98	
+    99	    df = pd.DataFrame({"Block": layers,
+   100	                       "Participants": participants,
+   101	                       "Mean Square Error": mseloss})
+   102	    print(df)
+   103	
+   104	    sns.catplot("Block", "Mean Square Error", data=df, kind="point", height=5, aspect=8/5, label='big')
+   105	    plt.title(feature.__name__[3:])
+   106	    plt.tight_layout()
+   107	    plt.rcParams['figure.facecolor'] = 'white'
+   108	    plt.savefig("ResultsRegression/" + feature.__name__ + ".svg", dpi=1200)
+   109	
+   110	
+   111	if __name__ == "__main__":
+   112	
+   113	    features = [feature_extraction.getMAV, feature_extraction.getRMS, feature_extraction.getSTD,
+   114	                feature_extraction.getMDF, feature_extraction.getZC, feature_extraction.getSSC,
+   115	                feature_extraction.getAR, feature_extraction.getCC, feature_extraction.getDAR,
+   116	                feature_extraction.getMFL, feature_extraction.getSampEn, feature_extraction.getBC,
+   117	                feature_extraction.getSKEW, feature_extraction.getKURT, feature_extraction.getHIST]
+   118	
+   119	    '''
+   120	    for feature in features_data:
+   121	        get_regressor_and_test_it(feature=feature, path_dataset='../Dataset/processed_dataset',
+   122	                                  path_weights='../weights/TL_best_weights.pt',
+   123	                                  path_bn_statistics="../weights/bn_statistics.pt",
+   124	                                  number_of_repetitions=20)
+   125	    '''
+   126	    colors = ["#B85450", "#9673A6", "#10739E", "#3B8276", "#004DB3"]
+   127	    colors = np.repeat(colors, 3)
+   128	    print(colors)
+   129	    for i, feature in enumerate(features):
+   130	        data = np.load("ResultsRegression/data_for_feature_" + feature.__name__ + ".npy")
+   131	        generate_regression_graph(data, feature, colors[i])
+
+===== 10. TDA ENTRY POINTS =====
+----- TopologicalDataAnalysis/load_and_perform_channel_concat_TDA.py -----
+----- TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py -----
+3:import kmapper as km
+42:def load_learned_features(layer):
+48:    layer_contents = pd.read_csv("../Dataset/processed_dataset/learned_features_layer_" + str(layer) + ".csv")
+51:    #learned_features_string = layer_contents.LearnFeatures.values
+52:    learned_features_string = layer_contents.values
+53:    learned_features_list = [[]]
+54:    for w in range(len(learned_features_string)):
+56:        learned_features_list[w].extend([float(i) for i in (list(filter(None,list(map(lambda foo: foo.replace(']',''), list(map(lambda foo: foo.replace('[',''),list(map(lambda foo: foo.replace('\n',''), learned_features_string[w][2][2:-2].split(' '))))))))))])
+58:        #learned_features_list[w].extend(# Add to inner list (window w)
+61:        #                          learned_features_string[w][1:-1].split(' ')))))))]) # Split string every space
+63:        learned_features_list.append(list())
+65:    del learned_features_list[-1]
+66:    learned_features = np.array(learned_features_list)
+70:    new_arr = np.zeros((handcrafted.shape[0], len(learned_features_list[0])))
+72:        new_arr[i, :] = learned_features[i]
+74:    learned_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+76:    learned_features_names = []
+77:    for i in range(int(len(learned_features[0])/10)):
+79:            learned_features_names.append("LeF" + str(layer) + '_c' + str(j)+ '_n' + str(i))
+81:    return learned_features, learned_features_names
+89:    handcrafted_features, handcrafted_names = load_handcrafted_features("../Dataset/processed_dataset/FEATURES_train.npy")
+108:    mapper = km.KeplerMapper(verbose=0)
+130:if __name__ == "__main__":
+----- TopologicalDataAnalysis/load_and_perform_TDA.py -----
+3:import kmapper as km
+42:def load_learned_features(layer):
+48:    layer_contents = pd.read_csv("../Dataset/processed_dataset/learned_features_layer_" + str(layer) + ".csv")
+51:    #learned_features_string = layer_contents.LearnFeatures.values
+52:    learned_features_string = layer_contents.values
+53:    learned_features_list = [[]]
+54:    for w in range(len(learned_features_string)):
+56:        learned_features_list[w].extend([float(i) for i in (list(filter(None,list(map(lambda foo: foo.replace(']',''), list(map(lambda foo: foo.replace('[',''),list(map(lambda foo: foo.replace('\n',''), learned_features_string[w][2][2:-2].split(' '))))))))))])
+58:        #learned_features_list[w].extend(# Add to inner list (window w)
+61:        #                          learned_features_string[w][1:-1].split(' ')))))))]) # Split string every space
+63:        learned_features_list.append(list())
+65:    del learned_features_list[-1]
+66:    learned_features = np.array(learned_features_list)
+70:    new_arr = np.zeros((learned_features.shape[0], len(learned_features_list[0])))
+72:        new_arr[i, :] = learned_features[i]
+74:    learned_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+76:    learned_features_names = []
+77:    for i in range(int(len(learned_features[0])/10)):
+79:            learned_features_names.append("LeF" + str(layer) + '_c' + str(j)+ '_n' + str(i))
+81:    return learned_features, learned_features_names
+90:    learned_features0, learned_names0 = load_learned_features(0)
+92:    learned_features1, learned_names1 = load_learned_features(1)
+94:    learned_features2, learned_names2 = load_learned_features(2)
+96:    learned_features3, learned_names3 = load_learned_features(3)
+98:    learned_features4, learned_names4 = load_learned_features(4)
+100:    learned_features5, learned_names5 = load_learned_features(5)
+105:    handcrafted_features, handcrafted_names = load_handcrafted_features("../Dataset/processed_dataset/FEATURES_train.npy")
+108:    for w in range(learned_features4.shape[0]):
+110:            np.concatenate((handcrafted_features[w], learned_features0[w], learned_features1[w], learned_features2[w],
+111:                            learned_features3[w], learned_features4[w], learned_features5[w]), axis=0))
+126:    mapper = km.KeplerMapper(verbose=0)
+149:if __name__ == "__main__":
+
+===== 11. GRAD-CAM ENTRY POINTS =====
+FeaturesMapsAndKernelVisualization/guided_grad_cam.py:172:if __name__ == '__main__':
+FeaturesMapsAndKernelVisualization/guided_grad_cam.py:175:    path_dataset = '../Dataset/processed_dataset'
+FeaturesMapsAndKernelVisualization/guided_grad_cam.py:210:        path_weights = '../weights/TL_best_weights.pt'
+FeaturesMapsAndKernelVisualization/guided_grad_cam.py:211:        path_bn_statistics = "../weights/bn_statistics.pt"
+FeaturesMapsAndKernelVisualization/guided_grad_cam.py:215:        list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+FeaturesMapsAndKernelVisualization/grad_cam.py:119:if __name__ == '__main__':
+FeaturesMapsAndKernelVisualization/grad_cam.py:122:    path_dataset = '../Dataset/processed_dataset'
+FeaturesMapsAndKernelVisualization/grad_cam.py:140:    path_weights = '../weights/TL_best_weights.pt'
+FeaturesMapsAndKernelVisualization/grad_cam.py:141:    path_bn_statistics = "../weights/bn_statistics.pt"
+FeaturesMapsAndKernelVisualization/grad_cam.py:145:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+FeaturesMapsAndKernelVisualization/visualize_kernels.py:12:def visualizeKernels(path_weights='../weights/TL_best_weights.pt', use_trained_weights=True):
+FeaturesMapsAndKernelVisualization/visualize_kernels.py:59:if __name__ == "__main__":
+FeaturesMapsAndKernelVisualization/visualize_features_maps.py:15:def visualizeFeaturesMaps(path_dataset='../Dataset/processed_dataset', path_weights='../weights/TL_best_weights.pt',
+FeaturesMapsAndKernelVisualization/visualize_features_maps.py:16:                          path_bn_statistics="../weights/bn_statistics.pt"):
+FeaturesMapsAndKernelVisualization/visualize_features_maps.py:21:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+FeaturesMapsAndKernelVisualization/visualize_features_maps.py:34:    path_dataset = '../Dataset/processed_dataset'
+FeaturesMapsAndKernelVisualization/visualize_features_maps.py:80:if __name__ == "__main__":
+
+===== 12. ACTIVE MAIN SUMMARY =====
+
+----- PrepareAndLoadData/load_raw_data_and_prepare_dataset.py -----
+91-    
+92-
+93:if __name__ == '__main__':
+94-    read_data(path="../Dataset/3DC_dataset", window_size=151)
+
+----- PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py -----
+58-    '''
+59-
+60:if __name__ == "__main__":
+61-    extract_fetures_from_dataset()
+
+----- LearnFeatures/train_network_with_TL.py -----
+90-    return predictions, ground_truth
+91-
+92:if __name__ == "__main__":
+93-    filter_size = (1, 26)
+94-    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+95-    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+96-
+97-
+98-    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+99-               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+100-    font_size = 36
+101-    sns.set(style='dark')
+102-
+103-    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+104-                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+105-
+106-    #fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+107-    mng = plt.get_current_fig_manager()
+
+----- LearnFeatures/train_network_without_TL.py -----
+86-    return predictions, ground_truth
+87-
+88:if __name__ == "__main__":
+89-    filter_size = (1, 26)
+90-    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+91-
+92-    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+93-
+94-    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+95-               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+96-    font_size = 36
+97-    sns.set(style='dark')
+98-
+99-    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+100-                                      class_names=classes, title="ConvNet standard training", fontsize=font_size)
+101-
+102-    # fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+103-    mng = plt.get_current_fig_manager()
+
+----- LearnFeatures/extract_learned_features.py -----
+106-
+107-
+108:if __name__ == "__main__":
+109-
+110-    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+111-                                     path_weights='../weights/TL_best_weights.pt',
+112-                                     path_bn_statistics="../weights/bn_statistics.pt",
+113-                                     get_test_dataset=False)
+114-
+115-
+116-    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+117-                                     path_weights='../weights/TL_best_weights.pt',
+118-                                     path_bn_statistics="../weights/bn_statistics.pt",
+119-                                     get_test_dataset=True)
+
+----- LearnFeatures/load_learned_and_perform_LDA.py -----
+162-
+163-
+164:if __name__ == '__main__':
+165-    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+166-               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+167-
+168-    sns.set(font_scale=3.5)
+169-    np.set_printoptions(precision=1)
+170-
+171-    #handle_handcrafted_features(classes=classes)
+172-
+173-    import os
+174-    print(os.listdir("./"))
+175-    test_labels = np.genfromtxt('./features_data/labels_for_learned_features_TEST.csv', delimiter=',')
+176-    test_labels = np.array(test_labels[1:, 2]).astype(int)
+177-    train_labels = np.genfromtxt('./features_data/labels_for_learned_features.csv', delimiter=',')
+178-    train_labels = np.asarray(train_labels[1:, 2]).astype(int)
+179-
+
+----- FeaturesRegression/generate_regression_features.py -----
+109-
+110-
+111:if __name__ == "__main__":
+112-
+113-    features = [feature_extraction.getMAV, feature_extraction.getRMS, feature_extraction.getSTD,
+114-                feature_extraction.getMDF, feature_extraction.getZC, feature_extraction.getSSC,
+115-                feature_extraction.getAR, feature_extraction.getCC, feature_extraction.getDAR,
+116-                feature_extraction.getMFL, feature_extraction.getSampEn, feature_extraction.getBC,
+117-                feature_extraction.getSKEW, feature_extraction.getKURT, feature_extraction.getHIST]
+118-
+119-    '''
+120-    for feature in features_data:
+121-        get_regressor_and_test_it(feature=feature, path_dataset='../Dataset/processed_dataset',
+122-                                  path_weights='../weights/TL_best_weights.pt',
+123-                                  path_bn_statistics="../weights/bn_statistics.pt",
+124-                                  number_of_repetitions=20)
+125-    '''
+126-    colors = ["#B85450", "#9673A6", "#10739E", "#3B8276", "#004DB3"]

@@ -1,0 +1,59 @@
+===== R03 ATTEMPT A00 =====
+
+Attempt_ID: A00
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Execution_Target_Type:
+STUDY_SELECTED_PUBLICATION_ERA_CANDIDATE
+
+Exact_Publication_Commit:
+UNKNOWN
+
+Workflow_Type:
+MULTI_STAGE
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Released_Source:
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py
+
+Command_Source:
+SOURCE_INFERRED
+
+Documented_Command:
+ABSENT
+
+Inferred_Working_Directory:
+PrepareAndLoadData/
+
+Command:
+python load_raw_data_and_prepare_dataset.py
+
+Input:
+../Dataset/3DC_dataset
+
+Expected_Outputs:
+../Dataset/processed_dataset/RAW_3DC_train.npy
+../Dataset/processed_dataset/RAW_3DC_test.npy
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: NO
+Data_Changed: NO
+PYTHONPATH_Changed: NO
+Dependencies_Installed: NO
+Output_Directories_Created: NO
+Scientific_Code_Modified: NO
+
+Attempt_Type:
+INITIAL_UNREPAIRED_EXECUTION
+
+Protocol:
+Run the released preprocessing entry point from the working directory
+implied by its relative imports and paths.
+
+No compatibility repair is applied before execution.
+
+The first observed failure, if any, will be recorded without correction.

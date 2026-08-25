@@ -1,0 +1,107 @@
+===== R03 ATTEMPT A01 RESULT =====
+
+Attempt_ID:
+A01
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Environment:
+AUDITOR_CREATED_COMPATIBILITY_ENVIRONMENT
+
+Python:
+3.10.20
+
+NumPy:
+1.26.4
+
+SciPy:
+1.11.4
+
+Matplotlib:
+3.7.5
+
+Exit_Code:
+1
+
+Outcome:
+FAILED_DURING_OUTPUT_SERIALIZATION
+
+Scientific_Execution_Reached:
+YES
+
+Scientific_Progress:
+The released preprocessing code processed the training data for all
+22 participants before failing while saving the generated training
+dataset.
+
+Failed_Layer:
+L2_EXECUTION_ENVIRONMENT
+
+Failure_Category:
+DEPENDENCY
+
+Failure_Subtype:
+DEPENDENCY_VERSION_INCOMPATIBILITY
+
+Immediate_Failure:
+ValueError: setting an array element with a sequence.
+
+Failure_Location:
+np.save("../Dataset/processed_dataset/RAW_3DC_train",
+        (list_dataset_train_emg, list_labels_train_emg))
+
+Interpretation:
+The scientific preprocessing computation was reached successfully.
+
+Failure occurred when NumPy 1.26.4 attempted to implicitly convert the
+heterogeneous nested training data structure before serialization.
+
+The released 2019 source does not specify an exact NumPy version.
+
+The artifact contains a Python 3.6 environment clue, indicating that
+the original software stack was older than the current compatibility
+environment.
+
+This failure is therefore treated as a dependency-version
+compatibility issue rather than evidence of an invalid dataset or
+scientific-code failure.
+
+Generated_Artifact:
+Dataset/processed_dataset/RAW_3DC_train.npy
+
+Generated_Artifact_Size:
+0 bytes
+
+Generated_Artifact_Status:
+INVALID_INCOMPLETE_OUTPUT
+
+RAW_3DC_test_Generated:
+NO
+
+Intervention:
+CREATE_MINIMAL_COMPATIBILITY_ENVIRONMENT
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+YES
+
+Data_Changed:
+NO
+
+Command_Changed:
+NO
+
+PYTHONPATH_Changed:
+NO
+
+Terminal_Interruption:
+NO
+
+Raw_Log:
+logs/R03/attempts/A01_stdout_stderr.log

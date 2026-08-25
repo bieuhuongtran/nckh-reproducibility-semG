@@ -1,0 +1,18 @@
+===== R03 A00 STAGE 1 PREPROCESSING =====
+
+===== ENVIRONMENT =====
+/home/bieuhuong/miniconda3/bin/python
+Python 3.10.20
+
+===== COMMAND =====
+python load_raw_data_and_prepare_dataset.py
+
+===== OUTPUT =====
+Traceback (most recent call last):
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 2, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+===== EXIT CODE =====
+1
+exit

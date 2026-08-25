@@ -1,0 +1,11 @@
+
+===== R03 A01 ENVIRONMENT VERIFY =====
+/home/bieuhuong/nckh_envs/r03_stage1/bin/python
+Python 3.10.20
+numpy: 1.26.4
+scipy: 1.11.4
+matplotlib: 3.7.5
+
+===== DISK AFTER INSTALL =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  2.1G  95% /

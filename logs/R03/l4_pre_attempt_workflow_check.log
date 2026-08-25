@@ -1,0 +1,328 @@
+===== R03 PRINCIPAL WORKFLOW PRE-ATTEMPT CHECK =====
+
+===== ROOT MAIN =====
+     1	import torch
+     2	import torch.nn as nn
+     3	import torch.optim as optim
+     4	
+     5	from Models.model_training import pre_train_model
+     6	from Models.rawConvNet import Model
+     7	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+     8	
+     9	
+    10	def pretrain_raw_convNet(path):
+    11	    participants_dataloaders_train, participants_dataloaders_validation, _ = load_dataloaders(path, batch_size=512)
+    12	
+    13	    # Define Model
+    14	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+    15	
+    16	    # Define Loss functions
+    17	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    18	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    19	
+    20	    # Define Optimizer
+    21	    learning_rate = 0.0404709
+    22	    print(model.parameters())
+    23	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    24	
+    25	    # Define Scheduler
+    26	    precision = 1e-8
+    27	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=5,
+    28	                                                     verbose=True, eps=precision)
+    29	
+    30	    best_weights = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    31	                        cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer, scheduler=scheduler,
+    32	                        dataloaders={"train": participants_dataloaders_train,
+    33	                                     "val": participants_dataloaders_validation},
+    34	                        precision=precision)
+    35	
+    36	    torch.save(best_weights, f="weights/TL_best_weights.pt")
+    37	
+    38	if __name__ == "__main__":
+    39	    pretrain_raw_convNet(path="Dataset/processed_dataset")
+
+===== TRAIN WITH TL =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import pre_train_model
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+    13	
+    14	
+    15	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    16	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloaders(path, batch_size=512,
+    17	                                                                                           get_test_set=False)
+    18	
+    19	    # Define Model
+    20	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    21	
+    22	    # Define Loss functions
+    23	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    24	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights, bn_statistics = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    37	                                                  cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer,
+    38	                                                  scheduler=scheduler, dataloaders=
+    39	                                                  {"train": participants_dataloaders_train,
+    40	                                                   "val": participants_dataloaders_validation}, precision=precision)
+    41	
+    42	    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+    43	    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+    44	
+    45	def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+    46	                             path_weights = '../weights/TL_best_weights.pt',
+    47	                             path_bn_statistics = "../weights/bn_statistics.pt",
+    48	                             filter_size=(1,26)):
+    49	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    50	        myfile.write("Test")
+    51	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    52	                                                        validation_cycle=None)
+    53	
+    54	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    55	    best_weights = torch.load(path_weights)
+    56	    model.load_state_dict(best_weights)
+    57	    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    58	
+    59	    predictions = []
+    60	    ground_truth = []
+    61	    accuracies = []
+    62	    for participant_index, bn_weights in enumerate(list_dictionaries_bn_weights):
+    63	        predictions_participant = []
+    64	        ground_truth_participant = []
+    65	        model.load_state_dict(bn_weights, strict=False)
+    66	        with torch.no_grad():
+    67	            model.eval()
+    68	            for inputs, labels in participants_dataloaders_test[participant_index]:
+    69	                inputs = inputs.cuda()
+    70	                output, _ = model(inputs)
+    71	                _, predicted = torch.max(output.data, 1)
+    72	                predictions_participant.extend(predicted.cpu().numpy())
+    73	                ground_truth_participant.extend(labels.numpy())
+    74	        print("Participant: ", participant_index, " Accuracy: ",
+    75	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    76	        predictions.append(predictions_participant)
+    77	        ground_truth.append(ground_truth_participant)
+    78	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    79	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    80	
+    81	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    82	        myfile.write("Predictions: \n")
+    83	        myfile.write(str(predictions) + '\n')
+    84	        myfile.write("Ground Truth: \n")
+    85	        myfile.write(str(ground_truth) + '\n')
+    86	        myfile.write("ACCURACIES: \n")
+    87	        myfile.write(str(accuracies) + '\n')
+    88	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    89	
+    90	    return predictions, ground_truth
+    91	
+    92	if __name__ == "__main__":
+    93	    filter_size = (1, 26)
+    94	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    95	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    96	
+    97	
+    98	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    99	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   100	    font_size = 36
+   101	    sns.set(style='dark')
+   102	
+   103	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   104	                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+   105	
+   106	    #fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   107	    mng = plt.get_current_fig_manager()
+   108	    #mng.window.state('zoomed')  # works fine on Windows!
+   109	    plt.tight_layout()
+   110	    plt.gcf().subplots_adjust(bottom=0.13)
+   111	    plt.gcf().subplots_adjust(top=0.90)
+   112	    plt.show()
+
+===== PRE_TRAIN_MODEL DEFINITION =====
+205:def pre_train_model(model, cross_entropy_loss_for_class, cross_entropy_loss_for_domain, optimizer_class, scheduler,
+   205	def pre_train_model(model, cross_entropy_loss_for_class, cross_entropy_loss_for_domain, optimizer_class, scheduler,
+   206	                    dataloaders, num_epochs=500, precision=1e-8, weight_domain_loss=1e-1):
+   207	    since = time.time()
+   208	    # Create a list of dictionaries that will hold the weights of the batch normalisation layers for each dataset
+   209	    #  (i.e. each participants)
+   210	    list_dictionaries_BN_weights = []
+   211	    for index_BN_weights in range(len(dataloaders['val'])):
+   212	        state_dict = model.state_dict()
+   213	        batch_norm_dict = {}
+   214	        for key in state_dict:
+   215	            if "batchNorm" in key:
+   216	                batch_norm_dict.update({key: state_dict[key]})
+   217	        list_dictionaries_BN_weights.append(copy.deepcopy(batch_norm_dict))
+   218	
+   219	    best_loss = float('inf')
+   220	    best_weights = copy.deepcopy(model.state_dict())
+   221	    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+   222	
+   223	    patience = 30
+   224	    patience_increase = 30
+   225	    for epoch in range(num_epochs):
+   226	        epoch_start = time.time()
+   227	        print('Epoch {}/{}'.format(epoch, num_epochs - 1))
+   228	        print('-' * 10)
+   229	
+   230	        'Training'
+   231	        loss_main_sum, n_total = 0, 0
+   232	        loss_domain_sum, loss_source_class_sum = 0, 0
+   233	        accuracy_source_class_sum, accuracy_source_domain, accuracy_target_domain = 0., 0., 0.
+   234	
+   235	        # Get a random order for the training dataset
+   236	        random_vec = np.arange(len(dataloaders['train']))
+   237	        np.random.shuffle(random_vec)
+   238	
+   239	        lambda_value = 1.
+   240	        for dataset_index in random_vec:
+   241	            # Retrieves the BN weights calculated so far for this dataset
+   242	            BN_weights = list_dictionaries_BN_weights[dataset_index]
+   243	            model.load_state_dict(BN_weights, strict=False)
+   244	            model.train()
+   245	            for i, data in enumerate(dataloaders['train'][dataset_index], 0):
+   246	                # get the source inputs
+   247	                inputs_source, labels_source = data
+   248	                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+   249	
+   250	                # pass the source input through the model
+   251	                output_class_source, output_domain_source, _ = model(inputs_source, lambda_value)
+   252	                loss_classification_source = cross_entropy_loss_for_class(output_class_source, labels_source)
+   253	                optimizer_class.zero_grad()
+   254	                loss_domain_discrimination_source = 0.5 * cross_entropy_loss_for_domain(output_domain_source,
+   255	                                                                                        torch.zeros(
+   256	                                                                                            len(output_domain_source),
+   257	                                                                                            device='cuda',
+   258	                                                                                            dtype=torch.long))
+   259	
+   260	                loss_source = loss_classification_source
+   261	                loss_source.backward(retain_graph=True)
+   262	                optimizer_class.step()
+   263	
+   264	                # Save the BN statistics for this dataset
+   265	                state_dict = model.state_dict()
+   266	                batch_norm_dict = {}
+   267	                for key in state_dict:
+   268	                    if "batchNorm" in key:
+   269	                        batch_norm_dict.update({key: state_dict[key]})
+   270	                list_dictionaries_BN_weights[dataset_index] = copy.deepcopy(batch_norm_dict)
+   271	                'Handle the target data'
+   272	                # get the target input
+   273	                inputs_from_adversarial_domain, adversarial_domain_index = get_inputs_domain(dataloaders['train'],
+   274	                                                                                             current_domain_index=
+   275	                                                                                             dataset_index)
+   276	                # Load the BN statistics for the domain
+   277	                BN_weights = copy.deepcopy(list_dictionaries_BN_weights[adversarial_domain_index])
+   278	                model.load_state_dict(BN_weights, strict=False)
+   279	
+   280	                # pass the target input through the model
+   281	                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+   282	
+   283	                loss_domain_discrimination_target = 0.5 * (
+   284	                    cross_entropy_loss_for_domain(output_domain_target, torch.ones(len(output_domain_target),
+   285	                                                                                   device='cuda', dtype=torch.long)))
+   286	
+   287	                loss_target = weight_domain_loss * (loss_domain_discrimination_target
+   288	                                                    + loss_domain_discrimination_source)
+   289	
+   290	                loss_target.backward()
+   291	                optimizer_class.step()
+   292	
+   293	
+   294	                # Get back to the right BN statistics for the current domain
+   295	                BN_weights = list_dictionaries_BN_weights[dataset_index]
+   296	                model.load_state_dict(BN_weights, strict=False)
+   297	                # Track the losses
+   298	                loss_main_sum += loss_source.item() + loss_target.item()
+   299	                loss_source_class_sum += loss_classification_source.item()
+   300	                loss_domain_sum += (loss_domain_discrimination_source.item() + loss_domain_discrimination_target.item())
+   301	                # Track the accuracies
+   302	                _, predictions_class = torch.max(output_class_source.data, 1)
+   303	                accuracy_source_class_sum += torch.sum(predictions_class == labels_source).item()/labels_source.size(0)
+   304	                _, predictions_domain_source = torch.max(output_domain_source.data, 1)
+   305	                accuracy_source_domain += torch.sum(predictions_domain_source ==
+   306	                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+   307	                                                                     dtype=torch.long)
+   308	                                                    ).item()/predictions_domain_source.size(0)
+   309	                _, prediction_domain_target = torch.max(output_domain_target.data, 1)
+   310	                accuracy_target_domain += torch.sum(prediction_domain_target == torch.ones_like(
+   311	                    prediction_domain_target, device='cuda', dtype=torch.long)
+   312	                                                    ).item()/prediction_domain_target.size(0)
+   313	                n_total += 1
+   314	
+   315	        print("Training phase: Main Loss: {:.5f}, Accuracy class: {:.5f}, Loss class {:.5f}, Accuracy domain source: "
+   316	              "{:.5f}, Accuracy domain target: {:.5f}, Loss domain: {:.5f}"
+   317	              "".format(loss_main_sum/n_total, accuracy_source_class_sum/n_total, loss_source_class_sum/n_total,
+   318	                        accuracy_source_domain/n_total, accuracy_target_domain/n_total, loss_domain_sum/n_total))
+   319	
+   320	        'Validation step'
+   321	 
+   322	        with torch.no_grad():
+   323	            prediction_accuracy = 0.
+   324	            validation_loss, n_total = 0, 0
+   325	            for dataset_index, dataset in enumerate(dataloaders['val']):
+   326	                BN_weights = list_dictionaries_BN_weights[dataset_index]
+   327	                model.load_state_dict(BN_weights, strict=False)
+   328	                model.eval()
+   329	                for i, data in enumerate(dataset):
+   330	                    inputs, labels = data
+   331	                    inputs, labels = inputs.cuda(), labels.cuda()
+   332	                    outputs, _ = model(inputs)
+   333	                    _, predictions = torch.max(outputs, 1)
+   334	                    prediction_accuracy += torch.sum(predictions ==
+   335	                                                     labels).item()/labels.size(0)
+   336	                    validation_loss += cross_entropy_loss_for_class(outputs, labels)
+   337	                    n_total += 1
+   338	
+   339	            print("\nValidation Accuracy: {:.5f}, Loss Accuracy {:.5f}\n".format(
+   340	                prediction_accuracy/n_total, validation_loss.item()/n_total
+   341	            ))
+   342	            epoch_validation_loss = validation_loss.item()/n_total
+   343	
+   344	            # deep copy the model
+   345	            scheduler.step(epoch_validation_loss)
+
+===== BN STATISTICS REFERENCES =====
+./FeaturesRegression/generate_regression_features.py:19:                              path_bn_statistics="../weights/bn_statistics.pt",
+./FeaturesRegression/generate_regression_features.py:39:                list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesRegression/generate_regression_features.py:123:                                  path_bn_statistics="../weights/bn_statistics.pt",
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:211:        path_bn_statistics = "../weights/bn_statistics.pt"
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:215:        list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesMapsAndKernelVisualization/grad_cam.py:141:    path_bn_statistics = "../weights/bn_statistics.pt"
+./FeaturesMapsAndKernelVisualization/grad_cam.py:145:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:16:                          path_bn_statistics="../weights/bn_statistics.pt"):
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:21:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./LearnFeatures/extract_learned_features.py:11:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/extract_learned_features.py:24:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./LearnFeatures/extract_learned_features.py:112:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/extract_learned_features.py:118:                                     path_bn_statistics="../weights/bn_statistics.pt",
+./LearnFeatures/train_network_with_TL.py:36:    best_weights, bn_statistics = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+./LearnFeatures/train_network_with_TL.py:43:    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+./LearnFeatures/train_network_with_TL.py:47:                             path_bn_statistics = "../weights/bn_statistics.pt",
+./LearnFeatures/train_network_with_TL.py:57:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./Models/model_training.py:221:    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+./Models/model_training.py:350:                best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+./Models/model_training.py:366:    return best_weights, best_bn_statistics
+
+===== REQUIRED OUTPUT DIRECTORIES =====
+ABSENT  weights
+ABSENT  LearnFeatures/results
+PRESENT LearnFeatures/features_data
+ABSENT  LearnFeatures/lda_predictions

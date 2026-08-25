@@ -1,0 +1,146 @@
+===== R03 L1_CODE_IDENTITY =====
+
+Status: PARTIAL
+
+Audited repository:
+https://github.com/UlysseCoteAllard/sEMG_handCraftedVsLearnedFeatures.git
+
+Audited branch:
+master
+
+Audited current HEAD:
+a783c492b1f8f7d6870e5356810138270b22b89e
+
+Working tree at initial audit:
+CLEAN
+
+Repository tags:
+NONE
+
+README publication mapping:
+ABSENT
+
+The README contains only the repository/project title and "WIP".
+No publication DOI, release tag, executable instructions, or
+paper-to-commit mapping is provided.
+
+===== PUBLICATION-ERA CODE IDENTITY =====
+
+The repository history contains a complete development sequence
+during 2019.
+
+Last 2019 commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Date:
+2019-12-03
+
+Subject:
+Update README.md
+
+This commit is treated as a STUDY-SELECTED PUBLICATION-ERA
+CANDIDATE only.
+
+It is NOT treated as an author-identified publication commit.
+
+Exact publication commit:
+UNKNOWN
+
+Reason:
+No tag, release, README statement, or commit message explicitly
+maps the published experiment to one exact Git revision.
+
+===== POST-2019 SOURCE CHANGES =====
+
+The current audited HEAD contains later 2021 modifications relative
+to the study-selected 2019 candidate.
+
+Modified scientific source files:
+
+Models/model_training.py
+
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py
+
+Diff magnitude:
+88 insertions
+141 deletions
+
+Both files participate directly in the principal experiment path.
+
+Therefore the current HEAD cannot be assumed to be source-identical
+to the publication-era experiment.
+
+===== PRINCIPAL WORKFLOW =====
+
+No single documented end-to-end execution command is released.
+
+The study therefore selects a multi-stage principal workflow based
+on active released scientific code.
+
+Stage 1:
+main_extract_features_from_convNet.py
+
+Purpose:
+- load Dataset/processed_dataset
+- construct the 11-class six-block ConvNet
+- execute pre_train_model(...)
+- save learned model weights
+
+Expected output:
+weights/TL_best_weights.pt
+
+
+Stage 2:
+LearnFeatures/extract_learned_features.py
+
+Purpose:
+- load the trained network
+- load transfer-learning weights
+- load batch-normalization statistics
+- extract learned features from training and test data
+
+Expected model inputs:
+../weights/TL_best_weights.pt
+../weights/bn_statistics.pt
+
+
+Stage 3:
+LearnFeatures/load_learned_and_perform_LDA.py
+
+Purpose:
+- load extracted learned features
+- evaluate learned representations using LDA
+- iterate over six learned network layers
+- generate prediction arrays and classification accuracies
+
+Additional released analyses include:
+- handcrafted-feature processing
+- learned/handcrafted feature-set classification
+- regression analysis
+- topological data analysis
+- Grad-CAM and feature-map visualization
+
+These are treated as secondary/component workflows rather than a
+single documented principal command.
+
+===== CONCLUSION =====
+
+Repository identity:
+PRESENT
+
+Exact current Git revision:
+PRESENT
+
+Publication-era source candidate:
+PRESENT
+
+Author-verified publication commit:
+ABSENT / UNKNOWN
+
+Single documented end-to-end principal command:
+ABSENT
+
+Principal workflow can nevertheless be reconstructed from active
+released source as a multi-stage pipeline.
+
+L1_CODE_IDENTITY = PARTIAL

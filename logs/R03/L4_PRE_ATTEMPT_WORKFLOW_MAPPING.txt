@@ -1,0 +1,180 @@
+===== R03 PRE-ATTEMPT WORKFLOW MAPPING =====
+
+Execution target:
+a935b31774407fb823714a672dfd713322a8371c
+
+Target type:
+STUDY_SELECTED_PUBLICATION_ERA_CANDIDATE
+
+Exact publication commit:
+UNKNOWN
+
+===== WHOLE EXPERIMENT STRUCTURE =====
+
+R03 is not represented by one released end-to-end executable.
+
+The released source represents a multi-stage computational experiment:
+
+1. Raw 3DC data
+2. Preprocessing
+3. ADANN training / testing
+4. Standard ConvNet training / testing
+5. Learned-feature extraction
+6. LDA analysis
+7. Regression analysis
+8. TDA / Mapper analysis
+9. Grad-CAM / visualization analyses
+
+Therefore no individual Python file is treated as equivalent to the
+entire published experiment.
+
+===== DOCUMENTED EXECUTION INSTRUCTIONS =====
+
+README content:
+
+# sEMG_handCraftedVsLearnedFeatures
+WIP
+
+No command sequence is documented.
+
+No end-to-end execution instructions are released.
+
+DOCUMENTED_PRINCIPAL_COMMAND = ABSENT
+
+===== PREPROCESSING ENTRY POINT =====
+
+Released active entry point:
+
+PrepareAndLoadData/load_raw_data_and_prepare_dataset.py
+
+It reads:
+
+../Dataset/3DC_dataset
+
+and generates:
+
+../Dataset/processed_dataset/RAW_3DC_train.npy
+../Dataset/processed_dataset/RAW_3DC_test.npy
+
+The script imports:
+
+from prepare_dataset_utils import butter_bandpass_filter
+
+Its import and relative paths imply execution from:
+
+PrepareAndLoadData/
+
+This working directory is inferred from source code.
+It is not documented by the README.
+
+===== ADANN WORKFLOW =====
+
+LearnFeatures/train_network_with_TL.py contains both:
+
+- pretrain_raw_convNet(...)
+- test_network_raw_convNet(...)
+
+The training function generates:
+
+../weights/TL_best_weights.pt
+../weights/bn_statistics.pt
+
+However, the released active __main__ comments out training and executes
+testing directly.
+
+The active test requires:
+
+../Dataset/processed_dataset
+../weights/TL_best_weights.pt
+../weights/bn_statistics.pt
+results/
+
+The pretrained weight artifacts and results directory are not released.
+
+===== STANDARD CONVNET WORKFLOW =====
+
+LearnFeatures/train_network_without_TL.py contains both:
+
+- pretrain_raw_convNet(...)
+- test_network_raw_convNet(...)
+
+The training function generates:
+
+../weights/no_TL_best_weights.pt
+
+However, the released active __main__ comments out training and executes
+testing directly.
+
+The required pretrained weight is not released.
+
+===== WORKING-DIRECTORY / IMPORT AMBIGUITY =====
+
+Scripts under LearnFeatures use imports such as:
+
+from Models...
+from PrepareAndLoadData...
+from LearnFeatures...
+
+while their scientific paths use:
+
+../Dataset/...
+../weights/...
+results/...
+
+The relative file paths imply execution with LearnFeatures/ as the
+working directory.
+
+At the same time, the package imports require the repository root to
+be available on Python's import search path.
+
+The repository does not provide package markers for the main scientific
+directories and does not document PYTHONPATH or an installation step.
+
+Therefore the exact intended invocation environment is not preserved.
+
+Possible compatibility invocation such as:
+
+PYTHONPATH=.. python <script>
+
+is an auditor-inferred intervention and must not be silently treated as
+the released command.
+
+===== RELEASED INTERMEDIATE ARTIFACT STATE =====
+
+Present:
+
+Dataset/processed_dataset/The processed datasets goes here
+LearnFeatures/features_data/handcrafted_predictions.csv
+
+Absent:
+
+processed RAW_3DC numpy files
+weights/TL_best_weights.pt
+weights/bn_statistics.pt
+weights/no_TL_best_weights.pt
+LearnFeatures/results/
+LearnFeatures/lda_predictions/
+
+===== PRE-ATTEMPT CONCLUSION =====
+
+The publication-era candidate contains substantial scientific source
+and preserved raw data, but it does not preserve an executable
+end-to-end command sequence.
+
+Execution must therefore be evaluated as a staged workflow.
+
+Attempt 0 must not silently:
+
+- add PYTHONPATH
+- create missing output directories
+- activate commented training calls
+- generate missing intermediate data
+- generate missing model weights
+
+Any such action must be recorded as an explicit intervention or
+separate workflow stage.
+
+PRINCIPAL_WORKFLOW_TYPE = MULTI_STAGE
+DOCUMENTED_END_TO_END_COMMAND = ABSENT
+WORKING_DIRECTORY_INSTRUCTIONS = ABSENT
+EXECUTION_INVOCATION = AMBIGUOUS

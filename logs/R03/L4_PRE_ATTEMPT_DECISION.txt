@@ -1,0 +1,81 @@
+===== R03 PRE-ATTEMPT EXECUTION TARGET DECISION =====
+
+Current preserved repository HEAD:
+a783c492b1f8f7d6870e5356810138270b22b89e
+
+Study-selected publication-era candidate:
+a935b31774407fb823714a672dfd713322a8371c
+
+Exact publication commit:
+UNKNOWN
+
+===== CURRENT HEAD POST-PUBLICATION REGRESSION =====
+
+The current HEAD contains a 2021 refactor of:
+
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py
+
+The refactored function signature uses:
+
+valid_cycle_num
+
+but its implementation still references:
+
+validation_cycle
+
+which is not defined in that function.
+
+The same function creates:
+
+participants_dataloaders_valid
+
+but returns:
+
+participants_dataloaders_validation
+
+which is not defined.
+
+Multiple released callers still invoke:
+
+load_dataloaders(..., validation_cycle=None)
+
+although the current function signature no longer accepts the
+validation_cycle keyword.
+
+Therefore the current HEAD contains internally inconsistent
+post-publication dataloader API changes.
+
+These regressions were introduced after the 2019 publication-era
+candidate and are not attributed to the publication-era experiment.
+
+===== 2019 CANDIDATE =====
+
+At commit:
+
+a935b31774407fb823714a672dfd713322a8371c
+
+the original dataloader implementation uses the validation_cycle
+interface consistently with the scientific caller scripts.
+
+The 2019 candidate is therefore selected for scientific execution
+attempts.
+
+This selection does NOT assert that a935b31 is the exact code revision
+used by the authors to produce the publication.
+
+Classification:
+
+CURRENT_HEAD_IDENTITY = PRESERVED
+CURRENT_HEAD_EXECUTION = NOT USED AS PAPER EXECUTION TARGET
+
+PUBLICATION_COMMIT = UNKNOWN
+
+SCIENTIFIC_EXECUTION_TARGET =
+STUDY_SELECTED_PUBLICATION_ERA_CANDIDATE
+
+SCIENTIFIC_EXECUTION_COMMIT =
+a935b31774407fb823714a672dfd713322a8371c
+
+Rationale:
+Avoid attributing post-publication 2021 regressions to the original
+published computational experiment.

@@ -1,0 +1,313 @@
+===== R03 L2 EXECUTION ENVIRONMENT INSPECTION =====
+
+===== ENVIRONMENT FILES =====
+
+===== PYTHON VERSION CLUES =====
+.idea/sEMG_handCraftedVsLearnedFeatures.iml:9:    <orderEntry type="jdk" jdkName="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" jdkType="Python SDK" />
+.idea/misc.xml:6:  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" project-jdk-type="Python SDK" />
+
+===== IMPORT INVENTORY =====
+from collections import OrderedDict
+from FeaturesMapsAndKernelVisualization import grad_cam
+from FeaturesMapsAndKernelVisualization.misc_functions import (get_example_params, convert_to_grayscale,
+from FeaturesMapsAndKernelVisualization.misc_functions import get_example_params, save_class_activation_images, \
+from itertools import compress
+from LearnFeatures.utils_learn_features import print_confusion_matrix
+from Models.model_training import pre_train_model
+from Models.model_training import train_model_no_TL
+from Models.model_training import train_regressor
+from Models.rawConvNet import Model
+from Models.utils import ReversalGradientLayerF
+from PIL import Image
+from PrepareAndLoadData import feature_extraction
+from PrepareAndLoadData import load_prepared_dataset_in_dataframe
+from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloader_for_training_without_TL,\
+from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders_for_regression
+from prepare_dataset_utils import butter_bandpass_filter
+from scipy import signal
+from scipy import stats
+from scipy.stats import wilcoxon
+from sklearn.decomposition import PCA
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix as confusion_matrix_function
+from sklearn.utils import shuffle
+from sklearn.utils.multiclass import unique_labels
+from torch.autograd import Function
+from torch.autograd import Variable
+from torch.nn import ReLU, LeakyReLU
+from torch.utils.data import TensorDataset
+from torchvision import models
+from torchvision.utils import make_grid
+import copy
+import feature_extraction as fe
+import kmapper as km
+import math
+import matplotlib
+import matplotlib.cm as mpl_color_map
+import matplotlib.colors as colors
+import matplotlib.pyplot as plt
+import numpy as np
+import os
+import pandas as pd
+import sampen
+import scipy
+import seaborn as sns
+import sklearn
+import time
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import torch.nn.functional as Functional
+import torch.optim as optim
+import torchvision.transforms.functional as F
+
+===== FRAMEWORK / CUDA CLUES =====
+./FeaturesRegression/generate_regression_features.py:1:import matplotlib
+./FeaturesRegression/generate_regression_features.py:2:import numpy as np
+./FeaturesRegression/generate_regression_features.py:3:import pandas as pd
+./FeaturesRegression/generate_regression_features.py:4:import seaborn as sns
+./FeaturesRegression/generate_regression_features.py:5:import matplotlib.pyplot as plt
+./FeaturesRegression/generate_regression_features.py:8:import torch.nn as nn
+./FeaturesRegression/generate_regression_features.py:9:import torch.optim as optim
+./FeaturesRegression/generate_regression_features.py:37:                best_weights = torch.load(path_weights)
+./FeaturesRegression/generate_regression_features.py:39:                list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesRegression/generate_regression_features.py:45:                model.cuda()
+./FeaturesRegression/generate_regression_features.py:60:                with torch.no_grad():
+./FeaturesRegression/generate_regression_features.py:64:                        inputs, labels = inputs.cuda(), labels.cuda()
+./FeaturesRegression/generate_regression_features.py:82:    matplotlib.rc('font', **font)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:6:import numpy as np
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:7:import seaborn as sns
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:8:import matplotlib
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:9:import matplotlib.pyplot as plt
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:10:import matplotlib.colors as colors
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:11:import matplotlib.cm as mpl_color_map
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:14:from torch.nn import ReLU, LeakyReLU
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:48:    matplotlib.rc('font', **font)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:139:            modified_grad_out = corresponding_forward_output * torch.clamp(grad_in[0], min=0.0)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:162:        one_hot_output = torch.FloatTensor(1, model_output.size()[-1]).zero_()
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:166:        # Convert Pytorch variable to numpy array
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:168:        gradients_as_arr = self.gradients.data.numpy()[0]
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:182:    x = torch.tensor(np.random.normal(scale=450, size=(1, 1, 10, 151)), dtype=torch.float32)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:213:        best_weights = torch.load(path_weights)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:215:        list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:225:        x = torch.autograd.Variable(x, requires_grad=True)
+./FeaturesMapsAndKernelVisualization/guided_grad_cam.py:251:        apply_colormap_to_1D_signal(x.data.numpy(), guided_grad_cam_result, gestures[label_found.item()] +
+./FeaturesMapsAndKernelVisualization/misc_functions.py:7:import numpy as np
+./FeaturesMapsAndKernelVisualization/misc_functions.py:9:import seaborn as sns
+./FeaturesMapsAndKernelVisualization/misc_functions.py:10:import matplotlib.pyplot as plt
+./FeaturesMapsAndKernelVisualization/misc_functions.py:11:import matplotlib.colors as colors
+./FeaturesMapsAndKernelVisualization/misc_functions.py:12:import matplotlib.cm as mpl_color_map
+./FeaturesMapsAndKernelVisualization/misc_functions.py:15:from torch.autograd import Variable
+./FeaturesMapsAndKernelVisualization/misc_functions.py:23:        im_as_arr (numpy arr): RGB image with shape (D,W,H)
+./FeaturesMapsAndKernelVisualization/misc_functions.py:25:        grayscale_im (numpy_arr): Grayscale image with shape (1,W,D)
+./FeaturesMapsAndKernelVisualization/misc_functions.py:39:        gradient (np arr): Numpy array of the gradient with shape (3, 224, 224)
+./FeaturesMapsAndKernelVisualization/misc_functions.py:57:        activation_map (numpy arr): Activation map (grayscale) 0-255
+./FeaturesMapsAndKernelVisualization/misc_functions.py:122:        activation_map (numpy arr): Activation map (grayscale) 0-255
+./FeaturesMapsAndKernelVisualization/misc_functions.py:149:        im_as_arr (Numpy array): Matrix of shape 1xWxH or WxH or 3xWxH
+./FeaturesMapsAndKernelVisualization/misc_functions.py:172:        Saves a numpy matrix or PIL image as an image
+./FeaturesMapsAndKernelVisualization/misc_functions.py:174:        im_as_arr (Numpy array): Matrix of shape DxWxH
+./FeaturesMapsAndKernelVisualization/misc_functions.py:206:    im_as_ten = torch.from_numpy(im_as_arr).float()
+./FeaturesMapsAndKernelVisualization/misc_functions.py:220:        recreated_im (numpy arr): Recreated image in array
+./FeaturesMapsAndKernelVisualization/misc_functions.py:224:    recreated_im = copy.copy(im_as_var.data.numpy()[0])
+./FeaturesMapsAndKernelVisualization/misc_functions.py:240:        gradient (numpy arr): Gradient of the operation to visualize
+./FeaturesMapsAndKernelVisualization/misc_functions.py:255:        original_image (numpy arr): Original image read from the file
+./FeaturesMapsAndKernelVisualization/misc_functions.py:256:        prep_img (numpy_arr): Processed image
+./FeaturesMapsAndKernelVisualization/grad_cam.py:6:import numpy as np
+./FeaturesMapsAndKernelVisualization/grad_cam.py:9:import torch.nn.functional as Functional
+./FeaturesMapsAndKernelVisualization/grad_cam.py:73:            target_class = np.argmax(model_output.data.numpy())
+./FeaturesMapsAndKernelVisualization/grad_cam.py:75:        one_hot_output = torch.FloatTensor(1, model_output.size()[-1]).zero_()
+./FeaturesMapsAndKernelVisualization/grad_cam.py:83:        guided_gradients = self.extractor.gradients.data.numpy()[0]
+./FeaturesMapsAndKernelVisualization/grad_cam.py:85:        target = conv_output.data.numpy()[0]
+./FeaturesMapsAndKernelVisualization/grad_cam.py:91:        # Create empty numpy array for cam
+./FeaturesMapsAndKernelVisualization/grad_cam.py:111:        # supports resizing numpy matrices with antialiasing, however,
+./FeaturesMapsAndKernelVisualization/grad_cam.py:136:    apply_colormap_to_1D_signal(x.numpy(), None, gestures[label_found.item()] + " Input data")
+./FeaturesMapsAndKernelVisualization/grad_cam.py:143:    best_weights = torch.load(path_weights)
+./FeaturesMapsAndKernelVisualization/grad_cam.py:145:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesMapsAndKernelVisualization/grad_cam.py:166:        apply_colormap_to_1D_signal(x.numpy(), cam, gestures[label_found.item()] + " Layer_" + str(i))
+./FeaturesMapsAndKernelVisualization/grad_cam.py:167:    import matplotlib.pyplot as plt
+./FeaturesMapsAndKernelVisualization/visualize_kernels.py:1:import numpy as np
+./FeaturesMapsAndKernelVisualization/visualize_kernels.py:2:import matplotlib.pyplot as plt
+./FeaturesMapsAndKernelVisualization/visualize_kernels.py:3:import seaborn as sns
+./FeaturesMapsAndKernelVisualization/visualize_kernels.py:20:        best_weights = torch.load(path_weights)
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:1:import numpy as np
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:2:import matplotlib.pyplot as plt
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:19:    best_weights = torch.load(path_weights)
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:21:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./FeaturesMapsAndKernelVisualization/visualize_features_maps.py:70:                    target = torch.ones(151)
+./LearnFeatures/features_set/load_features_and_classify.py:1:import numpy as np
+./LearnFeatures/features_set/load_features_and_classify.py:2:import pandas as pd
+./LearnFeatures/features_set/load_features_and_classify.py:3:from sklearn.metrics import accuracy_score
+./LearnFeatures/features_set/load_features_and_classify.py:4:from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+./LearnFeatures/features_set/load_features_and_classify.py:79:    pd_test.to_csv("../features_data/learned_features_TEST_pandas.csv")
+./LearnFeatures/features_set/load_features_and_classify.py:83:    pd_train.to_csv("../features_data/learned_features_TRAIN_pandas.csv")
+./LearnFeatures/extract_learned_features.py:1:import numpy as np
+./LearnFeatures/extract_learned_features.py:2:import pandas as pd
+./LearnFeatures/extract_learned_features.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+./LearnFeatures/extract_learned_features.py:22:    best_weights = torch.load(path_weights)
+./LearnFeatures/extract_learned_features.py:24:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./LearnFeatures/extract_learned_features.py:36:    with torch.no_grad():
+./LearnFeatures/extract_learned_features.py:47:                inputs = inputs.cuda()
+./LearnFeatures/extract_learned_features.py:58:                labels_participant.extend(labels.cpu().numpy())
+./LearnFeatures/train_network_with_TL.py:1:import numpy as np
+./LearnFeatures/train_network_with_TL.py:2:import seaborn as sns
+./LearnFeatures/train_network_with_TL.py:3:import matplotlib.pyplot as plt
+./LearnFeatures/train_network_with_TL.py:6:import torch.nn as nn
+./LearnFeatures/train_network_with_TL.py:7:import torch.optim as optim
+./LearnFeatures/train_network_with_TL.py:20:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+./LearnFeatures/train_network_with_TL.py:23:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+./LearnFeatures/train_network_with_TL.py:24:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+./LearnFeatures/train_network_with_TL.py:42:    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+./LearnFeatures/train_network_with_TL.py:43:    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+./LearnFeatures/train_network_with_TL.py:54:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+./LearnFeatures/train_network_with_TL.py:55:    best_weights = torch.load(path_weights)
+./LearnFeatures/train_network_with_TL.py:57:    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+./LearnFeatures/train_network_with_TL.py:66:        with torch.no_grad():
+./LearnFeatures/train_network_with_TL.py:69:                inputs = inputs.cuda()
+./LearnFeatures/train_network_with_TL.py:71:                _, predicted = torch.max(output.data, 1)
+./LearnFeatures/train_network_with_TL.py:72:                predictions_participant.extend(predicted.cpu().numpy())
+./LearnFeatures/train_network_with_TL.py:73:                ground_truth_participant.extend(labels.numpy())
+./LearnFeatures/load_learned_and_perform_LDA.py:1:import pandas as pd
+./LearnFeatures/load_learned_and_perform_LDA.py:2:import numpy as np
+./LearnFeatures/load_learned_and_perform_LDA.py:3:from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+./LearnFeatures/load_learned_and_perform_LDA.py:4:from sklearn.utils.multiclass import unique_labels
+./LearnFeatures/load_learned_and_perform_LDA.py:5:from sklearn.metrics import confusion_matrix
+./LearnFeatures/load_learned_and_perform_LDA.py:6:from sklearn.utils import shuffle
+./LearnFeatures/load_learned_and_perform_LDA.py:7:from sklearn.metrics import accuracy_score
+./LearnFeatures/load_learned_and_perform_LDA.py:8:import matplotlib.pyplot as plt
+./LearnFeatures/load_learned_and_perform_LDA.py:9:import seaborn as sns
+./LearnFeatures/load_learned_and_perform_LDA.py:11:import matplotlib.colors as colors
+./LearnFeatures/train_network_without_TL.py:1:import numpy as np
+./LearnFeatures/train_network_without_TL.py:2:import seaborn as sns
+./LearnFeatures/train_network_without_TL.py:3:import matplotlib.pyplot as plt
+./LearnFeatures/train_network_without_TL.py:6:import torch.nn as nn
+./LearnFeatures/train_network_without_TL.py:7:import torch.optim as optim
+./LearnFeatures/train_network_without_TL.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+./LearnFeatures/train_network_without_TL.py:24:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+./LearnFeatures/train_network_without_TL.py:41:    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+./LearnFeatures/train_network_without_TL.py:52:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+./LearnFeatures/train_network_without_TL.py:53:    best_weights = torch.load(path_weights)
+./LearnFeatures/train_network_without_TL.py:62:        with torch.no_grad():
+./LearnFeatures/train_network_without_TL.py:65:                inputs = inputs.cuda()
+./LearnFeatures/train_network_without_TL.py:67:                _, predicted = torch.max(output.data, 1)
+./LearnFeatures/train_network_without_TL.py:68:                predictions_participant.extend(predicted.cpu().numpy())
+./LearnFeatures/train_network_without_TL.py:69:                ground_truth_participant.extend(labels.numpy())
+./LearnFeatures/utils_learn_features.py:1:import numpy as np
+./LearnFeatures/utils_learn_features.py:2:from scipy.stats import wilcoxon
+./LearnFeatures/utils_learn_features.py:3:import matplotlib.pyplot as plt
+./LearnFeatures/utils_learn_features.py:4:import matplotlib.colors as colors
+./LearnFeatures/utils_learn_features.py:5:import seaborn as sns
+./LearnFeatures/utils_learn_features.py:6:import pandas as pd
+./LearnFeatures/utils_learn_features.py:8:from sklearn.metrics import confusion_matrix as confusion_matrix_function
+./LearnFeatures/utils_learn_features.py:67:    """Prints a confusion matrix, as returned by sklearn.metrics.confusion_matrix, as a heatmap.
+./LearnFeatures/utils_learn_features.py:70:    confusion_matrix: numpy.ndarray
+./LearnFeatures/utils_learn_features.py:71:        The numpy.ndarray object returned from a call to sklearn.metrics.confusion_matrix.
+./LearnFeatures/utils_learn_features.py:82:    matplotlib.figure.Figure
+./main_extract_features_from_convNet.py:2:import torch.nn as nn
+./main_extract_features_from_convNet.py:3:import torch.optim as optim
+./main_extract_features_from_convNet.py:14:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+./main_extract_features_from_convNet.py:17:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+./main_extract_features_from_convNet.py:18:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+./main_extract_features_from_convNet.py:36:    torch.save(best_weights, f="weights/TL_best_weights.pt")
+./PrepareAndLoadData/prepare_dataset_utils.py:1:from scipy import signal
+./PrepareAndLoadData/prepare_dataset_utils.py:2:import matplotlib.pyplot as plt
+./PrepareAndLoadData/feature_extraction.py:1:from scipy import stats
+./PrepareAndLoadData/feature_extraction.py:2:import numpy as np
+./PrepareAndLoadData/feature_extraction.py:5:import matplotlib.pyplot as plt
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:1:import numpy as np
+./PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:2:import pandas as pd
+./PrepareAndLoadData/load_raw_data_and_prepare_dataset.py:2:import numpy as np
+./PrepareAndLoadData/load_and_calculate_features_from_prepared_dataset.py:1:import numpy as np
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:1:import numpy as np
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:2:from sklearn.decomposition import PCA
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:5:from torch.utils.data import TensorDataset
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:53:        train = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:54:                              torch.from_numpy(np.array(Y, dtype=np.float32)))
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:55:        examplesloader = torch.utils.data.DataLoader(train, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:62:            validation = TensorDataset(torch.from_numpy(np.array(X_valid, dtype=np.float32)),
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:63:                                       torch.from_numpy(np.array(Y_valid, dtype=np.float32)))
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:64:            validationloader = torch.utils.data.DataLoader(validation, batch_size=len(X_valid), shuffle=shuffle,
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:145:        data = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:146:                              torch.from_numpy(np.array(Y, dtype=np.int64)))
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:147:        dataloaders = torch.utils.data.DataLoader(data, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:155:            data = TensorDataset(torch.from_numpy(np.array(X, dtype=np.float32)),
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:156:                              torch.from_numpy(np.array(Y, dtype=np.int64)))
+./PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:157:            examplesloader = torch.utils.data.DataLoader(data, batch_size=batch_size, shuffle=shuffle, drop_last=drop_last)
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:1:import numpy as np
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:2:import pandas as pd
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:3:import kmapper as km
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:4:from sklearn.decomposition import PCA
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:5:import sklearn
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:6:import scipy
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:34:    norm_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:74:    learned_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+./TopologicalDataAnalysis/load_and_perform_isolated_handcrafted_TDA.py:114:                       clusterer=sklearn.cluster.AgglomerativeClustering(n_clusters=20,
+./TopologicalDataAnalysis/load_and_perform_TDA.py:1:import numpy as np
+./TopologicalDataAnalysis/load_and_perform_TDA.py:2:import pandas as pd
+./TopologicalDataAnalysis/load_and_perform_TDA.py:3:import kmapper as km
+./TopologicalDataAnalysis/load_and_perform_TDA.py:4:from sklearn.decomposition import PCA
+./TopologicalDataAnalysis/load_and_perform_TDA.py:5:import sklearn
+./TopologicalDataAnalysis/load_and_perform_TDA.py:6:import scipy
+./TopologicalDataAnalysis/load_and_perform_TDA.py:34:    norm_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+./TopologicalDataAnalysis/load_and_perform_TDA.py:74:    learned_features = scipy.stats.zscore(new_arr, axis=0, ddof=1)
+./TopologicalDataAnalysis/load_and_perform_TDA.py:132:                       clusterer=sklearn.cluster.AgglomerativeClustering(n_clusters=nclusters,
+./Models/model_training.py:3:import numpy as np
+./Models/model_training.py:6:import torch.nn as nn
+./Models/model_training.py:8:from torch.autograd import Variable
+./Models/model_training.py:69:                inputs, labels = inputs.cuda(), labels.cuda()
+./Models/model_training.py:82:                    with torch.no_grad():
+./Models/model_training.py:151:                inputs, labels = Variable(inputs.cuda()), Variable(labels.cuda())
+./Models/model_training.py:158:                    _, predictions = torch.max(outputs.data, 1)
+./Models/model_training.py:166:                    with torch.no_grad():
+./Models/model_training.py:170:                        _, predictions = torch.max(outputs.data, 1)
+./Models/model_training.py:177:                running_corrects += torch.sum(predictions == labels.data)
+./Models/model_training.py:248:                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+./Models/model_training.py:255:                                                                                        torch.zeros(
+./Models/model_training.py:257:                                                                                            device='cuda',
+./Models/model_training.py:258:                                                                                            dtype=torch.long))
+./Models/model_training.py:281:                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+./Models/model_training.py:284:                    cross_entropy_loss_for_domain(output_domain_target, torch.ones(len(output_domain_target),
+./Models/model_training.py:285:                                                                                   device='cuda', dtype=torch.long)))
+./Models/model_training.py:302:                _, predictions_class = torch.max(output_class_source.data, 1)
+./Models/model_training.py:303:                accuracy_source_class_sum += torch.sum(predictions_class == labels_source).item()/labels_source.size(0)
+./Models/model_training.py:304:                _, predictions_domain_source = torch.max(output_domain_source.data, 1)
+./Models/model_training.py:305:                accuracy_source_domain += torch.sum(predictions_domain_source ==
+./Models/model_training.py:306:                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+./Models/model_training.py:307:                                                                     dtype=torch.long)
+./Models/model_training.py:309:                _, prediction_domain_target = torch.max(output_domain_target.data, 1)
+./Models/model_training.py:310:                accuracy_target_domain += torch.sum(prediction_domain_target == torch.ones_like(
+./Models/model_training.py:311:                    prediction_domain_target, device='cuda', dtype=torch.long)
+./Models/model_training.py:322:        with torch.no_grad():
+./Models/model_training.py:331:                    inputs, labels = inputs.cuda(), labels.cuda()
+./Models/model_training.py:333:                    _, predictions = torch.max(outputs, 1)
+./Models/model_training.py:334:                    prediction_accuracy += torch.sum(predictions ==
+./Models/utils.py:1:from torch.autograd import Function
+./Models/rawConvNet.py:1:import numpy as np
+
+===== VERSION STRINGS =====
+./.idea/vcs.xml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/vcs.xml:2:<project version="4">
+./.idea/other.xml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/other.xml:2:<project version="4">
+./.idea/sEMG_handCraftedVsLearnedFeatures.iml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/sEMG_handCraftedVsLearnedFeatures.iml:2:<module type="PYTHON_MODULE" version="4">
+./.idea/misc.xml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/misc.xml:2:<project version="4">
+./.idea/misc.xml:6:  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.6 (sEMG_handCraftedVsLearnedFeatures)" project-jdk-type="Python SDK" />
+./.idea/encodings.xml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/encodings.xml:2:<project version="4">
+./.idea/modules.xml:1:<?xml version="1.0" encoding="UTF-8"?>
+./.idea/modules.xml:2:<project version="4">
+
+===== CURRENT AUDIT HOST =====
+/home/bieuhuong/miniconda3/bin/python
+Python 3.10.20
+torch FAIL ModuleNotFoundError No module named 'torch'
+numpy FAIL ModuleNotFoundError No module named 'numpy'
+scipy FAIL ModuleNotFoundError No module named 'scipy'
+pandas FAIL ModuleNotFoundError No module named 'pandas'
+sklearn FAIL ModuleNotFoundError No module named 'sklearn'
+matplotlib FAIL ModuleNotFoundError No module named 'matplotlib'
+seaborn FAIL ModuleNotFoundError No module named 'seaborn'

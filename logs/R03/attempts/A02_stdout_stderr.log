@@ -1,0 +1,88 @@
+===== R03 A02 STAGE 1 PREPROCESSING =====
+
+===== ENVIRONMENT =====
+/home/bieuhuong/nckh_envs/r03_stage1/bin/python
+Python 3.10.20
+numpy: 1.23.5
+scipy: 1.11.4
+matplotlib: 3.7.5
+
+===== COMMAND =====
+python load_raw_data_and_prepare_dataset.py
+
+===== OUTPUT =====
+/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/numpy/lib/npyio.py:521: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+  arr = np.asanyarray(arr)
+Loading and preparing datasets...
+Taking care of the training data...
+Preparing data of: Participant7
+Preparing data of: Participant15
+Preparing data of: Participant4
+Preparing data of: Participant13
+Preparing data of: Participant14
+Preparing data of: Participant22
+Preparing data of: Participant17
+Preparing data of: Participant20
+Preparing data of: Participant6
+Preparing data of: Participant12
+Preparing data of: Participant18
+Preparing data of: Participant21
+Preparing data of: Participant9
+Preparing data of: Participant1
+Preparing data of: Participant5
+Preparing data of: Participant11
+Preparing data of: Participant8
+Preparing data of: Participant2
+Preparing data of: Participant16
+Preparing data of: Participant3
+Preparing data of: Participant10
+Preparing data of: Participant19
+Finished with the training data...
+Starting with the test data...
+Preparing data of: Participant7
+Preparing data of: Participant15
+Preparing data of: Participant4
+Preparing data of: Participant13
+Preparing data of: Participant14
+Preparing data of: Participant22
+Preparing data of: Participant17
+Preparing data of: Participant20
+Preparing data of: Participant6
+Preparing data of: Participant12
+Preparing data of: Participant18
+Preparing data of: Participant21
+Preparing data of: Participant9
+Preparing data of: Participant1
+Preparing data of: Participant5
+Preparing data of: Participant11
+Preparing data of: Participant8
+Preparing data of: Participant2
+Preparing data of: Participant16
+Preparing data of: Participant3
+Preparing data of: Participant10
+Traceback (most recent call last):
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 94, in <module>
+    read_data(path="../Dataset/3DC_dataset", window_size=151)
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 83, in read_data
+    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=False, path=path,
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 57, in get_data_and_process_it_from_file
+    examples_formatted = format_examples(examples_to_format, window_size=window_size,
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/load_raw_data_and_prepare_dataset.py", line 23, in format_examples
+    channel_filtered = butter_bandpass_filter(channel, lowcut=20, highcut=495, fs=1000, order=4)
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/prepare_dataset_utils.py", line 14, in butter_bandpass_filter
+    b, a = butter_bandpass(lowcut, highcut, fs, order=order)
+  File "/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/PrepareAndLoadData/prepare_dataset_utils.py", line 9, in butter_bandpass
+    b, a = signal.butter(N=order, Wn=[lowcut_normalized, highcut_normalized], btype='band', output="ba")
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/scipy/signal/_filter_design.py", line 3101, in butter
+    return iirfilter(N, Wn, btype=btype, analog=analog,
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/scipy/signal/_filter_design.py", line 2596, in iirfilter
+    return zpk2tf(z, p, k)
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/scipy/signal/_filter_design.py", line 1128, in zpk2tf
+    b = k * poly(z)
+  File "<__array_function__ internals>", line 180, in poly
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/numpy/lib/polynomial.py", line 156, in poly
+    a = NX.convolve(a, array([1, -zero], dtype=dt), mode='full')
+  File "<__array_function__ internals>", line 180, in convolve
+  File "/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/numpy/core/numeric.py", line 850, in convolve
+    return multiarray.correlate(a, v[::-1], mode)
+KeyboardInterrupt

@@ -1,0 +1,135 @@
+===== R03 L2_EXECUTION_ENVIRONMENT =====
+
+Status: PARTIAL
+
+===== RELEASED ENVIRONMENT SPECIFICATION =====
+
+requirements.txt:
+ABSENT
+
+environment.yml / environment.yaml:
+ABSENT
+
+Pipfile:
+ABSENT
+
+setup.py / pyproject.toml:
+ABSENT
+
+Dockerfile:
+ABSENT
+
+Lockfile:
+ABSENT
+
+No complete executable environment specification is released.
+
+===== PYTHON VERSION EVIDENCE =====
+
+Repository IDE metadata contains:
+
+Python 3.6 (sEMG_handCraftedVsLearnedFeatures)
+
+Therefore:
+
+Python major/minor version clue:
+PRESENT
+
+Likely Python version:
+3.6
+
+Exact Python patch version:
+UNKNOWN
+
+The committed IDE metadata is historical environment evidence only.
+It is not a complete executable environment specification.
+
+===== DEPENDENCY EVIDENCE =====
+
+Scientific source imports include:
+
+- torch
+- torchvision
+- numpy
+- scipy
+- pandas
+- scikit-learn
+- matplotlib
+- seaborn
+- Pillow / PIL
+- kmapper
+- sampen
+
+Exact package versions:
+UNKNOWN
+
+No dependency versions are pinned by the released artifact.
+
+===== ACCELERATOR / HARDWARE ASSUMPTIONS =====
+
+Released scientific code directly invokes CUDA operations including:
+
+- model.cuda()
+- loss.cuda()
+- inputs.cuda()
+- device='cuda'
+
+Therefore the principal released scientific workflow assumes a
+CUDA-capable PyTorch environment.
+
+Exact GPU model:
+UNKNOWN
+
+Exact CUDA version:
+UNKNOWN
+
+Exact cuDNN version:
+UNKNOWN
+
+Exact PyTorch build:
+UNKNOWN
+
+An explicit CPU fallback for the principal workflow is not preserved.
+
+===== CURRENT AUDIT HOST =====
+
+Audit-host Python:
+Python 3.10.20
+
+At static inspection time, the base audit environment did not contain:
+
+- torch
+- numpy
+- scipy
+- pandas
+- sklearn
+- matplotlib
+- seaborn
+
+This is audit-host state only.
+
+It is NOT interpreted as an artifact failure and does NOT describe
+the original publication environment.
+
+===== CONCLUSION =====
+
+Recoverable environment evidence includes:
+
+- Python 3.6 project metadata
+- identities of principal dependencies
+- explicit CUDA/GPU assumptions
+
+Not preserved:
+
+- exact Python patch version
+- package versions
+- PyTorch / torchvision versions
+- CUDA version
+- cuDNN version
+- GPU model
+- reproducible environment manifest
+
+The original execution environment therefore cannot be reconstructed
+exactly from the released artifact.
+
+L2_EXECUTION_ENVIRONMENT = PARTIAL

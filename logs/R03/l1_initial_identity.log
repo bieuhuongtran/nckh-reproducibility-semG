@@ -1,0 +1,48 @@
+===== R03 INITIAL ARTIFACT IDENTITY =====
+
+===== EXACT COMMIT =====
+a783c492b1f8f7d6870e5356810138270b22b89e
+
+===== BRANCH =====
+master
+
+===== REMOTE =====
+origin	https://github.com/UlysseCoteAllard/sEMG_handCraftedVsLearnedFeatures.git (fetch)
+origin	https://github.com/UlysseCoteAllard/sEMG_handCraftedVsLearnedFeatures.git (push)
+
+===== TAGS =====
+
+===== WORKING TREE =====
+
+===== TOP LEVEL =====
+Dataset
+FeaturesMapsAndKernelVisualization
+FeaturesRegression
+.idea
+LearnFeatures
+main_extract_features_from_convNet.py
+Models
+PrepareAndLoadData
+README.md
+TopologicalDataAnalysis
+
+===== RECENT HISTORY =====
+a783c49 (HEAD -> master, origin/master, origin/HEAD) Merge pull request #2 from YuzhouLin/patch-2
+f2aa7fe Update load_prepared_dataset_in_dataloaders.py
+a97403f Merge pull request #1 from YuzhouLin/patch-1
+9484dcb Update model_training.py
+a935b31 Update README.md
+e63d592 Added main to extract features from the ConvNet
+16d5aa9 Added effect size and barplot/boxplot. Added classification per feature and with feature sets.
+f96e6da Added LDA classification on the extracted features  and regression ready to go for 20 runs
+cb38965 Fixed the feature extraction point (was before the nonlinearity) Added features to extract (BC and MFL) and re-generated regression graph
+fdbfcc8 Guided Back prop added. Visualization of ConvNet + Confusion matrix
+c13bb16 Added TDA scripts for handcrafted+learned, handcrafted, and learned features.
+7b14427 Added TDA scripts for handcrafted+learned, handcrafted, and learned features.
+8d0dbc3 regression_loader added
+db60ca1 Fixed grad cam
+0af865d All main loop of the work first iteration finished
+
+===== README START =====
+# sEMG_handCraftedVsLearnedFeatures
+WIP

@@ -1,0 +1,88 @@
+===== R03 ATTEMPT A01 =====
+
+Attempt_ID:
+A01
+
+Parent_Attempt:
+A00
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Previous_Failure:
+ModuleNotFoundError: No module named 'numpy'
+
+Failed_Layer_Previous:
+L2_EXECUTION_ENVIRONMENT
+
+Failure_Category_Previous:
+DEPENDENCY
+
+Intervention:
+CREATE_MINIMAL_COMPATIBILITY_ENVIRONMENT
+
+Environment_Type:
+AUDITOR_CREATED_COMPATIBILITY_ENVIRONMENT
+
+Original_Publication_Environment:
+UNKNOWN
+
+Artifact_Python_Clue:
+Python 3.6
+
+Available_Local_Python_Selected:
+Python 3.10.20
+
+Reason_For_Python_3_10:
+Python 3.6 is not available on the audit host.
+Python 3.10 is the closest locally available interpreter among the
+detected interpreters and is selected only as a compatibility runtime.
+
+Required_Stage_1_Dependencies:
+numpy
+scipy
+matplotlib
+
+Dependency_Version_Source:
+AUDITOR_SELECTED_COMPATIBILITY_VERSIONS
+
+Environment_Path:
+~/nckh_envs/r03_stage1
+
+Planned_Packages:
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.7.5
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+YES
+
+Data_Changed:
+NO
+
+Command_Changed:
+NO
+
+PYTHONPATH_Changed:
+NO
+
+Scientific_Code_Modified:
+NO
+
+Rationale:
+A00 failed before scientific execution because required Python
+dependencies were absent.
+
+The artifact does not provide exact package versions.
+
+A dedicated environment is therefore created rather than modifying the
+audit base environment.
+
+This environment is a compatibility hypothesis and must not be
+represented as the original 2019 publication environment.

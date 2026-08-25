@@ -1,0 +1,366 @@
+===== R03 PUBLICATION-ERA CANDIDATE =====
+
+===== CANDIDATE COMMIT a935b31 =====
+COMMIT=a935b31774407fb823714a672dfd713322a8371c
+DATE=2019-12-03T16:51:30-04:00
+SUBJECT=Update README.md
+
+===== CHANGES a935b31 -> AUDITED HEAD =====
+M	Models/model_training.py
+M	PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py
+
+===== PYTHON DIFF a935b31 -> HEAD =====
+ Models/model_training.py                           |  62 ++++----
+ .../load_prepared_dataset_in_dataloaders.py        | 167 +++++++--------------
+ 2 files changed, 88 insertions(+), 141 deletions(-)
+
+===== ROOT MAIN =====
+     1	import torch
+     2	import torch.nn as nn
+     3	import torch.optim as optim
+     4	
+     5	from Models.model_training import pre_train_model
+     6	from Models.rawConvNet import Model
+     7	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+     8	
+     9	
+    10	def pretrain_raw_convNet(path):
+    11	    participants_dataloaders_train, participants_dataloaders_validation, _ = load_dataloaders(path, batch_size=512)
+    12	
+    13	    # Define Model
+    14	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+    15	
+    16	    # Define Loss functions
+    17	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    18	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    19	
+    20	    # Define Optimizer
+    21	    learning_rate = 0.0404709
+    22	    print(model.parameters())
+    23	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    24	
+    25	    # Define Scheduler
+    26	    precision = 1e-8
+    27	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=5,
+    28	                                                     verbose=True, eps=precision)
+    29	
+    30	    best_weights = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    31	                        cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer, scheduler=scheduler,
+    32	                        dataloaders={"train": participants_dataloaders_train,
+    33	                                     "val": participants_dataloaders_validation},
+    34	                        precision=precision)
+    35	
+    36	    torch.save(best_weights, f="weights/TL_best_weights.pt")
+    37	
+    38	if __name__ == "__main__":
+    39	    pretrain_raw_convNet(path="Dataset/processed_dataset")
+
+===== TRAIN WITH TL ACTIVE MAIN =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import pre_train_model
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+    13	
+    14	
+    15	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    16	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloaders(path, batch_size=512,
+    17	                                                                                           get_test_set=False)
+    18	
+    19	    # Define Model
+    20	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    21	
+    22	    # Define Loss functions
+    23	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    24	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights, bn_statistics = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    37	                                                  cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer,
+    38	                                                  scheduler=scheduler, dataloaders=
+    39	                                                  {"train": participants_dataloaders_train,
+    40	                                                   "val": participants_dataloaders_validation}, precision=precision)
+    41	
+    42	    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+    43	    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+    44	
+    45	def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+    46	                             path_weights = '../weights/TL_best_weights.pt',
+    47	                             path_bn_statistics = "../weights/bn_statistics.pt",
+    48	                             filter_size=(1,26)):
+    49	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    50	        myfile.write("Test")
+    51	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    52	                                                        validation_cycle=None)
+    53	
+    54	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    55	    best_weights = torch.load(path_weights)
+    56	    model.load_state_dict(best_weights)
+    57	    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    58	
+    59	    predictions = []
+    60	    ground_truth = []
+    61	    accuracies = []
+    62	    for participant_index, bn_weights in enumerate(list_dictionaries_bn_weights):
+    63	        predictions_participant = []
+    64	        ground_truth_participant = []
+    65	        model.load_state_dict(bn_weights, strict=False)
+    66	        with torch.no_grad():
+    67	            model.eval()
+    68	            for inputs, labels in participants_dataloaders_test[participant_index]:
+    69	                inputs = inputs.cuda()
+    70	                output, _ = model(inputs)
+    71	                _, predicted = torch.max(output.data, 1)
+    72	                predictions_participant.extend(predicted.cpu().numpy())
+    73	                ground_truth_participant.extend(labels.numpy())
+    74	        print("Participant: ", participant_index, " Accuracy: ",
+    75	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    76	        predictions.append(predictions_participant)
+    77	        ground_truth.append(ground_truth_participant)
+    78	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    79	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    80	
+    81	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    82	        myfile.write("Predictions: \n")
+    83	        myfile.write(str(predictions) + '\n')
+    84	        myfile.write("Ground Truth: \n")
+    85	        myfile.write(str(ground_truth) + '\n')
+    86	        myfile.write("ACCURACIES: \n")
+    87	        myfile.write(str(accuracies) + '\n')
+    88	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    89	
+    90	    return predictions, ground_truth
+    91	
+    92	if __name__ == "__main__":
+    93	    filter_size = (1, 26)
+    94	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    95	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    96	
+    97	
+    98	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    99	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   100	    font_size = 36
+   101	    sns.set(style='dark')
+   102	
+   103	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   104	                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+   105	
+   106	    #fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   107	    mng = plt.get_current_fig_manager()
+   108	    #mng.window.state('zoomed')  # works fine on Windows!
+   109	    plt.tight_layout()
+   110	    plt.gcf().subplots_adjust(bottom=0.13)
+   111	    plt.gcf().subplots_adjust(top=0.90)
+   112	    plt.show()
+
+===== TRAIN WITHOUT TL ACTIVE MAIN =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import train_model_no_TL
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloader_for_training_without_TL,\
+    13	    load_dataloaders
+    14	
+    15	
+    16	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    17	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloader_for_training_without_TL(
+    18	        path, batch_size=512)
+    19	
+    20	    # Define Model
+    21	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    22	
+    23	    # Define Loss functions
+    24	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights = train_model_no_TL(model=model, criterion=cross_entropy_loss_classes, optimizer=optimizer,
+    37	                                     scheduler=scheduler, dataloaders={"train": participants_dataloaders_train,
+    38	                                                                       "val": participants_dataloaders_validation},
+    39	                                     precision=precision)
+    40	
+    41	    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+    42	
+    43	
+    44	def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+    45	                             path_weights='../weights/no_TL_best_weights.pt',
+    46	                             filter_size=(1, 26)):
+    47	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    48	        myfile.write("Test")
+    49	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    50	                                                        validation_cycle=None)
+    51	
+    52	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    53	    best_weights = torch.load(path_weights)
+    54	    model.load_state_dict(best_weights)
+    55	
+    56	    predictions = []
+    57	    ground_truth = []
+    58	    accuracies = []
+    59	    for participant_index, dataset_test in enumerate(participants_dataloaders_test):
+    60	        predictions_participant = []
+    61	        ground_truth_participant = []
+    62	        with torch.no_grad():
+    63	            model.eval()
+    64	            for inputs, labels in dataset_test:
+    65	                inputs = inputs.cuda()
+    66	                output, _ = model(inputs)
+    67	                _, predicted = torch.max(output.data, 1)
+    68	                predictions_participant.extend(predicted.cpu().numpy())
+    69	                ground_truth_participant.extend(labels.numpy())
+    70	        print("Participant: ", participant_index, " Accuracy: ",
+    71	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    72	        predictions.append(predictions_participant)
+    73	        ground_truth.append(ground_truth_participant)
+    74	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    75	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    76	
+    77	    with open("results/test_accuracy_no_TL_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    78	        myfile.write("Predictions: \n")
+    79	        myfile.write(str(predictions) + '\n')
+    80	        myfile.write("Ground Truth: \n")
+    81	        myfile.write(str(ground_truth) + '\n')
+    82	        myfile.write("ACCURACIES: \n")
+    83	        myfile.write(str(accuracies) + '\n')
+    84	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    85	
+    86	    return predictions, ground_truth
+    87	
+    88	if __name__ == "__main__":
+    89	    filter_size = (1, 26)
+    90	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    91	
+    92	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    93	
+    94	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    95	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+    96	    font_size = 36
+    97	    sns.set(style='dark')
+    98	
+    99	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   100	                                      class_names=classes, title="ConvNet standard training", fontsize=font_size)
+   101	
+   102	    # fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   103	    mng = plt.get_current_fig_manager()
+   104	    # mng.window.state('zoomed')  # works fine on Windows!
+   105	    plt.tight_layout()
+   106	    plt.gcf().subplots_adjust(bottom=0.13)
+   107	    plt.gcf().subplots_adjust(top=0.90)
+   108	    plt.show()
+   109	
+
+===== LEARNED FEATURE EXTRACTION MAIN =====
+    95	        labels_from_all_participants.extend(labels_participant)
+    96	        participant_index_for_labels.extend(np.ones(len(labels_participant))*participant_index)
+    97	    data = {'Participant': participant_index_for_labels,
+    98	            'labels': labels_from_all_participants}
+    99	    df = pd.DataFrame(data)
+   100	
+   101	    if get_test_dataset:
+   102	        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features_TEST.csv")
+   103	    else:
+   104	        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features.csv")
+   105	
+   106	
+   107	
+   108	if __name__ == "__main__":
+   109	
+   110	    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+   111	                                     path_weights='../weights/TL_best_weights.pt',
+   112	                                     path_bn_statistics="../weights/bn_statistics.pt",
+   113	                                     get_test_dataset=False)
+   114	
+   115	
+   116	    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+   117	                                     path_weights='../weights/TL_best_weights.pt',
+   118	                                     path_bn_statistics="../weights/bn_statistics.pt",
+   119	                                     get_test_dataset=True)
+
+===== LDA ACTIVE MAIN =====
+   160	        print(np.std(accuracies_handcrafted[category]))
+   161	    #print(np.mean(accuracies_handcrafted))
+   162	
+   163	
+   164	if __name__ == '__main__':
+   165	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+   166	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   167	
+   168	    sns.set(font_scale=3.5)
+   169	    np.set_printoptions(precision=1)
+   170	
+   171	    #handle_handcrafted_features(classes=classes)
+   172	
+   173	    import os
+   174	    print(os.listdir("./"))
+   175	    test_labels = np.genfromtxt('./features_data/labels_for_learned_features_TEST.csv', delimiter=',')
+   176	    test_labels = np.array(test_labels[1:, 2]).astype(int)
+   177	    train_labels = np.genfromtxt('./features_data/labels_for_learned_features.csv', delimiter=',')
+   178	    train_labels = np.asarray(train_labels[1:, 2]).astype(int)
+   179	
+   180	    layers_predictions_single_features = []
+   181	    layers_predictions_all_features = []
+   182	
+   183	    for layer in range(6):
+   184	
+   185	        test_features = load_learned_features(str(layer) + "_TEST_dataset")
+   186	        print(np.shape(test_features))
+   187	        train_features = load_learned_features(str(layer))
+   188	
+   189	        #layers_predictions_single_features.append(perform_LDA_single_feature(test_features, train_features, test_labels,
+   190	        #                                                                     train_labels, layer, classes))
+   191	        layers_predictions_all_features.append(perform_LDA(test_features, train_features, test_labels, train_labels,
+   192	                                                           layer, classes))
+   193	        for predictions in layers_predictions_all_features:
+   194	            print(accuracy_score(test_labels, predictions))
+   195	    print(layers_predictions_all_features)
+   196	    np.save("./lda_predictions/single_features_predictions.npy", layers_predictions_single_features)
+   197	    np.save("./lda_predictions/all_features_predictions.npy", layers_predictions_all_features)
+   198	    '''
+   199	    layers_predictions_single_features = np.load("./lda_predictions/single_features_predictions.npy")
+   200	    layers_predictions_all_features = np.load("./lda_predictions/all_features_predictions.npy")
+   201	    
+   202	    for block in range(6):
+   203	        for feature in range(64):
+   204	            predictions = layers_predictions_single_features[block][feature]
+   205	            plot_confusion_matrix(test_labels, predictions, classes, normalize=True,
+   206	                                  title="Block_" + str(block) + "_Features_" + str(feature))
+   207	    for block in range(6):
+   208	        predictions = layers_predictions_all_features[block]
+   209	        plot_confusion_matrix(test_labels, predictions, classes, normalize=True,
+   210	                              title="Block_" + str(block) + "_All_Features")
+   211	     
+   212	    accuracies_single_feature = []
+   213	    for block in range(6):
+   214	        for feature in range(64):
+   215	            predictions = layers_predictions_single_features[block][feature]

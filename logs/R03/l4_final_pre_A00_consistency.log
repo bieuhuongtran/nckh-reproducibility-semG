@@ -1,0 +1,443 @@
+===== R03 FINAL PRE-A00 CONSISTENCY CHECK =====
+CANDIDATE=a935b31774407fb823714a672dfd713322a8371c
+
+===== 1. CANDIDATE TREE: REQUIRED DIRECTORIES / ARTIFACTS =====
+Dataset/processed_dataset/The processed datasets goes here
+LearnFeatures/features_data/handcrafted_predictions.csv
+
+===== 2. CANDIDATE PREPROCESSING MAIN / IMPORTS / PATHS =====
+     1	import os
+     2	import numpy as np
+     3	
+     4	#from PrepareAndLoadData.prepare_dataset_utils import butter_bandpass_filter
+     5	from prepare_dataset_utils import butter_bandpass_filter
+     6	
+     7	
+     8	def format_examples(emg_examples, window_size=150, size_non_overlap=50):
+     9	    examples_formatted = []
+    10	    example = []
+    11	    for emg_vector in emg_examples:
+    12	        if len(example) == 0:
+    13	            example = emg_vector
+    14	        else:
+    15	            example = np.row_stack((example, emg_vector))
+    16	
+    17	        if len(example) >= window_size:
+    18	            # The example is of the shape TIME x CHANNEL. Make it of the shape CHANNEL x TIME
+    19	            example = example.transpose()
+    20	            # Go over each channel and bandpass filter it between 20 and 495 Hz.
+    21	            example_filtered = []
+    22	            for channel in example:
+    23	                channel_filtered = butter_bandpass_filter(channel, lowcut=20, highcut=495, fs=1000, order=4)
+    24	                example_filtered.append(channel_filtered)
+    25	            # Add the filtered example to the list of examples to return and transpose the example array again to go
+    26	            # back to TIME x CHANNEL
+    27	            examples_formatted.append(example_filtered)
+    28	            example = example.transpose()
+    29	            # Remove part of the data of the example according to the size_non_overlap variable
+    30	            example = example[size_non_overlap:]
+    31	
+    32	    return examples_formatted
+    33	
+    34	
+    35	def get_data_and_process_it_from_file(get_train_data, path, number_of_gestures=11, number_of_cycles=4, window_size=150,
+    36	                                      size_non_overlap=50):
+    37	    examples_datasets, labels_datasets = [], []
+    38	    train_or_test_str = "train" if get_train_data else "test"
+    39	
+    40	    participants_directories = os.listdir(path)
+    41	    for participant_directory in participants_directories:
+    42	        print("Preparing data of: " + participant_directory)
+    43	
+    44	        examples_participants, labels_participant = [], []
+    45	
+    46	        for cycle in range(number_of_cycles):
+    47	            path_emg = path + "/" + participant_directory + "/" + "%s/EMG/3dc_EMG_gesture_%d_" % (train_or_test_str,
+    48	                                                                                                  cycle)
+    49	            examples, labels = [], []
+    50	            for gesture_index in range(number_of_gestures):
+    51	                examples_to_format = []
+    52	                for line in open(path_emg + '%d.txt' % gesture_index):
+    53	                    # strip() remove the "\n" character, split separate the data in a list. np.float_ transform
+    54	                    # each element of the list from a str to a float
+    55	                    emg_signal = np.float32(line.strip().split(","))
+    56	                    examples_to_format.append(emg_signal)
+    57	                examples_formatted = format_examples(examples_to_format, window_size=window_size,
+    58	                                                     size_non_overlap=size_non_overlap)
+    59	                examples.extend(examples_formatted)
+    60	                labels.extend(np.ones(len(examples_formatted)) * gesture_index)
+    61	            examples_participants.append(examples)
+    62	            labels_participant.append(labels)
+    63	
+    64	        examples_datasets.append(examples_participants)
+    65	        labels_datasets.append(labels_participant)
+    66	
+    67	    return examples_datasets, labels_datasets
+    68	
+    69	def read_data(path, number_of_gestures=11, number_of_cycles=4, window_size=151, size_non_overlap=50):
+    70	    print("Loading and preparing datasets...")
+    71	    'Get and process the train data'
+    72	    print("Taking care of the training data...")
+    73	    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=True, path=path,
+    74	                                                                                      number_of_gestures=
+    75	                                                                                      number_of_gestures,
+    76	                                                                                      number_of_cycles=number_of_cycles,
+    77	                                                                                      window_size=window_size,
+    78	                                                                                      size_non_overlap=size_non_overlap)
+    79	    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+    80	    print("Finished with the training data...")
+    81	    'Get and process the test data'
+    82	    print("Starting with the test data...")
+    83	    list_dataset_train_emg, list_labels_train_emg = get_data_and_process_it_from_file(get_train_data=False, path=path,
+    84	                                                                                      number_of_gestures=
+    85	                                                                                      number_of_gestures,
+    86	                                                                                      number_of_cycles=number_of_cycles,
+    87	                                                                                      window_size=window_size,
+    88	                                                                                      size_non_overlap=size_non_overlap)
+    89	    np.save("../Dataset/processed_dataset/RAW_3DC_test", (list_dataset_train_emg, list_labels_train_emg))
+    90	    print("Finished with the test data")
+    91	    
+    92	
+    93	if __name__ == '__main__':
+    94	    read_data(path="../Dataset/3DC_dataset", window_size=151)
+
+===== 3. CANDIDATE ADANN IMPORTS + ACTIVE MAIN =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import pre_train_model
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+    13	
+    14	
+    15	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    16	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloaders(path, batch_size=512,
+    17	                                                                                           get_test_set=False)
+    18	
+    19	    # Define Model
+    20	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    21	
+    22	    # Define Loss functions
+    23	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    24	    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights, bn_statistics = pre_train_model(model=model, cross_entropy_loss_for_class=cross_entropy_loss_classes,
+    37	                                                  cross_entropy_loss_for_domain=cross_entropy_loss_domains, optimizer_class=optimizer,
+    38	                                                  scheduler=scheduler, dataloaders=
+    39	                                                  {"train": participants_dataloaders_train,
+    40	                                                   "val": participants_dataloaders_validation}, precision=precision)
+    41	
+    42	    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+    43	    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+    44	
+    45	def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+    46	                             path_weights = '../weights/TL_best_weights.pt',
+    47	                             path_bn_statistics = "../weights/bn_statistics.pt",
+    48	                             filter_size=(1,26)):
+    49	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    50	        myfile.write("Test")
+    51	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    52	                                                        validation_cycle=None)
+    53	
+    54	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    55	    best_weights = torch.load(path_weights)
+    56	    model.load_state_dict(best_weights)
+    57	    list_dictionaries_bn_weights = torch.load(path_bn_statistics)
+    58	
+    59	    predictions = []
+    60	    ground_truth = []
+    61	    accuracies = []
+    62	    for participant_index, bn_weights in enumerate(list_dictionaries_bn_weights):
+    63	        predictions_participant = []
+    64	        ground_truth_participant = []
+    65	        model.load_state_dict(bn_weights, strict=False)
+    66	        with torch.no_grad():
+    67	            model.eval()
+    68	            for inputs, labels in participants_dataloaders_test[participant_index]:
+    69	                inputs = inputs.cuda()
+    70	                output, _ = model(inputs)
+    71	                _, predicted = torch.max(output.data, 1)
+    72	                predictions_participant.extend(predicted.cpu().numpy())
+    73	                ground_truth_participant.extend(labels.numpy())
+    74	        print("Participant: ", participant_index, " Accuracy: ",
+    75	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    76	        predictions.append(predictions_participant)
+    77	        ground_truth.append(ground_truth_participant)
+    78	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    79	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    80	
+    81	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    82	        myfile.write("Predictions: \n")
+    83	        myfile.write(str(predictions) + '\n')
+    84	        myfile.write("Ground Truth: \n")
+    85	        myfile.write(str(ground_truth) + '\n')
+    86	        myfile.write("ACCURACIES: \n")
+    87	        myfile.write(str(accuracies) + '\n')
+    88	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    89	
+    90	    return predictions, ground_truth
+    91	
+    92	if __name__ == "__main__":
+    93	    filter_size = (1, 26)
+    94	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    95	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    96	
+    97	
+    98	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    99	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+   100	    font_size = 36
+   101	    sns.set(style='dark')
+   102	
+   103	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   104	                                      class_names=classes, title="ConvNet using ADANN training", fontsize=font_size)
+   105	
+   106	    #fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   107	    mng = plt.get_current_fig_manager()
+   108	    #mng.window.state('zoomed')  # works fine on Windows!
+   109	    plt.tight_layout()
+   110	    plt.gcf().subplots_adjust(bottom=0.13)
+   111	    plt.gcf().subplots_adjust(top=0.90)
+   112	    plt.show()
+
+===== 4. CANDIDATE STANDARD IMPORTS + ACTIVE MAIN =====
+     1	import numpy as np
+     2	import seaborn as sns
+     3	import matplotlib.pyplot as plt
+     4	
+     5	import torch
+     6	import torch.nn as nn
+     7	import torch.optim as optim
+     8	
+     9	from Models.rawConvNet import Model
+    10	from Models.model_training import train_model_no_TL
+    11	from LearnFeatures.utils_learn_features import print_confusion_matrix
+    12	from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloader_for_training_without_TL,\
+    13	    load_dataloaders
+    14	
+    15	
+    16	def pretrain_raw_convNet(path, filter_size=(1, 11)):
+    17	    participants_dataloaders_train, participants_dataloaders_validation = load_dataloader_for_training_without_TL(
+    18	        path, batch_size=512)
+    19	
+    20	    # Define Model
+    21	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+    22	
+    23	    # Define Loss functions
+    24	    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+    25	
+    26	    # Define Optimizer
+    27	    learning_rate = 0.0404709
+    28	    print(model.parameters())
+    29	    optimizer = optim.Adam(model.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+    30	
+    31	    # Define Scheduler
+    32	    precision = 1e-8
+    33	    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer=optimizer, mode='min', factor=.2, patience=15,
+    34	                                                     verbose=True, eps=precision)
+    35	
+    36	    best_weights = train_model_no_TL(model=model, criterion=cross_entropy_loss_classes, optimizer=optimizer,
+    37	                                     scheduler=scheduler, dataloaders={"train": participants_dataloaders_train,
+    38	                                                                       "val": participants_dataloaders_validation},
+    39	                                     precision=precision)
+    40	
+    41	    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+    42	
+    43	
+    44	def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+    45	                             path_weights='../weights/no_TL_best_weights.pt',
+    46	                             filter_size=(1, 26)):
+    47	    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    48	        myfile.write("Test")
+    49	    _, participants_dataloaders_test = load_dataloaders(path_dataset, batch_size=512, get_test_set=True,
+    50	                                                        validation_cycle=None)
+    51	
+    52	    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+    53	    best_weights = torch.load(path_weights)
+    54	    model.load_state_dict(best_weights)
+    55	
+    56	    predictions = []
+    57	    ground_truth = []
+    58	    accuracies = []
+    59	    for participant_index, dataset_test in enumerate(participants_dataloaders_test):
+    60	        predictions_participant = []
+    61	        ground_truth_participant = []
+    62	        with torch.no_grad():
+    63	            model.eval()
+    64	            for inputs, labels in dataset_test:
+    65	                inputs = inputs.cuda()
+    66	                output, _ = model(inputs)
+    67	                _, predicted = torch.max(output.data, 1)
+    68	                predictions_participant.extend(predicted.cpu().numpy())
+    69	                ground_truth_participant.extend(labels.numpy())
+    70	        print("Participant: ", participant_index, " Accuracy: ",
+    71	              np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    72	        predictions.append(predictions_participant)
+    73	        ground_truth.append(ground_truth_participant)
+    74	        accuracies.append(np.mean(np.array(predictions_participant) == np.array(ground_truth_participant)))
+    75	    print("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    76	
+    77	    with open("results/test_accuracy_no_TL_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+    78	        myfile.write("Predictions: \n")
+    79	        myfile.write(str(predictions) + '\n')
+    80	        myfile.write("Ground Truth: \n")
+    81	        myfile.write(str(ground_truth) + '\n')
+    82	        myfile.write("ACCURACIES: \n")
+    83	        myfile.write(str(accuracies) + '\n')
+    84	        myfile.write("OVERALL ACCURACY: " + str(np.mean(accuracies)))
+    85	
+    86	    return predictions, ground_truth
+    87	
+    88	if __name__ == "__main__":
+    89	    filter_size = (1, 26)
+    90	    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+    91	
+    92	    predictions, ground_truth = test_network_raw_convNet(filter_size=filter_size)
+    93	
+    94	    classes = ["Neutral", "Radial Deviation", "Wrist Flexion", "Ulnar Deviation", "Wrist Extension", "Supination",
+    95	               "Pronation", "Power Grip", "Open Hand", "Chuck Grip", "Pinch Grip"]
+    96	    font_size = 36
+    97	    sns.set(style='dark')
+    98	
+    99	    fig, axs = print_confusion_matrix(ground_truth=ground_truth, predictions=predictions,
+   100	                                      class_names=classes, title="ConvNet standard training", fontsize=font_size)
+   101	
+   102	    # fig.suptitle("ConvNet using AdaDANN training", fontsize=28)
+   103	    mng = plt.get_current_fig_manager()
+   104	    # mng.window.state('zoomed')  # works fine on Windows!
+   105	    plt.tight_layout()
+   106	    plt.gcf().subplots_adjust(bottom=0.13)
+   107	    plt.gcf().subplots_adjust(top=0.90)
+   108	    plt.show()
+   109	
+
+===== 5. CANDIDATE DATALOADER SIGNATURE / RETURNS =====
+   200	
+   201	def load_dataloader_for_training_without_TL(path, number_of_cycle=4, batch_size=128, validation_cycle=3, drop_last=True,
+   202	                                            shuffle=True):
+   203	
+   204	    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+   205	    'Get training dataset'
+   206	    examples_datasets_train, labels_datasets_train = datasets_train
+   207	    if validation_cycle is None:
+   208	        participants_dataloaders_train = get_dataloader_for_training_no_TL(examples_datasets_train,
+   209	                                                                           labels_datasets_train, number_of_cycle,
+   210	                                                                           validations_cycles=validation_cycle,
+   211	                                                                           batch_size=batch_size, drop_last=drop_last,
+   212	                                                                           shuffle=shuffle)
+   213	        return participants_dataloaders_train
+   214	    else:
+   215	        participants_dataloaders_train, participants_dataloaders_validation = get_dataloader_for_training_no_TL(
+   216	            examples_datasets_train, labels_datasets_train, number_of_cycle, validations_cycles=validation_cycle,
+   217	            batch_size=batch_size, drop_last=drop_last, shuffle=shuffle)
+   218	        return participants_dataloaders_train, participants_dataloaders_validation
+   219	
+   220	def load_dataloaders(path, number_of_cycle=4, batch_size=128, validation_cycle=3, get_test_set=True, drop_last=True,
+   221	                     shuffle=True):
+   222	    participants_dataloaders_test = []
+   223	    'Get testing dataset'
+   224	    if get_test_set:
+   225	        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+   226	        examples_datasets_test, labels_datasets_test = datasets_test
+   227	
+   228	        participants_dataloaders_test = get_dataloader(examples_datasets_test, labels_datasets_test, number_of_cycle,
+   229	                                                       validations_cycles=None, batch_size=batch_size,
+   230	                                                       drop_last=drop_last, shuffle=False)
+   231	    'Get training dataset'
+   232	    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+   233	    examples_datasets_train, labels_datasets_train = datasets_train
+   234	    if validation_cycle is None:
+   235	        participants_dataloaders_train = get_dataloader(examples_datasets_train, labels_datasets_train, number_of_cycle,
+   236	                                                        validations_cycles=validation_cycle, batch_size=batch_size,
+   237	                                                        drop_last=drop_last, shuffle=shuffle)
+   238	        if get_test_set:
+   239	            return participants_dataloaders_train, participants_dataloaders_test
+   240	        else:
+   241	            return participants_dataloaders_train
+   242	    else:
+   243	        participants_dataloaders_train, participants_dataloaders_validation = get_dataloader(examples_datasets_train,
+   244	                                                                                             labels_datasets_train,
+   245	                                                                                             number_of_cycle,
+   246	                                                                                             validations_cycles=
+   247	                                                                                             validation_cycle,
+   248	                                                                                             batch_size=batch_size,
+   249	                                                                                             drop_last=drop_last,
+   250	                                                                                             shuffle=shuffle)
+   251	        if get_test_set:
+   252	            return participants_dataloaders_train, participants_dataloaders_validation, participants_dataloaders_test
+   253	        else:
+   254	            return participants_dataloaders_train, participants_dataloaders_validation
+   255	
+   256	
+   257	if __name__ == "__main__":
+   258	    train_dataset, validation_dataset, test_dataset = load_dataloaders("../Dataset/processed_dataset")
+
+===== 6. CANDIDATE MODEL TRAINING RETURN =====
+203:    return best_weights
+205:def pre_train_model(model, cross_entropy_loss_for_class, cross_entropy_loss_for_domain, optimizer_class, scheduler,
+221:    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+350:                    best_bn_statistics = copy.deepcopy(list_dictionaries_BN_weights)
+366:    return best_weights, best_bn_statistics
+
+===== 7. RELATIVE PATH DEPENDENCIES =====
+
+----- PrepareAndLoadData/load_raw_data_and_prepare_dataset.py -----
+79:    np.save("../Dataset/processed_dataset/RAW_3DC_train", (list_dataset_train_emg, list_labels_train_emg))
+89:    np.save("../Dataset/processed_dataset/RAW_3DC_test", (list_dataset_train_emg, list_labels_train_emg))
+94:    read_data(path="../Dataset/3DC_dataset", window_size=151)
+
+----- LearnFeatures/train_network_with_TL.py -----
+42:    torch.save(best_weights, f="../weights/TL_best_weights.pt")
+43:    torch.save(bn_statistics, f="../weights/bn_statistics.pt")
+45:def test_network_raw_convNet(path_dataset = '../Dataset/processed_dataset',
+46:                             path_weights = '../weights/TL_best_weights.pt',
+47:                             path_bn_statistics = "../weights/bn_statistics.pt",
+49:    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+81:    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+94:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+
+----- LearnFeatures/train_network_without_TL.py -----
+41:    torch.save(best_weights, f="../weights/no_TL_best_weights.pt")
+44:def test_network_raw_convNet(path_dataset='../Dataset/processed_dataset',
+45:                             path_weights='../weights/no_TL_best_weights.pt',
+47:    with open("results/test_accuracy_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+77:    with open("results/test_accuracy_no_TL_filter_size_" + str(filter_size[1]) + ".txt", "a") as myfile:
+90:    #pretrain_raw_convNet(path="../Dataset/processed_dataset", filter_size=filter_size)
+
+----- LearnFeatures/extract_learned_features.py -----
+9:def extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+10:                                     path_weights='../weights/TL_best_weights.pt',
+11:                                     path_bn_statistics="../weights/bn_statistics.pt",
+87:            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) +
+90:            dataframe.to_csv(path_or_buf="../LearnFeatures/features_data/learned_features_layer_" + str(i) + ".csv")
+102:        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features_TEST.csv")
+104:        df.to_csv(path_or_buf="../LearnFeatures/features_data/labels_for_learned_features.csv")
+110:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+111:                                     path_weights='../weights/TL_best_weights.pt',
+112:                                     path_bn_statistics="../weights/bn_statistics.pt",
+116:    extract_learned_features_average(path_dataset='../Dataset/processed_dataset',
+117:                                     path_weights='../weights/TL_best_weights.pt',
+118:                                     path_bn_statistics="../weights/bn_statistics.pt",
+
+===== 8. PYTHON PACKAGE MARKERS =====
+Dataset/TopologyResults/All/__init__.py
+Dataset/TopologyResults/__init__.py
+
+===== 9. README EXECUTION INSTRUCTIONS =====
+# sEMG_handCraftedVsLearnedFeatures
+WIP

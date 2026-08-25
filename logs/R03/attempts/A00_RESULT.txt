@@ -1,0 +1,74 @@
+===== R03 ATTEMPT A00 RESULT =====
+
+Attempt_ID:
+A00
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Command:
+python load_raw_data_and_prepare_dataset.py
+
+Working_Directory:
+PrepareAndLoadData/
+
+Environment:
+Python 3.10.20
+/home/bieuhuong/miniconda3/bin/python
+
+Exit_Code:
+1
+
+Outcome:
+FAILED_BEFORE_SCIENTIFIC_EXECUTION
+
+Failed_Layer:
+L2_EXECUTION_ENVIRONMENT
+
+Failure_Category:
+DEPENDENCY
+
+Failure_Subtype:
+MISSING_PYTHON_PACKAGE
+
+Immediate_Failure:
+ModuleNotFoundError: No module named 'numpy'
+
+Intervention:
+NONE
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+NO
+
+Data_Changed:
+NO
+
+Command_Changed:
+NO
+
+PYTHONPATH_Changed:
+NO
+
+Scientific_Execution_Reached:
+NO
+
+Interpretation:
+The released preprocessing entry point could not begin scientific
+execution in the current audit base environment because NumPy was not
+installed.
+
+This failure is attributed to execution-environment dependency
+availability, not to the scientific source code or dataset.
+
+The later closure of the terminal is not classified as an interruption
+of A00 because the Python process had already terminated with exit
+code 1 and the failure traceback was captured in the raw log.
+
+Raw_Log:
+logs/R03/attempts/A00_stdout_stderr.log

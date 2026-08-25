@@ -1,0 +1,28 @@
+===== R03 A02 GENERATED OUTPUT MANIFEST =====
+
+Path:
+/home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_train.npy
+
+===== FILE METADATA =====
+  File: /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_train.npy
+  Size: 1233486103	Blocks: 2409168    IO Block: 4096   regular file
+Device: 8,2	Inode: 2158249     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/bieuhuong)   Gid: ( 1000/bieuhuong)
+Access: 2026-08-25 11:27:13.607381909 +0700
+Modify: 2026-08-25 11:27:29.391602745 +0700
+Change: 2026-08-25 11:27:29.391602745 +0700
+ Birth: 2026-08-25 11:27:13.607381909 +0700
+
+===== BYTE SIZE =====
+1233486103
+
+===== SHA256 =====
+71b23b062ce8cd6c86dc37eadb5c4445e75708881f8ba1bc590eb4919f1c35a3  /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_train.npy
+
+===== ARTIFACT REPOSITORY STATE =====
+?? Dataset/processed_dataset/RAW_3DC_train.npy
+?? PrepareAndLoadData/__pycache__/
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   37G  923M  98% /
