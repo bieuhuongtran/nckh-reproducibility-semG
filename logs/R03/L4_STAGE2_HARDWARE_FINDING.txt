@@ -1,0 +1,93 @@
+===== R03 STAGE 2 HARDWARE FINDING =====
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Stage:
+STAGE_2_ADANN_AND_STANDARD_CONVNET
+
+===== RELEASED HARDWARE ASSUMPTION =====
+
+The publication-era candidate directly uses CUDA execution throughout
+the released neural-network workflow.
+
+Examples include:
+
+model.cuda()
+loss.cuda()
+inputs.cuda()
+device='cuda'
+
+CUDA usage occurs in:
+
+LearnFeatures/train_network_with_TL.py
+LearnFeatures/train_network_without_TL.py
+LearnFeatures/extract_learned_features.py
+Models/model_training.py
+
+No released CPU fallback or device-selection mechanism was identified.
+
+Therefore:
+
+RELEASED_STAGE2_HARDWARE_REQUIREMENT =
+CUDA_CAPABLE_GPU
+
+===== CURRENT AUDIT HOST =====
+
+nvidia-smi:
+NOT AVAILABLE
+
+/dev/nvidia*:
+ABSENT
+
+PCI graphics device:
+VMware SVGA II Adapter
+
+PyTorch in r03_stage1:
+ABSENT
+
+PyTorch in conda base:
+ABSENT
+
+===== INTERPRETATION =====
+
+The current VMware audit host does not expose an NVIDIA CUDA-capable
+GPU.
+
+Installing PyTorch or NVIDIA user-space utilities alone would not
+provide the hardware required by the released Stage 2 source.
+
+Running Stage 2 on CPU would require scientific-source modification
+because CUDA calls are hard-coded throughout the released workflow.
+
+Therefore CPU conversion is not treated as a minimal environment repair.
+
+A hardware-capable execution environment is required for an
+artifact-preserving Stage 2 attempt.
+
+===== CLASSIFICATION =====
+
+Current_Host_Stage2_Capability:
+INSUFFICIENT
+
+Blocking_Resource:
+CUDA_CAPABLE_GPU
+
+Failure_Category_If_Executed_On_Current_Host:
+HARDWARE
+
+A04_Started:
+NO
+
+Artifact_Failure_Recorded:
+NO
+
+Reason:
+This finding was obtained through static and host-capability diagnostics
+before a scientific Stage 2 execution attempt.
+
+Scientific_Source_Changed:
+NO
+
+Scientific_Method_Changed:
+NO

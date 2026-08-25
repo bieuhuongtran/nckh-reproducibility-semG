@@ -1,0 +1,75 @@
+===== R03 STAGE 2 STATIC CHECK - CORRECT REPO =====
+
+===== ARTIFACT COMMIT =====
+a935b31774407fb823714a672dfd713322a8371c
+
+===== ADANN TRANSITIVE IMPORTS =====
+
+----- LearnFeatures/train_network_with_TL.py -----
+1:import numpy as np
+2:import seaborn as sns
+3:import matplotlib.pyplot as plt
+5:import torch
+6:import torch.nn as nn
+7:import torch.optim as optim
+9:from Models.rawConvNet import Model
+10:from Models.model_training import pre_train_model
+11:from LearnFeatures.utils_learn_features import print_confusion_matrix
+12:from PrepareAndLoadData.load_prepared_dataset_in_dataloaders import load_dataloaders
+
+----- Models/rawConvNet.py -----
+1:import numpy as np
+2:from collections import OrderedDict
+4:import torch
+5:import torch.nn as nn
+6:import torch.nn.functional as F
+8:from Models.utils import ReversalGradientLayerF
+
+----- Models/model_training.py -----
+1:import time
+2:import copy
+3:import numpy as np
+5:import torch
+6:import torch.nn as nn
+8:from torch.autograd import Variable
+
+----- LearnFeatures/utils_learn_features.py -----
+1:import numpy as np
+2:from scipy.stats import wilcoxon
+3:import matplotlib.pyplot as plt
+4:import matplotlib.colors as colors
+5:import seaborn as sns
+6:import pandas as pd
+8:from sklearn.metrics import confusion_matrix as confusion_matrix_function
+
+----- PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py -----
+1:import numpy as np
+2:from sklearn.decomposition import PCA
+4:import torch
+5:from torch.utils.data import TensorDataset
+
+===== CUDA ASSUMPTIONS =====
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/extract_learned_features.py:47:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:20:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:23:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:24:    cross_entropy_loss_domains = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:54:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_with_TL.py:69:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:21:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=0.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:24:    cross_entropy_loss_classes = nn.CrossEntropyLoss(reduction='mean').cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:52:    model = Model(number_of_class=11, number_of_blocks=6, dropout_rate=.35, filter_size=filter_size).cuda()
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/train_network_without_TL.py:65:                inputs = inputs.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:69:                inputs, labels = inputs.cuda(), labels.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:151:                inputs, labels = Variable(inputs.cuda()), Variable(labels.cuda())
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:248:                inputs_source, labels_source = inputs_source.cuda(), labels_source.cuda()
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:257:                                                                                            device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:281:                _, output_domain_target, _ = model(inputs_from_adversarial_domain.cuda(), lambda_value)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:285:                                                                                   device='cuda', dtype=torch.long)))
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:306:                                                    torch.zeros_like(predictions_domain_source, device='cuda',
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:311:                    prediction_domain_target, device='cuda', dtype=torch.long)
+a935b31774407fb823714a672dfd713322a8371c:Models/model_training.py:331:                        inputs, labels = inputs.cuda(), labels.cuda()
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  1.5G  97% /
