@@ -1,0 +1,79 @@
+===== R03 A03 STAGE 1 PREPROCESSING =====
+
+===== ENVIRONMENT =====
+/home/bieuhuong/nckh_envs/r03_stage1/bin/python
+Python 3.10.20
+numpy: 1.23.5
+scipy: 1.11.4
+matplotlib: 3.7.5
+
+===== DISK BEFORE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   34G  3.8G  90% /
+
+===== COMMAND =====
+python load_raw_data_and_prepare_dataset.py
+
+===== OUTPUT =====
+/home/bieuhuong/nckh_envs/r03_stage1/lib/python3.10/site-packages/numpy/lib/npyio.py:521: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+  arr = np.asanyarray(arr)
+Loading and preparing datasets...
+Taking care of the training data...
+Preparing data of: Participant7
+Preparing data of: Participant15
+Preparing data of: Participant4
+Preparing data of: Participant13
+Preparing data of: Participant14
+Preparing data of: Participant22
+Preparing data of: Participant17
+Preparing data of: Participant20
+Preparing data of: Participant6
+Preparing data of: Participant12
+Preparing data of: Participant18
+Preparing data of: Participant21
+Preparing data of: Participant9
+Preparing data of: Participant1
+Preparing data of: Participant5
+Preparing data of: Participant11
+Preparing data of: Participant8
+Preparing data of: Participant2
+Preparing data of: Participant16
+Preparing data of: Participant3
+Preparing data of: Participant10
+Preparing data of: Participant19
+Finished with the training data...
+Starting with the test data...
+Preparing data of: Participant7
+Preparing data of: Participant15
+Preparing data of: Participant4
+Preparing data of: Participant13
+Preparing data of: Participant14
+Preparing data of: Participant22
+Preparing data of: Participant17
+Preparing data of: Participant20
+Preparing data of: Participant6
+Preparing data of: Participant12
+Preparing data of: Participant18
+Preparing data of: Participant21
+Preparing data of: Participant9
+Preparing data of: Participant1
+Preparing data of: Participant5
+Preparing data of: Participant11
+Preparing data of: Participant8
+Preparing data of: Participant2
+Preparing data of: Participant16
+Preparing data of: Participant3
+Preparing data of: Participant10
+Preparing data of: Participant19
+Finished with the test data
+
+===== EXIT CODE =====
+0
+
+===== GENERATED OUTPUTS =====
+-rw-rw-r-- 1 bieuhuong bieuhuong 1.2G Aug 25 11:47 ../Dataset/processed_dataset/RAW_3DC_test.npy
+-rw-rw-r-- 1 bieuhuong bieuhuong 1.2G Aug 25 11:44 ../Dataset/processed_dataset/RAW_3DC_train.npy
+
+===== DISK AFTER =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  1.5G  97% /

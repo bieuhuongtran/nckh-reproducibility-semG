@@ -1,0 +1,126 @@
+===== R03 ATTEMPT A03 RESULT =====
+
+Attempt_ID:
+A03
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Environment:
+AUDITOR_CREATED_COMPATIBILITY_ENVIRONMENT
+
+Python:
+3.10.20
+
+NumPy:
+1.23.5
+
+SciPy:
+1.11.4
+
+Matplotlib:
+3.7.5
+
+Exit_Code:
+0
+
+Outcome:
+SUCCESS
+
+Scientific_Execution_Reached:
+YES
+
+===== PREPROCESSING RESULT =====
+
+Training_Data_Preprocessing:
+COMPLETED
+
+Training_Data_Serialization:
+COMPLETED
+
+Test_Data_Preprocessing:
+COMPLETED
+
+Test_Data_Serialization:
+COMPLETED
+
+Generated_Outputs:
+Dataset/processed_dataset/RAW_3DC_train.npy
+Dataset/processed_dataset/RAW_3DC_test.npy
+
+Evidence:
+The raw execution log contains:
+
+"Finished with the training data..."
+"Starting with the test data..."
+"Finished with the test data"
+
+and the released preprocessing command returned exit code 0.
+
+===== REPAIR HISTORY =====
+
+A00:
+Failed before scientific execution because NumPy was absent.
+
+A01:
+Reached scientific preprocessing but failed during serialization under
+NumPy 1.26.4.
+
+A02:
+Using NumPy 1.23.5 passed the A01 serialization failure and completed
+training preprocessing, but the attempt was intentionally interrupted
+for host disk protection.
+
+A03:
+After host-resource cleanup, the same released scientific source and
+the same NumPy 1.23.5 compatibility environment completed both training
+and test preprocessing successfully.
+
+===== ATTRIBUTION =====
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+YES
+
+Data_Changed:
+NO
+
+Scientific_Method_Changed:
+NO
+
+Command_Changed:
+NO
+
+PYTHONPATH_Changed:
+NO
+
+Compatibility_Repair_Required:
+YES
+
+Compatibility_Repair_Type:
+DEPENDENCY_VERSION_COMPATIBILITY
+
+Host_Resource_Intervention:
+YES
+
+Interpretation:
+The released preprocessing stage is executable after a minimal
+non-scientific compatibility repair to the execution environment.
+
+No scientific source-code modification or dataset substitution was
+required.
+
+This result applies to Stage 1 preprocessing only and does not yet
+establish successful execution of the full R03 computational
+experiment.
+
+Raw_Log:
+logs/R03/attempts/A03_stdout_stderr.log
+
+Exit_Code_File:
+logs/R03/attempts/A03_exit_code.txt

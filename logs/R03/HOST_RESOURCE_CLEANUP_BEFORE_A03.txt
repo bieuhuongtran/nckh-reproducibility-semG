@@ -1,0 +1,41 @@
+===== R03 HOST RESOURCE CLEANUP BEFORE A03 =====
+
+Reason:
+A02 was intentionally interrupted because available disk space fell
+below approximately 1 GB during Stage 1 preprocessing.
+
+Disk_Before_Cleanup:
+Approximately 2.1 GB free after removal of A02 generated output.
+
+Additional_Cleanup:
+Removed inactive VS Code Server binary caches under:
+~/.vscode-server/cli/servers/Stable-*
+
+Cleaned:
+APT package cache using apt-get clean.
+
+Preserved:
+~/.vscode-server/data
+~/.vscode-server/extensions
+all R03 source artifacts
+all study evidence
+all Docker/Odoo data
+all other study repositories
+
+Disk_After_Cleanup:
+Approximately 3.8 GB free.
+
+Intervention_Type:
+HOST_RESOURCE_MANAGEMENT
+
+Scientific_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+NO
+
+Artifact_Source_Data_Changed:
+NO
+
+Scientific_Method_Changed:
+NO

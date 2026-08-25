@@ -1,0 +1,86 @@
+===== R03 ATTEMPT A03 =====
+
+Attempt_ID:
+A03
+
+Parent_Attempt:
+A02
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+Stage:
+STAGE_1_PREPROCESSING
+
+Previous_Outcome:
+INTERRUPTED_RESOURCE_PROTECTION
+
+Previous_Artifact_Failure:
+NO
+
+Environment:
+AUDITOR_CREATED_COMPATIBILITY_ENVIRONMENT
+
+Python:
+3.10.20
+
+NumPy:
+1.23.5
+
+SciPy:
+1.11.4
+
+Matplotlib:
+3.7.5
+
+Intervention:
+HOST_RESOURCE_CLEANUP_ONLY
+
+Host_Disk_Before_A03:
+Approximately 3.8 GB free
+
+Raw_Train_Size:
+184286703 bytes
+
+Raw_Test_Size:
+183674400 bytes
+
+Storage_Assessment:
+Raw train and test datasets are nearly equal in size.
+
+A02 generated a training processed dataset of 1233486103 bytes.
+
+The test processed dataset is therefore expected to be of a similar
+order of magnitude, although exact output size is unknown before
+execution.
+
+Approximately 3.8 GB free disk is judged sufficient to attempt
+completion of both outputs with a limited safety margin.
+
+Command:
+python load_raw_data_and_prepare_dataset.py
+
+Working_Directory:
+PrepareAndLoadData/
+
+Source_Code_Changed:
+NO
+
+Environment_Spec_Changed:
+NO
+
+Data_Changed:
+NO
+
+Command_Changed:
+NO
+
+PYTHONPATH_Changed:
+NO
+
+Scientific_Code_Modified:
+NO
+
+Success_Criterion:
+Both RAW_3DC_train.npy and RAW_3DC_test.npy are generated and the
+released preprocessing script exits with code 0.

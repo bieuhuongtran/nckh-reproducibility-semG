@@ -1,0 +1,42 @@
+===== R03 A03 OUTPUT MANIFEST =====
+
+===== TRAIN =====
+  File: /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_train.npy
+  Size: 1233486103	Blocks: 2409168    IO Block: 4096   regular file
+Device: 8,2	Inode: 2158263     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/bieuhuong)   Gid: ( 1000/bieuhuong)
+Access: 2026-08-25 11:43:51.926613682 +0700
+Modify: 2026-08-25 11:44:02.791551044 +0700
+Change: 2026-08-25 11:44:02.791551044 +0700
+ Birth: 2026-08-25 11:43:51.926613682 +0700
+
+TRAIN_BYTES:
+1233486103
+
+TRAIN_SHA256:
+71b23b062ce8cd6c86dc37eadb5c4445e75708881f8ba1bc590eb4919f1c35a3  /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_train.npy
+
+===== TEST =====
+  File: /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_test.npy
+  Size: 1231988447	Blocks: 2406240    IO Block: 4096   regular file
+Device: 8,2	Inode: 2158264     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/bieuhuong)   Gid: ( 1000/bieuhuong)
+Access: 2026-08-25 11:46:59.201439372 +0700
+Modify: 2026-08-25 11:47:27.095249394 +0700
+Change: 2026-08-25 11:47:27.095249394 +0700
+ Birth: 2026-08-25 11:46:59.201439372 +0700
+
+TEST_BYTES:
+1231988447
+
+TEST_SHA256:
+a1702128d67c09da9b5669686308da36eee1c4bbcd8545dc6b74ff3f2da1c036  /home/bieuhuong/nckh_artifacts/R03_sEMG_handCraftedVsLearnedFeatures/Dataset/processed_dataset/RAW_3DC_test.npy
+
+===== ARTIFACT REPO STATUS =====
+?? Dataset/processed_dataset/RAW_3DC_test.npy
+?? Dataset/processed_dataset/RAW_3DC_train.npy
+?? PrepareAndLoadData/__pycache__/
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  1.5G  97% /
