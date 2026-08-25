@@ -1,0 +1,148 @@
+===== R02 L4_EXPERIMENT_EXECUTION =====
+
+Status: PARTIAL
+
+Principal workflow:
+model-dbb.py
+
+Study-selected direct invocation:
+python model-dbb.py
+
+The repository does not provide a documented CLI command.
+The principal workflow was selected from the active released
+two-stage DBB execution calls.
+
+===== ATTEMPT SUMMARY =====
+
+A00
+Command:
+python model-dbb.py
+
+Outcome:
+FAILED_BEFORE_SCIENTIFIC_EXECUTION
+
+Blocker:
+L2 / DEPENDENCY /
+MISSING_TENSORFLOW_ON_AUDIT_HOST
+
+The repository released no exact environment specification.
+
+
+A01
+Intervention:
+Historically plausible Python 3.6 / TensorFlow 1.x / Keras
+compatibility environment.
+
+Outcome:
+FAILED_BEFORE_SCIENTIFIC_EXECUTION
+
+Blocker:
+L4 / CODE /
+UNGUARDED_SSH_CONNECTION_ENV_LOOKUP
+
+Observed:
+KeyError: 'SSH_CONNECTION'
+
+
+A02
+Intervention:
+Provide SSH_CONNECTION="" externally.
+
+Outcome:
+FAILED_DURING_MODEL_INITIALIZATION
+
+Blocker:
+L4 / HARDWARE /
+MULTI_GPU_REQUIRED_NO_GPU_AVAILABLE
+
+Diagnostic result:
+Keras multi_gpu_model(...) reported gpus=0 while requiring
+at least 2 GPUs.
+
+The released wrapper suppresses the original exception,
+returns None, and provides no CPU/single-device fallback.
+
+
+A03
+Intervention:
+External single-device compatibility shim.
+
+Outcome:
+FAILED_DURING_EXPERIMENT_SETUP
+
+Blocker:
+L4 / CONFIGURATION /
+HARDCODED_MACHINE_SPECIFIC_BASE_PATH
+
+Observed:
+PermissionError for /home/istvan/capgMyo/
+
+The released base path is not exposed through a CLI,
+configuration file, or environment variable.
+
+
+A04
+Intervention:
+External runtime path redirect while preserving the original
+artifact repository, combined with the previous compatibility
+repairs.
+
+Outcome:
+FAILED_DURING_TRAINING_DATA_LOADING
+
+Blocker:
+L3 / DATA /
+REQUIRED_PREPARED_DBB_DATA_UNAVAILABLE
+
+Execution reached:
+- TensorFlow/Keras initialization
+- model construction
+- model compilation
+- experiment-directory setup
+- fit_generator(...)
+- Epoch 1/100
+- scientific data-generator entry
+
+Observed missing scientific data file:
+data/dbb/013-006-007.npy
+
+No successful training batch was produced.
+
+===== EXECUTION BOUNDARY =====
+
+Meaningful scientific execution was reached after bounded
+compatibility repair.
+
+However, the principal experiment was not completed.
+
+Reached:
+- model construction
+- model compilation
+- training-loop entry
+- scientific data-generator entry
+
+Not reached:
+- successful training batch
+- optimizer update
+- completed pre-training
+- Stage-1 checkpoint generation
+- Stage-2 fine-tuning
+- evaluation
+- reported-result comparison
+
+The final blocker is the absence of the required prepared
+CapgMyo DB-b scientific data.
+
+The released DBB data are not contained in the repository,
+and the released external prepared-data source was unavailable
+during the audit.
+
+Proceeding further would require obtaining or substituting
+scientific data.
+
+Scientific-data substitution is outside the bounded
+non-scientific repair protocol.
+
+Therefore no further execution attempt was performed.
+
+L4_EXPERIMENT_EXECUTION = PARTIAL

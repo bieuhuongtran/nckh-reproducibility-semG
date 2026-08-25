@@ -1,0 +1,525 @@
+===== R02 L3 DATA / MODEL PROVENANCE STATIC INSPECTION =====
+
+===== DOWNLOAD / CONVERSION =====
+    70	        return gpu_model
+    71	    except:
+    72	        print("gpu_model error")
+    73	        return None
+    74	
+    75	def download(db='b', num=20):
+    76	    for i in range(num):
+    77	        name = "http://zju-capg.org/myo/data/db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+    78	        call(["wget", name])
+    79	
+    80	def unzip(db='b', num=20):
+    81	    for i in range(num):
+    82	        name = "db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+    83	        call(["unzip", name, "-d", "unzipped-db"+db])
+    84	
+    85	def convert(db='b'):
+    86	    directory = "/home/istvan/capgMyo/unzipped-db"+db
+    87	    directory_out = "/home/istvan/capgMyo/data/db"+db
+    88	    for root, dirs, files in os.walk(directory):
+    89	        for file in files:
+    90	            if file.endswith(".mat"):
+    91	                aFile = os.path.join(root, file)
+    92	                matFile = scipy.io.loadmat(aFile)
+    93	                np.save(os.path.join(directory_out, '{:03d}-{:03d}-{:03d}.npy'.format(matFile['subject'][0][0], matFile['gesture'][0][0], matFile['trial'][0][0])), matFile['data'])
+    94	
+    95	def dot_product(x, kernel):
+    96	    """
+    97	    Wrapper for dot product operation, in order to be compatible with both
+    98	    Theano and Tensorflow
+    99	    Args:
+   100	        x (): input
+   101	        kernel (): weights
+   102	    Returns:
+   103	    """
+   104	    if K.backend() == 'tensorflow':
+   105	        # todo: check that this is correct
+   106	        return K.squeeze(K.dot(x, K.expand_dims(kernel)), axis=-1)
+   107	    else:
+   108	        return K.dot(x, kernel)
+   109	
+   110	
+
+===== DATA GENERATOR =====
+   220	    allNumOfSamples,
+   221	    meanOf,
+   222	    shuffling,
+   223	    standardize,
+   224	    amountOfRepetitions,
+   225	    amountOfGestures,
+   226	    totalGestures,
+   227	    totalRepetitions,
+   228	    directory,
+   229	    dataset,
+   230	    repetitions,
+   231	    number_of_classes):
+   232	    
+   233	    X = []
+   234	    y = []
+   235	    
+   236	    # DBB:
+   237	    # 1st half's mean:	-1.494554769724577e-06
+   238	    # 1st half's std:	0.014456551081024154
+   239	    # 2nd half's mean:	-3.342415416859754e-07
+   240	    # 2nd half's std:	0.012518382863642336
+   241	    # All's mean:		-9.143981557052827e-07
+   242	    # All's std:		0.013522236859191582
+   243	    if dataset == 'dbb-1st':
+   244	      mean = -1.494554769724577e-06
+   245	      std = 0.014456551081024154
+   246	    elif dataset == 'dbb-2nd':
+   247	      mean = -3.342415416859754e-07
+   248	      std = 0.012518382863642336
+   249	    elif dataset == 'dbb-all':
+   250	      mean = -3.342415416859754e-07
+   251	      std = 0.012518382863642336
+   252	    
+   253	    if shuffling:
+   254	        range_i = sample(indexes, len(indexes))
+   255	        range_j = sample(range(1, totalGestures+1), amountOfGestures)
+   256	        range_k = sample(range(1, totalRepetitions+1), amountOfRepetitions)
+   257	    else:
+   258	        range_i = indexes
+   259	        range_j = range(1, amountOfGestures+1)
+   260	        range_k = range(1, amountOfRepetitions+1)
+   261	    
+   262	    if repetitions is not None: # intra-session
+   263	        if len(repetitions) == 5: # intra-session
+   264	            if shuffling:
+   265	                range_k = sample(repetitions, amountOfRepetitions)
+   266	            else:
+   267	                range_k = repetitions[:amountOfRepetitions]
+   268	        
+   269	    counter = 0
+   270	    while True:
+   271	        for i in range_i: # users
+   272	            for j in range_j: # 8 gestures
+   273	                for k in range_k: # 10 repetitions
+   274	                    fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+   275	                    aFile = np.load(os.path.join(directory, fileName))
+   276	                    if standardize:
+   277	                        aFile = (aFile-mean)/std
+   278	                    aFile = np.abs(aFile)
+   279	                    absMeanFile = np.apply_along_axis(lambda m: np.convolve(m, np.ones((meanOf,))/meanOf, mode='valid'), axis=0, arr=aFile)
+   280	                    del aFile
+   281	                    for l in range(0, absMeanFile.shape[0]-seq_len+1, stride):
+   282	                        X.append(absMeanFile[l:l+seq_len, :])
+   283	                        y.append(j-1)
+   284	                        counter += 1
+   285	                        if counter % allNumOfSamples == 0:
+   286	                          if shuffling:
+   287	                            yield unisonShuffle(np.array(X), to_categorical(y, num_classes=number_of_classes))
+   288	                          else:
+   289	                            yield np.array(X), to_categorical(y, num_classes=number_of_classes)
+   290	                          del X, y
+   291	                          X = []
+   292	                          y = []
+   293	                          counter = 0
+   294	                        elif counter % batchSize == 0:
+   295	                          if shuffling:
+   296	                            yield unisonShuffle(np.array(X), to_categorical(y, num_classes=number_of_classes))
+   297	                          else:
+   298	                            yield np.array(X), to_categorical(y, num_classes=number_of_classes)
+   299	                          del X, y
+   300	                          X = []
+   301	                          y = []
+   302	                    del absMeanFile
+   303	
+   304	def buildModel(classes, features, cellNeurons, cellDropout, denseDropout, denseNeurons, sequenceLength, stacked=False, bidirectional=False, l2=0.0):
+   305	    model = Sequential()
+
+===== CHECKPOINT SELECTION =====
+   335	    else:
+   336	        multi_model = toMultiGpuModel(model)
+   337	        multi_model.compile(loss="categorical_crossentropy",
+   338	                optimizer=optimizers.Adam(lr=0.001, decay=0.0001),
+   339	                metrics=["accuracy"])
+   340	
+   341	    return model, multi_model
+   342	
+   343	class AltModelCheckpoint(ModelCheckpoint):
+   344	    def __init__(self, filepath, alternate_model, **kwargs):
+   345	        """
+   346	        Additional keyword args are passed to ModelCheckpoint; see those docs for information on what args are accepted.
+   347	        :param filepath:
+   348	        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+   349	                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+   350	                                "template model" to be saved each checkpoint.
+   351	        :param kwargs:          Passed to ModelCheckpoint.
+   352	        """
+   353	
+   354	        self.alternate_model = alternate_model
+   355	        super().__init__(filepath, **kwargs)
+   356	
+   357	    def on_epoch_end(self, epoch, logs=None):
+   358	        model_before = self.model
+   359	        self.model = self.alternate_model
+   360	        super().on_epoch_end(epoch, logs)
+   361	        self.model = model_before
+   362	
+   363	def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+   364	    fineTuneModel = load_model(modelPath)
+   365	    
+   366	    # Test optimizer's state:
+   367	    #print(fineTuneModel.optimizer.get_config())
+   368	    #print(dir(fineTuneModel.optimizer))
+   369	    #print(fineTuneModel.optimizer.lr)
+   370	    
+   371	    fineTuneModel.get_layer('td').trainable = True
+   372	    if adaptationVersion == 2:
+   373	        fineTuneModel.get_layer('td').activation = 'relu'
+   374	    fineTuneModel.get_layer('rnn').trainable = False
+   375	    if fineTuneModel.get_layer('rnn_2nd_layer') != None:
+   376	        fineTuneModel.get_layer('rnn_2nd_layer').trainable = False
+   377	    fineTuneModel.get_layer('nn').trainable = False
+   378	    fineTuneModel.get_layer('nn_dropout').trainable = False
+   379	    fineTuneModel.get_layer('output_softmax').trainable = False
+   380	    
+   381	    if adaptationVersion == 3:
+   382	        fineTuneModel.get_layer('td').activation = 'relu'
+   383	        fineTuneModel.name = "existingModel"
+   384	        newModel = Sequential()
+   385	        newModel.add(TimeDistributed(Dense(features,
+   386	            kernel_initializer='identity',
+   387	            bias_initializer='zeros',
+   388	            activation='relu'), input_shape=(seqLen, features), name='td0', trainable=True))
+   389	        newModel.add(fineTuneModel)
+   390	        fineTuneModel = newModel
+   391	    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+   392	        fineTuneModel.get_layer('td').activation = 'relu'
+   393	        fineTuneModel.name = "existingModel"
+   394	        newModel = Sequential()
+   395	        newModel.add(TimeDistributed(Dense(10*features,
+   396	            kernel_initializer='identity',
+   397	            bias_initializer='zeros',
+   398	            activation='relu'), input_shape=(seqLen, features), name='td0', trainable=True))
+   399	        newModel.add(fineTuneModel)
+   400	        fineTuneModel = newModel
+   401	    
+   402	    if onTpu:
+   403	        multiFineTuneModel.compile(loss="categorical_crossentropy",
+   404	                    optimizer=tf.train.AdamOptimizer(lr=0.001),
+   405	                    metrics=["accuracy"])
+   406	        multiFineTuneModel = toTpuModel(fineTuneModel)
+   407	    else:
+   408	        multiFineTuneModel = toMultiGpuModel(fineTuneModel)
+   409	        multiFineTuneModel.compile(loss="categorical_crossentropy",
+   410	                    optimizer=optimizers.Adam(lr=0.001, decay=0.0001),
+   411	                    metrics=["accuracy"])
+   412	
+   413	    # Test optimizer's state:
+   414	    #print(fineTuneModel.optimizer.get_config())
+   415	    #print(dir(fineTuneModel.optimizer))
+   416	    #print(fineTuneModel.optimizer.lr)
+   417	    
+   418	    return fineTuneModel, multiFineTuneModel
+   419	
+   420	def validationAccuracyValues(x):
+   421	    return(x[-10:-5])
+   422	
+   423	def getBestModel(testUser, workingDirectory):
+   424	    file_list = os.listdir(workingDirectory+str(testUser))
+   425	    best = max(file_list, key=validationAccuracyValues)
+   426	    print('\nBest pre-trained model to start with: ' + str(best))
+   427	    return workingDirectory+str(testUser) + '/' + best
+   428	
+   429	class WeightsNorm(Callback):
+   430	    def on_batch_end(self, batch, logs={}):
+
+===== PRETRAIN CHECKPOINT CREATION =====
+   470	    plt.hist(newArray, bins=10)
+   471	    plt.title("Histogram")
+   472	    plt.savefig('histogram-new-all.png')
+   473	
+   474	def preTrainingModel(trainingUsers,
+   475	        testUsers,
+   476	        allNumOfTrainingSamples,
+   477	        trainingStepsPerEpoch,
+   478	        allNumOfValidationSamples,
+   479	        validationStepsPerEpoch,
+   480	        amountOfRepetitions,
+   481	        amountOfGestures,
+   482	        preTrainingNumOfEpochs,
+   483	        trial,
+   484	        batchSize,
+   485	        totalGestures,
+   486	        totalRepetitions,
+   487	        directory,
+   488	        testUser,
+   489	        workingDirectory,
+   490			trainingDataset,
+   491			testDataset,
+   492			trainingRepetitions,
+   493			testRepetitions,
+   494	        number_of_classes,
+   495	        saveCheckpoints):
+   496	    
+   497	    base_model, multi_model = buildModel(classes=number_of_classes,
+   498	            features=NUMBER_OF_FEATURES,
+   499	            cellNeurons=cellNeurons,
+   500	            cellDropout=recurrent_dropout,
+   501	            denseDropout=dropout,
+   502	            denseNeurons=denseNeurons,
+   503	            sequenceLength=seq_len,
+   504	            stacked=True,
+   505	            bidirectional=False,
+   506	            l2=0.0)
+   507	    
+   508	    histories = {}
+   509	    
+   510	    path = workingDirectory+str(testUser)
+   511	    if not os.path.exists(path):
+   512	        os.makedirs(path)
+   513	
+   514	    my_training_batch_generator = sequenceBatchGeneratorAbsMean2(batchSize=batchSize,
+   515	                                                            seq_len=seq_len,
+   516	                                                            indexes=trainingUsers,
+   517	                                                            stride=stride,
+   518	                                                            allNumOfSamples=allNumOfTrainingSamples,
+   519	                                                            meanOf=mean,
+   520	                                                            shuffling=True,
+   521	                                                            standardize=True,
+   522	                                                            amountOfRepetitions=totalRepetitions,
+   523	                                                            amountOfGestures=totalGestures,
+   524	                                                            totalGestures=totalGestures,
+   525	                                                            totalRepetitions=totalRepetitions,
+   526	                                                            directory=directory,
+   527	                                                            dataset=trainingDataset,
+   528																repetitions=trainingRepetitions,
+   529	                                                            number_of_classes=number_of_classes)
+   530	    my_validation_batch_generator = sequenceBatchGeneratorAbsMean2(batchSize=batchSize,
+   531	                                                            seq_len=seq_len,
+   532	                                                            indexes=testUsers,
+   533	                                                            stride=stride,
+   534	                                                            allNumOfSamples=allNumOfValidationSamples,
+   535	                                                            meanOf=mean,
+   536	                                                            shuffling=False,
+   537	                                                            standardize=True,
+   538	                                                            amountOfRepetitions=totalRepetitions,
+   539	                                                            amountOfGestures=totalGestures,
+   540	                                                            totalGestures=totalGestures,
+   541	                                                            totalRepetitions=totalRepetitions,
+   542	                                                            directory=directory,
+   543	                                                            dataset=testDataset,
+   544																repetitions=testRepetitions,
+   545	                                                            number_of_classes=number_of_classes)
+   546	    
+   547	    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+   548	    
+   549	    if saveCheckpoints == True:
+   550	        if onTpu:
+   551	            modelCheckpoint = ModelCheckpoint(filepath, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+   552	        else:
+   553	            modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+   554	        callbacks_list = [modelCheckpoint]
+   555	    else:
+   556	        callbacks_list = []
+   557	    
+   558	    startTime = int(round(time.time()))
+   559	    print("\n##### Start Time with test user "+str(testUser)+": "+str(startTime))
+   560	    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+   561	                                        steps_per_epoch=trainingStepsPerEpoch,
+   562	                                        epochs=preTrainingNumOfEpochs,
+   563	                                        #max_queue_size=5,
+   564	                                        verbose=2,
+   565	                                        callbacks=callbacks_list,
+   566	                                        validation_data=my_validation_batch_generator,
+   567	                                        validation_steps=validationStepsPerEpoch,
+   568	                                        use_multiprocessing=False)
+   569	
+   570	    endTime = int(round(time.time()))
+   571	    print("\n##### End Time with test user "+str(testUser)+": "+str(endTime))
+   572	    toLog = str(preTrainingNumOfEpochs) + ',' + str(seq_len) + ',' + str(stride) + ',' + str(batchSize) + ',' + str(mean)
+   573	    with open(workingDirectory+"history.csv", "a") as myfile:
+   574	        myfile.write(str(endTime)\
+   575	            + ',' + str(trial)\
+   576	            + ',' + str(testUser)\
+   577	            + ',' + str(max(histories[testUser].history['acc']))\
+   578	            + ',' + str(max(histories[testUser].history['val_acc']))\
+   579	            + ',' + str(endTime-startTime)\
+   580	            + ',' + toLog\
+   581	            + ',' + str(amountOfRepetitions)\
+   582	            + ',' + str(amountOfGestures) + '\n')
+   583	    
+   584	    del histories
+   585	    del base_model, multi_model
+
+===== ADAPTATION MODEL LOADING =====
+   588	def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+   589	        allNumOfValidationSamples,
+   590	        validationStepsPerEpoch,
+   591	        numberOfFineTuningEpochs,
+   592	        trial,
+   593	        batchSize,
+   594	        totalGestures,
+   595	        totalRepetitions,
+   596	        directory,
+   597	        testUser,
+   598	        workingDirectory,
+   599			trainingDataset,
+   600			testDataset,
+   601			trainingRepetitions,
+   602			testRepetitions,
+   603	        number_of_classes):
+   604	    
+   605	    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+   606	    
+   607	    histories = {}
+   608	    
+   609	    path = workingDirectory+str(testUser)+'-adapted'
+   610	    if not os.path.exists(path):
+   611	        os.makedirs(path)
+   612	
+   613	    my_training_batch_generator = sequenceBatchGeneratorAbsMean2(batchSize=batchSize,
+   614	                                                            seq_len=seq_len,
+   615	                                                            indexes=fineTuneUsers,
+   616	                                                            stride=stride,
+   617	                                                            allNumOfSamples=allNumOfFineTuningSamples,
+   618	                                                            meanOf=mean,
+   619	                                                            shuffling=True,
+   620	                                                            standardize=True,
+   621	                                                            amountOfRepetitions=amountOfRepetitions,
+   622	                                                            amountOfGestures=amountOfGestures,
+   623	                                                            totalGestures=totalGestures,
+   624	                                                            totalRepetitions=totalRepetitions,
+   625	                                                            directory=directory,
+   626																dataset=trainingDataset,
+   627																repetitions=trainingRepetitions,
+   628	                                                            number_of_classes=number_of_classes)
+   629	    my_validation_batch_generator = sequenceBatchGeneratorAbsMean2(batchSize=batchSize,
+   630	                                                            seq_len=seq_len,
+   631	                                                            indexes=testUsers,
+   632	                                                            stride=stride,
+   633	                                                            allNumOfSamples=allNumOfValidationSamples,
+   634	                                                            meanOf=mean,
+   635	                                                            shuffling=False,
+   636	                                                            standardize=True,
+   637	                                                            amountOfRepetitions=totalRepetitions,
+   638	                                                            amountOfGestures=totalGestures,
+   639	                                                            totalGestures=totalGestures,
+   640	                                                            totalRepetitions=totalRepetitions,
+   641	                                                            directory=directory,
+   642																dataset=testDataset,
+   643																repetitions=testRepetitions,
+   644	                                                            number_of_classes=number_of_classes)
+   645	
+   646	    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+   647	    #modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+   648	    #csv_logger = CSVLogger(workingDirectory+'log_u' + str(testUser) + '-adapted.csv', append=True, separator=',')
+   649	    #callbacks_list = [modelCheckpoint]
+   650	    startTime = int(round(time.time()))
+   651	    print("\n##### Start Time with test user "+str(testUser)+": "+str(startTime))
+   652	    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+   653	                                        steps_per_epoch=fineTuningStepsPerEpoch,
+   654	                                        epochs=numberOfFineTuningEpochs,
+   655	                                        #max_queue_size=5,
+   656	                                        verbose=2,
+   657	                                        #callbacks=callbacks_list,
+   658	                                        validation_data=my_validation_batch_generator,
+   659	                                        validation_steps=validationStepsPerEpoch,
+   660	                                        use_multiprocessing=False)
+   661	
+   662	    endTime = int(round(time.time()))
+   663	    print("\n##### End Time with test user "+str(testUser)+": "+str(endTime))
+   664	    toLog = str(numberOfFineTuningEpochs) + ',' + str(seq_len) + ',' + str(stride) + ',' + str(batchSize) + ',' + str(mean)
+   665	    with open(workingDirectory+"history-adapted.csv", "a") as myfile:
+   666	        myfile.write(str(endTime)\
+   667	            + ',' + str(trial)\
+   668	            + ',' + str(testUser)\
+   669	            + ',' + str(max(histories[testUser].history['acc']))\
+   670	            + ',' + str(max(histories[testUser].history['val_acc']))\
+   671	            + ',' + str(endTime-startTime)\
+   672	            + ',' + toLog\
+   673	            + ',' + str(amountOfRepetitions)\
+   674	            + ',' + str(amountOfGestures) + '\n')
+   675	    
+   676	    del histories
+   677	    del base_model, multi_model
+   678	    del my_training_batch_generator, my_validation_batch_generator
+   679	
+   680	#fineTuningEpochList = [1, 2, 4, 8, 16, 32, 64]
+
+===== ACTIVE PRINCIPAL SCENARIOS =====
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='dbb-2nd',
+                                    testDataset='dbb-2nd',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes)
+                        
+generalScenario(validation='inter-subject-split', training='pre-training')
+generalScenario(validation='inter-session-split', training='pre-training')
+generalScenario(validation='inter-subject-split', training='fine-tuning')
+generalScenario(validation='inter-session-split', training='fine-tuning')
+===== DATA / MODEL FILE REFERENCES =====
+24:    from tensorflow.python.keras.models import Sequential, load_model
+28:    from tensorflow.python.keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+30:    baseDrive = '/content/drive/My Drive/data/capgMyo/'
+38:    from keras.models import Sequential, load_model
+42:    from keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+44:    baseDrive = '/home/istvan/capgMyo/'
+86:    directory = "/home/istvan/capgMyo/unzipped-db"+db
+90:            if file.endswith(".mat"):
+93:                np.save(os.path.join(directory_out, '{:03d}-{:03d}-{:03d}.npy'.format(matFile['subject'][0][0], matFile['gesture'][0][0], matFile['trial'][0][0])), matFile['data'])
+274:                    fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+343:class AltModelCheckpoint(ModelCheckpoint):
+346:        Additional keyword args are passed to ModelCheckpoint; see those docs for information on what args are accepted.
+351:        :param kwargs:          Passed to ModelCheckpoint.
+364:    fineTuneModel = load_model(modelPath)
+423:def getBestModel(testUser, workingDirectory):
+424:    file_list = os.listdir(workingDirectory+str(testUser))
+427:    return workingDirectory+str(testUser) + '/' + best
+436:    directory = "/home/istvan/capgMyo/data/dbb"
+444:                fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+489:        workingDirectory,
+510:    path = workingDirectory+str(testUser)
+547:    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+551:            modelCheckpoint = ModelCheckpoint(filepath, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+553:            modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+573:    with open(workingDirectory+"history.csv", "a") as myfile:
+598:        workingDirectory,
+605:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+609:    path = workingDirectory+str(testUser)+'-adapted'
+646:    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+647:    #modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+648:    #csv_logger = CSVLogger(workingDirectory+'log_u' + str(testUser) + '-adapted.csv', append=True, separator=',')
+665:    with open(workingDirectory+"history-adapted.csv", "a") as myfile:
+739:                        directory = baseDrive+"data/dbb"
+740:                        workingDirectory = baseDrive+'data/inter-subject/dbb/'
+763:                                    workingDirectory=workingDirectory,
+786:                                    workingDirectory=workingDirectory,
+793:                        directory = baseDrive+"data/dbb"
+794:                        workingDirectory = baseDrive+'data/inter-subject-split/dbb/'
+820:                                    workingDirectory=workingDirectory,
+850:                                    workingDirectory=workingDirectory,
+863:                        directory = baseDrive+"data/dbb"
+864:                        workingDirectory = baseDrive+'data/inter-session/dbb/'
+885:                                workingDirectory=workingDirectory,
+908:                                workingDirectory=workingDirectory,
+917:                        directory = baseDrive+"data/dbb"
+918:                        workingDirectory = baseDrive+'data/inter-session-split/dbb/'
+940:                                workingDirectory=workingDirectory,
+970:                                workingDirectory=workingDirectory,
+981:                        directory = baseDrive+"data/dbb"
+982:                        workingDirectory = baseDrive+'data/intra-session/dbb/'
+1004:                                workingDirectory=workingDirectory,
+1016:                        directory = baseDrive+"data/dbb"
+1017:                        workingDirectory = baseDrive+'data/intra-session-separated/dbb/'
+1042:                                    workingDirectory=workingDirectory,

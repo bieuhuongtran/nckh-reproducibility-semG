@@ -1,0 +1,54 @@
+===== R02 COMPATIBILITY ENV PRECHECK =====
+
+===== CONDA =====
+conda 26.5.3
+
+# conda environments:
+#
+# * -> active
+# + -> frozen
+base                 *   /home/bieuhuong/miniconda3
+
+
+===== PYTHON 3.6 AVAILABILITY =====
+python                         3.6.2     hdfe5801_15  pkgs/main           
+python                         3.6.3      h0ef2715_3  pkgs/main           
+python                         3.6.3      h1284df2_4  pkgs/main           
+python                         3.6.3      h6c0c0dc_5  pkgs/main           
+python                         3.6.3      hc9025b9_1  pkgs/main           
+python                         3.6.3      hcad60d5_0  pkgs/main           
+python                         3.6.3      hefd0734_2  pkgs/main           
+python                         3.6.4      hc3d631a_0  pkgs/main           
+python                         3.6.4      hc3d631a_1  pkgs/main           
+python                         3.6.4      hc3d631a_3  pkgs/main           
+python                         3.6.5      hc3d631a_0  pkgs/main           
+python                         3.6.5      hc3d631a_1  pkgs/main           
+python                         3.6.5      hc3d631a_2  pkgs/main           
+python                         3.6.6      h6e4f718_2  pkgs/main           
+python                         3.6.6      hc3d631a_0  pkgs/main           
+python                         3.6.7      h0371630_0  pkgs/main           
+python                         3.6.8      h0371630_0  pkgs/main           
+python                         3.6.9      h265db76_0  pkgs/main           
+python                        3.6.10      h0371630_0  pkgs/main           
+python                        3.6.10      h191fe78_1  pkgs/main           
+python                        3.6.10      h7579374_2  pkgs/main           
+python                        3.6.10      hcf32534_1  pkgs/main           
+python                        3.6.12      hcff3b4d_2  pkgs/main           
+python                        3.6.13      h12debd9_1  pkgs/main           
+python                        3.6.13      hdb3f193_0  pkgs/main           
+
+===== GPU VISIBILITY =====
+Command 'nvidia-smi' not found, but can be installed with:
+sudo apt install nvidia-utils-525         # version 525.147.05-0ubuntu1, or
+sudo apt install nvidia-utils-525-server  # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-470-server  # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535         # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535-server  # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-565-server  # version 565.57.01-0ubuntu0.24.04.3
+sudo apt install nvidia-utils-580         # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-580-server  # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-470         # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-550-server  # version 550.163.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595         # version 595.71.05-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595-server  # version 595.71.05-0ubuntu0.24.04.1
+NVIDIA_SMI_UNAVAILABLE

@@ -1,0 +1,275 @@
+===== R02 L2 STATIC ENVIRONMENT INSPECTION =====
+
+===== model-dbb.py TOP =====
+     1	import tensorflow as tf
+     2	import os
+     3	import numpy as np
+     4	import time
+     5	import sys
+     6	from random import randint, sample
+     7	from collections import Counter, OrderedDict
+     8	import subprocess
+     9	import io
+    10	import scipy.io
+    11	import math
+    12	import matplotlib.pyplot as plt
+    13	
+    14	onTpu = False
+    15	if 'COLAB_TPU_ADDR' in os.environ:
+    16	    onTpu = True
+    17	    tpu = os.environ['COLAB_TPU_ADDR']
+    18	    print(tpu)
+    19	    
+    20	if onTpu: # in Colab TPU
+    21	    from google.colab import drive
+    22	    from IPython.lib import backgroundjobs as bg
+    23	    from tensorflow.python.keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+    24	    from tensorflow.python.keras.models import Sequential, load_model
+    25	    from tensorflow.python.keras.layers.core import Dropout
+    26	    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+    27	    from tensorflow.python.keras import backend as K
+    28	    from tensorflow.python.keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+    29	    from tensorflow.python.keras.utils import to_categorical, multi_gpu_model
+    30	    baseDrive = '/content/drive/My Drive/data/capgMyo/'
+    31	    drive.mount('/content/drive')
+    32	else: # on GPU
+    33	    import os
+    34	    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+    35	        os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+    36	        os.environ["CUDA_VISIBLE_DEVICES"]="1,2,3,4,5,6,7"
+    37	    from keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+    38	    from keras.models import Sequential, load_model
+    39	    from keras.layers.core import Dropout
+    40	    from keras import initializers, optimizers, regularizers, constraints
+    41	    from keras import backend as K
+    42	    from keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+    43	    from keras.utils import to_categorical, multi_gpu_model
+    44	    baseDrive = '/home/istvan/capgMyo/'
+    45	
+    46	NUMBER_OF_FEATURES = 128
+    47	recurrent_dropout = 0.5
+    48	dropout = 0.5
+    49	number_of_classes = 8
+    50	cellNeurons = 512
+    51	denseNeurons = 512
+    52	
+    53	def toTpuModel(model):
+    54	  # This address identifies the TPU we'll use when configuring TensorFlow.
+    55	  TPU_WORKER = 'grpc://' + tpu
+    56	  tf.logging.set_verbosity(tf.logging.INFO)
+    57	
+    58	  tpu_model = tf.contrib.tpu.keras_to_tpu_model(
+    59	    model,
+    60	    strategy=tf.contrib.tpu.TPUDistributionStrategy(
+    61	      tf.contrib.cluster_resolver.TPUClusterResolver(TPU_WORKER)))
+    62	
+    63	  #tpu_model.summary()
+    64	  
+    65	  return tpu_model
+    66	
+    67	def toMultiGpuModel(model):
+    68	    try:
+    69	        gpu_model = multi_gpu_model(model)
+    70	        return gpu_model
+    71	    except:
+    72	        print("gpu_model error")
+    73	        return None
+    74	
+    75	def download(db='b', num=20):
+    76	    for i in range(num):
+    77	        name = "http://zju-capg.org/myo/data/db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+    78	        call(["wget", name])
+    79	
+    80	def unzip(db='b', num=20):
+    81	    for i in range(num):
+    82	        name = "db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+    83	        call(["unzip", name, "-d", "unzipped-db"+db])
+    84	
+    85	def convert(db='b'):
+    86	    directory = "/home/istvan/capgMyo/unzipped-db"+db
+    87	    directory_out = "/home/istvan/capgMyo/data/db"+db
+    88	    for root, dirs, files in os.walk(directory):
+    89	        for file in files:
+    90	            if file.endswith(".mat"):
+    91	                aFile = os.path.join(root, file)
+    92	                matFile = scipy.io.loadmat(aFile)
+    93	                np.save(os.path.join(directory_out, '{:03d}-{:03d}-{:03d}.npy'.format(matFile['subject'][0][0], matFile['gesture'][0][0], matFile['trial'][0][0])), matFile['data'])
+    94	
+    95	def dot_product(x, kernel):
+    96	    """
+    97	    Wrapper for dot product operation, in order to be compatible with both
+    98	    Theano and Tensorflow
+    99	    Args:
+   100	        x (): input
+   101	        kernel (): weights
+   102	    Returns:
+   103	    """
+   104	    if K.backend() == 'tensorflow':
+   105	        # todo: check that this is correct
+   106	        return K.squeeze(K.dot(x, K.expand_dims(kernel)), axis=-1)
+   107	    else:
+   108	        return K.dot(x, kernel)
+   109	
+   110	
+   111	class Attention(Layer):
+   112	    def __init__(self,
+   113	                 W_regularizer=None, b_regularizer=None,
+   114	                 W_constraint=None, b_constraint=None,
+   115	                 bias=True,
+   116	                 return_attention=False,
+   117	                 **kwargs):
+   118	        """
+   119	        Keras Layer that implements an Attention mechanism for temporal data.
+   120	        Supports Masking.
+
+===== FRAMEWORK / VERSION-SENSITIVE API =====
+1:import tensorflow as tf
+15:if 'COLAB_TPU_ADDR' in os.environ:
+17:    tpu = os.environ['COLAB_TPU_ADDR']
+20:if onTpu: # in Colab TPU
+23:    from tensorflow.python.keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+24:    from tensorflow.python.keras.models import Sequential, load_model
+25:    from tensorflow.python.keras.layers.core import Dropout
+26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+27:    from tensorflow.python.keras import backend as K
+28:    from tensorflow.python.keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+29:    from tensorflow.python.keras.utils import to_categorical, multi_gpu_model
+32:else: # on GPU
+34:    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+35:        os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+36:        os.environ["CUDA_VISIBLE_DEVICES"]="1,2,3,4,5,6,7"
+37:    from keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+38:    from keras.models import Sequential, load_model
+39:    from keras.layers.core import Dropout
+40:    from keras import initializers, optimizers, regularizers, constraints
+41:    from keras import backend as K
+42:    from keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+43:    from keras.utils import to_categorical, multi_gpu_model
+47:recurrent_dropout = 0.5
+54:  # This address identifies the TPU we'll use when configuring TensorFlow.
+55:  TPU_WORKER = 'grpc://' + tpu
+58:  tpu_model = tf.contrib.tpu.keras_to_tpu_model(
+60:    strategy=tf.contrib.tpu.TPUDistributionStrategy(
+61:      tf.contrib.cluster_resolver.TPUClusterResolver(TPU_WORKER)))
+69:        gpu_model = multi_gpu_model(model)
+104:    if K.backend() == 'tensorflow':
+313:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+314:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+316:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+319:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)))
+320:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+323:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+349:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+500:            cellDropout=recurrent_dropout,
+547:    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+551:            modelCheckpoint = ModelCheckpoint(filepath, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+553:            modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+560:    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+578:            + ',' + str(max(histories[testUser].history['val_acc']))\
+646:    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+647:    #modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+652:    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+670:            + ',' + str(max(histories[testUser].history['val_acc']))\
+707:                    # 1020 worked pretty well on GPU
+713:                    # 8*5 * 13 (520) would work pretty well on TPU both for training and validation as well
+719:                    # 8*10 * 17 (1360) would work pretty well on TPU both for training and validation as well
+725:                    # 10 * 84 (840) would work pretty well on TPU both for training and validation as well
+
+===== HARDCODED ENVIRONMENT / PATHS =====
+30:    baseDrive = '/content/drive/My Drive/data/capgMyo/'
+31:    drive.mount('/content/drive')
+34:    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+35:        os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+36:        os.environ["CUDA_VISIBLE_DEVICES"]="1,2,3,4,5,6,7"
+44:    baseDrive = '/home/istvan/capgMyo/'
+86:    directory = "/home/istvan/capgMyo/unzipped-db"+db
+87:    directory_out = "/home/istvan/capgMyo/data/db"+db
+436:    directory = "/home/istvan/capgMyo/data/dbb"
+739:                        directory = baseDrive+"data/dbb"
+740:                        workingDirectory = baseDrive+'data/inter-subject/dbb/'
+793:                        directory = baseDrive+"data/dbb"
+794:                        workingDirectory = baseDrive+'data/inter-subject-split/dbb/'
+863:                        directory = baseDrive+"data/dbb"
+864:                        workingDirectory = baseDrive+'data/inter-session/dbb/'
+917:                        directory = baseDrive+"data/dbb"
+918:                        workingDirectory = baseDrive+'data/inter-session-split/dbb/'
+981:                        directory = baseDrive+"data/dbb"
+982:                        workingDirectory = baseDrive+'data/intra-session/dbb/'
+1016:                        directory = baseDrive+"data/dbb"
+1017:                        workingDirectory = baseDrive+'data/intra-session-separated/dbb/'
+
+===== EXPLICIT VERSION REFERENCES IN REPO =====
+./model-dbb.py:1:import tensorflow as tf
+./model-dbb.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+./model-dbb.py:27:    from tensorflow.python.keras import backend as K
+./model-dbb.py:40:    from keras import initializers, optimizers, regularizers, constraints
+./model-dbb.py:41:    from keras import backend as K
+./model-dbb.py:119:        Keras Layer that implements an Attention mechanism for temporal data.
+./model-dbb.py:129:        Note: The layer has been tested with Keras 1.x
+./model-dbb.py:348:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+./model-dbb.py:349:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+./model-dbb.py:363:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+./model-dbb.py:372:    if adaptationVersion == 2:
+./model-dbb.py:381:    if adaptationVersion == 3:
+./model-dbb.py:391:    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+./model-dbb.py:605:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+./model-ninapro-g12.py:1:import tensorflow as tf
+./model-ninapro-g12.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+./model-ninapro-g12.py:27:    from tensorflow.python.keras import backend as K
+./model-ninapro-g12.py:40:    from keras import initializers, optimizers, regularizers, constraints
+./model-ninapro-g12.py:41:    from keras import backend as K
+./model-ninapro-g12.py:99:        Keras Layer that implements an Attention mechanism for temporal data.
+./model-ninapro-g12.py:109:        Note: The layer has been tested with Keras 1.x
+./model-ninapro-g12.py:324:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+./model-ninapro-g12.py:325:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+./model-ninapro-g12.py:339:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+./model-ninapro-g12.py:348:    if adaptationVersion == 2:
+./model-ninapro-g12.py:357:    if adaptationVersion == 3:
+./model-ninapro-g12.py:367:    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+./model-ninapro-g12.py:542:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+./model-ninapro-g8.py:1:import tensorflow as tf
+./model-ninapro-g8.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+./model-ninapro-g8.py:27:    from tensorflow.python.keras import backend as K
+./model-ninapro-g8.py:40:    from keras import initializers, optimizers, regularizers, constraints
+./model-ninapro-g8.py:41:    from keras import backend as K
+./model-ninapro-g8.py:99:        Keras Layer that implements an Attention mechanism for temporal data.
+./model-ninapro-g8.py:109:        Note: The layer has been tested with Keras 1.x
+./model-ninapro-g8.py:325:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+./model-ninapro-g8.py:326:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+./model-ninapro-g8.py:340:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+./model-ninapro-g8.py:349:    if adaptationVersion == 2:
+./model-ninapro-g8.py:358:    if adaptationVersion == 3:
+./model-ninapro-g8.py:368:    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+./model-ninapro-g8.py:543:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+./dbb_lineChart.ipynb:7:      "version": "0.3.2",
+./dbb_lineChart.ipynb:13:      "display_name": "Python 3"
+./dbb_lineChart.ipynb:1557:            "/usr/local/lib/python3.6/dist-packages/ipykernel_launcher.py:9: MatplotlibDeprecationWarning: The set_axis_bgcolor function was deprecated in version 2.0. Use set_facecolor instead.\n",
+./model-dbc.py:1:import tensorflow as tf
+./model-dbc.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+./model-dbc.py:27:    from tensorflow.python.keras import backend as K
+./model-dbc.py:40:    from keras import initializers, optimizers, regularizers, constraints
+./model-dbc.py:41:    from keras import backend as K
+./model-dbc.py:96:    # dict_keys(['__header__', '__version__', '__globals__', 'trial', 'data', 'gesture', 'subject'])
+./model-dbc.py:139:        Keras Layer that implements an Attention mechanism for temporal data.
+./model-dbc.py:149:        Note: The layer has been tested with Keras 1.x
+./model-dbc.py:415:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+./model-dbc.py:416:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+./model-dbc.py:430:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+./model-dbc.py:439:    if adaptationVersion == 2:
+./model-dbc.py:448:    if adaptationVersion == 3:
+./model-dbc.py:458:    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+./model-dbc.py:669:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+./model-dba.py:1:import tensorflow as tf
+./model-dba.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+./model-dba.py:27:    from tensorflow.python.keras import backend as K
+./model-dba.py:40:    from keras import initializers, optimizers, regularizers, constraints
+./model-dba.py:41:    from keras import backend as K
+./model-dba.py:85:        Keras Layer that implements an Attention mechanism for temporal data.
+./model-dba.py:95:        Note: The layer has been tested with Keras 1.x
+./model-dba.py:304:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+./model-dba.py:305:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+./model-dba.py:319:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+./model-dba.py:328:    if adaptationVersion == 2:
+./model-dba.py:337:    if adaptationVersion == 3:
+./model-dba.py:347:    if adaptationVersion == 4: # initializer does not work with this initializer cause it is not square
+./model-dba.py:561:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)

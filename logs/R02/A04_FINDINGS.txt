@@ -1,0 +1,112 @@
+===== R02 ATTEMPT A04 FINDINGS =====
+
+Attempt_ID: A04
+
+Intervention:
+External runtime baseDrive path redirect combined with the
+previous single-device compatibility shim.
+
+Original_Artifact_Modified:
+NO
+
+Source_Code_Changed:
+YES - runtime compatibility transformation only
+
+Environment_Spec_Changed:
+YES
+
+Data_Changed:
+NO
+
+Command_Changed:
+YES
+
+Hardware_Topology_Changed:
+YES
+
+Exit_Code:
+1
+
+Outcome:
+FAILED_DURING_TRAINING_DATA_LOADING
+
+Failed_Layer:
+L3_DATA_MODEL_PROVENANCE
+
+Failure_Category:
+DATA
+
+Failure_Subtype:
+REQUIRED_PREPARED_DBB_DATA_UNAVAILABLE
+
+Observed execution path:
+- TensorFlow/Keras imports succeeded.
+- SSH_CONNECTION compatibility repair succeeded.
+- model construction succeeded.
+- single-device compatibility shim succeeded.
+- model compilation succeeded.
+- writable experiment directory setup succeeded.
+- fit_generator(...) was entered.
+- Epoch 1/100 was started.
+- the released data generator was entered.
+- execution stopped on the first requested scientific data file.
+
+Observed missing file:
+/home/bieuhuong/nckh_reproducibility/work/R02/capgMyo/data/dbb/013-006-007.npy
+
+Observed error:
+FileNotFoundError: [Errno 2] No such file or directory
+
+The exact first missing filename is affected by the released
+training-data shuffling and is not interpreted as a uniquely
+special sample.
+
+Interpretation:
+A04 successfully bypassed the environment, machine-specific path,
+and unavailable multi-GPU topology sufficiently to reach the
+principal workflow's actual scientific data-loading stage.
+
+No successful training batch was produced.
+
+Therefore:
+- model initialization was executable under compatibility repair,
+- the training loop could be entered,
+- but the principal experiment could not proceed because the
+  required prepared CapgMyo DB-b data were unavailable.
+
+This runtime observation independently confirms the L3 finding:
+- DBB scientific data are not contained in the repository,
+- the released external prepared-data host is unavailable,
+- the expected NNN-NNN-NNN.npy files cannot be reconstructed from
+  the artifact alone.
+
+Scientific execution reached:
+MEANINGFUL_PARTIAL_EXECUTION
+
+Reached:
+- model construction
+- model compilation
+- experiment setup
+- training-loop entry
+- data-generator entry
+
+Not reached:
+- successful training batch
+- optimization update
+- completed pre-training
+- generated Stage-1 checkpoint
+- fine-tuning
+- evaluation
+- reported-result comparison
+
+Further execution would require obtaining or substituting the
+scientific DBB data.
+
+Such substitution is not a minimal non-scientific repair and is
+therefore outside the bounded repair process.
+
+No additional execution attempt is justified unless the exact
+released DBB prepared data can be recovered.
+
+A04 classification:
+FAILED

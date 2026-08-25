@@ -1,0 +1,85 @@
+===== R02 ATTEMPT A03 FINDINGS =====
+
+Attempt_ID: A03
+
+Command:
+SSH_CONNECTION="" PYTHONPATH=~/nckh_reproducibility/shims/R02 python model-dbb.py
+
+Intervention:
+External single-device compatibility shim.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: YES
+Data_Changed: NO
+Command_Changed: YES
+Hardware_Topology_Changed: YES
+
+Exit_Code: 1
+
+Outcome:
+FAILED_DURING_EXPERIMENT_SETUP
+
+Failed_Layer:
+L4_EXPERIMENT_EXECUTION
+
+Failure_Category:
+CONFIGURATION
+
+Failure_Subtype:
+HARDCODED_MACHINE_SPECIFIC_BASE_PATH
+
+Observed error:
+PermissionError: [Errno 13] Permission denied: '/home/istvan'
+
+Observed execution path:
+- TensorFlow/Keras imports succeeded.
+- SSH_CONNECTION blocker was bypassed externally.
+- the released model was constructed.
+- multi-GPU wrapping was replaced externally by the original
+  single-device model.
+- model compilation succeeded.
+- preTrainingModel(...) proceeded to experiment-directory setup.
+- execution failed while attempting to create the released
+  machine-specific working directory.
+
+Released machine-specific base path:
+/home/istvan/capgMyo/
+
+Failure location:
+model-dbb.py line 512
+os.makedirs(path)
+
+Interpretation:
+The released script assumes a writable filesystem hierarchy belonging
+to the original author's machine.
+
+This path is not parameterized through a CLI argument, configuration
+file, or environment variable.
+
+The failure is therefore attributed primarily to experiment
+configuration portability rather than to the scientific model.
+
+Scientific execution reached:
+PARTIAL
+
+Model construction and compilation were reached.
+
+Not reached:
+- dataset sample loading
+- training batches
+- optimization/training
+- fine-tuning
+- evaluation
+
+The A03 single-device shim is a compatibility probe only.
+It does not support a numerical reproduction claim because execution
+hardware topology differs from the released multi-GPU path.
+
+Next bounded repair:
+Redirect the hard-coded base path to an audit-controlled writable
+directory using an explicit external compatibility wrapper.
+
+The released artifact repository will remain unchanged.
+
+A03 classification:
+FAILED

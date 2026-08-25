@@ -1,0 +1,37 @@
+===== R02 L5 PRESERVATION / VERIFICATION INSPECTION =====
+
+===== ARTIFACT IDENTITY =====
+HEAD=bef986f47f92b7202967e3bf779905839ea52a24
+BRANCH=master
+origin	https://github.com/ketyi/2SRNN.git (fetch)
+origin	https://github.com/ketyi/2SRNN.git (push)
+
+===== WORKING TREE =====
+WORKING_TREE=CLEAN
+
+===== COMMIT OBJECT =====
+COMMIT=bef986f47f92b7202967e3bf779905839ea52a24
+AUTHOR_DATE=2020-06-08T11:29:51+02:00
+COMMITTER_DATE=2020-06-08T11:29:51+02:00
+SUBJECT=Update README.md
+
+===== PUBLICATION-RESULTS COMMIT =====
+COMMIT=9df4c7416e6d3c67be550ba244bdcda343b0617b
+DATE=2019-05-07T13:30:26+02:00
+SUBJECT=Committing the original version of the code I used to get the results in publication
+
+===== SOURCE DIFFERENCE PUBLICATION COMMIT -> AUDITED HEAD =====
+M	README.md
+A	paper_image.png
+
+===== PYTHON SOURCE DIFFERENCE =====
+
+===== FILE HASHES =====
+70f113165947ef4da1c0e6d7f3ce33b41646065252724201f874bdfa7f533eee  README.md
+ade4aa9fe8864c64d874258b3567dffd7d4a12ad8730441586a11d5196fa2f28  model-dbb.py
+
+===== GIT OBJECT CHECK =====
+
+===== REMOTE HEAD CHECK =====
+bef986f47f92b7202967e3bf779905839ea52a24	HEAD
+bef986f47f92b7202967e3bf779905839ea52a24	refs/heads/master

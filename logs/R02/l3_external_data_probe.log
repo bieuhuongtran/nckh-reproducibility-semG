@@ -1,0 +1,74 @@
+===== R02 L3 EXTERNAL DATA AVAILABILITY =====
+
+===== DOWNLOAD HELPER IMPORT CHECK =====
+8:import subprocess
+78:        call(["wget", name])
+83:        call(["unzip", name, "-d", "unzipped-db"+db])
+176:    def call(self, x, mask=None):
+
+===== REPOSITORY DATA / CHECKPOINT FILES =====
+
+===== DOMAIN RESOLUTION =====
+DNS_RESOLUTION_FAILED
+
+===== 20 PREPROCESSED DBB ARCHIVES =====
+dbb-preprocessed-001.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-001.zip
+CURL_FAILED
+dbb-preprocessed-002.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-002.zip
+CURL_FAILED
+dbb-preprocessed-003.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-003.zip
+CURL_FAILED
+dbb-preprocessed-004.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-004.zip
+CURL_FAILED
+dbb-preprocessed-005.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-005.zip
+CURL_FAILED
+dbb-preprocessed-006.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-006.zip
+CURL_FAILED
+dbb-preprocessed-007.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-007.zip
+CURL_FAILED
+dbb-preprocessed-008.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-008.zip
+CURL_FAILED
+dbb-preprocessed-009.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-009.zip
+CURL_FAILED
+dbb-preprocessed-010.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-010.zip
+CURL_FAILED
+dbb-preprocessed-011.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-011.zip
+CURL_FAILED
+dbb-preprocessed-012.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-012.zip
+CURL_FAILED
+dbb-preprocessed-013.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-013.zip
+CURL_FAILED
+dbb-preprocessed-014.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-014.zip
+CURL_FAILED
+dbb-preprocessed-015.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-015.zip
+CURL_FAILED
+dbb-preprocessed-016.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-016.zip
+CURL_FAILED
+dbb-preprocessed-017.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-017.zip
+CURL_FAILED
+dbb-preprocessed-018.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-018.zip
+CURL_FAILED
+dbb-preprocessed-019.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-019.zip
+CURL_FAILED
+dbb-preprocessed-020.zip : curl: (6) Could not resolve host: zju-capg.org
+HTTP=000 SIZE=0 FINAL=http://zju-capg.org/myo/data/dbb-preprocessed-020.zip
+CURL_FAILED

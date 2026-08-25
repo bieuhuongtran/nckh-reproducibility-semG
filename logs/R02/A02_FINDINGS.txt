@@ -1,0 +1,95 @@
+===== R02 ATTEMPT A02 FINDINGS =====
+
+Attempt_ID: A02
+
+Command:
+SSH_CONNECTION="" python model-dbb.py
+
+Intervention:
+Provide the missing SSH_CONNECTION environment variable externally.
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: YES
+Data_Changed: NO
+Command_Changed: YES
+
+Exit_Code: 1
+
+Outcome:
+FAILED_DURING_MODEL_INITIALIZATION
+
+Failed_Layer:
+L4_EXPERIMENT_EXECUTION
+
+Failure_Category:
+HARDWARE
+
+Failure_Subtype:
+MULTI_GPU_REQUIRED_NO_GPU_AVAILABLE
+
+Observed execution path:
+- TensorFlow import succeeded.
+- Keras import succeeded.
+- generalScenario(...) was entered.
+- preTrainingModel(...) was entered.
+- buildModel(...) was entered.
+- the base scientific model was constructed far enough to reach
+  multi-GPU wrapping.
+- training and data loading were not reached.
+
+Observed terminal error:
+AttributeError: 'NoneType' object has no attribute 'compile'
+
+Root-cause diagnostic:
+Direct invocation of Keras multi_gpu_model(...) in the same
+compatibility environment produced:
+
+ValueError:
+For multi-gpu usage to be effective, call multi_gpu_model with
+gpus >= 2. Received: gpus=0
+
+Audit host GPU availability:
+0 GPUs visible to the reconstructed TensorFlow environment.
+
+Source behavior:
+toMultiGpuModel(model) calls multi_gpu_model(model) inside a broad
+try/except block.
+
+On failure it prints:
+
+gpu_model error
+
+and returns None.
+
+The caller then executes:
+
+multi_model.compile(...)
+
+which produces the observed AttributeError.
+
+Primary attribution:
+HARDWARE / MULTI_GPU_REQUIRED_NO_GPU_AVAILABLE
+
+Secondary portability defect:
+The released source provides no CPU/single-device fallback and
+suppresses the original multi_gpu_model exception by returning None.
+
+Scientific execution reached:
+PARTIAL
+
+Model construction was reached, but no dataset loading, training,
+fine-tuning, or evaluation occurred.
+
+Next bounded repair:
+Use an external compatibility shim that maps multi_gpu_model(model)
+to the original single-device model.
+
+This repair will:
+- remain outside the artifact repository,
+- not modify the released source,
+- not modify scientific model architecture,
+- change execution hardware topology from multi-GPU to single-device CPU,
+- be used only to determine whether deeper artifact blockers exist.
+
+A02 classification:
+FAILED

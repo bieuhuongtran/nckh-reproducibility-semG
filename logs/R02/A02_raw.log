@@ -1,0 +1,35 @@
+===== R02 ATTEMPT A02 =====
+Attempt_ID: A02
+Command: SSH_CONNECTION="" python model-dbb.py
+Intervention: provide missing SSH_CONNECTION variable
+Source_Code_Changed: NO
+Environment_Spec_Changed: YES
+Data_Changed: NO
+Command_Changed: YES
+
+===== EXECUTION =====
+Using TensorFlow backend.
+WARNING:tensorflow:From /home/bieuhuong/miniconda3/envs/r02_compat/lib/python3.6/site-packages/tensorflow/python/framework/op_def_library.py:263: colocate_with (from tensorflow.python.framework.ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Colocations handled automatically by placer.
+WARNING:tensorflow:From /home/bieuhuong/miniconda3/envs/r02_compat/lib/python3.6/site-packages/keras/backend/tensorflow_backend.py:3445: calling dropout (from tensorflow.python.ops.nn_ops) with keep_prob is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `rate` instead of `keep_prob`. Rate should be set to `rate = 1 - keep_prob`.
+2026-08-25 10:05:53.588232: I tensorflow/core/platform/cpu_feature_guard.cc:141] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 FMA
+2026-08-25 10:05:53.590577: I tensorflow/core/platform/profile_utils/cpu_utils.cc:94] CPU Frequency: 2611200000 Hz
+2026-08-25 10:05:53.590829: I tensorflow/compiler/xla/service/service.cc:150] XLA service 0x5cc3f1a31bd0 executing computations on platform Host. Devices:
+2026-08-25 10:05:53.590848: I tensorflow/compiler/xla/service/service.cc:158]   StreamExecutor device (0): <undefined>, <undefined>
+gpu_model error
+Traceback (most recent call last):
+  File "model-dbb.py", line 1049, in <module>
+    generalScenario(validation='inter-subject-split', training='pre-training')
+  File "model-dbb.py", line 826, in generalScenario
+    saveCheckpoints=True)
+  File "model-dbb.py", line 506, in preTrainingModel
+    l2=0.0)
+  File "model-dbb.py", line 337, in buildModel
+    multi_model.compile(loss="categorical_crossentropy",
+AttributeError: 'NoneType' object has no attribute 'compile'
+
+===== EXIT =====
+EXIT_CODE=1

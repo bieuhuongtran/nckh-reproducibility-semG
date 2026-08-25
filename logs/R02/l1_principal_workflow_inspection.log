@@ -1,0 +1,948 @@
+===== GIT HISTORY =====
+bef986f 2020-06-08 Update README.md
+106b155 2019-05-07 no message
+9be89c6 2019-05-07 Update README.md
+9df4c74 2019-05-07 Committing the original version of the code I used to get the results in publication
+a522d4d 2019-05-07 Update README.md
+8a746b2 2019-05-07 Update README.md
+2ebab79 2019-01-15 Update README.md
+c3ee2e4 2019-01-15 Created using Colaboratory
+f1a2045 2019-01-14 Initial commit
+
+===== LICENSE / ENV FILES =====
+
+===== MISSING LOCAL IMPORT CANDIDATES =====
+model-dba.py:45:    from clr_callback import *
+
+===== model-dba.py : ENTRYPOINT / TAIL =====
+14:onTpu = False
+16:    onTpu = True
+20:if onTpu: # in Colab TPU
+285:    if onTpu:
+358:    if onTpu:
+430:def preTrainingModel(trainingUsers,
+506:        if onTpu:
+544:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+686:                            preTrainingModel(trainingUsers=trainingUsers,
+724:                                    preTrainingModel(trainingUsers=trainingUsers,
+
+                                                            amountOfGestures=amountOfGestures,
+                                                            totalGestures=totalGestures,
+                                                            totalRepetitions=totalRepetitions,
+                                                            directory=directory,
+															dataset=trainingDataset,
+															repetitions=testRepetitions,
+                                                            number_of_classes=number_of_classes)
+    my_validation_batch_generator = sequenceBatchGeneratorAbsMean2(batchSize=batchSize,
+                                                            seq_len=seq_len,
+                                                            indexes=testUsers,
+                                                            stride=stride,
+                                                            allNumOfSamples=allNumOfValidationSamples,
+                                                            meanOf=mean,
+                                                            shuffling=False,
+                                                            standardize=True,
+                                                            amountOfRepetitions=totalRepetitions,
+                                                            amountOfGestures=totalGestures,
+                                                            totalGestures=totalGestures,
+                                                            totalRepetitions=totalRepetitions,
+                                                            directory=directory,
+															dataset=testDataset,
+															repetitions=testRepetitions,
+                                                            number_of_classes=number_of_classes)
+
+    filepath=path + "/e{epoch:03d}-a{val_acc:.3f}.hdf5"
+    #modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+    #csv_logger = CSVLogger(workingDirectory+'log_u' + str(testUser) + '-adapted.csv', append=True, separator=',')
+    #callbacks_list = [modelCheckpoint]
+    startTime = int(round(time.time()))
+    print("\n##### Start Time with test user "+str(testUser)+": "+str(startTime))
+    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+                                        steps_per_epoch=fineTuningStepsPerEpoch,
+                                        epochs=numberOfFineTuningEpochs,
+                                        #max_queue_size=5,
+                                        verbose=2,
+                                        #callbacks=callbacks_list,
+                                        validation_data=my_validation_batch_generator,
+                                        validation_steps=validationStepsPerEpoch,
+                                        use_multiprocessing=False)
+
+    endTime = int(round(time.time()))
+    print("\n##### End Time with test user "+str(testUser)+": "+str(endTime))
+    toLog = str(numberOfFineTuningEpochs) + ',' + str(seq_len) + ',' + str(stride) + ',' + str(batchSize) + ',' + str(mean)
+    with open(workingDirectory+"history-adapted.csv", "a") as myfile:
+        myfile.write(str(endTime)\
+            + ',' + str(trial)\
+            + ',' + str(testUser)\
+            + ',' + str(max(histories[testUser].history['acc']))\
+            + ',' + str(max(histories[testUser].history['val_acc']))\
+            + ',' + str(endTime-startTime)\
+            + ',' + toLog\
+            + ',' + str(amountOfRepetitions)\
+            + ',' + str(amountOfGestures) + '\n')
+    
+    del histories
+    del base_model, multi_model
+    del my_training_batch_generator, my_validation_batch_generator
+
+#fineTuningEpochList = [1, 2, 4, 8, 16, 32, 64]
+#fineTuningRepetitionList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+#fineTuningGestureList = [1, 2, 3, 4, 5, 6, 7, 8]
+fineTuningEpochList = [100]
+fineTuningRepetitionList = [5]
+fineTuningGestureList = [8]
+
+preTrainingNumOfEpochs = 100
+seq_len = 150
+stride = 70
+mean=11
+#seq_len = 40
+#stride = 19
+#mean=11
+totalGestures=8
+totalRepetitions=5
+
+def generalScenario(validation, training):
+    for trial in range(310, 311):
+        for numberOfFineTuningEpochs in fineTuningEpochList:
+            for amountOfGestures in fineTuningGestureList:
+                for amountOfRepetitions in fineTuningRepetitionList:
+                    ###################################################################################
+                    # seq_len = 40
+                    # stride = 19
+                    # mean = 11
+                    # -> allNumOfFineTuningSamples is a multiple of 51
+                    # 1020 worked pretty well on GPU
+                    ###################################################################################
+                    # seq_len = 150
+                    # stride = 70
+                    # mean = 11
+                    # -> allNumOfFineTuningSamples is a multiple of 13
+                    # 8*5 * 13 (1040) would work pretty well on TPU both for training and validation as well
+                    ###################################################################################
+                    batchSize = 520
+                    
+                    if validation == 'intra-session':
+                        allNumOfValidationSamples = 18 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 18 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/dba"
+                        workingDirectory = baseDrive+'data/intra-session/dba/'
+                        trainingUsers = list(range(1, 19))
+                        testUsers = list(range(1, 19))
+                        trainingRepetitions = [1, 3, 5, 7, 9]
+                        testRepetitions = [2, 4, 6, 8, 10]
+                        testUser='evenRepetitions'
+                        if training == 'pre-training':
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dba',
+								testDataset='dba',
+								trainingRepetitions=trainingRepetitions,
+								testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=False)
+                    elif validation == 'intra-session-separated':
+                            allNumOfValidationSamples = 1 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                            validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                            allNumOfTrainingSamples = 1 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                            trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                            directory = baseDrive+"data/dba"
+                            workingDirectory = baseDrive+'data/intra-session-separated/dba/'
+                            trainingUsers = list(range(1, 19))
+                            for subject in trainingUsers:
+                                print("subject: " + str(subject))
+                                trainingUsers = [subject]
+                                testUsers = [subject]
+                                trainingRepetitions = [1, 3, 5, 7, 9]
+                                testRepetitions = [2, 4, 6, 8, 10]
+                                testUser=subject
+                                if training == 'pre-training':
+                                    preTrainingModel(trainingUsers=trainingUsers,
+                                        testUsers=testUsers,
+                                        allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                        trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                        allNumOfValidationSamples=allNumOfValidationSamples,
+                                        validationStepsPerEpoch=validationStepsPerEpoch,
+                                        amountOfRepetitions=5,
+                                        amountOfGestures=amountOfGestures,
+                                        preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                        trial=trial,
+                                        batchSize=batchSize,
+                                        totalGestures=totalGestures,
+                                        totalRepetitions=5,
+                                        directory=directory,
+                                        testUser=testUser,
+                                        workingDirectory=workingDirectory,
+                                        trainingDataset='dba',
+                                        testDataset='dba',
+                                        trainingRepetitions=trainingRepetitions,
+                                        testRepetitions=testRepetitions,
+                                        number_of_classes=number_of_classes,
+                                        saveCheckpoints=False)
+                        
+generalScenario(validation='intra-session-separated', training='pre-training')
+===== model-dbb.py : ENTRYPOINT / TAIL =====
+14:onTpu = False
+16:    onTpu = True
+20:if onTpu: # in Colab TPU
+329:    if onTpu:
+402:    if onTpu:
+474:def preTrainingModel(trainingUsers,
+550:        if onTpu:
+588:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+748:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+771:                                adaptModel(fineTuneUsers=fineTuneUsers,
+805:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+835:                                adaptModel(fineTuneUsers=fineTuneUsers,
+870:                            preTrainingModel(trainingUsers=trainingUsers,
+893:                            adaptModel(fineTuneUsers=fineTuneUsers,
+925:                            preTrainingModel(trainingUsers=trainingUsers,
+955:                            adaptModel(fineTuneUsers=fineTuneUsers,
+989:                            preTrainingModel(trainingUsers=trainingUsers,
+1027:                                preTrainingModel(trainingUsers=trainingUsers,
+
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dbb-1st',
+								testDataset='dbb-2nd',
+								trainingRepetitions=None,
+								testRepetitions=None,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=True)
+                        elif training == 'fine-tuning':
+                            adaptModel(fineTuneUsers=fineTuneUsers,
+                                testUsers=testUsers,
+                                allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=amountOfRepetitions,
+                                amountOfGestures=amountOfGestures,
+                                numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=totalRepetitions,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dbb-2nd',
+								testDataset='dbb-2nd',
+								trainingRepetitions=None,
+								testRepetitions=None,
+                                number_of_classes=number_of_classes)
+                    elif validation == 'inter-session-split':
+                        trainingUsers = list(range(1, 11))
+                        testUsers = list(range(11, 21))
+                        directory = baseDrive+"data/dbb"
+                        workingDirectory = baseDrive+'data/inter-session-split/dbb/'
+                        testUser='2ndSession'
+                        if training == 'pre-training':
+                            allNumOfTrainingSamples = 10 * 8 * 10 * ((1000-mean+1-seq_len)//stride + 1)
+                            trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                            allNumOfValidationSamples = 10 * 8 * 10 * ((1000-mean+1-seq_len)//stride + 1)
+                            validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=10,
+                                amountOfGestures=8,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=8,
+                                totalRepetitions=10,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dbb-1st',
+								testDataset='dbb-2nd',
+								trainingRepetitions=None,
+								testRepetitions=None,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=True)
+                        elif training == 'fine-tuning':
+                            fineTuneUsers = list(range(11, 21))
+                            allNumOfFineTuningSamples = 10 * amountOfGestures * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                            fineTuningStepsPerEpoch = allNumOfValidationSamples // batchSize
+                            allNumOfValidationSamples = 10 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                            validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                            fineTuneRepetitions = [1, 3, 5, 7, 9]
+                            testRepetitions = [2, 4, 6, 8, 10]
+                            adaptModel(fineTuneUsers=fineTuneUsers,
+                                testUsers=testUsers,
+                                allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dbb-2nd',
+								testDataset='dbb-2nd',
+								trainingRepetitions=fineTuneRepetitions,
+								testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes)
+                    elif validation == 'intra-session':
+                        allNumOfValidationSamples = 10 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 10 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/dbb"
+                        workingDirectory = baseDrive+'data/intra-session/dbb/'
+                        trainingUsers = list(range(11, 21))
+                        testUsers = list(range(11, 21))
+                        trainingRepetitions = [1, 3, 5, 7, 9]
+                        testRepetitions = [2, 4, 6, 8, 10]
+                        testUser='evenRepetitions'
+                        if training == 'pre-training':
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='dbb-2nd',
+								testDataset='dbb-2nd',
+								trainingRepetitions=trainingRepetitions,
+								testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=False)
+                    elif validation == 'intra-session-separated':
+                        allNumOfValidationSamples = 1 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 1 * 8 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/dbb"
+                        workingDirectory = baseDrive+'data/intra-session-separated/dbb/'
+                        trainingUsers = list(range(11, 21))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            trainingRepetitions = [1, 3, 5, 7, 9]
+                            testRepetitions = [2, 4, 6, 8, 10]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='dbb-2nd',
+                                    testDataset='dbb-2nd',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes)
+                        
+generalScenario(validation='inter-subject-split', training='pre-training')
+generalScenario(validation='inter-session-split', training='pre-training')
+generalScenario(validation='inter-subject-split', training='fine-tuning')
+generalScenario(validation='inter-session-split', training='fine-tuning')
+===== model-dbc.py : ENTRYPOINT / TAIL =====
+14:onTpu = False
+16:    onTpu = True
+20:if onTpu: # in Colab TPU
+396:    if onTpu:
+469:    if onTpu:
+537:def preTrainingModel(trainingUsers,
+614:        if onTpu:
+652:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+800:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+823:                                adaptModel(fineTuneUsers=fineTuneUsers,
+857:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+887:                                adaptModel(fineTuneUsers=fineTuneUsers,
+921:                            preTrainingModel(trainingUsers=trainingUsers,
+959:                                preTrainingModel(trainingUsers=trainingUsers,
+
+                                    workingDirectory=workingDirectory,
+									trainingDataset='dbc',
+									testDataset='dbc',
+									trainingRepetitions=None,
+									testRepetitions=None,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=True)
+                            elif training == 'fine-tuning':
+                                adaptModel(fineTuneUsers=fineTuneUsers,
+                                    testUsers=testUsers,
+                                    allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                    fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=amountOfRepetitions,
+                                    amountOfGestures=amountOfGestures,
+                                    numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=totalRepetitions,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='dbc',
+									testDataset='dbc',
+									trainingRepetitions=None,
+									testRepetitions=None,
+                                    number_of_classes=number_of_classes)
+                    if validation == 'inter-subject-split':
+                        directory = baseDrive+"data/dbc"
+                        workingDirectory = baseDrive+'data/inter-subject-split/dbc/'
+                        trainingUsers = list(range(1, 11))
+                        for testUser in trainingUsers: # LOSOCV for inter-subject validation
+                            testUsers = [testUser]
+                            if training == 'pre-training':
+                                currentTrainingUsers = trainingUsers.copy()
+                                currentTrainingUsers.remove(testUser)
+                                allNumOfTrainingSamples = 9 * 12 * 10 * ((1000-mean+1-seq_len)//stride + 1)
+                                trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                                allNumOfValidationSamples = 1 * 12 * 10 * ((1000-mean+1-seq_len)//stride + 1)
+                                validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                                preTrainingModel(trainingUsers=currentTrainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=10,
+                                    amountOfGestures=12,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=12,
+                                    totalRepetitions=10,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='dbc',
+									testDataset='dbc',
+									trainingRepetitions=None,
+									testRepetitions=None,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=True)
+                            elif training == 'fine-tuning':
+                                trainingRepetitions = [1, 3, 5, 7, 9]
+                                testRepetitions = [2, 4, 6, 8, 10]
+                                fineTuneUsers = [testUser]
+                                allNumOfFineTuningSamples = 1 * amountOfGestures * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                                fineTuningStepsPerEpoch = allNumOfFineTuningSamples // batchSize
+                                allNumOfValidationSamples = 1 * 12 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                                validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                                adaptModel(fineTuneUsers=fineTuneUsers,
+                                    testUsers=testUsers,
+                                    allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                    fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='dbc',
+									testDataset='dbc',
+									trainingRepetitions=trainingRepetitions,
+									testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes)
+                    elif validation == 'intra-session':
+                        allNumOfValidationSamples = 10 * 12 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 10 * 12 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/dbc"
+                        workingDirectory = baseDrive+'data/intra-session/dbc/'
+                        trainingUsers = list(range(1, 11))
+                        testUsers = list(range(1, 11))
+                        trainingRepetitions = [1, 3, 5, 7, 9]
+                        testRepetitions = [2, 4, 6, 8, 10]
+                        testUser='evenRepetitions'
+                        if training == 'pre-training':
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+                                trainingDataset='dbc',
+                                testDataset='dbc',
+                                trainingRepetitions=trainingRepetitions,
+                                testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=False)
+                    elif validation == 'intra-session-separated':
+                        allNumOfValidationSamples = 1 * 12 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 1 * 12 * 5 * ((1000-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/dbc"
+                        workingDirectory = baseDrive+'data/intra-session-separated/dbc/'
+                        trainingUsers = list(range(1, 11))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            trainingRepetitions = [1, 3, 5, 7, 9]
+                            testRepetitions = [2, 4, 6, 8, 10]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='dbc',
+                                    testDataset='dbc',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=False)
+
+#generalScenario(validation='intra-session-separated', training='pre-training')
+generalScenario(validation='inter-subject-split', training='pre-training')
+generalScenario(validation='inter-subject-split', training='fine-tuning')
+===== model-ninapro-g12.py : ENTRYPOINT / TAIL =====
+14:onTpu = False
+16:    onTpu = True
+20:if onTpu: # in Colab TPU
+305:    if onTpu:
+378:    if onTpu:
+411:def preTrainingModel(trainingUsers,
+487:        if onTpu:
+525:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+683:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+706:                                adaptModel(fineTuneUsers=fineTuneUsers,
+741:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+775:                                adaptModel(fineTuneUsers=fineTuneUsers,
+810:                            preTrainingModel(trainingUsers=trainingUsers,
+851:                                preTrainingModel(trainingUsers=trainingUsers,
+892:                                preTrainingModel(trainingUsers=trainingUsers,
+
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=12,
+                                    totalRepetitions=10,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='db1',
+									testDataset='db1',
+									trainingRepetitions=None,
+									testRepetitions=None,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=True)
+                            elif training == 'fine-tuning':
+                                batchSize = 180
+                                trainingRepetitions = [0, 2, 4, 6, 8]
+                                testRepetitions = [1, 3, 5, 7, 9]
+                                # From the Chinese paper:
+                                #trainingRepetitions = [0, 2, 3, 4, 8]
+                                #testRepetitions = [1, 5, 6, 7, 9]
+                                fineTuneUsers = [testUser]
+                                allNumOfFineTuningSamples = 1 * amountOfGestures * 5 * ((180-mean+1-seq_len)//stride + 1)
+                                fineTuningStepsPerEpoch = allNumOfFineTuningSamples // batchSize
+                                allNumOfValidationSamples = 1 * 12 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                                validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                                adaptModel(fineTuneUsers=fineTuneUsers,
+                                    testUsers=testUsers,
+                                    allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                    fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='db1',
+									testDataset='db1',
+									trainingRepetitions=trainingRepetitions,
+									testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes)
+                    elif validation == 'intra-session':
+                        batchSize = 1080
+                        allNumOfValidationSamples = 27 * 12 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 27 * 12 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-sl150-g12/db1/'
+                        trainingUsers = list(range(0, 27))
+                        trainingUsers = list(range(0, 27))
+                        trainingRepetitions = [0, 2, 4, 6, 8]
+                        testRepetitions = [1, 3, 5, 7, 9]
+                        testUser='evenRepetitions'
+                        if training == 'pre-training':
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='db1',
+								testDataset='db1',
+								trainingRepetitions=trainingRepetitions,
+								testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=False)
+                    elif validation == 'intra-session-separated':
+                        batchSize = 180
+                        allNumOfValidationSamples = 1 * 12 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 1 * 12 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-separated-sl150-g12/db1/'
+                        trainingUsers = list(range(0, 27))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            # Kinaiake:
+                            # [0, 2, 3, 5, 7, 8, 9], [1, 4, 6]
+                            trainingRepetitions = [0, 2, 4, 6, 8]
+                            testRepetitions = [1, 3, 5, 7, 9]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='db1',
+                                    testDataset='db1',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=False)
+                    elif validation == 'intra-session-separated-70t':
+                        batchSize = 108
+                        allNumOfValidationSamples = 1 * 12 * 7 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 1 * 12 * 3 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-separated-sl150-g12-70t/db1/'
+                        trainingUsers = list(range(0, 27))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            # Kinaiake:
+                            # [0, 2, 3, 5, 7, 8, 9], [1, 4, 6]
+                            trainingRepetitions = [0, 1, 2, 3, 4, 5, 6]
+                            testRepetitions = [7, 8, 9]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='db1',
+                                    testDataset='db1',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=False)
+                        
+generalScenario(validation='inter-subject-split', training='pre-training')
+generalScenario(validation='inter-subject-split', training='fine-tuning')
+#generalScenario(validation='inter-subject', training='pre-training')
+#generalScenario(validation='inter-subject', training='fine-tuning')
+#generalScenario(validation='intra-session-separated', training='pre-training')
+===== model-ninapro-g8.py : ENTRYPOINT / TAIL =====
+14:onTpu = False
+16:    onTpu = True
+20:if onTpu: # in Colab TPU
+306:    if onTpu:
+379:    if onTpu:
+412:def preTrainingModel(trainingUsers,
+488:        if onTpu:
+526:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+672:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+695:                                adaptModel(fineTuneUsers=fineTuneUsers,
+730:                                preTrainingModel(trainingUsers=currentTrainingUsers,
+764:                                adaptModel(fineTuneUsers=fineTuneUsers,
+799:                            preTrainingModel(trainingUsers=trainingUsers,
+838:                                preTrainingModel(trainingUsers=trainingUsers,
+879:                                preTrainingModel(trainingUsers=trainingUsers,
+
+                                    amountOfGestures=8,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=8,
+                                    totalRepetitions=10,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='db1',
+									testDataset='db1',
+									trainingRepetitions=None,
+									testRepetitions=None,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=True)
+                            elif training == 'fine-tuning':
+                                batchSize = 180
+                                trainingRepetitions = [0, 2, 4, 6, 8]
+                                testRepetitions = [1, 3, 5, 7, 9]
+                                # From the Chinese paper:
+                                #trainingRepetitions = [0, 2, 3, 4, 8]
+                                #testRepetitions = [1, 5, 6, 7, 9]
+                                fineTuneUsers = [testUser]
+                                allNumOfFineTuningSamples = 1 * amountOfGestures * 5 * ((180-mean+1-seq_len)//stride + 1)
+                                fineTuningStepsPerEpoch = allNumOfFineTuningSamples // batchSize
+                                allNumOfValidationSamples = 1 * 8 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                                validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                                adaptModel(fineTuneUsers=fineTuneUsers,
+                                    testUsers=testUsers,
+                                    allNumOfFineTuningSamples=allNumOfFineTuningSamples,
+                                    fineTuningStepsPerEpoch=fineTuningStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    numberOfFineTuningEpochs=numberOfFineTuningEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+									trainingDataset='db1',
+									testDataset='db1',
+									trainingRepetitions=trainingRepetitions,
+									testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes)
+                    elif validation == 'intra-session':
+                        batchSize = 1080
+                        allNumOfValidationSamples = 27 * 8 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 27 * 8 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-sl150-g8/db1/'
+                        trainingUsers = list(range(0, 27))
+                        trainingUsers = list(range(0, 27))
+                        trainingRepetitions = [0, 2, 4, 6, 8]
+                        testRepetitions = [1, 3, 5, 7, 9]
+                        testUser='evenRepetitions'
+                        if training == 'pre-training':
+                            preTrainingModel(trainingUsers=trainingUsers,
+                                testUsers=testUsers,
+                                allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                allNumOfValidationSamples=allNumOfValidationSamples,
+                                validationStepsPerEpoch=validationStepsPerEpoch,
+                                amountOfRepetitions=5,
+                                amountOfGestures=amountOfGestures,
+                                preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                trial=trial,
+                                batchSize=batchSize,
+                                totalGestures=totalGestures,
+                                totalRepetitions=5,
+                                directory=directory,
+                                testUser=testUser,
+                                workingDirectory=workingDirectory,
+								trainingDataset='db1',
+								testDataset='db1',
+								trainingRepetitions=trainingRepetitions,
+								testRepetitions=testRepetitions,
+                                number_of_classes=number_of_classes,
+                                saveCheckpoints=False)
+                    elif validation == 'intra-session-separated':
+                        batchSize = 120
+                        allNumOfValidationSamples = 1 * 8 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        allNumOfTrainingSamples = 1 * 8 * 5 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-separated-sl150-g8/db1/'
+                        trainingUsers = list(range(0, 27))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            trainingRepetitions = [0, 2, 4, 6, 8]
+                            testRepetitions = [1, 3, 5, 7, 9]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='db1',
+                                    testDataset='db1',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=False)
+                    elif validation == 'intra-session-separated-70t':
+                        batchSize = 24
+                        allNumOfTrainingSamples = 1 * 8 * 7 * ((180-mean+1-seq_len)//stride + 1)
+                        trainingStepsPerEpoch = allNumOfTrainingSamples // batchSize
+                        allNumOfValidationSamples = 1 * 8 * 3 * ((180-mean+1-seq_len)//stride + 1)
+                        validationStepsPerEpoch = allNumOfValidationSamples // batchSize
+                        directory = baseDrive+"data/db1"
+                        workingDirectory = baseDrive+'data/intra-session-separated-sl150-g8-70t/db1/'
+                        trainingUsers = list(range(0, 27))
+                        for subject in trainingUsers:
+                            print("subject: " + str(subject))
+                            trainingUsers = [subject]
+                            testUsers = [subject]
+                            # Kinaiake:
+                            # [0, 2, 3, 5, 7, 8, 9], [1, 4, 6]
+                            trainingRepetitions = [0, 1, 2, 3, 4, 5, 6]
+                            testRepetitions = [7, 8, 9]
+                            testUser=subject
+                            if training == 'pre-training':
+                                preTrainingModel(trainingUsers=trainingUsers,
+                                    testUsers=testUsers,
+                                    allNumOfTrainingSamples=allNumOfTrainingSamples,
+                                    trainingStepsPerEpoch=trainingStepsPerEpoch,
+                                    allNumOfValidationSamples=allNumOfValidationSamples,
+                                    validationStepsPerEpoch=validationStepsPerEpoch,
+                                    amountOfRepetitions=5,
+                                    amountOfGestures=amountOfGestures,
+                                    preTrainingNumOfEpochs=preTrainingNumOfEpochs,
+                                    trial=trial,
+                                    batchSize=batchSize,
+                                    totalGestures=totalGestures,
+                                    totalRepetitions=5,
+                                    directory=directory,
+                                    testUser=testUser,
+                                    workingDirectory=workingDirectory,
+                                    trainingDataset='db1',
+                                    testDataset='db1',
+                                    trainingRepetitions=trainingRepetitions,
+                                    testRepetitions=testRepetitions,
+                                    number_of_classes=number_of_classes,
+                                    saveCheckpoints=False)
+                        
+#generalScenario(validation='inter-subject-split', training='pre-training')
+#generalScenario(validation='inter-subject-split', training='fine-tuning')
+#generalScenario(validation='inter-subject', training='pre-training')
+#generalScenario(validation='inter-subject', training='fine-tuning')
+generalScenario(validation='intra-session-separated-70t', training='pre-training')

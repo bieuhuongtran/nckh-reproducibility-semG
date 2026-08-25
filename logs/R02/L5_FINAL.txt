@@ -1,0 +1,79 @@
+===== R02 L5_PRESERVATION_VERIFICATION =====
+
+Status: PRESENT
+
+Audited repository:
+https://github.com/ketyi/2SRNN.git
+
+Audited branch:
+master
+
+Audited HEAD:
+bef986f47f92b7202967e3bf779905839ea52a24
+
+Publication-results commit:
+9df4c7416e6d3c67be550ba244bdcda343b0617b
+
+Publication-results commit subject:
+Committing the original version of the code I used to get the
+results in publication
+
+===== ARTIFACT PRESERVATION =====
+
+The audited Git working tree is clean.
+
+Git object verification:
+git fsck completed without reported errors.
+
+The remote repository remained reachable during the audit.
+
+Remote HEAD:
+bef986f47f92b7202967e3bf779905839ea52a24
+
+Remote master:
+bef986f47f92b7202967e3bf779905839ea52a24
+
+Thus the remotely preserved repository state matches the exact
+commit audited locally.
+
+===== PUBLICATION SOURCE VERIFICATION =====
+
+Differences between the author-identified publication-results
+commit and the audited HEAD are limited to:
+
+- README.md modified
+- paper_image.png added
+
+No Python source files differ between:
+
+9df4c7416e6d3c67be550ba244bdcda343b0617b
+
+and
+
+bef986f47f92b7202967e3bf779905839ea52a24
+
+Therefore the executable Python source at the audited HEAD is
+identical to the source in the author-identified publication-results
+commit.
+
+===== ARTIFACT HASHES =====
+
+README.md:
+70f113165947ef4da1c0e6d7f3ce33b41646065252724201f874bdfa7f533eee
+
+model-dbb.py:
+ade4aa9fe8864c64d874258b3567dffd7d4a12ad8730441586a11d5196fa2f28
+
+===== AUDIT INTEGRITY =====
+
+Compatibility shims and runtime path redirection used during later
+execution attempts were stored outside the artifact repository.
+
+The original R02 artifact repository remained unchanged throughout
+the audit.
+
+Data preservation and data availability limitations are evaluated
+separately under L3_DATA_MODEL_PROVENANCE and do not alter the
+preservation status of the version-controlled code artifact.
+
+L5_PRESERVATION_VERIFICATION = PRESENT

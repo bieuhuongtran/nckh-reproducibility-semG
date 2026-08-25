@@ -1,0 +1,25 @@
+===== R02 L1 CODE IDENTITY =====
+
+===== REMOTE =====
+origin	https://github.com/ketyi/2SRNN.git (fetch)
+origin	https://github.com/ketyi/2SRNN.git (push)
+
+===== EXACT COMMIT =====
+bef986f47f92b7202967e3bf779905839ea52a24
+
+===== BRANCH =====
+master
+
+===== TAGS =====
+
+===== WORKING TREE =====
+
+===== TOP LEVEL =====
+./dbb_lineChart.ipynb
+./model-dba.py
+./model-dbb.py
+./model-dbc.py
+./model-ninapro-g12.py
+./model-ninapro-g8.py
+./paper_image.png
+./README.md

@@ -1,0 +1,16 @@
+===== R02 L2 CURRENT RUNTIME PROBE =====
+
+===== PYTHON =====
+/home/bieuhuong/miniconda3/bin/python
+Python 3.10.20
+
+===== ENVIRONMENT ASSUMPTIONS =====
+python_executable = /home/bieuhuong/miniconda3/bin/python
+python_version = 3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]
+SSH_CONNECTION_present = False
+COLAB_TPU_ADDR_present = False
+tensorflow = FAIL ModuleNotFoundError: No module named 'tensorflow'
+keras = FAIL ModuleNotFoundError: No module named 'keras'
+numpy = FAIL ModuleNotFoundError: No module named 'numpy'
+scipy = FAIL ModuleNotFoundError: No module named 'scipy'
+matplotlib = FAIL ModuleNotFoundError: No module named 'matplotlib'

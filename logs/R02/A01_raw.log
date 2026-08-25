@@ -1,0 +1,19 @@
+===== R02 ATTEMPT A01 =====
+Attempt_ID: A01
+Command: python model-dbb.py
+Intervention: compatibility environment reconstruction
+Source_Code_Changed: NO
+Environment_Spec_Changed: YES
+Data_Changed: NO
+Command_Changed: NO
+
+===== EXECUTION =====
+Traceback (most recent call last):
+  File "model-dbb.py", line 34, in <module>
+    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+  File "/home/bieuhuong/miniconda3/envs/r02_compat/lib/python3.6/os.py", line 669, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'SSH_CONNECTION'
+
+===== EXIT =====
+EXIT_CODE=1

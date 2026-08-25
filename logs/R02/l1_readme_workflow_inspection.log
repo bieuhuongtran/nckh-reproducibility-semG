@@ -1,0 +1,280 @@
+===== R02 README =====
+     1	# 2SRNN
+     2	
+     3	Domain Adaption for sEMG-based Gesture Recognition with Recurrent Neural Networks
+     4	
+     5	This is the source code of our 2-Stage Recurrent Neural Network (2SRNN) domain adaptation model in the publication (https://arxiv.org/abs/1901.06958) published at IJCNN 2019 (https://doi.org/10.1109/ijcnn.2019.8852018).
+     6	
+     7	[![N|Solid](paper_image.png)](https://arxiv.org/abs/1901.06958)
+
+===== IMPORTS / DATA / MODEL REFERENCES =====
+README.md:5:This is the source code of our 2-Stage Recurrent Neural Network (2SRNN) domain adaptation model in the publication (https://arxiv.org/abs/1901.06958) published at IJCNN 2019 (https://doi.org/10.1109/ijcnn.2019.8852018).
+model-dba.py:1:import tensorflow as tf
+model-dba.py:2:import os
+model-dba.py:3:import numpy as np
+model-dba.py:4:import time
+model-dba.py:5:import sys
+model-dba.py:6:from random import randint, sample
+model-dba.py:7:from collections import Counter, OrderedDict
+model-dba.py:8:import subprocess
+model-dba.py:9:import io
+model-dba.py:10:import scipy.io
+model-dba.py:11:import math
+model-dba.py:12:import matplotlib.pyplot as plt
+model-dba.py:21:    from google.colab import drive
+model-dba.py:22:    from IPython.lib import backgroundjobs as bg
+model-dba.py:23:    from tensorflow.python.keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+model-dba.py:24:    from tensorflow.python.keras.models import Sequential, load_model
+model-dba.py:25:    from tensorflow.python.keras.layers.core import Dropout
+model-dba.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+model-dba.py:27:    from tensorflow.python.keras import backend as K
+model-dba.py:28:    from tensorflow.python.keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+model-dba.py:29:    from tensorflow.python.keras.utils import to_categorical, multi_gpu_model
+model-dba.py:30:    baseDrive = '/content/drive/My Drive/data/capgMyo/'
+model-dba.py:31:    drive.mount('/content/drive')
+model-dba.py:32:else: # on GPU
+model-dba.py:33:    import os
+model-dba.py:34:    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+model-dba.py:35:        os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+model-dba.py:36:        os.environ["CUDA_VISIBLE_DEVICES"]="1,2,3,4,5,6,7"
+model-dba.py:37:    from keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+model-dba.py:38:    from keras.models import Sequential, load_model
+model-dba.py:39:    from keras.layers.core import Dropout
+model-dba.py:40:    from keras import initializers, optimizers, regularizers, constraints
+model-dba.py:41:    from keras import backend as K
+model-dba.py:42:    from keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+model-dba.py:43:    from keras.utils import to_categorical, multi_gpu_model
+model-dba.py:45:    from clr_callback import *
+model-dba.py:46:    baseDrive = '/home/istvan/capgMyo/'
+model-dba.py:55:def toTpuModel(model):
+model-dba.py:56:  # This address identifies the TPU we'll use when configuring TensorFlow.
+model-dba.py:60:  tpu_model = tf.contrib.tpu.keras_to_tpu_model(
+model-dba.py:61:    model,
+model-dba.py:65:  #tpu_model.summary()
+model-dba.py:67:  return tpu_model
+model-dba.py:69:def toMultiGpuModel(model):
+model-dba.py:71:        gpu_model = multi_gpu_model(model)
+model-dba.py:72:        return gpu_model
+model-dba.py:74:        print("gpu_model error")
+model-dba.py:85:        Keras Layer that implements an Attention mechanism for temporal data.
+model-dba.py:95:        Note: The layer has been tested with Keras 1.x
+model-dba.py:99:            model.add(LSTM(64, return_sequences=True))
+model-dba.py:100:            model.add(Attention())
+model-dba.py:122:        self.W = self.add_weight(shape=(int(input_shape[-1]),), #, self.output_dim)
+model-dba.py:124:                                 name='{}_W'.format(self.name),
+model-dba.py:128:            self.b = self.add_weight(shape=(int(input_shape[1]),),
+model-dba.py:130:                                     name='{}_b'.format(self.name),
+model-dba.py:162:        weighted_input = x * K.expand_dims(a)
+model-dba.py:164:        result = K.sum(weighted_input, axis=1)
+model-dba.py:195:    dataset,
+model-dba.py:202:    # DBA:
+model-dba.py:205:    if dataset == 'dba':
+model-dba.py:230:                    fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+model-dba.py:260:def buildModel(classes, features, cellNeurons, cellDropout, denseDropout, denseNeurons, sequenceLength, stacked=False, bidirectional=False, l2=0.0):
+model-dba.py:261:    model = Sequential()
+model-dba.py:262:    model.add(TimeDistributed(Dense(features,
+model-dba.py:269:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dba.py:270:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dba.py:272:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dba.py:275:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)))
+model-dba.py:276:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dba.py:277:            #model.add(Attention(name='attention', trainable=True))
+model-dba.py:279:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dba.py:280:    model.add(Dense(denseNeurons, name='nn', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dba.py:281:    model.add(Dropout(denseDropout, name='nn_dropout', trainable=True))
+model-dba.py:282:    model.add(Dense(classes, activation="softmax", name='output_softmax', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dba.py:283:    #model.summary()
+model-dba.py:286:        model.compile(loss="categorical_crossentropy",
+model-dba.py:290:        multi_model = toTpuModel(model)
+model-dba.py:292:        multi_model = toMultiGpuModel(model)
+model-dba.py:293:        multi_model.compile(loss="categorical_crossentropy",
+model-dba.py:297:    return model, multi_model
+model-dba.py:299:class AltModelCheckpoint(ModelCheckpoint):
+model-dba.py:300:    def __init__(self, filepath, alternate_model, **kwargs):
+model-dba.py:302:        Additional keyword args are passed to ModelCheckpoint; see those docs for information on what args are accepted.
+model-dba.py:304:        :param alternate_model: Keras model to save instead of the default. This is used especially when training multi-
+model-dba.py:305:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+model-dba.py:306:                                "template model" to be saved each checkpoint.
+model-dba.py:307:        :param kwargs:          Passed to ModelCheckpoint.
+model-dba.py:310:        self.alternate_model = alternate_model
+model-dba.py:314:        model_before = self.model
+model-dba.py:315:        self.model = self.alternate_model
+model-dba.py:317:        self.model = model_before
+model-dba.py:319:def getAdaptationModel(modelPath, adaptationVersion, features, seqLen):
+model-dba.py:320:    fineTuneModel = load_model(modelPath)
+model-dba.py:323:    #print(fineTuneModel.optimizer.get_config())
+model-dba.py:324:    #print(dir(fineTuneModel.optimizer))
+model-dba.py:325:    #print(fineTuneModel.optimizer.lr)
+model-dba.py:327:    fineTuneModel.get_layer('td').trainable = True
+model-dba.py:329:        fineTuneModel.get_layer('td').activation = 'relu'
+model-dba.py:330:    fineTuneModel.get_layer('rnn').trainable = False
+model-dba.py:331:    if fineTuneModel.get_layer('rnn_2nd_layer') != None:
+model-dba.py:332:        fineTuneModel.get_layer('rnn_2nd_layer').trainable = False
+model-dba.py:333:    fineTuneModel.get_layer('nn').trainable = False
+model-dba.py:334:    fineTuneModel.get_layer('nn_dropout').trainable = False
+model-dba.py:335:    fineTuneModel.get_layer('output_softmax').trainable = False
+model-dba.py:338:        fineTuneModel.get_layer('td').activation = 'relu'
+model-dba.py:339:        fineTuneModel.name = "existingModel"
+model-dba.py:340:        newModel = Sequential()
+model-dba.py:341:        newModel.add(TimeDistributed(Dense(features,
+model-dba.py:345:        newModel.add(fineTuneModel)
+model-dba.py:346:        fineTuneModel = newModel
+model-dba.py:348:        fineTuneModel.get_layer('td').activation = 'relu'
+model-dba.py:349:        fineTuneModel.name = "existingModel"
+model-dba.py:350:        newModel = Sequential()
+model-dba.py:351:        newModel.add(TimeDistributed(Dense(10*features,
+model-dba.py:355:        newModel.add(fineTuneModel)
+model-dba.py:356:        fineTuneModel = newModel
+model-dba.py:359:        multiFineTuneModel.compile(loss="categorical_crossentropy",
+model-dba.py:362:        multiFineTuneModel = toTpuModel(fineTuneModel)
+model-dba.py:364:        multiFineTuneModel = toMultiGpuModel(fineTuneModel)
+model-dba.py:365:        multiFineTuneModel.compile(loss="categorical_crossentropy",
+model-dba.py:370:    #print(fineTuneModel.optimizer.get_config())
+model-dba.py:371:    #print(dir(fineTuneModel.optimizer))
+model-dba.py:372:    #print(fineTuneModel.optimizer.lr)
+model-dba.py:374:    return fineTuneModel, multiFineTuneModel
+model-dba.py:379:def getBestModel(testUser, workingDirectory):
+model-dba.py:382:    print('\nBest pre-trained model to start with: ' + str(best))
+model-dba.py:385:class WeightsNorm(Callback):
+model-dba.py:388:        print(str(math.sqrt(sum(np.sum(K.get_value(w)) for w in self.model.optimizer.weights))) + '\n')
+model-dba.py:391:def checkdataStatistics():
+model-dba.py:392:    directory = "/home/istvan/capgMyo/data/dbb"
+model-dba.py:400:                fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+model-dba.py:430:def preTrainingModel(trainingUsers,
+model-dba.py:446:		trainingDataset,
+model-dba.py:447:		testDataset,
+model-dba.py:451:        saveCheckpoints):
+model-dba.py:453:    base_model, multi_model = buildModel(classes=number_of_classes,
+model-dba.py:483:                                                            dataset=trainingDataset,
+model-dba.py:499:                                                            dataset=testDataset,
+model-dba.py:505:    if saveCheckpoints == True:
+model-dba.py:507:            modelCheckpoint = ModelCheckpoint(filepath, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+model-dba.py:509:            modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+model-dba.py:510:        callbacks_list = [modelCheckpoint]
+model-dba.py:516:    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+model-dba.py:522:                                        validation_data=my_validation_batch_generator,
+model-dba.py:529:    with open(workingDirectory+"history.csv", "a") as myfile:
+model-dba.py:541:    del base_model, multi_model
+model-dba.py:544:def adaptModel(fineTuneUsers, testUsers, allNumOfFineTuningSamples, fineTuningStepsPerEpoch, amountOfRepetitions, amountOfGestures,
+model-dba.py:555:		trainingDataset,
+model-dba.py:556:		testDataset,
+model-dba.py:561:    base_model, multi_model = getAdaptationModel(modelPath=getBestModel(testUser, workingDirectory), adaptationVersion=1, features=NUMBER_OF_FEATURES, seqLen=seq_len)
+model-dba.py:582:															dataset=trainingDataset,
+model-dba.py:598:															dataset=testDataset,
+model-dba.py:603:    #modelCheckpoint = AltModelCheckpoint(filepath, alternate_model=base_model, monitor='val_acc', verbose=0, save_best_only=True, mode='max')
+model-dba.py:604:    #csv_logger = CSVLogger(workingDirectory+'log_u' + str(testUser) + '-adapted.csv', append=True, separator=',')
+model-dba.py:605:    #callbacks_list = [modelCheckpoint]
+model-dba.py:608:    histories[testUser] = multi_model.fit_generator(generator=my_training_batch_generator,
+model-dba.py:614:                                        validation_data=my_validation_batch_generator,
+model-dba.py:621:    with open(workingDirectory+"history-adapted.csv", "a") as myfile:
+model-dba.py:633:    del base_model, multi_model
+model-dba.py:663:                    # 1020 worked pretty well on GPU
+model-dba.py:678:                        directory = baseDrive+"data/dba"
+model-dba.py:679:                        workingDirectory = baseDrive+'data/intra-session/dba/'
+model-dba.py:686:                            preTrainingModel(trainingUsers=trainingUsers,
+model-dba.py:702:								trainingDataset='dba',
+model-dba.py:703:								testDataset='dba',
+model-dba.py:707:                                saveCheckpoints=False)
+model-dba.py:713:                            directory = baseDrive+"data/dba"
+model-dba.py:714:                            workingDirectory = baseDrive+'data/intra-session-separated/dba/'
+model-dba.py:724:                                    preTrainingModel(trainingUsers=trainingUsers,
+model-dba.py:740:                                        trainingDataset='dba',
+model-dba.py:741:                                        testDataset='dba',
+model-dba.py:745:                                        saveCheckpoints=False)
+model-dbb.py:1:import tensorflow as tf
+model-dbb.py:2:import os
+model-dbb.py:3:import numpy as np
+model-dbb.py:4:import time
+model-dbb.py:5:import sys
+model-dbb.py:6:from random import randint, sample
+model-dbb.py:7:from collections import Counter, OrderedDict
+model-dbb.py:8:import subprocess
+model-dbb.py:9:import io
+model-dbb.py:10:import scipy.io
+model-dbb.py:11:import math
+model-dbb.py:12:import matplotlib.pyplot as plt
+model-dbb.py:21:    from google.colab import drive
+model-dbb.py:22:    from IPython.lib import backgroundjobs as bg
+model-dbb.py:23:    from tensorflow.python.keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+model-dbb.py:24:    from tensorflow.python.keras.models import Sequential, load_model
+model-dbb.py:25:    from tensorflow.python.keras.layers.core import Dropout
+model-dbb.py:26:    from tensorflow.python.keras import initializers, optimizers, regularizers, constraints
+model-dbb.py:27:    from tensorflow.python.keras import backend as K
+model-dbb.py:28:    from tensorflow.python.keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+model-dbb.py:29:    from tensorflow.python.keras.utils import to_categorical, multi_gpu_model
+model-dbb.py:30:    baseDrive = '/content/drive/My Drive/data/capgMyo/'
+model-dbb.py:31:    drive.mount('/content/drive')
+model-dbb.py:32:else: # on GPU
+model-dbb.py:33:    import os
+model-dbb.py:34:    if "10.4.17.191" in os.environ["SSH_CONNECTION"]: # MH 8 GPU server / 7
+model-dbb.py:35:        os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
+model-dbb.py:36:        os.environ["CUDA_VISIBLE_DEVICES"]="1,2,3,4,5,6,7"
+model-dbb.py:37:    from keras.layers import Input, LSTM, TimeDistributed, Dense, Bidirectional, GRU, Layer
+model-dbb.py:38:    from keras.models import Sequential, load_model
+model-dbb.py:39:    from keras.layers.core import Dropout
+model-dbb.py:40:    from keras import initializers, optimizers, regularizers, constraints
+model-dbb.py:41:    from keras import backend as K
+model-dbb.py:42:    from keras.callbacks import TensorBoard, ModelCheckpoint, CSVLogger, Callback
+model-dbb.py:43:    from keras.utils import to_categorical, multi_gpu_model
+model-dbb.py:44:    baseDrive = '/home/istvan/capgMyo/'
+model-dbb.py:53:def toTpuModel(model):
+model-dbb.py:54:  # This address identifies the TPU we'll use when configuring TensorFlow.
+model-dbb.py:58:  tpu_model = tf.contrib.tpu.keras_to_tpu_model(
+model-dbb.py:59:    model,
+model-dbb.py:63:  #tpu_model.summary()
+model-dbb.py:65:  return tpu_model
+model-dbb.py:67:def toMultiGpuModel(model):
+model-dbb.py:69:        gpu_model = multi_gpu_model(model)
+model-dbb.py:70:        return gpu_model
+model-dbb.py:72:        print("gpu_model error")
+model-dbb.py:75:def download(db='b', num=20):
+model-dbb.py:77:        name = "http://zju-capg.org/myo/data/db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+model-dbb.py:82:        name = "db"+db+"-preprocessed-" + '{:03d}'.format(i+1) + ".zip"
+model-dbb.py:87:    directory_out = "/home/istvan/capgMyo/data/db"+db
+model-dbb.py:90:            if file.endswith(".mat"):
+model-dbb.py:92:                matFile = scipy.io.loadmat(aFile)
+model-dbb.py:93:                np.save(os.path.join(directory_out, '{:03d}-{:03d}-{:03d}.npy'.format(matFile['subject'][0][0], matFile['gesture'][0][0], matFile['trial'][0][0])), matFile['data'])
+model-dbb.py:98:    Theano and Tensorflow
+model-dbb.py:101:        kernel (): weights
+model-dbb.py:104:    if K.backend() == 'tensorflow':
+model-dbb.py:119:        Keras Layer that implements an Attention mechanism for temporal data.
+model-dbb.py:129:        Note: The layer has been tested with Keras 1.x
+model-dbb.py:133:            model.add(LSTM(64, return_sequences=True))
+model-dbb.py:134:            model.add(Attention())
+model-dbb.py:156:        self.W = self.add_weight(shape=(int(input_shape[-1]),), #, self.output_dim)
+model-dbb.py:158:                                 name='{}_W'.format(self.name),
+model-dbb.py:162:            self.b = self.add_weight(shape=(int(input_shape[1]),),
+model-dbb.py:164:                                     name='{}_b'.format(self.name),
+model-dbb.py:196:        weighted_input = x * K.expand_dims(a)
+model-dbb.py:198:        result = K.sum(weighted_input, axis=1)
+model-dbb.py:229:    dataset,
+model-dbb.py:236:    # DBB:
+model-dbb.py:243:    if dataset == 'dbb-1st':
+model-dbb.py:246:    elif dataset == 'dbb-2nd':
+model-dbb.py:249:    elif dataset == 'dbb-all':
+model-dbb.py:274:                    fileName = '{:03d}-{:03d}-{:03d}.npy'.format(i, j, k)
+model-dbb.py:304:def buildModel(classes, features, cellNeurons, cellDropout, denseDropout, denseNeurons, sequenceLength, stacked=False, bidirectional=False, l2=0.0):
+model-dbb.py:305:    model = Sequential()
+model-dbb.py:306:    model.add(TimeDistributed(Dense(features,
+model-dbb.py:313:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dbb.py:314:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dbb.py:316:            model.add(Bidirectional(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)), merge_mode='concat'))
+model-dbb.py:319:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, return_sequences=True, kernel_regularizer=regularizers.l2(l2)))
+model-dbb.py:320:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn_2nd_layer', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dbb.py:321:            #model.add(Attention(name='attention', trainable=True))
+model-dbb.py:323:            model.add(LSTM(cellNeurons, recurrent_dropout=cellDropout, name='rnn', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dbb.py:324:    model.add(Dense(denseNeurons, name='nn', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dbb.py:325:    model.add(Dropout(denseDropout, name='nn_dropout', trainable=True))
+model-dbb.py:326:    model.add(Dense(classes, activation="softmax", name='output_softmax', trainable=True, kernel_regularizer=regularizers.l2(l2)))
+model-dbb.py:327:    #model.summary()
+model-dbb.py:330:        model.compile(loss="categorical_crossentropy",
+
+===== FILE TYPES =====
+dbb_lineChart.ipynb
+model-dba.py
+model-dbb.py
+model-dbc.py
+model-ninapro-g12.py
+model-ninapro-g8.py
+paper_image.png
+README.md

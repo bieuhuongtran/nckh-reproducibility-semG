@@ -1,0 +1,14 @@
+===== R02 COMPATIBILITY ENV SMOKE TEST =====
+Python 3.6.8 :: Anaconda, Inc.
+2026-08-25 10:03:25.342131: I tensorflow/core/platform/cpu_feature_guard.cc:141] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX2 FMA
+2026-08-25 10:03:25.346834: I tensorflow/core/platform/profile_utils/cpu_utils.cc:94] CPU Frequency: 2611200000 Hz
+2026-08-25 10:03:25.347213: I tensorflow/compiler/xla/service/service.cc:150] XLA service 0x571c90da7380 executing computations on platform Host. Devices:
+2026-08-25 10:03:25.347240: I tensorflow/compiler/xla/service/service.cc:158]   StreamExecutor device (0): <undefined>, <undefined>
+Using TensorFlow backend.
+tensorflow = 1.13.1
+keras = 2.2.4
+numpy = 1.16.4
+scipy = 1.2.1
+matplotlib = 2.2.5
+h5py = 2.10.0
+tf_session_test = 1

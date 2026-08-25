@@ -1,0 +1,15 @@
+===== R02 PUBLICATION-CODE HISTORY CHECK =====
+
+===== ORIGINAL-RESULTS COMMIT =====
+commit=9df4c7416e6d3c67be550ba244bdcda343b0617b
+Date=2019-05-07 13:30:26 +0200
+Subject=Committing the original version of the code I used to get the results in publication
+
+===== CHANGES FROM 9df4c74 TO CURRENT HEAD =====
+M	README.md
+A	paper_image.png
+
+===== PYTHON SOURCE CHANGES =====
+
+===== README CHANGES =====
+M	README.md

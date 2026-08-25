@@ -1,0 +1,68 @@
+===== R02 ATTEMPT A01 FINDINGS =====
+
+Attempt_ID: A01
+
+Command:
+python model-dbb.py
+
+Intervention:
+Compatibility environment reconstruction.
+
+Compatibility environment:
+Python 3.6.8
+TensorFlow 1.13.1
+Keras 2.2.4
+NumPy 1.16.4
+SciPy 1.2.1
+Matplotlib 2.2.5
+h5py 2.10.0
+
+Source_Code_Changed: NO
+Environment_Spec_Changed: YES
+Data_Changed: NO
+Command_Changed: NO
+
+Exit_Code: 1
+
+Outcome:
+FAILED_BEFORE_SCIENTIFIC_EXECUTION
+
+Failed_Layer:
+L4_EXPERIMENT_EXECUTION
+
+Failure_Category:
+CODE
+
+Failure_Subtype:
+UNGUARDED_SSH_CONNECTION_ENV_LOOKUP
+
+Observed error:
+KeyError: 'SSH_CONNECTION'
+
+Location:
+model-dbb.py line 34
+
+Relevant source behavior:
+The script directly evaluates:
+
+"10.4.17.191" in os.environ["SSH_CONNECTION"]
+
+without checking whether SSH_CONNECTION exists.
+
+Interpretation:
+The reconstructed compatibility environment successfully passed
+the TensorFlow/Keras import stage.
+
+Execution then stopped because the released source assumes the
+SSH_CONNECTION environment variable exists.
+
+This is a non-scientific runtime-assumption defect and can be
+tested with a minimal external repair without modifying source.
+
+Scientific code reached:
+NO
+
+Intervention for next attempt:
+Provide an empty SSH_CONNECTION environment variable externally.
+
+Artifact source remains unchanged.

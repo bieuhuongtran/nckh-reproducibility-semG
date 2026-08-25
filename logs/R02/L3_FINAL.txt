@@ -1,0 +1,108 @@
+===== R02 L3_DATA_MODEL_PROVENANCE =====
+
+Status: PARTIAL
+
+Principal dataset:
+CapgMyo DB-b / DBB prepared data.
+
+Released source identifies 20 prepared archives:
+
+dbb-preprocessed-001.zip
+...
+dbb-preprocessed-020.zip
+
+URL pattern:
+http://zju-capg.org/myo/data/dbb-preprocessed-NNN.zip
+
+Current availability probe:
+- zju-capg.org DNS resolution failed.
+- All 20 prepared archive probes failed with curl error 6.
+- HTTP status observed: 000.
+- No prepared DBB archive was recoverable from the released URL
+  during the audit.
+
+Repository-contained scientific data:
+ABSENT
+
+Repository-contained pretrained checkpoints:
+ABSENT
+
+The source contains a conversion routine that:
+1. reads .mat files from the prepared archives,
+2. extracts subject, gesture, trial, and data,
+3. writes files as:
+
+NNN-NNN-NNN.npy
+
+The principal training data generator expects this exact .npy
+naming scheme.
+
+Important limitation:
+The external archives are already named "preprocessed".
+The released artifact therefore does not provide a complete
+pipeline for reconstructing the externally prepared DBB data
+from raw acquisition data.
+
+The source preserves dataset-specific normalization constants
+for DBB first-session, second-session, and combined data.
+
+MODEL PROVENANCE
+
+The principal workflow does not require an independently
+released pretrained model for its two-stage experiment.
+
+Stage 1:
+preTrainingModel(...)
+
+creates Keras checkpoints using the pattern:
+
+e{epoch:03d}-a{val_acc:.3f}.hdf5
+
+Stage 2:
+adaptModel(...)
+
+calls getBestModel(...), selects the best Stage-1 checkpoint,
+and loads it with load_model(...).
+
+Thus the Stage-2 model dependency is generated internally by
+Stage 1 of the released workflow rather than downloaded as an
+external pretrained model.
+
+DOWNLOAD HELPER DEFECT
+
+The source imports:
+
+import subprocess
+
+but the download() and unzip() helpers call:
+
+call([...])
+
+without an identified global import:
+
+from subprocess import call
+
+The class method Attention.call(...) is unrelated to these
+unqualified global calls.
+
+Therefore the released download helper is not directly
+executable as written without a non-scientific code-level repair
+such as using subprocess.call(...).
+
+This defect is recorded separately from external data
+availability.
+
+Conclusion:
+Dataset identity, expected file organization, conversion logic,
+normalization constants, and Stage-1-to-Stage-2 model provenance
+are partially preserved.
+
+However:
+- scientific data are not contained in the repository,
+- the released prepared-data host is currently unavailable,
+- the exact prepared archives could not be recovered,
+- the full preprocessing provenance leading to those prepared
+  archives is not released,
+- no independent pretrained checkpoints are preserved.
+
+L3_DATA_MODEL_PROVENANCE = PARTIAL

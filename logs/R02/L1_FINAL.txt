@@ -1,0 +1,72 @@
+===== R02 L1_CODE_IDENTITY =====
+
+Status: PRESENT
+
+Artifact repository:
+https://github.com/ketyi/2SRNN
+
+Exact audited HEAD:
+bef986f47f92b7202967e3bf779905839ea52a24
+
+Branch:
+master
+
+Tags:
+None observed.
+
+Publication-results source commit:
+9df4c7416e6d3c67be550ba244bdcda343b0617b
+
+Commit message:
+Committing the original version of the code I used to get the results in publication
+
+Publication-results commit date:
+2019-05-07 13:30:26 +0200
+
+Source-history verification:
+No Python source files changed between
+9df4c7416e6d3c67be550ba244bdcda343b0617b
+and audited HEAD
+bef986f47f92b7202967e3bf779905839ea52a24.
+
+Only:
+- README.md modified
+- paper_image.png added
+
+Repository contents include:
+- model-dba.py
+- model-dbb.py
+- model-dbc.py
+- model-ninapro-g12.py
+- model-ninapro-g8.py
+- dbb_lineChart.ipynb
+- README.md
+- paper_image.png
+
+No LICENSE file was identified.
+
+No requirements.txt, environment file, Dockerfile,
+or other explicit environment specification was identified.
+
+README identifies the repository as source code for:
+"Domain Adaption for sEMG-based Gesture Recognition with Recurrent Neural Networks"
+published at IJCNN 2019.
+
+Principal workflow selected for audit:
+model-dbb.py
+
+Rationale:
+The released active code performs the paper-relevant two-stage workflow:
+1. pre-training
+2. fine-tuning / domain adaptation
+
+and includes both:
+- inter-subject-split
+- inter-session-split
+
+The script executes experiments directly through active
+generalScenario(...) calls rather than a documented CLI.
+
+Artifact working tree was clean at audit start.
+
+L1_CODE_IDENTITY = PRESENT

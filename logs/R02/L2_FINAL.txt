@@ -1,0 +1,50 @@
+===== R02 L2_EXECUTION_ENVIRONMENT =====
+
+Status: PARTIAL
+
+Environment specification:
+ABSENT
+
+No requirements.txt, environment.yml, Dockerfile,
+or pinned dependency versions were released.
+
+Framework family identified:
+- TensorFlow
+- Keras
+- NumPy
+- SciPy
+- Matplotlib
+
+Historical source uses:
+- tensorflow.python.keras
+- tf.contrib.tpu
+- keras.utils.multi_gpu_model
+- fit_generator
+- val_acc
+
+The released Attention implementation states that it was
+tested with Keras 1.x, but this does not identify the exact
+Keras version used for the published experiments.
+
+Historical notebook evidence indicates:
+- Google Colab
+- Python 3 kernel
+- Python 3.6 runtime path
+
+The source also contains machine-specific assumptions:
+- /home/istvan/capgMyo/
+- SSH_CONNECTION-dependent GPU selection
+- CUDA_VISIBLE_DEVICES
+- Google Drive path under /content/drive/
+
+Exact TensorFlow version: UNKNOWN
+Exact Keras version: UNKNOWN
+Exact CUDA version: UNKNOWN
+Exact cuDNN version: UNKNOWN
+Exact publication-time environment: UNKNOWN
+
+Current audit-host dependency absence is not treated as an
+artifact failure because no exact released environment exists
+from which those dependencies could be faithfully reconstructed.
+
+L2_EXECUTION_ENVIRONMENT = PARTIAL

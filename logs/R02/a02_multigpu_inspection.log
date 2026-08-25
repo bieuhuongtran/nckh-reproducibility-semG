@@ -1,0 +1,43 @@
+===== R02 MULTI-GPU WRAPPER =====
+    45	
+    46	NUMBER_OF_FEATURES = 128
+    47	recurrent_dropout = 0.5
+    48	dropout = 0.5
+    49	number_of_classes = 8
+    50	cellNeurons = 512
+    51	denseNeurons = 512
+    52	
+    53	def toTpuModel(model):
+    54	  # This address identifies the TPU we'll use when configuring TensorFlow.
+    55	  TPU_WORKER = 'grpc://' + tpu
+    56	  tf.logging.set_verbosity(tf.logging.INFO)
+    57	
+    58	  tpu_model = tf.contrib.tpu.keras_to_tpu_model(
+    59	    model,
+    60	    strategy=tf.contrib.tpu.TPUDistributionStrategy(
+    61	      tf.contrib.cluster_resolver.TPUClusterResolver(TPU_WORKER)))
+    62	
+    63	  #tpu_model.summary()
+    64	  
+    65	  return tpu_model
+    66	
+    67	def toMultiGpuModel(model):
+    68	    try:
+    69	        gpu_model = multi_gpu_model(model)
+    70	        return gpu_model
+    71	    except:
+    72	        print("gpu_model error")
+    73	        return None
+    74	
+    75	def download(db='b', num=20):
+
+===== MULTI_GPU REFERENCES =====
+29:    from tensorflow.python.keras.utils import to_categorical, multi_gpu_model
+43:    from keras.utils import to_categorical, multi_gpu_model
+67:def toMultiGpuModel(model):
+69:        gpu_model = multi_gpu_model(model)
+70:        return gpu_model
+72:        print("gpu_model error")
+336:        multi_model = toMultiGpuModel(model)
+349:                                gpu models built with Keras multi_gpu_model(). In that case, you would pass the original
+408:        multiFineTuneModel = toMultiGpuModel(fineTuneModel)

@@ -1,0 +1,35 @@
+===== R02 A01 COMPATIBILITY ENVIRONMENT HYPOTHESIS =====
+
+Purpose:
+Construct a historically plausible compatibility environment
+for execution probing.
+
+This is NOT claimed to be the exact publication environment.
+
+Evidence basis:
+- historical notebook indicates Python 3.6
+- released source uses TensorFlow 1.x-era tf.contrib APIs
+- released source uses standalone Keras
+- keras.utils.multi_gpu_model
+- fit_generator
+- val_acc naming
+- publication-era source commit is from 2019
+
+Selected compatibility hypothesis:
+
+Python     3.6.8
+TensorFlow 1.13.1
+Keras      2.2.4
+NumPy      1.16.4
+SciPy      1.2.1
+Matplotlib 2.2.5
+h5py       2.10.0
+
+Environment:
+r02_compat
+
+Artifact source modification:
+NONE
+
+Exact publication dependency versions remain:
+UNKNOWN
