@@ -1,0 +1,118 @@
+===== R03 PUBLICATION-ERA ALLOW_PICKLE FINDING =====
+
+Execution_Commit:
+a935b31774407fb823714a672dfd713322a8371c
+
+===== OBSERVED PROCESSED DATA =====
+
+A03 generated:
+
+RAW_3DC_train.npy
+RAW_3DC_test.npy
+
+Both are NumPy object arrays with:
+
+dtype = object
+shape = (2, 22, 4)
+
+Under NumPy 1.23.5, released default loading using:
+
+np.load(path)
+
+fails with:
+
+ValueError:
+Object arrays cannot be loaded when allow_pickle=False
+
+Diagnostic loading using:
+
+np.load(path, allow_pickle=True)
+
+succeeds for both train and test.
+
+===== PUBLICATION-ERA SOURCE HISTORY =====
+
+On 2019-10-08, commit:
+
+9bfca0d5deed8d0f75edfc9919f53453ea64b723
+
+explicitly changed:
+
+PrepareAndLoadData/load_prepared_dataset_in_dataframe.py
+
+from:
+
+np.load(...)
+
+to:
+
+np.load(..., allow_pickle=True)
+
+for both RAW_3DC_train.npy and RAW_3DC_test.npy.
+
+Therefore the released developers were explicitly using
+allow_pickle=True for these processed object-array datasets during the
+publication-era development history.
+
+However:
+
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py
+
+continued to use:
+
+np.load(...)
+
+without allow_pickle=True.
+
+Historical inspection shows these unqualified np.load calls throughout
+the publication-era dataloader history and they remain present in the
+study-selected 2019 execution candidate.
+
+===== CLASSIFICATION =====
+
+PUBLICATION_ERA_INTERNAL_LOADER_INCONSISTENCY:
+CONFIRMED
+
+Affected_Component:
+PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py
+
+Data_Corruption:
+NO
+
+A03_Processed_Data_Invalid:
+NO
+
+Reason:
+Both generated object arrays load successfully when the explicitly
+required allow_pickle=True behavior is enabled.
+
+Interpretation:
+The artifact contains inconsistent handling of its own processed
+object-array format.
+
+One publication-era loader explicitly enables allow_pickle=True while
+the neural-network dataloader does not.
+
+Therefore the Stage 2 loading problem cannot be attributed solely to
+the modern audit environment.
+
+===== REPAIR POLICY =====
+
+Direct modification of the artifact source to add allow_pickle=True
+will not be performed silently.
+
+For an artifact-preserving retry, compatibility behavior may be
+provided externally, for example through an auditor-controlled runtime
+shim.
+
+Such a shim must be recorded as an intervention and remain outside the
+artifact repository.
+
+Source_Code_Changed:
+NO
+
+Scientific_Method_Changed:
+NO
+
+A04_Started:
+NO

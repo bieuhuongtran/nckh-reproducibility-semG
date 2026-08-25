@@ -1,0 +1,38 @@
+===== R03 PROCESSED DATA LOAD COMPATIBILITY CHECK =====
+
+===== NUMPY =====
+1.23.5
+
+===== RELEASED NP.LOAD CALLS =====
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/load_learned_and_perform_LDA.py:199:    layers_predictions_single_features = np.load("./lda_predictions/single_features_predictions.npy")
+a935b31774407fb823714a672dfd713322a8371c:LearnFeatures/load_learned_and_perform_LDA.py:200:    layers_predictions_all_features = np.load("./lda_predictions/all_features_predictions.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:23:    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy",allow_pickle=True)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataframe.py:28:    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy",allow_pickle=True)
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:79:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:92:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:115:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:204:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:225:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+a935b31774407fb823714a672dfd713322a8371c:PrepareAndLoadData/load_prepared_dataset_in_dataloaders.py:232:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+===== DEFAULT LOAD: TRAIN =====
+DEFAULT_LOAD_FAILED
+ValueError: Object arrays cannot be loaded when allow_pickle=False
+
+===== DEFAULT LOAD: TEST =====
+DEFAULT_LOAD_FAILED
+ValueError: Object arrays cannot be loaded when allow_pickle=False
+
+===== DIAGNOSTIC LOAD WITH ALLOW_PICKLE =====
+TRAIN ALLOW_PICKLE_SUCCESS
+dtype: object
+shape: (2, 22, 4)
+top-level length: 2
+TEST ALLOW_PICKLE_SUCCESS
+dtype: object
+shape: (2, 22, 4)
+top-level length: 2
+
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        40G   36G  1.5G  97% /

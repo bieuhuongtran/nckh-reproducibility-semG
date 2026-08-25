@@ -1,0 +1,96 @@
+===== R03 ALLOW_PICKLE HISTORY CHECK =====
+
+===== CANDIDATE DATE =====
+Commit: a935b31774407fb823714a672dfd713322a8371c
+Date: 2019-12-03 16:51:30 -0400
+Subject: Update README.md
+
+===== HISTORY OF allow_pickle =====
+9bfca0d5deed8d0f75edfc9919f53453ea64b723 | 2019-10-08 05:09:47 -0300 | Added the preparation stage before the topological data analysis script.  Will implement TDA in the AM.
+
+===== BLAME DATAFRAME LOADER =====
+23:9bfca0d5 (EvanC  2019-10-08 05:09:47 -0300 23)     datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy",allow_pickle=True)
+28:9bfca0d5 (EvanC  2019-10-08 05:09:47 -0300 28)     datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy",allow_pickle=True)
+
+===== BLAME DATALOADER =====
+79:584d709b (Ulysse 2019-10-07 16:34:50 -0300  79)     datasets_train = np.load(path + "/RAW_3DC_train.npy")
+92:cb38965f (Ulysse 2019-10-22 22:32:55 -0300  92)                 datasets_test = np.load(path + "/RAW_3DC_test.npy")
+115:cb38965f (Ulysse 2019-10-22 22:32:55 -0300 115)                 datasets_test = np.load(path + "/RAW_3DC_test.npy")
+204:fdbfcc8d (Ulysse 2019-10-17 20:52:54 -0300 204)     datasets_train = np.load(path + "/RAW_3DC_train.npy")
+225:c8ca2eac (Ulysse 2019-10-07 13:11:19 -0300 225)         datasets_test = np.load(path + "/RAW_3DC_test.npy")
+232:c8ca2eac (Ulysse 2019-10-07 13:11:19 -0300 232)     datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+===== ALL HISTORICAL DATALOADER np.load FORMS =====
+
+----- e97170950a96b0a6ff2ba89158ab92a75f81341c | 2019-10-05 | Pre-training loop finished -----
+58:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+67:    datasets_test = np.load(path + "/RAW_3DC_test.npy")
+
+----- 37bb23dfbb2b732d558d23c2b7e7de6d33b64c46 | 2019-10-06 | Started writing the file to extract the learned features using the mean output of the feature maps -----
+61:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+67:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+----- 07f5ac0ccc6fdae9245c59783f0beffa99ca956f | 2019-10-06 | Feature learning with average feature maps extracted -----
+63:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+70:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+----- cb51fbb1dbbf976e5ef56517e58342eea8b15f3e | 2019-10-07 | Added 33 feature extraction methods -----
+23:    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy")
+28:    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy")
+
+----- c8ca2eaca61766dc851fd9d812a57b6c7fcfb919 | 2019-10-07 | Merge branch 'master' of D:\OneDrive - Université Laval\Doctorat\Fredericton\DeepLearningLinksFeatureEngineering\sEMG_handCraftedVsLearnedFeatures with conflicts. -----
+104:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+111:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+----- 584d709b03028b168b9e73ba9e577b1c55ccbc28 | 2019-10-07 | Regression training loop added. Missing: Graph visualization of regression -----
+67:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+78:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+147:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+154:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+----- fdbfcc8d2f615b989a394a768f8b74cb003d6841 | 2019-10-17 | Guided Back prop added. Visualization of ConvNet + Confusion matrix -----
+67:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+78:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+174:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+195:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+202:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+----- cb38965ffd60f61751e270ea927519295dc31ec2 | 2019-10-22 | Fixed the feature extraction point (was before the nonlinearity) Added features to extract (BC and MFL) and re-generated regression graph -----
+79:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+92:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+115:                datasets_test = np.load(path + "/RAW_3DC_test.npy")
+204:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+225:        datasets_test = np.load(path + "/RAW_3DC_test.npy")
+232:    datasets_train = np.load(path + "/RAW_3DC_train.npy")
+
+===== DATAFRAME allow_pickle INTRODUCING DIFF =====
+PICKLE_COMMIT=9bfca0d5deed8d0f75edfc9919f53453ea64b723
+9bfca0d Added the preparation stage before the topological data analysis script.  Will implement TDA in the AM.
+ PrepareAndLoadData/load_and_perform_TDA.py         | 141 +++++++++++++++++++++
+ .../load_prepared_dataset_in_dataframe.py          |   4 +-
+ 2 files changed, 143 insertions(+), 2 deletions(-)
+commit 9bfca0d5deed8d0f75edfc9919f53453ea64b723
+Author: EvanC <evan.campbell1@unb.ca>
+Date:   Tue Oct 8 05:09:47 2019 -0300
+
+    Added the preparation stage before the topological data analysis script.  Will implement TDA in the AM.
+
+diff --git a/PrepareAndLoadData/load_prepared_dataset_in_dataframe.py b/PrepareAndLoadData/load_prepared_dataset_in_dataframe.py
+index b52aba3..95dcfb8 100644
+--- a/PrepareAndLoadData/load_prepared_dataset_in_dataframe.py
++++ b/PrepareAndLoadData/load_prepared_dataset_in_dataframe.py
+@@ -20,12 +20,12 @@ def get_dataframe(examples_datasets, labels_datasets, number_of_cycle):
+ 
+ 
+ def load_dataframe(number_of_cycle=4):
+-    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy")
++    datasets_train = np.load("../Dataset/processed_dataset/RAW_3DC_train.npy",allow_pickle=True)
+     examples_datasets_train, labels_datasets_train = datasets_train
+ 
+     participants_dataframes_train = get_dataframe(examples_datasets_train, labels_datasets_train, number_of_cycle)
+ 
+-    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy")
++    datasets_test = np.load("../Dataset/processed_dataset/RAW_3DC_test.npy",allow_pickle=True)
+     examples_datasets_test, labels_datasets_test = datasets_test
+ 
+     participants_dataframes_test = get_dataframe(examples_datasets_test, labels_datasets_test, number_of_cycle)
