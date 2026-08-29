@@ -1,0 +1,87 @@
+===== R04 DATA ACCESS FINDING =====
+
+Artifact_ID:
+R04
+
+Released_Dataset_URL:
+http://ieee-dataport.org/1948
+
+Observed_2026_Response:
+HTTP 301 redirect to HTTPS
+followed by HTTP 404
+
+Therefore:
+
+RELEASED_DATA_URL_STATUS:
+BROKEN / STALE
+
+===== LOCAL DATA CHECK =====
+
+No LongTerm 3DC raw dataset was found at:
+
+~/nckh_artifacts/R04_LongTermEMG/datasets
+~/nckh_artifacts/datasets
+~/datasets
+
+Local_Raw_Data:
+ABSENT
+
+===== EXPECTED DATA ROOT =====
+
+Released preprocessing expects:
+
+../../datasets/longterm_dataset_3DC
+
+Expected raw components include:
+
+- 3dc_EMG_gesture_*.txt
+- 3dc_EMG_gesture.txt
+- 3dc_EMG_Timestamp_gesture.txt
+- gesture_asked.txt
+- timestamps.txt
+- arm_positions.pickle
+
+===== PERSISTENT IDENTIFIER =====
+
+An external bibliographic/reuse search identifies the Long-term 3DC
+Dataset persistent DOI as:
+
+10.21227/f5ne-ya31
+
+Dataset citation:
+
+Ulysse Côté-Allard et al.
+Long-term 3DC Dataset.
+IEEE DataPort, 2019.
+
+Important:
+
+The DOI was identified independently of the broken repository URL.
+
+The DOI endpoint has not yet been tested from the audit host.
+
+Therefore:
+
+Dataset_Existence:
+SUPPORTED_BY_EXTERNAL_BIBLIOGRAPHIC_EVIDENCE
+
+Dataset_Current_Download_Access:
+NOT_YET_RESOLVED
+
+DATA_UNAVAILABLE:
+NOT CONCLUDED
+
+===== DISK CONSTRAINT =====
+
+Ubuntu VM free space:
+
+approximately 1.4 GB
+
+Therefore no large dataset download will be attempted on this VM
+without first determining access method and expected size.
+
+Source_Code_Changed:
+NO
+
+Scientific_Training_Started:
+NO

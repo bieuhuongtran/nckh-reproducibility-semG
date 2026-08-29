@@ -1,0 +1,269 @@
+===== R04 L4 PRE-ATTEMPT DECISION =====
+
+Artifact_ID:
+R04
+
+Scientific_Execution_Target:
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+L4_STATUS:
+IN_PROGRESS
+
+===== PRINCIPAL PAPER WORKFLOW =====
+
+The paper-specific raw EMG workflow is not a single independent
+training script.
+
+The released dependency graph is:
+
+LongTerm 3DC raw dataset
+    |
+    v
+prepare_from_raw_dataset.py
+    |
+    +--> LongTermDataset_training_session.pickle
+    |
+    +--> LongTermDataset_evaluation_session.pickle
+    |
+    v
+standard raw TCN fine-tuning
+    |
+    v
+weights_TWO_CYCLES_normal_training_fine_tuning
+    |
+    v
+TADANN transfer/adaptation training
+    |
+    v
+weights_TL_Two_Cycles_Recalibration
+    |
+    +--> training-session TADANN testing
+    |
+    v
+evaluation-session TADANN testing
+    |
+    v
+reported accuracy / prediction outputs
+
+
+===== STAGE 1 - PREPROCESSING =====
+
+Entry point:
+
+LongTermClassificationMain/
+PrepareAndLoadDataLongTerm/
+prepare_from_raw_dataset.py
+
+Expected raw path:
+
+../../datasets/longterm_dataset_3DC
+
+Produced derived artifacts:
+
+../Processed_datasets/
+LongTermDataset_training_session.pickle
+
+../Processed_datasets/
+LongTermDataset_evaluation_session.pickle
+
+
+===== STAGE 2 - BASELINE TRAINING =====
+
+Entry point:
+
+LongTermClassificationMain/
+TrainingsAndEvaluations/
+ForTrainingSessions/
+train_network_standard_training.py
+
+Observed configuration:
+
+filter_size = (4, 10)
+num_kernels = [16, 32, 64]
+
+Training call:
+
+train_raw_TCN_fine_tuning(...)
+
+number_of_cycle_for_first_training = 3
+number_of_cycles_rest_of_training = 3
+
+Output directory:
+
+../weights_TWO_CYCLES_normal_training_fine_tuning
+
+This baseline stage is a prerequisite for later adaptation workflows.
+
+
+===== STAGE 3 - DOMAIN ADAPTATION COMPARISON =====
+
+Entry point:
+
+ForTrainingSessions/train_network_DA.py
+
+Active configuration observed:
+
+algo_name = DANN_TWO_Cycles
+
+The DANN workflow explicitly uses:
+
+../weights_TWO_CYCLES_normal_training_fine_tuning
+
+Therefore DANN is not independently executable before baseline
+weights have been generated.
+
+Other comparison branches visible in source include:
+
+- VADA
+- Dirt-T
+- MTDA
+
+Some of these branches are commented in the released main.
+
+
+===== STAGE 4 - TADANN PRINCIPAL ADAPTATION =====
+
+Entry point:
+
+ForTrainingSessions/train_network_TL.py
+
+Observed configuration:
+
+filter_size = (4, 10)
+num_kernels = [16, 32, 64]
+
+Baseline input:
+
+../weights_TWO_CYCLES_normal_training_fine_tuning
+
+TADANN output:
+
+../weights_TL_Two_Cycles_Recalibration
+
+Training function:
+
+train_TL_convNet(...)
+
+Observed cycle parameters:
+
+number_of_cycle_for_first_training = 3
+number_of_cycles_rest_of_training = 3
+
+The released script then invokes TADANN testing on training sessions.
+
+
+===== STAGE 5 - EVALUATION SESSION =====
+
+Principal TADANN evaluation entry point:
+
+ForEvaluationSessions/TL_evaluation.py
+
+Required inputs include:
+
+../weights_TWO_CYCLES_normal_training_fine_tuning
+
+and:
+
+../weights_TL_Two_Cycles_Recalibration
+
+and:
+
+../../Processed_datasets/
+LongTermDataset_evaluation_session.pickle
+
+Therefore evaluation cannot be performed from the released repository
+alone because neither processed data nor model checkpoints are
+preserved.
+
+
+===== ADDITIONAL DA EVALUATION =====
+
+train_network_evaluation_session_DA.py contains evaluation-session
+domain adaptation workflows.
+
+These also depend on previously trained baseline weights, including
+FOUR_CYCLES and ONE_CYCLE configurations.
+
+These are comparison/evaluation branches and are not selected as the
+first principal execution target.
+
+
+===== PRINCIPAL REPRODUCTION TARGET =====
+
+The first principal reproduction target selected for R04 is:
+
+1. Reconstruct processed LongTerm 3DC data.
+2. Train the released raw TCN baseline.
+3. Generate baseline checkpoints.
+4. Train TADANN using the generated baseline checkpoints.
+5. Test TADANN on training sessions.
+6. Evaluate TADANN on evaluation sessions.
+7. Compare resulting accuracy with the paper when a corresponding
+   reported reference value can be identified.
+
+DANN/VADA/Dirt-T and other comparison branches may be audited
+after the principal TADANN path.
+
+
+===== RANDOMNESS =====
+
+No explicit scientific training seed was identified.
+
+Observed randomness includes:
+
+- DataLoader shuffle=True
+- train_test_split(..., shuffle=True)
+- np.random.shuffle(...)
+
+Therefore exact deterministic numerical replay must NOT be assumed.
+
+No auditor-created seed will be inserted into the principal attempt.
+
+
+===== HARDWARE =====
+
+Released scientific code uses hard CUDA operations.
+
+Current Ubuntu VMware host:
+
+CUDA-capable NVIDIA device:
+ABSENT
+
+Therefore:
+
+Ubuntu VM:
+static audit / provenance / lightweight diagnostics
+
+GPU host:
+required for principal neural-network training
+
+
+===== SOURCE INTEGRITY =====
+
+Source_Code_Changed:
+NO
+
+Hyperparameters_Changed:
+NO
+
+Data_Changed:
+NO
+
+Scientific_Training_Started:
+NO
+
+
+===== CURRENT INTERPRETATION =====
+
+L4_EXPERIMENT_EXECUTION:
+IN_PROGRESS
+
+Attempt_0:
+NOT_STARTED
+
+Reason:
+
+The scientific dependency graph has now been identified, but the
+external LongTerm 3DC raw dataset, processed datasets, compatible
+execution environment, and CUDA host must still be resolved before
+principal execution.

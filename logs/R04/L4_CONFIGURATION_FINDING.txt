@@ -1,0 +1,268 @@
+===== R04 PRINCIPAL CONFIGURATION FINDING =====
+
+Artifact_ID:
+R04
+
+Scientific_Execution_Target:
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+
+===== BASELINE RAW TCN CONFIGURATION =====
+
+Model:
+TemporalConvNet
+
+Number_of_Classes:
+11
+
+Filter_Size:
+(4, 10)
+
+Number_of_Kernels:
+[16, 32, 64]
+
+Batch_Size:
+512
+
+Optimizer:
+Adam
+
+Learning_Rate_In_Released_Code:
+0.001316
+
+Adam_Betas:
+(0.5, 0.999)
+
+Scheduler:
+ReduceLROnPlateau
+
+Scheduler_Mode:
+min
+
+Scheduler_Factor:
+0.2
+
+Scheduler_Patience:
+5
+
+Precision:
+1e-8
+
+Maximum_Epochs:
+500
+
+Early_Stopping_Patience:
+10
+
+Early_Stopping_Patience_Increase:
+10
+
+First_Training_Cycles_In_Principal_Main:
+3
+
+Subsequent_Training_Cycles_In_Principal_Main:
+3
+
+
+===== TADANN CONFIGURATION =====
+
+Source_Model:
+SourceNetwork
+
+Target_Model:
+TargetNetwork
+
+Number_of_Classes:
+11
+
+Filter_Size:
+(4, 10)
+
+Number_of_Kernels:
+[16, 32, 64]
+
+Batch_Size:
+512
+
+Optimizer:
+Adam
+
+Learning_Rate_In_Released_Code:
+0.001316
+
+Adam_Betas:
+(0.5, 0.999)
+
+Maximum_Epochs:
+500
+
+Source_Pretraining_Domain_Loss_Weight:
+0.1
+
+Source_Pretraining_Patience:
+20
+
+Source_Pretraining_Patience_Increase:
+20
+
+Target_Fine_Tuning_Patience:
+10
+
+Target_Fine_Tuning_Patience_Increase:
+10
+
+Baseline_Checkpoint_Dependency:
+../weights_TWO_CYCLES_normal_training_fine_tuning
+
+TADANN_Output_Directory:
+../weights_TL_Two_Cycles_Recalibration
+
+
+===== LEARNING RATE HISTORY =====
+
+Search for:
+
+0.002233
+
+across reachable LongTermClassificationMain Git history returned:
+
+NO MATCHES OBSERVED
+
+
+Released learning rate:
+
+0.001316
+
+is present from at least commit:
+
+f68f8e70e0d61aed87db690b1ac073cbe296f289
+2020-05-30
+
+Commit message:
+
+Recovered files that were lost due to a bad manipulation on my end.
+I will test over the next few weeks to make sure that everything
+still works as intended.
+
+
+The 2020-05-30 change replaced several earlier learning-rate values,
+including:
+
+0.0404709
+
+with:
+
+0.001316
+
+
+An earlier 2019 scientific implementation contained:
+
+0.0404709
+
+for several corresponding training paths.
+
+
+The selected execution candidate:
+
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+uses:
+
+0.001316
+
+for the principal baseline and TADANN raw-TCN workflows.
+
+
+Current preserved release:
+
+3413e5e3a04206d74fa7ecd5ecd6056e39866149
+
+also retains:
+
+0.001316
+
+for these workflows.
+
+
+===== INTERPRETATION =====
+
+The Git history does not provide evidence that 0.002233 was ever
+encoded in the released repository history inspected here.
+
+Therefore an auditor must NOT silently change the released learning
+rate from 0.001316 to 0.002233.
+
+The principal artifact-preserving execution attempt will use:
+
+learning_rate = 0.001316
+
+because this is the value encoded by the selected scientific
+execution target.
+
+If the publication reports 0.002233 for the corresponding TCN
+experiment, this should be recorded separately as a:
+
+PAPER_ARTIFACT_HYPERPARAMETER_INCONSISTENCY
+
+rather than repaired silently.
+
+
+===== OUTPUT-NAME INCONSISTENCIES =====
+
+The released TADANN main tests with:
+
+algo_name = TADANN_Two_CYLES
+
+which generates:
+
+predictions_training_session_TADANN_Two_CYLES.npy
+
+However, later graph-production code in train_network_TL.py attempts
+to load:
+
+predictions_training_session_TADANN_ONE_CYLE.npy
+
+A separate standard-training graph section expects the consistent:
+
+predictions_training_session_TADANN_Two_CYLES.npy
+
+
+The released DANN principal configuration uses:
+
+algo_name = DANN_TWO_Cycles
+
+while some later graph-production code expects generic DANN output
+names.
+
+These inconsistencies occur in downstream result/graph-loading code.
+
+They have NOT yet been counted as scientific execution failures,
+because principal training has not started.
+
+
+===== EXECUTION POLICY =====
+
+Principal attempt configuration:
+
+Use released scientific parameters from the selected candidate.
+
+Do NOT:
+- change learning rate
+- add an auditor seed
+- rename artifact output files
+- modify scientific source
+- substitute checkpoints
+
+If graph/post-processing filename inconsistencies prevent execution
+after successful scientific computation, handle them as a separate
+documented post-processing/configuration intervention.
+
+
+Source_Code_Changed:
+NO
+
+Scientific_Training_Started:
+NO
+
+L4_EXPERIMENT_EXECUTION:
+IN_PROGRESS

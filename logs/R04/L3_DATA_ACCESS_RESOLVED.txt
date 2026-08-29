@@ -1,0 +1,128 @@
+===== R04 DATA ACCESS RESOLUTION =====
+
+Artifact_ID:
+R04
+
+Dataset:
+Long-term 3DC Dataset
+
+DOI:
+10.21227/f5ne-ya31
+
+===== DOI RESOLUTION =====
+
+Observed from audit host:
+
+https://doi.org/10.21227/f5ne-ya31
+
+redirected to:
+
+https://ieee-dataport.org/open-access/long-term-3dc-dataset
+
+Final_HTTP_Status:
+200
+
+Therefore:
+
+DOI_STATUS:
+LIVE
+
+DATASET_LANDING_PAGE:
+ACCESSIBLE
+
+
+===== DATASET FILE =====
+
+Dataset_File:
+longterm_dataset_3DC.zip
+
+Published_File_Size:
+776.69 MB
+
+Dataset_Type:
+Open Access
+
+Access_Requirement:
+IEEE DataPort login / free IEEE account
+
+IEEE membership is not required.
+
+
+===== RELEASED URL =====
+
+Original repository URL:
+
+http://ieee-dataport.org/1948
+
+currently resolves through the old numeric route to a 404 page.
+
+However, the persistent DOI successfully resolves to the current
+open-access dataset landing page.
+
+Therefore:
+
+RELEASED_NUMERIC_URL:
+STALE
+
+PERSISTENT_DOI:
+FUNCTIONAL
+
+DATASET_ACCESS_PATH:
+RESOLVED
+
+
+===== LOCAL STORAGE CONSTRAINT =====
+
+Ubuntu VM available disk:
+
+approximately 1.4 GB
+
+The compressed dataset alone is approximately 776.69 MB.
+
+Because extraction and preprocessing require additional space,
+the raw dataset will NOT be downloaded to the Ubuntu VM.
+
+This is an auditor resource-protection decision and is not an
+artifact failure.
+
+
+===== EXECUTION PLAN =====
+
+Raw dataset acquisition and preprocessing should be performed on a
+higher-capacity execution host.
+
+Preferred host:
+
+Google Colab / Google Drive
+
+The Ubuntu VM remains the evidence repository and static-audit host.
+
+
+===== CLASSIFICATION =====
+
+Raw_Data_In_Git:
+ABSENT
+
+External_Data_Provenance:
+PRESENT
+
+Persistent_Data_Identifier:
+PRESENT
+
+Current_Dataset_Landing_Page:
+ACCESSIBLE
+
+Download_Requires_Authentication:
+YES
+
+DATA_UNAVAILABLE:
+NO
+
+L3_DATA_MODEL_PROVENANCE:
+PARTIAL
+
+Source_Code_Changed:
+NO
+
+Scientific_Training_Started:
+NO

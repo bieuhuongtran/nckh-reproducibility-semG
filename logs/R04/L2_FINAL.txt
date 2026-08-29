@@ -1,0 +1,111 @@
+===== R04 L2 EXECUTION ENVIRONMENT =====
+
+Artifact_ID:
+R04
+
+Scientific_Execution_Target:
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+===== PRESERVED ENVIRONMENT SPECIFICATION =====
+
+Requirements_File:
+ABSENT
+
+Environment_YAML:
+ABSENT
+
+Dockerfile:
+ABSENT
+
+Lock_File:
+ABSENT
+
+Setup_or_PyProject:
+ABSENT
+
+Exact_Python_Version:
+UNKNOWN
+
+Exact_PyTorch_Version:
+UNKNOWN
+
+Exact_CUDA_Version:
+UNKNOWN
+
+Exact_cuDNN_Version:
+UNKNOWN
+
+===== OBSERVED DEPENDENCIES =====
+
+Source imports include:
+
+- torch
+- numpy
+- scipy
+- scikit-learn
+- pandas
+- matplotlib
+- seaborn
+- pywt / PyWavelets
+- sampen
+
+The repository README identifies the required libraries but does not
+preserve exact versions.
+
+===== GPU REQUIREMENT =====
+
+The scientific source contains extensive hard-coded CUDA usage,
+including:
+
+- model.cuda()
+- inputs.cuda()
+- labels.cuda()
+- CUDA tensor construction
+- CUDA loss objects
+
+This occurs across:
+
+- standard training
+- domain-adversarial training
+- transfer learning
+- self-learning
+- evaluation-session workflows
+- TSD workflows
+
+Therefore the principal neural-network workflow requires a
+CUDA-capable execution environment as released.
+
+===== LOCAL AUDIT HOST =====
+
+The local Ubuntu VMware host does not expose an NVIDIA CUDA device.
+
+Therefore this VM can be used for:
+
+- static audit
+- repository inspection
+- provenance analysis
+- lightweight preprocessing diagnostics
+
+but is not sufficient for the released GPU training workflow.
+
+A GPU host such as Google Colab Tesla T4 may be required for L4.
+
+Important:
+Installing nvidia-utils on the VMware guest would not create a CUDA
+GPU device and is not considered a solution to the hardware
+requirement.
+
+===== CONCLUSION =====
+
+L2_EXECUTION_ENVIRONMENT:
+PARTIAL
+
+Reason:
+
+The repository identifies its software ecosystem but does not preserve
+a complete versioned execution environment. The scientific code also
+contains a hard CUDA dependency while the exact historical
+Python/PyTorch/CUDA stack is unknown.
+
+Source_Code_Changed:
+NO

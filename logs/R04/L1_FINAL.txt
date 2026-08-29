@@ -1,0 +1,120 @@
+===== R04 L1 CODE IDENTITY =====
+
+Artifact_ID:
+R04
+
+Paper:
+A Transferable Adaptive Domain Adversarial Neural Network for
+Virtual Reality Augmented EMG-Based Gesture Recognition
+
+Publication:
+IEEE Transactions on Neural Systems and Rehabilitation Engineering
+29 (2021), 546-555
+
+Repository:
+https://github.com/UlysseCoteAllard/LongTermEMG
+
+Preserved_Current_Release_Commit:
+3413e5e3a04206d74fa7ecd5ecd6056e39866149
+
+Current_Branch:
+master
+
+Repository_Tags:
+NONE OBSERVED
+
+Study_Selected_Scientific_Execution_Target:
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+Important:
+The selected execution target is an auditor-selected pre-deletion
+publication-era candidate.
+
+It is NOT an author-identified publication commit.
+
+===== RELEASE HISTORY FINDING =====
+
+Current HEAD is dated:
+2022-04-27
+
+From commit aa4171e (2021-03-03) to current HEAD,
+only README.md changed.
+
+However, on 2021-03-02 the repository deleted multiple scientific
+training/evaluation entry points:
+
+- ForTrainingSessions/train_network_DA.py
+- ForTrainingSessions/train_network_TL.py
+- ForTrainingSessions/train_network_standard_training.py
+- ForTrainingSessions/train_lda_standard_training.py
+- ForEvaluationSessions/train_network_evaluation_session_DA.py
+
+These deleted files are scientifically relevant.
+
+train_network_DA.py contains:
+- DANN workflow
+- VADA workflow
+- Dirt-T workflow
+- MTDA-related workflow
+- raw TemporalConvNet evaluation
+- training-session accuracy generation
+
+train_network_TL.py contains:
+- transfer-learning workflow
+- TADANN training/testing
+- recalibration comparisons
+
+train_network_standard_training.py contains:
+- raw TCN standard training
+- fine tuning
+- no calibration
+- recalibration
+- delayed calibration comparisons
+
+train_lda_standard_training.py contains:
+- handcrafted-feature LDA baselines
+- 7-gesture and 11-gesture experiments
+
+train_network_evaluation_session_DA.py contains:
+- domain-adaptation execution on evaluation sessions
+- DANN evaluation workflows
+- recalibration/no-recalibration comparisons
+
+===== CURRENT RELEASE CONSISTENCY =====
+
+The current repository still contains an evaluation script that
+imports the deleted train_lda_standard_training module.
+
+Therefore the current preserved release is not a complete,
+self-consistent representation of all publication-era workflows.
+
+The current tree retains other workflows, including:
+- spectrogram-based training
+- TSD-DNN workflows
+- AdaBN
+- SCADANN / self-learning components
+
+but the deleted raw TCN / DA / TL entry points correspond directly
+to scientifically relevant workflows for the 2021 paper.
+
+===== DECISION =====
+
+Preservation_Identity:
+3413e5e3a04206d74fa7ecd5ecd6056e39866149
+
+Scientific_Execution_Target:
+a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+
+Reason:
+Use the preserved current release for repository preservation
+assessment, while using the last pre-deletion scientific tree as the
+execution target.
+
+Exact_Publication_Commit:
+UNKNOWN
+
+L1_CODE_IDENTITY:
+PARTIAL
+
+Source_Code_Changed:
+NO
