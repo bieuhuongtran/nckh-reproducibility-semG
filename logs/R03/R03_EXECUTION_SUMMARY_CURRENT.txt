@@ -1,0 +1,911 @@
+===== R03 EXECUTION SUMMARY — CURRENT STATE =====
+
+Artifact_ID:
+R03
+
+Paper:
+Interpreting Deep Learning Features for Myoelectric Control:
+A Comparison With Handcrafted Features
+
+Publication_Year:
+2020
+
+Repository:
+https://github.com/UlysseCoteAllard/sEMG_handCraftedVsLearnedFeatures
+
+Preserved_Current_Release_Commit:
+a783c492b1f8f7d6870e5356810138270b22b89e
+
+Study_Selected_Publication_Era_Candidate:
+a935b31774407fb823714a672dfd713322a8371c
+
+Important:
+The publication-era candidate was selected by the audit based on
+repository history and code consistency.
+
+It is NOT an author-identified publication commit.
+
+============================================================
+1. CURRENT FIVE-LAYER STATUS
+============================================================
+
+L1_CODE_IDENTITY:
+PARTIAL
+
+Reason:
+- Repository identity is known.
+- Current released version is preserved.
+- Exact publication commit is not identified by the authors.
+- A publication-era candidate was selected for execution.
+- Later repository code contains dataloader regressions not present
+  in the selected publication-era candidate.
+
+L2_EXECUTION_ENVIRONMENT:
+PARTIAL
+
+Reason:
+- No complete requirements file, lock file, container, or original
+  environment specification is preserved.
+- Exact original Python, PyTorch, CUDA, and cuDNN versions are UNKNOWN.
+- Source contains hard CUDA requirements.
+- An auditor-created publication-era compatibility runtime was found
+  that successfully exercises released model/training behavior.
+
+L3_DATA_MODEL_PROVENANCE:
+PARTIAL
+
+Reason:
+- Raw 3DC dataset is present in the repository.
+- 22 participants and 3,872 raw TXT files are available.
+- Preprocessing source is present.
+- Processed RAW_3DC_train/test files are not released.
+- Pretrained model weights are absent.
+- BatchNorm statistics/checkpoints are absent.
+- Some downstream derived artifacts are absent.
+
+L4_EXPERIMENT_EXECUTION:
+IN_PROGRESS
+
+L5_PRESERVATION_VERIFICATION:
+IN_PROGRESS
+
+FINAL_EXECUTABILITY_CLASS:
+NOT_YET_ASSIGNED
+
+FINAL_NUMERICAL_STATUS:
+NOT_YET_ASSIGNED
+
+============================================================
+2. EXPERIMENT GRAPH
+============================================================
+
+The released artifact is not a single-script workflow.
+
+Observed experiment graph:
+
+Raw 3DC dataset
+    ->
+signal preprocessing / window generation
+    ->
+RAW_3DC_train.npy + RAW_3DC_test.npy
+    ->
+ADANN raw ConvNet training
+    ->
+standard ConvNet training
+    ->
+learned feature extraction
+    ->
+handcrafted feature extraction
+    ->
+LDA / regression / TDA / visualization analyses
+
+The README is marked WIP and does not preserve a complete executable
+command sequence for reproducing the principal experiment.
+
+============================================================
+3. STAGE 1 — PREPROCESSING ATTEMPTS
+============================================================
+
+----- A00 -----
+
+Outcome:
+FAIL
+
+Failure_Layer:
+L2_EXECUTION_ENVIRONMENT
+
+Failure_Category:
+DEPENDENCY
+
+Observed_Failure:
+Required NumPy dependency was absent.
+
+Source_Code_Changed:
+NO
+
+
+----- A01 -----
+
+Environment:
+Python compatibility environment
+NumPy 1.26.4
+SciPy 1.11.4
+Matplotlib 3.7.5
+
+Outcome:
+FAIL
+
+Observed_Failure:
+np.save failed while serializing ragged nested data.
+
+Failure_Category:
+DEPENDENCY
+
+Failure_Subtype:
+DEPENDENCY_VERSION_INCOMPATIBILITY
+
+Source_Code_Changed:
+NO
+
+
+----- A02 -----
+
+Intervention:
+NumPy changed to 1.23.5.
+
+Environment:
+Python 3.10.x
+NumPy 1.23.5
+SciPy 1.11.4
+Matplotlib 3.7.5
+
+Outcome:
+INTERRUPTED
+
+Reason:
+Auditor terminated execution when VM disk space became critically low.
+
+Classification:
+INTERRUPTED_RESOURCE_PROTECTION
+
+Important:
+This is NOT classified as an artifact failure.
+
+Training preprocessing output was successfully generated before the
+interruption.
+
+A02 train output SHA256:
+71b23b062ce8cd6c86dc37eadb5c4445e75708881f8ba1bc590eb4919f1c35a3
+
+
+----- A03 -----
+
+Environment:
+Python 3.10.x
+NumPy 1.23.5
+SciPy 1.11.4
+Matplotlib 3.7.5
+
+Outcome:
+SUCCESS
+
+Exit_Code:
+0
+
+Participants:
+22
+
+Generated:
+RAW_3DC_train.npy
+RAW_3DC_test.npy
+
+VM A03 RAW_3DC_train.npy:
+Bytes:
+1233486103
+
+SHA256:
+71b23b062ce8cd6c86dc37eadb5c4445e75708881f8ba1bc590eb4919f1c35a3
+
+VM A03 RAW_3DC_test.npy:
+Bytes:
+1231988447
+
+SHA256:
+a1702128d67c09da9b5669686308da36eee1c4bbcd8545dc6b74ff3f2da1c036
+
+Train windows:
+97186
+
+Test windows:
+97068
+
+Window shape:
+10 x 151
+
+Important:
+A03 train hash exactly matched the train output generated in A02.
+
+Stage_1_Conclusion:
+Released preprocessing is executable after minimal non-scientific
+dependency compatibility repair.
+
+Source_Code_Changed:
+NO
+
+Scientific_Method_Changed:
+NO
+
+============================================================
+4. STAGE 2 — HARDWARE FINDING
+============================================================
+
+The local VMware Ubuntu VM does not expose a CUDA-capable NVIDIA GPU.
+
+Observed:
+- nvidia-smi unavailable
+- no /dev/nvidia devices
+- VMware virtual graphics adapter only
+
+Released source contains hard .cuda() calls.
+
+Conclusion:
+The VM is insufficient for the released Stage-2 GPU workflow.
+
+Classification:
+L2_EXECUTION_ENVIRONMENT / HARDWARE
+
+No scientific attempt was counted for this host limitation.
+
+Stage 2 was therefore moved to a Google Colab Tesla T4 runtime.
+
+============================================================
+5. MODERN PYTORCH DIAGNOSTIC
+============================================================
+
+Diagnostic runtime:
+
+Python:
+3.13.15
+
+PyTorch:
+2.11.0+cu128
+
+CUDA:
+12.8
+
+GPU:
+Tesla T4
+
+Publication-era candidate:
+a935b31774407fb823714a672dfd713322a8371c
+
+Released model import:
+PASS
+
+CUDA model construction:
+PASS
+
+
+----- Scheduler compatibility -----
+
+Released pattern:
+
+ReduceLROnPlateau(
+    optimizer=optimizer,
+    mode='min',
+    factor=.2,
+    patience=15,
+    verbose=True,
+    eps=precision
+)
+
+Observed on PyTorch 2.11:
+FAIL
+
+Observed error:
+TypeError:
+ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+
+Classification:
+SCHEDULER_API_DRIFT
+
+
+----- ADANN autograd compatibility -----
+
+Released execution pattern:
+
+source forward
+loss_source.backward(retain_graph=True)
+optimizer.step()
+target forward
+loss_target.backward()
+optimizer.step()
+
+Observed on PyTorch 2.11:
+FAIL
+
+Observed error:
+RuntimeError:
+one of the variables needed for gradient computation has been modified
+by an inplace operation / tensor version mismatch.
+
+Classification:
+AUTOGRAD_SEMANTICS_DRIFT
+
+Modern PyTorch diagnostic raw-log SHA256:
+f49e33eb9ab337ebb0ee4c2ebbe5137396ef41438a6bc17cf0b7ca061adf7743
+
+Modern PyTorch finding SHA256:
+ad77f70c7a260c2d5c93bcc5f603300cca894f1997a4c4b80ddb0b7a91392308
+
+Important:
+These failures do NOT establish that the publication-era scientific
+code was inherently invalid because the exact original PyTorch version
+is not preserved.
+
+============================================================
+6. PUBLICATION-ERA COMPATIBILITY HYPOTHESIS
+============================================================
+
+An auditor-created compatibility runtime was constructed:
+
+Python:
+3.7.12
+
+NumPy:
+1.18.5
+
+PyTorch:
+1.3.1
+
+CUDA:
+10.1.243
+
+GPU:
+Tesla T4
+
+Important:
+This environment is a compatibility hypothesis.
+
+It is NOT claimed to be the original publication environment.
+
+
+Observed:
+
+Released model import:
+PASS
+
+CUDA model construction:
+PASS
+
+Released scheduler:
+PASS
+
+Released ADANN autograd sequence:
+PASS
+
+Compatibility log SHA256:
+66ee02374cff44c75c2728a3b5030fe54dff1e4daac3a73292f902e28a9f6be1
+
+Interpretation:
+The failures observed under PyTorch 2.11 are strongly attributable to
+dependency/API/autograd semantic drift.
+
+Failure_Layer:
+L2_EXECUTION_ENVIRONMENT
+
+Failure_Category:
+DEPENDENCY
+
+Failure_Subtypes:
+SCHEDULER_API_DRIFT
+AUTOGRAD_SEMANTICS_DRIFT
+
+Minimal_Repair_Strategy:
+USE_COMPATIBILITY_RUNTIME
+
+Source_Code_Changed:
+NO
+
+Scientific_Method_Changed:
+NO
+
+============================================================
+7. PUBLICATION-ERA ALLOW_PICKLE INCONSISTENCY
+============================================================
+
+Generated RAW_3DC datasets are NumPy object arrays.
+
+Observed structure:
+
+dtype:
+object
+
+shape:
+(2, 22, 4)
+
+Plain:
+
+np.load(path)
+
+fails with:
+
+ValueError:
+Object arrays cannot be loaded when allow_pickle=False
+
+The publication-era dataframe loader explicitly uses:
+
+allow_pickle=True
+
+but the publication-era dataloader continues to use plain:
+
+np.load(...)
+
+Repository history confirms this inconsistency existed during the
+publication-era source history.
+
+Finding:
+
+PUBLICATION_ERA_INTERNAL_LOADER_INCONSISTENCY = CONFIRMED
+
+This is not treated as corrupted processed data.
+
+============================================================
+8. EXTERNAL ALLOW_PICKLE SHIM
+============================================================
+
+An external runtime shim was tested without changing artifact source.
+
+Default released loader:
+FAIL
+
+Observed error:
+Object arrays cannot be loaded when allow_pickle=False
+
+Released loader with external allow_pickle compatibility shim:
+PASS
+
+Synthetic output:
+
+Train participant loaders:
+2
+
+Validation participant loaders:
+2
+
+Test participant loaders:
+2
+
+Train batch:
+(4, 1, 10, 151)
+
+Validation batch:
+(3, 1, 10, 151)
+
+Test batch:
+(4, 1, 10, 151)
+
+Artifact working tree:
+CLEAN
+
+Source_Code_Changed:
+NO
+
+Shim smoke-test log SHA256:
+b9a9ca856a3576d6a428900b4ab7eb205060ca041b95ba94a352c05d27fd8d44
+
+Classification:
+Minimal non-scientific runtime compatibility repair.
+
+============================================================
+9. COLAB REGENERATION OF PROCESSED DATA
+============================================================
+
+To avoid transferring approximately 2.46 GB from the VM to Colab,
+the released raw 3DC dataset was checked out directly in Colab.
+
+Raw dataset:
+
+Participants:
+22
+
+TXT files:
+3872
+
+Dataset size:
+approximately 385 MB
+
+The preprocessing source uses:
+
+os.listdir(path)
+
+without sorting participant directories.
+
+The participant order observed on the VM differed from the order
+observed on Colab.
+
+Therefore an external harness was used to reproduce the VM A03
+participant ordering without modifying artifact source.
+
+Source_Code_Changed:
+NO
+
+
+Colab regenerated outputs:
+
+Train windows:
+97186
+
+Test windows:
+97068
+
+Container shape:
+(2, 22, 4)
+
+Individual window shape:
+(10, 151)
+
+Cycle/window counts:
+MATCHED VM A03 across all 22 participants.
+
+However:
+
+Raw .npy SHA256:
+DID NOT MATCH VM A03
+
+Model-input content SHA256:
+DID NOT MATCH VM A03 exactly
+
+Global rounded content hashes:
+DID NOT establish complete equality.
+
+Selected-sample analysis:
+- 3 of 4 inspected windows matched byte-for-byte after float32 conversion.
+- The remaining inspected sample differed in the raw float32 hash but
+  matched after rounding to 7 decimal places and below.
+- Min, max, mean, std, and inspected values were effectively identical.
+
+Conclusion:
+Exact numerical identity between the Colab-regenerated processed
+dataset and VM A03 was NOT established.
+
+The Colab data MUST NOT be described as an exact copy of A03.
+
+It is instead classified as auditor-regenerated derived data produced
+from:
+- the same released raw dataset,
+- the same selected publication-era preprocessing source,
+- the same participant ordering,
+- the same window/cycle counts,
+- compatible NumPy/SciPy preprocessing versions,
+
+with small observed floating-point drift in inspected samples.
+
+============================================================
+10. ADDITIONAL TRAINING DEPENDENCIES
+============================================================
+
+The publication-era compatibility environment was extended with:
+
+SciPy:
+1.4.1
+
+scikit-learn:
+0.22.2.post1
+
+Matplotlib:
+3.1.3
+
+Seaborn:
+0.10.0
+
+Pandas:
+1.0.5
+
+The Colab/Jupyter matplotlib backend initially caused:
+
+ModuleNotFoundError:
+matplotlib_inline
+
+Minimal external intervention:
+
+MPLBACKEND=Agg
+
+Result:
+
+TRAIN_NETWORK_WITH_TL_IMPORT:
+PASS
+
+CUDA available:
+YES
+
+GPU:
+Tesla T4
+
+Source_Code_Changed:
+NO
+
+============================================================
+11. RANDOMNESS / SEED FINDING
+============================================================
+
+Source inspection found no explicit preserved calls equivalent to:
+
+torch.manual_seed(...)
+np.random.seed(...)
+random.seed(...)
+
+However the training workflow contains random shuffling, including:
+
+np.random.shuffle(...)
+
+and shuffled PyTorch DataLoaders.
+
+Conclusion:
+
+Artifact_Provided_Training_Seed:
+NONE FOUND
+
+Exact deterministic numerical replay of model training cannot be
+assumed from the released artifact.
+
+No auditor seed should be silently introduced into the principal
+scientific attempt.
+
+============================================================
+12. REAL-DATA STAGE-2 LOADER PREFLIGHT
+============================================================
+
+Compatibility runtime:
+
+Python:
+3.7.12
+
+NumPy:
+1.18.5
+
+PyTorch:
+1.3.1
+
+CUDA:
+10.1.243
+
+GPU:
+Tesla T4
+
+Input:
+Colab-regenerated processed 3DC dataset.
+
+Released load_dataloaders() was executed with the external
+allow_pickle compatibility shim.
+
+Result:
+
+REALDATA_RELEASED_LOAD:
+PASS
+
+Train participant loaders:
+22
+
+Validation participant loaders:
+22
+
+Train batches per participant:
+[7, 6, 5, 6, 6, 6, 6, 6, 7, 6, 6, 6, 7, 6, 5, 6, 7, 7, 6, 6, 6, 6]
+
+Validation batches per participant:
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+First train batch:
+(512, 1, 10, 151)
+labels:
+(512,)
+
+Train dtype:
+torch.float32
+
+Train label dtype:
+torch.int64
+
+First validation batch:
+(1253, 1, 10, 151)
+
+Train tensor finite:
+TRUE
+
+Validation tensor finite:
+TRUE
+
+Train labels:
+0 through 10
+
+Validation labels:
+0 through 10
+
+Maximum observed process RSS:
+approximately 2.6 GB
+
+Artifact working tree:
+CLEAN
+
+Scientific_Training_Started:
+NO
+
+Real-data loader preflight log SHA256:
+3dfa66d56490090cc525aa0daf429be255646a98f7d84903323baba39f0d5ad3
+
+============================================================
+13. PRINCIPAL ADANN TRAINING TARGET
+============================================================
+
+The released training entry point was identified as:
+
+pretrain_raw_convNet(...)
+
+Principal filter size:
+
+(1, 26)
+
+Reason:
+Although the function default is (1,11), the released main block sets:
+
+filter_size = (1,26)
+
+and the commented pretraining invocation uses that value.
+The released test function also defaults to (1,26).
+
+Scientific parameters identified from released source:
+
+Model:
+Raw ConvNet
+
+number_of_class:
+11
+
+number_of_blocks:
+6
+
+dropout_rate:
+0.35
+
+filter_size:
+(1,26)
+
+batch_size:
+512
+
+validation_cycle:
+3
+
+learning_rate:
+0.0404709
+
+optimizer:
+Adam
+
+Adam betas:
+(0.5, 0.999)
+
+scheduler:
+ReduceLROnPlateau
+
+scheduler factor:
+0.2
+
+scheduler patience:
+15
+
+precision:
+1e-8
+
+maximum training epochs:
+500
+
+ADANN domain-loss weight:
+0.1
+
+early stopping:
+released implementation
+
+training patience:
+30
+
+training patience increase:
+30
+
+Expected generated artifacts:
+
+TL_best_weights.pt
+bn_statistics.pt
+
+============================================================
+14. A04 STATUS
+============================================================
+
+A04 scientific training has been prepared but has NOT yet been
+confirmed as executed in the evidence record.
+
+A04_STARTED:
+NO / PENDING ACTUAL SCIENTIFIC TRAINING EXECUTION
+
+Therefore:
+
+Do NOT assign a final A/B/C/D executability grade to R03 yet.
+
+Do NOT assign NR0/NR1/NR2/NR3 final numerical status yet.
+
+Next principal step:
+
+Run released ADANN pretraining using:
+
+pretrain_raw_convNet(
+    path=<regenerated processed dataset>,
+    filter_size=(1,26)
+)
+
+under the publication-era compatibility runtime with:
+
+- external allow_pickle compatibility shim,
+- MPLBACKEND=Agg,
+- no artifact source modification,
+- no auditor-added random seed,
+- released scientific hyperparameters unchanged.
+
+Then preserve:
+- raw training log,
+- process exit code,
+- generated weights,
+- BN statistics,
+- hashes,
+- test accuracy,
+- comparison against the paper.
+
+============================================================
+15. CURRENT R03 INTERPRETATION
+============================================================
+
+R03 currently provides evidence for several distinct reproducibility
+failure mechanisms:
+
+1. Dependency drift:
+   modern NumPy serialization behavior.
+
+2. Hardware requirement:
+   hard CUDA dependency.
+
+3. Framework/API drift:
+   ReduceLROnPlateau verbose argument incompatibility.
+
+4. Autograd semantic drift:
+   released ADANN retained-graph training pattern fails under
+   PyTorch 2.11 but succeeds under PyTorch 1.3.1.
+
+5. Publication-era internal loader inconsistency:
+   object arrays require allow_pickle=True, but one released loader
+   omits it.
+
+6. Missing environment provenance:
+   exact original Python/PyTorch/CUDA versions are not preserved.
+
+7. Missing model provenance:
+   released pretrained weights and BN statistics are absent.
+
+8. Missing deterministic-control provenance:
+   no explicit released training seed was found.
+
+At the same time, substantial scientific execution has been recovered
+without changing artifact scientific source or hyperparameters.
+
+This makes R03 a strong case study for distinguishing:
+
+artifact preservation
+!=
+modern-stack executability
+!=
+historical compatibility
+!=
+numerical reproducibility.
+
+============================================================
+END OF CURRENT R03 SUMMARY
+============================================================
