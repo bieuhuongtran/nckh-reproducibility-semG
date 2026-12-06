@@ -35,3 +35,12 @@ Loader source SHA-256: 4e226c97f3e277e74ab7f3e2da315fa5d77c2e8dc830bb2f2165641d5
 Windows loader first attempt: exit 1; ModuleNotFoundError for load_prepared_dataset_in_dataloaders. Working directory: C:\Users\ASUS. Retry from the shared data directory pending.
 Windows CUDA computation: pending.
 A04 scientific training: not started in the supplied evidence.
+
+===== WINDOWS PREFLIGHT RESULTS =====
+Verified input hashes: PASS for loader source and both data files.
+Loader: PASS; exit code 0; 22 train and 22 validation loaders.
+First train batch: (512, 1, 10, 151).
+First validation batch: (1253, 1, 10, 151).
+PyTorch: 2.5.1+cu124.
+CUDA initialization: FAIL; No CUDA GPUs are available.
+A04 training: not started.

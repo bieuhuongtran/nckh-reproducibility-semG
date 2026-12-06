@@ -1,0 +1,34 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206155056
+Username: LAPTOP-8F399169\ASUS
+RunAs User: LAPTOP-8F399169\ASUS
+Configuration Name: 
+Machine: LAPTOP-8F399169 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 11040
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+===== R03 VERIFIED INPUTS =====
+Artifact commit: a935b31774407fb823714a672dfd713322a8371c
+Input: VMware regeneration aligned to A03 participant order
+load_prepared_dataset_in_dataloaders.py SHA256=4E226C97F3E277E74AB7F3E2DA315FA5D77C2E8DC830BB2F2165641D5EE0EC95 OK
+RAW_3DC_train.npy SHA256=A9A12515F9736DDE3A5E8D80A865F362EC5FA80D2AD0EA61B96FE696D7D45DD6 OK
+RAW_3DC_test.npy SHA256=2E0A60D18B57EA4E071086F50FFCB53123DED23DED915A3DCBEBF1B3D20E9DE2 OK
+===== R03 LOADER PREFLIGHT =====
+
+LOADER_EXIT_CODE: 0
+===== CUDA PREFLIGHT =====
+
+GPU_EXIT_CODE: 1
+**********************
+Windows PowerShell transcript end
+End time: 20261206155131
+**********************
