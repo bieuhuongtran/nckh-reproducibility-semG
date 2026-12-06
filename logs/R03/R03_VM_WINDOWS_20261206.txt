@@ -1,0 +1,37 @@
+===== R03 VM REGENERATION AND TRANSFER =====
+Date: 2026-12-06 (UTC+07:00)
+Evidence: operator-provided terminal output
+Artifact commit: a935b31774407fb823714a672dfd713322a8371c
+
+===== ENVIRONMENT ATTEMPTS =====
+Base Python stopped at import: missing NumPy.
+Conda-forge could not resolve matplotlib=3.7.5.
+The subsequent r03-prep launch failed because the environment did not exist.
+After environment repair, VMware preprocessing exited with code 0.
+Successful VM log: preprocess_20261206_150334_X5ha/run.log
+
+===== OUTPUT VERIFICATION =====
+Raw TXT files: 3872
+Both split shapes: (2, 22, 4)
+Train windows: 97186
+Test windows: 97068
+Data and label counts agree in every cycle.
+Train bytes: 1233486103
+Test bytes: 1231988447
+
+===== A03 PARTICIPANT ORDER =====
+VM order (both splits): 13 4 16 6 20 19 18 3 1 15 21 17 22 5 11 9 14 2 12 10 7 8
+A03 order: 7 15 4 13 14 22 17 20 6 12 18 21 9 1 5 11 8 2 16 3 10 19
+Data and labels were reordered together to A03 order.
+Reordered train SHA-256: a9a12515f9736dde3a5e8d80a865f362ec5fa80d2ad0ea61b96fe696d7d45dd6
+Reordered test SHA-256: 2e0a60d18b57ea4e071086f50ffcb53123ded23ded915a3dcbebf1b3d20e9de2
+Both hashes differ from historical A03.
+Neither historical A03 file was found at its recorded path.
+Equality of signal values with A03 remains unverified.
+
+===== TRANSFER AND WINDOWS PREFLIGHT =====
+VMShare transfer SHA-256 check: PASS for both reordered files.
+Loader source SHA-256: 4e226c97f3e277e74ab7f3e2da315fa5d77c2e8dc830bb2f2165641d5ee0ec95
+Windows loader first attempt: exit 1; ModuleNotFoundError for load_prepared_dataset_in_dataloaders. Working directory: C:\Users\ASUS. Retry from the shared data directory pending.
+Windows CUDA computation: pending.
+A04 scientific training: not started in the supplied evidence.
