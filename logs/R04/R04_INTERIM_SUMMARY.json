@@ -1,0 +1,32 @@
+{
+  "artifact": "R04",
+  "name": "LongTermEMG-TADANN",
+  "protocol": "v1.2",
+  "execution_commit": "a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3",
+  "device": "CPU",
+  "torch_version": "2.3.1+cpu",
+  "numpy_version": "1.26.4",
+  "a00_exit_code": 1,
+  "a00_failure": "MISSING_DATA",
+  "a01_exit_code": 0,
+  "baseline_tcn": "PASS",
+  "gradient_reversal": "PASS",
+  "source_network": "PASS",
+  "target_network": "PASS",
+  "diagnostic_checks_passed": 4,
+  "diagnostic_checks_total": 4,
+  "synthetic_input": true,
+  "original_source_modified": false,
+  "real_emg_training": false,
+  "principal_workflow_completed": false,
+  "paper_metric_reproduced": false,
+  "diagnostic_numerical_grade": "NR0",
+  "proposed_full_paper_numerical_grade": "NR1",
+  "provisional_executability_grade": "D",
+  "remaining_blockers": [
+    "External dataset acquisition",
+    "Processed datasets not generated",
+    "Principal GPU workflow not executed"
+  ],
+  "final_classification_pending": true
+}

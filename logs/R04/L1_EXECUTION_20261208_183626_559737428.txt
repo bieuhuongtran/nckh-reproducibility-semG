@@ -1,0 +1,11 @@
+ARTIFACT=R04
+PROTOCOL=v1.2
+SELECTED_COMMIT=a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+commit a1b0b982c2aad15f8182ca25c9ebd7cb1d0da2a3
+Author:     Ulyss <ulysse.cote-allard.1@ulaval.ca>
+AuthorDate: Sun Jul 12 23:06:26 2020 +0200
+Commit:     Ulyss <ulysse.cote-allard.1@ulaval.ca>
+CommitDate: Sun Jul 12 23:06:26 2020 +0200
+
+    Added TSD network for both training and evaluation sessions
+SOURCE_STATUS:

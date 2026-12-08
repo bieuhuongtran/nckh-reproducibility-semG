@@ -1,0 +1,55 @@
+{
+  "BASELINE_TCN": {
+    "parameters": 104333,
+    "trainable_parameters": 104333,
+    "output_shape": [
+      16,
+      11
+    ],
+    "loss": 2.362379550933838,
+    "finite_gradients": true,
+    "weights_updated": true,
+    "domain_loss_enabled": false,
+    "status": "PASS"
+  },
+  "gradient_reversal": {
+    "forward_identity": true,
+    "expected_gradient": [
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "observed_gradient": [
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "status": "PASS"
+  },
+  "SOURCE_NETWORK": {
+    "parameters": 104333,
+    "trainable_parameters": 104333,
+    "output_shape": [
+      16,
+      11
+    ],
+    "loss": 2.570923089981079,
+    "finite_gradients": true,
+    "weights_updated": true,
+    "domain_loss_enabled": true,
+    "status": "PASS"
+  },
+  "TARGET_NETWORK": {
+    "parameters": 210336,
+    "trainable_parameters": 106227,
+    "output_shape": [
+      16,
+      11
+    ],
+    "loss": 2.6276729106903076,
+    "finite_gradients": true,
+    "weights_updated": true,
+    "domain_loss_enabled": false,
+    "status": "PASS"
+  }
+}

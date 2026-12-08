@@ -1,0 +1,10 @@
+Loading and preparing Training datasets...
+Taking care of the training data...
+Traceback (most recent call last):
+  File "/home/bieuhuong/semg-audit/R04_v12/LongTermEMG/LongTermClassificationMain/PrepareAndLoadDataLongTerm/prepare_from_raw_dataset.py", line 350, in <module>
+    read_data_training(path="../../datasets/longterm_dataset_3DC")
+  File "/home/bieuhuong/semg-audit/R04_v12/LongTermEMG/LongTermClassificationMain/PrepareAndLoadDataLongTerm/prepare_from_raw_dataset.py", line 325, in read_data_training
+    dataset_dictionnary = get_data_and_process_it_from_file(path=path, number_of_gestures=number_of_gestures,
+  File "/home/bieuhuong/semg-audit/R04_v12/LongTermEMG/LongTermClassificationMain/PrepareAndLoadDataLongTerm/prepare_from_raw_dataset.py", line 254, in get_data_and_process_it_from_file
+    sessions_directories = os.listdir(path + folder_participant)
+FileNotFoundError: [Errno 2] No such file or directory: '../../datasets/longterm_dataset_3DC/Participant0'

@@ -1,0 +1,374 @@
+TORCH: 2.3.1+cpu
+NUMPY: 1.26.4
+DEVICE=CPU
+SYNTHETIC_DIAGNOSTIC=YES
+/home/bieuhuong/miniforge3/envs/semg-h1/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+TemporalConvNet(
+  (_network_TCN): ModuleList(
+    (0): TemporalBlock(
+      (conv1): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+        (1): Chomp2d()
+        (2): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (1): TemporalBlock(
+      (conv1): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+        (1): Chomp2d()
+        (2): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (2): TemporalBlock(
+      (conv1): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+        (1): Chomp2d()
+        (2): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+  )
+  (_output): Linear(in_features=64, out_features=11, bias=True)
+  (_output_discriminator): Linear(in_features=64, out_features=2, bias=True)
+)
+Number Parameters:  104333
+BASELINE_TCN FORWARD=PASS
+BASELINE_TCN BACKWARD=PASS
+BASELINE_TCN OPTIMIZER_STEP=PASS
+{
+  "parameters": 104333,
+  "trainable_parameters": 104333,
+  "output_shape": [
+    16,
+    11
+  ],
+  "loss": 2.362379550933838,
+  "finite_gradients": true,
+  "weights_updated": true,
+  "domain_loss_enabled": false,
+  "status": "PASS"
+}
+GRADIENT_REVERSAL=PASS
+/home/bieuhuong/miniforge3/envs/semg-h1/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+SourceNetwork(
+  (_network_TCN): ModuleList(
+    (0): TemporalBlock(
+      (conv1): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.2, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+        (1): Chomp2d()
+        (2): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.2, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (1): TemporalBlock(
+      (conv1): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.2, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+        (1): Chomp2d()
+        (2): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.2, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (2): TemporalBlock(
+      (conv1): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.2, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+        (1): Chomp2d()
+        (2): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.2, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+  )
+  (_output): Linear(in_features=64, out_features=11, bias=True)
+  (_output_discriminator): Linear(in_features=64, out_features=2, bias=True)
+)
+Number Parameters:  104333
+SOURCE_NETWORK FORWARD=PASS
+SOURCE_NETWORK BACKWARD=PASS
+SOURCE_NETWORK OPTIMIZER_STEP=PASS
+{
+  "parameters": 104333,
+  "trainable_parameters": 104333,
+  "output_shape": [
+    16,
+    11
+  ],
+  "loss": 2.570923089981079,
+  "finite_gradients": true,
+  "weights_updated": true,
+  "domain_loss_enabled": true,
+  "status": "PASS"
+}
+SourceNetwork(
+  (_network_TCN): ModuleList(
+    (0): TemporalBlock(
+      (conv1): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+        (1): Chomp2d()
+        (2): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (1): TemporalBlock(
+      (conv1): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+        (1): Chomp2d()
+        (2): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+    (2): TemporalBlock(
+      (conv1): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+      (chomp1): Chomp2d()
+      (batch_norm1): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+      (dropout1): Dropout2d(p=0.5, inplace=False)
+      (net): Sequential(
+        (0): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+        (1): Chomp2d()
+        (2): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+        (3): LeakyReLU(negative_slope=0.1, inplace=True)
+        (4): Dropout2d(p=0.5, inplace=False)
+      )
+      (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+    )
+  )
+  (_output): Linear(in_features=64, out_features=11, bias=True)
+  (_output_discriminator): Linear(in_features=64, out_features=2, bias=True)
+)
+Number Parameters:  104333
+Number Parameters:  210336
+ModuleList(
+  (0): TemporalBlock(
+    (conv1): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+    (chomp1): Chomp2d()
+    (batch_norm1): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+    (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+    (dropout1): Dropout2d(p=0.5, inplace=False)
+    (net): Sequential(
+      (0): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+      (1): Chomp2d()
+      (2): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (3): LeakyReLU(negative_slope=0.1, inplace=True)
+      (4): Dropout2d(p=0.5, inplace=False)
+    )
+    (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+  )
+  (1): TemporalBlock(
+    (conv1): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+    (chomp1): Chomp2d()
+    (batch_norm1): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+    (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+    (dropout1): Dropout2d(p=0.5, inplace=False)
+    (net): Sequential(
+      (0): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+      (1): Chomp2d()
+      (2): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (3): LeakyReLU(negative_slope=0.1, inplace=True)
+      (4): Dropout2d(p=0.5, inplace=False)
+    )
+    (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+  )
+  (2): TemporalBlock(
+    (conv1): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+    (chomp1): Chomp2d()
+    (batch_norm1): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+    (relu1): LeakyReLU(negative_slope=0.1, inplace=True)
+    (dropout1): Dropout2d(p=0.5, inplace=False)
+    (net): Sequential(
+      (0): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+      (1): Chomp2d()
+      (2): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+      (3): LeakyReLU(negative_slope=0.1, inplace=True)
+      (4): Dropout2d(p=0.5, inplace=False)
+    )
+    (relu): LeakyReLU(negative_slope=0.1, inplace=True)
+  )
+)
+Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+Chomp2d()
+BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+LeakyReLU(negative_slope=0.1, inplace=True)
+Dropout2d(p=0.5, inplace=False)
+Sequential(
+  (0): Conv2d(1, 16, kernel_size=(4, 10), stride=(1, 1), padding=(0, 9))
+  (1): Chomp2d()
+  (2): BatchNorm2d(16, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+  (3): LeakyReLU(negative_slope=0.1, inplace=True)
+  (4): Dropout2d(p=0.5, inplace=False)
+)
+LeakyReLU(negative_slope=0.1, inplace=True)
+Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+Chomp2d()
+BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+LeakyReLU(negative_slope=0.1, inplace=True)
+Dropout2d(p=0.5, inplace=False)
+Sequential(
+  (0): Conv2d(16, 32, kernel_size=(4, 10), stride=(1, 1), padding=(0, 18), dilation=(1, 2))
+  (1): Chomp2d()
+  (2): BatchNorm2d(32, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+  (3): LeakyReLU(negative_slope=0.1, inplace=True)
+  (4): Dropout2d(p=0.5, inplace=False)
+)
+LeakyReLU(negative_slope=0.1, inplace=True)
+Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+Chomp2d()
+BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+LeakyReLU(negative_slope=0.1, inplace=True)
+Dropout2d(p=0.5, inplace=False)
+Sequential(
+  (0): Conv2d(32, 64, kernel_size=(4, 10), stride=(1, 1), padding=(0, 36), dilation=(1, 4))
+  (1): Chomp2d()
+  (2): BatchNorm2d(64, eps=0.001, momentum=0.99, affine=True, track_running_stats=True)
+  (3): LeakyReLU(negative_slope=0.1, inplace=True)
+  (4): Dropout2d(p=0.5, inplace=False)
+)
+LeakyReLU(negative_slope=0.1, inplace=True)
+KEYS :  odict_keys(['_network_TCN', '_output', '_output_discriminator'])
+TARGET_NETWORK FORWARD=PASS
+TARGET_NETWORK BACKWARD=PASS
+TARGET_NETWORK OPTIMIZER_STEP=PASS
+{
+  "parameters": 210336,
+  "trainable_parameters": 106227,
+  "output_shape": [
+    16,
+    11
+  ],
+  "loss": 2.6276729106903076,
+  "finite_gradients": true,
+  "weights_updated": true,
+  "domain_loss_enabled": false,
+  "status": "PASS"
+}
+{
+  "artifact": "R04",
+  "device": "CPU",
+  "auditor_seed": 42,
+  "input_shape": [
+    16,
+    1,
+    10,
+    150
+  ],
+  "classes": 11,
+  "results": {
+    "BASELINE_TCN": {
+      "parameters": 104333,
+      "trainable_parameters": 104333,
+      "output_shape": [
+        16,
+        11
+      ],
+      "loss": 2.362379550933838,
+      "finite_gradients": true,
+      "weights_updated": true,
+      "domain_loss_enabled": false,
+      "status": "PASS"
+    },
+    "gradient_reversal": {
+      "forward_identity": true,
+      "expected_gradient": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "observed_gradient": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "status": "PASS"
+    },
+    "SOURCE_NETWORK": {
+      "parameters": 104333,
+      "trainable_parameters": 104333,
+      "output_shape": [
+        16,
+        11
+      ],
+      "loss": 2.570923089981079,
+      "finite_gradients": true,
+      "weights_updated": true,
+      "domain_loss_enabled": true,
+      "status": "PASS"
+    },
+    "TARGET_NETWORK": {
+      "parameters": 210336,
+      "trainable_parameters": 106227,
+      "output_shape": [
+        16,
+        11
+      ],
+      "loss": 2.6276729106903076,
+      "finite_gradients": true,
+      "weights_updated": true,
+      "domain_loss_enabled": false,
+      "status": "PASS"
+    }
+  },
+  "synthetic_input": true,
+  "diagnostic_source_weights": true,
+  "real_emg_training": false,
+  "principal_workflow_completed": false,
+  "paper_metric_reproduced": false
+}
+R04_MODEL_DIAGNOSTIC_SUCCESS

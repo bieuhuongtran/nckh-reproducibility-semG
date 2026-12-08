@@ -1,0 +1,1 @@
+/home/bieuhuong/miniforge3/envs/semg-h1/bin/python -B -u prepare_from_raw_dataset.py 
