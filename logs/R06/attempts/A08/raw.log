@@ -1,0 +1,188 @@
+AVAILABLE_TRAIN_WINDOWS: 19742
+USED_TRAIN_WINDOWS: 1024
+TRAIN_CLASS_COUNTS: [128, 128, 128, 128, 128, 128, 128, 128]
+Number Parameters:  13006986
+EPOCH: 1 BATCH: 16 / 64 LOSS: 1.0988447666168213
+EPOCH: 1 BATCH: 32 / 64 LOSS: 1.1046130657196045
+EPOCH: 1 BATCH: 48 / 64 LOSS: 1.0474283695220947
+EPOCH: 1 BATCH: 64 / 64 LOSS: 1.025587558746338
+{'epoch': 1, 'train_loss': 1.0616154540330172, 'train_accuracy': 14.6484375, 'windows': 1024}
+EPOCH: 2 BATCH: 16 / 64 LOSS: 1.0732247829437256
+EPOCH: 2 BATCH: 32 / 64 LOSS: 1.0478754043579102
+EPOCH: 2 BATCH: 48 / 64 LOSS: 1.0127989053726196
+EPOCH: 2 BATCH: 64 / 64 LOSS: 1.0325380563735962
+{'epoch': 2, 'train_loss': 1.0321317249909043, 'train_accuracy': 14.6484375, 'windows': 1024}
+REAL_EMG_TRAINING_COMPLETED
+VALIDATION_TRIAL: {'trial': 3, 'windows': 2545, 'correct': 498, 'accuracy_percent': 19.56777996070727}
+VALIDATION_TRIAL: {'trial': 6, 'windows': 2479, 'correct': 461, 'accuracy_percent': 18.596208148446955}
+VALIDATION_TRIAL: {'trial': 9, 'windows': 2578, 'correct': 542, 'accuracy_percent': 21.024049650892163}
+VALIDATION_TRIAL: {'trial': 12, 'windows': 2349, 'correct': 580, 'accuracy_percent': 24.691358024691358}
+UNCERTAINTY: entropy MEAN: 0.995468020439148
+UNCERTAINTY: un_prob MEAN: 0.8419786095619202
+UNCERTAINTY: vacuity MEAN: 0.9240758419036865
+UNCERTAINTY: dissonance MEAN: 0.0666339906797081
+UNCERTAINTY: overall MEAN: 0.9954680206008729
+SELECTIVE_RESULT: {'requested_coverage': 1.0, 'retained_windows': 9951, 'actual_coverage': 1.0, 'selective_accuracy_percent': 20.912471108431312}
+SELECTIVE_RESULT: {'requested_coverage': 0.75, 'retained_windows': 7463, 'actual_coverage': 0.7499748768967943, 'selective_accuracy_percent': 24.48077180758408}
+SELECTIVE_RESULT: {'requested_coverage': 0.5, 'retained_windows': 4975, 'actual_coverage': 0.4999497537935886, 'selective_accuracy_percent': 32.50251256281407}
+{
+  "artifact": "R06",
+  "model": "Released 2D CNN",
+  "real_emg": true,
+  "training_windows": 1024,
+  "available_training_windows": 19742,
+  "validation_windows": 9951,
+  "epochs": 2,
+  "validation_accuracy_percent": 20.912471108431312,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0616154540330172,
+      "train_accuracy": 14.6484375,
+      "windows": 1024
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0321317249909043,
+      "train_accuracy": 14.6484375,
+      "windows": 1024
+    }
+  ],
+  "trial_results": [
+    {
+      "trial": 3,
+      "windows": 2545,
+      "correct": 498,
+      "accuracy_percent": 19.56777996070727
+    },
+    {
+      "trial": 6,
+      "windows": 2479,
+      "correct": 461,
+      "accuracy_percent": 18.596208148446955
+    },
+    {
+      "trial": 9,
+      "windows": 2578,
+      "correct": 542,
+      "accuracy_percent": 21.024049650892163
+    },
+    {
+      "trial": 12,
+      "windows": 2349,
+      "correct": 580,
+      "accuracy_percent": 24.691358024691358
+    }
+  ],
+  "confusion_matrix": [
+    [
+      988,
+      24,
+      0,
+      0,
+      0,
+      141,
+      3,
+      4
+    ],
+    [
+      901,
+      32,
+      0,
+      4,
+      1,
+      337,
+      1,
+      5
+    ],
+    [
+      571,
+      15,
+      0,
+      0,
+      0,
+      648,
+      2,
+      2
+    ],
+    [
+      332,
+      0,
+      0,
+      0,
+      0,
+      946,
+      0,
+      0
+    ],
+    [
+      197,
+      0,
+      0,
+      6,
+      0,
+      1010,
+      0,
+      0
+    ],
+    [
+      231,
+      0,
+      0,
+      0,
+      0,
+      1060,
+      0,
+      0
+    ],
+    [
+      400,
+      2,
+      0,
+      6,
+      1,
+      789,
+      0,
+      0
+    ],
+    [
+      868,
+      10,
+      0,
+      0,
+      0,
+      413,
+      0,
+      1
+    ]
+  ],
+  "selective_prediction": [
+    {
+      "requested_coverage": 1.0,
+      "retained_windows": 9951,
+      "actual_coverage": 1.0,
+      "selective_accuracy_percent": 20.912471108431312
+    },
+    {
+      "requested_coverage": 0.75,
+      "retained_windows": 7463,
+      "actual_coverage": 0.7499748768967943,
+      "selective_accuracy_percent": 24.48077180758408
+    },
+    {
+      "requested_coverage": 0.5,
+      "retained_windows": 4975,
+      "actual_coverage": 0.4999497537935886,
+      "selective_accuracy_percent": 32.50251256281407
+    }
+  ],
+  "uncertainty_score": "overall",
+  "score_unique_count": 9077,
+  "checkpoint_sha256": "e62d8eccc747a72a16257b39d540cd6105c906d1af27869ed2028610a4176a54",
+  "elapsed_seconds": 63.058334131000265,
+  "sample_weighting": "NONE",
+  "independent_day_testing": false,
+  "paper_metric_reproduced": false,
+  "full_paper_reproduced": false
+}
+R06_REAL_EMG_DIAGNOSTIC_SUCCESS

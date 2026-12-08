@@ -1,0 +1,1 @@
+/home/bieuhuong/miniforge3/envs/semg-h1/bin/python -B -u /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R06/attempts/A06/probe.py 

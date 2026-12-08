@@ -1,0 +1,11 @@
+--- original/data_pre.py
++++ repaired/data_pre.py
+@@ -48,7 +48,7 @@
+                         temp = []
+                         for n in range(0,samples.shape[0]-wl, round(wl*data_params['ratio_non_overlap'])):
+                             # segdata = samples[n:n+wl,:] # 500*14
+-			    segdata = np.reshape(samples[n:n+wl,:],(wl,2,7)) # 400 * 2 * 7
++                            segdata = np.reshape(samples[n:n+wl,:],(wl,2,7)) # 400 * 2 * 7
+                             temp.append(np.expand_dims(segdata, axis=0))
+                         X.extend(temp)
+                         Y.extend(new_class_label+np.zeros(len(temp)))

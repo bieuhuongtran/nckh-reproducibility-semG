@@ -1,0 +1,8 @@
+PKL_SHAPE: (2508, 1, 400, 2, 7)
+LOADER_SOURCE: /home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/src/helps_pre.py
+Traceback (most recent call last):
+  File "/home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R06/attempts/A06/probe.py", line 25, in <module>
+    x, y = helps_pre.load_data_test(
+  File "/home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/src/helps_pre.py", line 73, in load_data_test
+    X_torch = torch.from_numpy(np.array(temp['x'], dtype=np.float32)).permute(0, 1, 3, 2) # ([5101, 1, 14, 400])
+RuntimeError: permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4

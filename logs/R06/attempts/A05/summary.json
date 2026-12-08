@@ -1,0 +1,33 @@
+{
+  "artifact": "R06",
+  "subject": 4,
+  "day": 1,
+  "session": 1,
+  "trials": 12,
+  "total_windows": 29693,
+  "class_counts": [
+    3480,
+    3884,
+    3587,
+    3883,
+    3707,
+    3839,
+    3647,
+    3666
+  ],
+  "window_shape": [
+    1,
+    400,
+    2,
+    7
+  ],
+  "window_size_samples": 400,
+  "stride_samples": 40,
+  "overlap": 0.9,
+  "raw_sha256": "8314d9cd69a19701c09803801c74c567355b1e52be58afbe93a9e50631a3c2d0",
+  "all_window_values_verified": true,
+  "all_labels_verified": true,
+  "synthetic_input": false,
+  "full_dataset_preprocessed": false,
+  "elapsed_seconds": 13.352294270999664
+}

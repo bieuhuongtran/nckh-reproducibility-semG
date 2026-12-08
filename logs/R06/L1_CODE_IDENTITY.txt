@@ -1,0 +1,42 @@
+ARTIFACT=R06
+PROTOCOL=v1.2
+COMMIT=4b68fc4c80d526470b3f31d458220a2f6e22e0ff
+commit 4b68fc4c80d526470b3f31d458220a2f6e22e0ff
+Author:     YuzhouLin <yl339@kent.ac.uk>
+AuthorDate: Sat Dec 31 00:12:33 2022 +0000
+Commit:     YuzhouLin <yl339@kent.ac.uk>
+CommitDate: Sat Dec 31 00:12:33 2022 +0000
+
+    first draft
+TRACKED_FILES:
+__init__.py
+config.yaml
+data/data_pre.py
+data_nas.sh
+data_tmp.sh
+hpo_search.yaml
+src/__init__.py
+src/__pycache__/__init__.cpython-37.pyc
+src/__pycache__/__init__.cpython-39.pyc
+src/__pycache__/helps_pre.cpython-37.pyc
+src/__pycache__/helps_pre.cpython-39.pyc
+src/__pycache__/helps_pro.cpython-37.pyc
+src/__pycache__/helps_pro.cpython-39.pyc
+src/__pycache__/utils.cpython-37.pyc
+src/__pycache__/utils.cpython-39.pyc
+src/acc_check.py
+src/get_weights.py
+src/helps_pre.py
+src/helps_pro.py
+src/hp_study.py
+src/hp_study_clean.py
+src/quick_test.py
+src/retrain.py
+src/temp.py
+src/test_clean.py
+src/testing.py
+src/tmp.py
+src/train.py
+src/train_with_OHP.py
+src/utils.py
+src/utils_backup.py

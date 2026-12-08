@@ -1,0 +1,24 @@
+{
+  "repair_id": "R06-REP002",
+  "previous_attempt": "A06",
+  "category": "INTERNAL_TENSOR_INTERFACE_MISMATCH",
+  "original_shape": [
+    "N",
+    1,
+    400,
+    2,
+    7
+  ],
+  "converted_shape": [
+    "N",
+    1,
+    14,
+    400
+  ],
+  "original_sha256": "30dad2160e974911188ffb1308614338bbdf5515945d32e56c7282ed1a6687dd",
+  "patched_sha256": "ae7e837dd8023e7ccd6c0ac04fd84f9c8b3acb3d2d0f0567bfe3b81d5537f73d",
+  "target_branch": "Released 2D CNN",
+  "architecture_changed": false,
+  "original_repository_modified": false,
+  "paper_3D_architecture_equivalence_verified": false
+}

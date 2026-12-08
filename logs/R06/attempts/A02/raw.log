@@ -1,0 +1,35 @@
+Number Parameters:  13006986
+MODEL_SOURCE: /home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/src/utils.py
+CONV2D_LAYERS: 3
+CONV3D_LAYERS: 0
+INPUT_SHAPE: [8, 1, 14, 400]
+OUTPUT_SHAPE: [8, 8]
+FORWARD=PASS
+EDL_LOSS: 1.0005666017532349
+BACKWARD=PASS
+OPTIMIZER_STEP=PASS
+{
+  "artifact": "R06",
+  "device": "CPU",
+  "parameters": 13006986,
+  "conv2d_layers": 3,
+  "conv3d_layers": 0,
+  "input_shape": [
+    8,
+    1,
+    14,
+    400
+  ],
+  "output_shape": [
+    8,
+    8
+  ],
+  "edl_loss": 1.0005666017532349,
+  "forward": "PASS",
+  "backward": "PASS",
+  "optimizer_step": "PASS",
+  "synthetic_input": true,
+  "real_emg_training": false,
+  "paper_metric_reproduced": false
+}
+R06_MODEL_SMOKE_SUCCESS

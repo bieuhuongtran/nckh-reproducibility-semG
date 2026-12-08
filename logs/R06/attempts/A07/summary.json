@@ -1,0 +1,11 @@
+{
+  "artifact": "R06",
+  "trials_verified": 12,
+  "total_windows": 29693,
+  "exact_signal_value_parity": true,
+  "exact_label_parity": true,
+  "load_data_test": "PASS",
+  "load_data_single_trial": "PASS",
+  "real_emg": true,
+  "principal_workflow_completed": false
+}

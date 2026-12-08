@@ -1,0 +1,13 @@
+.mat COUNT: 0
+.pkl COUNT: 0
+.npy COUNT: 0
+.pt COUNT: 0
+.pth COUNT: 0
+.ckpt COUNT: 0
+DATA_PATH: /hy-nas/Data6
+EXISTS: False
+DATA_PATH: /hy-tmp/Data6
+EXISTS: False
+DATA_PATH: /home/bieuhuong/semg-audit/R06_v12/Data6
+EXISTS: False
+L3_INVENTORY_COMPLETED

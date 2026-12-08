@@ -1,0 +1,14 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.0616154540330172,
+    "train_accuracy": 14.6484375,
+    "windows": 1024
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.0321317249909043,
+    "train_accuracy": 14.6484375,
+    "windows": 1024
+  }
+]

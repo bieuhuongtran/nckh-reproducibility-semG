@@ -1,0 +1,43 @@
+--- original/helps_pre.py
++++ repaired/helps_pre.py
+@@ -46,7 +46,7 @@
+                     os.getcwd() + data_path + f"S{sb_n}_D{day_n}_T{time_n}_t{trial_n}.pkl")
+                 X.extend(temp['x'])
+                 Y.extend(temp['y'])
+-    X_torch = torch.from_numpy(np.array(X, dtype=np.float32)).permute(0, 1, 3, 2) # ([5101, 1, 14, 400])
++    X_torch = _audit_tensor_compatibility(X) # ([5101, 1, 14, 400])
+     Y_torch = torch.from_numpy(np.array(Y, dtype=np.int64))
+     if arr_default['tcn_used']:
+         X_torch = torch.squeeze(X_torch, 1) # ([5101, 14, 400])
+@@ -70,9 +70,30 @@
+     temp = pd.read_pickle(
+         os.getcwd() + data_path + f"S{sb_n}_D{day_n}_T{time_n}_t{trial_n}.pkl")
+ 
+-    X_torch = torch.from_numpy(np.array(temp['x'], dtype=np.float32)).permute(0, 1, 3, 2) # ([5101, 1, 14, 400])
++    X_torch = _audit_tensor_compatibility(temp['x']) # ([5101, 1, 14, 400])
+     if tcn_used:
+         X_torch = torch.squeeze(X_torch, 1) # ([5101, 14, 400])
+     Y_numpy = np.array(temp['y'], dtype=np.int64)
+     
+     return X_torch, Y_numpy
++
++
++def _audit_tensor_compatibility(array):
++    a = np.asarray(array, dtype=np.float32)
++
++    if a.ndim == 5:
++
++        if a.shape[1:] != (1, 400, 2, 7):
++            raise ValueError(
++                "Unexpected 5D input: " + str(a.shape)
++            )
++
++        a = a.reshape(len(a), 1, 400, 14)
++
++    elif a.ndim != 4:
++        raise ValueError(
++            "Unexpected input rank: " + str(a.shape)
++        )
++
++    return torch.from_numpy(a).permute(0, 1, 3, 2)
++

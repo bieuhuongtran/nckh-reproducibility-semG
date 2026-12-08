@@ -1,0 +1,62 @@
+RAW_DATA_SHA256=PASS
+--- original/data_pre.py
++++ repaired/data_pre.py
+@@ -48,7 +48,7 @@
+                         temp = []
+                         for n in range(0,samples.shape[0]-wl, round(wl*data_params['ratio_non_overlap'])):
+                             # segdata = samples[n:n+wl,:] # 500*14
+-			    segdata = np.reshape(samples[n:n+wl,:],(wl,2,7)) # 400 * 2 * 7
++                            segdata = np.reshape(samples[n:n+wl,:],(wl,2,7)) # 400 * 2 * 7
+                             temp.append(np.expand_dims(segdata, axis=0))
+                         X.extend(temp)
+                         Y.extend(new_class_label+np.zeros(len(temp)))
+
+SYNTAX_REPAIR=PASS
+PREPROCESSING_START
+AUTHOR_PREPROCESSING_COMPLETED
+TRIAL: 1 WINDOWS: 2508 CLASSES: [290, 312, 349, 301, 350, 318, 306, 282] CHECK=PASS
+TRIAL: 2 WINDOWS: 2410 CLASSES: [290, 319, 253, 333, 338, 299, 294, 284] CHECK=PASS
+TRIAL: 3 WINDOWS: 2545 CLASSES: [290, 299, 331, 318, 317, 356, 317, 317] CHECK=PASS
+TRIAL: 4 WINDOWS: 2488 CLASSES: [290, 291, 298, 327, 289, 350, 313, 330] CHECK=PASS
+TRIAL: 5 WINDOWS: 2440 CLASSES: [290, 351, 207, 323, 288, 365, 315, 301] CHECK=PASS
+TRIAL: 6 WINDOWS: 2479 CLASSES: [290, 321, 307, 337, 307, 271, 305, 341] CHECK=PASS
+TRIAL: 7 WINDOWS: 2569 CLASSES: [290, 351, 346, 315, 327, 314, 307, 319] CHECK=PASS
+TRIAL: 8 WINDOWS: 2454 CLASSES: [290, 330, 303, 347, 304, 304, 291, 285] CHECK=PASS
+TRIAL: 9 WINDOWS: 2578 CLASSES: [290, 351, 358, 314, 282, 348, 303, 332] CHECK=PASS
+TRIAL: 10 WINDOWS: 2291 CLASSES: [290, 305, 238, 333, 280, 278, 306, 261] CHECK=PASS
+TRIAL: 11 WINDOWS: 2582 CLASSES: [290, 344, 355, 326, 318, 320, 317, 312] CHECK=PASS
+TRIAL: 12 WINDOWS: 2349 CLASSES: [290, 310, 242, 309, 307, 316, 273, 302] CHECK=PASS
+{
+  "artifact": "R06",
+  "subject": 4,
+  "day": 1,
+  "session": 1,
+  "trials": 12,
+  "total_windows": 29693,
+  "class_counts": [
+    3480,
+    3884,
+    3587,
+    3883,
+    3707,
+    3839,
+    3647,
+    3666
+  ],
+  "window_shape": [
+    1,
+    400,
+    2,
+    7
+  ],
+  "window_size_samples": 400,
+  "stride_samples": 40,
+  "overlap": 0.9,
+  "raw_sha256": "8314d9cd69a19701c09803801c74c567355b1e52be58afbe93a9e50631a3c2d0",
+  "all_window_values_verified": true,
+  "all_labels_verified": true,
+  "synthetic_input": false,
+  "full_dataset_preprocessed": false,
+  "elapsed_seconds": 13.352294270999664
+}
+R06_REAL_PREPROCESSING_SUCCESS

@@ -1,0 +1,1 @@
+/home/bieuhuong/miniforge3/envs/semg-h1/bin/python -B -u /home/bieuhuong/semg-audit/R06_v12/probe_model.py 

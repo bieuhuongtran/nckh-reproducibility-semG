@@ -1,0 +1,10 @@
+{
+  "repair_id": "R06-REP001",
+  "previous_attempt": "A04",
+  "category": "SYNTAX_INDENTATION",
+  "changed_lines": 1,
+  "original_sha256": "9f5b11f15f0de66b5c5c69e80d14e01051f66faf9819cdf156939513bc99c26d",
+  "patched_sha256": "bea33d38313ecbc5e52ecc2d05f0a48b0c7b8ed43d6c8649febff904da2aa0f9",
+  "scientific_logic_changed": false,
+  "original_repository_modified": false
+}

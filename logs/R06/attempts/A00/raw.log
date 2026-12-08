@@ -1,0 +1,7 @@
+usage: train.py [-h] [--edl EDL] [--tcn]
+
+options:
+  -h, --help  show this help message and exit
+  --edl EDL   0: no edl; 1: edl without kl; 2: edl with kl (annealing); 3: edl
+              with kl (trade-off)
+  --tcn       to use tcn if it activates, cnn otherwise

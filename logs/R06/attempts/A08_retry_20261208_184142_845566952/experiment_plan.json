@@ -1,0 +1,28 @@
+{
+  "subject": 4,
+  "day": 1,
+  "session": 1,
+  "training_trials": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11
+  ],
+  "validation_trials": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "epochs": 2,
+  "batch_size": 16,
+  "per_class_per_training_trial": 16,
+  "seed": 42,
+  "sample_weighting": "NONE",
+  "scope": "Reduced real-data diagnostic",
+  "paper_metric_comparison": false
+}

@@ -1,0 +1,1 @@
+/home/bieuhuong/miniforge3/envs/semg-h1/bin/python -B src/train.py --help 

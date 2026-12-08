@@ -1,0 +1,13 @@
+DEVICE: cpu
+DATA_PATH: /../../hy-nas/Data6/
+MODEL_SOURCE: /home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/src/utils.py
+FIRST_REQUIRED_FILE: /../../hy-nas/Data6/s4/train/X.npy
+EXISTS: False
+Traceback (most recent call last):
+  File "/home/bieuhuong/semg-audit/R06_v12/probe_training.py", line 33, in <module>
+    train.run_training({"sb_n": 4})
+  File "/home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/src/train.py", line 59, in run_training
+    train_X = np.load(DATA_PATH+f's{sb_n}/train/X.npy')
+  File "/home/bieuhuong/miniforge3/envs/semg-h1/lib/python3.10/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/../../hy-nas/Data6/s4/train/X.npy'

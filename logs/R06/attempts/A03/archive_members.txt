@@ -1,0 +1,11 @@
+DB6_s4_a/
+DB6_s4_a/.DS_Store
+__MACOSX/
+__MACOSX/DB6_s4_a/
+__MACOSX/DB6_s4_a/._.DS_Store
+DB6_s4_a/S4_D1_T1.mat
+DB6_s4_a/S4_D1_T2.mat
+DB6_s4_a/S4_D2_T1.mat
+DB6_s4_a/S4_D2_T2.mat
+DB6_s4_a/S4_D3_T1.mat
+DB6_s4_a/S4_D3_T2.mat

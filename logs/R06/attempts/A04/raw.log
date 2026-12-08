@@ -1,0 +1,6 @@
+SOURCE: /home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/data/data_pre.py
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/home/bieuhuong/semg-audit/R06_v12/3dECNN-NinaProDB6/data/data_pre.py", line 51
+    segdata = np.reshape(samples[n:n+wl,:],(wl,2,7)) # 400 * 2 * 7
+TabError: inconsistent use of tabs and spaces in indentation
