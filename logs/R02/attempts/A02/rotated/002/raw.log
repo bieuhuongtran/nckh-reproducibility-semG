@@ -1,0 +1,28 @@
+CONDITION=rotated
+SUBJECT=2
+TRAIN_DIR=./data/002-Session3Train/
+TEST_DIR=./data/002-Session3Test/
+NGRAM=5
+TRAINING_TRIALS=10
+CHANNELS=64
+Elapsed_seconds=516.279257
+No_vote=97.53333333%
+Vote_1_1s=98.33333333%
+Valid_test_points=1500
+Vote_half_window=0 Accuracy=97.53333333%
+Vote_half_window=1 Accuracy=97.73333333%
+Vote_half_window=2 Accuracy=97.80000000%
+Vote_half_window=3 Accuracy=97.80000000%
+Vote_half_window=4 Accuracy=97.86666667%
+Vote_half_window=5 Accuracy=98.33333333%
+Vote_half_window=6 Accuracy=98.46666667%
+Vote_half_window=7 Accuracy=98.53333333%
+Vote_half_window=8 Accuracy=98.60000000%
+Vote_half_window=9 Accuracy=98.60000000%
+Vote_half_window=10 Accuracy=98.60000000%
+Vote_half_window=11 Accuracy=98.60000000%
+Vote_half_window=12 Accuracy=99.13333333%
+Vote_half_window=13 Accuracy=99.00000000%
+Vote_half_window=14 Accuracy=98.86666667%
+Vote_half_window=15 Accuracy=98.86666667%
+EXECUTION_SUCCESS=YES

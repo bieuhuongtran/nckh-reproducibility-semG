@@ -1,0 +1,1 @@
+R02_CONDITION=rotated R02_SUBJECT=1 timeout 60m octave-cli --quiet /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A02/run_a02.m

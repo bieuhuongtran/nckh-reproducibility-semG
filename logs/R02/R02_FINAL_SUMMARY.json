@@ -1,0 +1,44 @@
+{
+  "artifact": "R02",
+  "name": "FlexEMG",
+  "protocol": "v1.2",
+  "publication_year": 2018,
+  "repository": "https://github.com/a-moin/flexemg",
+  "commit": "8ce40c5341f7099ea4e6d5db220752cdfaf9c74a",
+  "runtime": "GNU Octave",
+  "device": "CPU",
+  "source_code_modified": false,
+  "runtime_substitution": true,
+  "successful_configurations": 9,
+  "attempted_configurations": 9,
+  "training_trials": 10,
+  "ngram": 5,
+  "channels": 64,
+  "results": {
+    "same": {
+      "subjects": 3,
+      "mean_no_vote": 97.02222222333333,
+      "mean_vote": 97.48888888666667
+    },
+    "across": {
+      "subjects": 3,
+      "mean_no_vote": 88.71111110999999,
+      "mean_vote": 90.11111111333334
+    },
+    "rotated": {
+      "subjects": 3,
+      "mean_no_vote": 96.2,
+      "mean_vote": 98.28888888666667
+    }
+  },
+  "mean_absolute_difference_pp": 0.6331481477777783,
+  "maximum_absolute_difference_pp": 3.0400000000000063,
+  "reference_scope": "Paper Table II",
+  "exact_reference_configuration_verified": false,
+  "paper_seed_verified": false,
+  "numerical_comparison": "DESCRIPTIVE",
+  "strict_numerical_reproduction": "NOT_ESTABLISHED",
+  "figure5_training_trial_sweep": "NOT_ATTEMPTED",
+  "proposed_executability_grade": "B",
+  "final_grade_review_required": true
+}
