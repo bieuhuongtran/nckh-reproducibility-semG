@@ -1,0 +1,1 @@
+b80f7b20154225028236bcd5da6c273fd66f345be79d98d9b25220012423c66d  /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A00/result.mat

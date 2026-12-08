@@ -1,0 +1,70 @@
+===== DATA SIZE =====
+215M	data
+===== MAT FILE COUNT =====
+150
+===== DATA BY SESSION =====
+001-Session1Test: 10
+001-Session1Train: 10
+001-Session2Test: 10
+001-Session3Test: 10
+001-Session3Train: 10
+002-Session1Test: 10
+002-Session1Train: 10
+002-Session2Test: 10
+002-Session3Test: 10
+002-Session3Train: 10
+003-Session1Test: 10
+003-Session1Train: 10
+003-Session2Test: 10
+003-Session3Test: 10
+003-Session3Train: 10
+===== FIRST TRAINING FILE =====
+Variables in the file data/001-Session1Train/001-001.mat:
+
+variables in scope: data/001-Session1Train/001-001.mat
+
+  Attr   Name        Size                     Bytes  Class
+  ====   ====        ====                     =====  ===== 
+         p           1x1                         90  struct
+         raw     28000x96                  21504000  double
+
+Total is 2688001 elements using 21504090 bytes
+
+   28000      96
+    lsbmV = 3.0518e-03
+    labelnames =
+    {
+      [1,1] = Fist
+      [1,2] = Raise
+      [1,3] = Lower
+      [1,4] = Open
+    }
+
+    numlabels = 4
+    sequence =
+
+       3   4   2   1
+
+    reps = 1
+    timegest = 5000
+    timerest = 5000
+===== FILTER ARTIFACT =====
+16cf759d411dc716861f67f2dc8eed0117679abdd696e96d8f64ab3d029d16fc  prefilter.mat
+===== FILTER VARIABLES =====
+Variables in the file prefilter.mat:
+
+variables in scope: prefilter.mat
+
+  Attr   Name        Size                     Bytes  Class
+  ====   ====        ====                     =====  ===== 
+         a1          1x3                         24  double
+         a2          1x9                         72  double
+         a3          1x1                          8  double
+         a4          1x2                         16  double
+         b1          1x3                         24  double
+         b2          1x9                         72  double
+         b3          1x100                      800  double
+         b4          1x1                          8  double
+
+Total is 128 elements using 1024 bytes
+

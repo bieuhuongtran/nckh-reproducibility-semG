@@ -1,0 +1,4 @@
+5ab7bd436512e38054e41d7513b46c1b17a6da751da5faac5e5a31598b0c48f0  /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A01/003/result.mat
+bb625c71312fb3fe04ff9bc445d7fb6ecb86182058ba1bd890f3be59907b8382  /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A01/003/rng_before.mat
+94ff6d73b5ba6649a72f0598b40be6c878458da27c427b9dffaa1c6fa95893ed  /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A01/002/result.mat
+da91af16458e9e37f85ba8bde1a373f57909a7956214b129429a0907200c53f3  /home/bieuhuong/semg-audit/nckh-reproducibility-semG-v12/logs/R02/attempts/A01/002/rng_before.mat

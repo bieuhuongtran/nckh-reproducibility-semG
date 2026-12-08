@@ -1,0 +1,42 @@
+ARTIFACT=R02
+ARTIFACT_NAME=FlexEMG
+PROTOCOL=v1.2
+DATE=2026-12-08T23:37:38+07:00
+origin	https://github.com/a-moin/flexemg.git (fetch)
+origin	https://github.com/a-moin/flexemg.git (push)
+commit 8ce40c5341f7099ea4e6d5db220752cdfaf9c74a
+Author:     Ali Moin <moin@eecs.berkeley.edu>
+AuthorDate: Wed Feb 7 17:41:42 2018 -0800
+Commit:     Ali Moin <moin@eecs.berkeley.edu>
+CommitDate: Wed Feb 7 17:41:42 2018 -0800
+
+    fixed README typo
+EXACT_COMMIT=8ce40c5341f7099ea4e6d5db220752cdfaf9c74a
+===== WORKING TREE =====
+===== LICENSE =====
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+===== SOURCE FILES =====
+funcs/bipolarize_AM.m
+funcs/compute_ngram.m
+funcs/cosine_similarity.m
+funcs/distances_AM.m
+funcs/find_closest_class.m
+funcs/gen_random_HV.m
+genfilter.m
+genheat.m
+genlabels.m
+getacc.m

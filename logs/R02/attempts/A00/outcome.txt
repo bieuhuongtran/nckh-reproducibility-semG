@@ -1,0 +1,7 @@
+Exit_code=0
+Log_write_exit_code=0
+Elapsed_seconds=593
+Outcome=EXECUTION_SUCCESS
+Final_executability=UNASSIGNED
+Paper_result_reproduction=UNASSIGNED
+===== SOURCE INTEGRITY =====

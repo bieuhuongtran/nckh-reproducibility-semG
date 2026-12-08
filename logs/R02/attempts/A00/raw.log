@@ -1,0 +1,32 @@
+R02-A00 START
+Octave version: 11.1.0
+Subject: 1
+Ngram: 5
+Training trials: 10
+Channels: 64
+
+===== CLASSIFICATION RESULTS =====
+Elapsed_seconds=593.221885
+Output_count=2800
+Correct_count=2800
+Accuracy_count=16
+Vote_half_window=0 Accuracy=99.60000000%
+Vote_half_window=1 Accuracy=99.73333333%
+Vote_half_window=2 Accuracy=99.80000000%
+Vote_half_window=3 Accuracy=99.80000000%
+Vote_half_window=4 Accuracy=100.00000000%
+Vote_half_window=5 Accuracy=100.00000000%
+Vote_half_window=6 Accuracy=100.00000000%
+Vote_half_window=7 Accuracy=100.00000000%
+Vote_half_window=8 Accuracy=100.00000000%
+Vote_half_window=9 Accuracy=100.00000000%
+Vote_half_window=10 Accuracy=100.00000000%
+Vote_half_window=11 Accuracy=100.00000000%
+Vote_half_window=12 Accuracy=100.00000000%
+Vote_half_window=13 Accuracy=100.00000000%
+Vote_half_window=14 Accuracy=100.00000000%
+Vote_half_window=15 Accuracy=100.00000000%
+No_voting_accuracy=99.60000000%
+Max_observed_accuracy=100.00000000%
+Final_window_accuracy=100.00000000%
+R02_A00_COMPLETED=YES

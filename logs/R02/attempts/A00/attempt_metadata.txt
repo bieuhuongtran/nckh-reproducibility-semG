@@ -1,0 +1,23 @@
+Artifact_ID=R02
+Attempt_ID=A00
+Artifact=FlexEMG
+Protocol=v1.2
+Exact_commit=8ce40c5341f7099ea4e6d5db220752cdfaf9c74a
+
+Runtime=GNU Octave
+Runtime_type=COMPATIBILITY_RUNTIME
+Accelerator=CPU
+
+Execution_scope=DOCUMENTED_SUBJECT1_WORKFLOW
+Subject=1
+Ngram=5
+Training_trials=10
+Channels=64
+Hypervector_dimension=10000
+
+Source_code_changed=NO
+Scientific_data_changed=NO
+Scientific_parameters_changed=NO
+Auditor_seed_added=NO
+
+Runtime_limit_minutes=60
