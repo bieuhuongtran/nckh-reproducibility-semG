@@ -1,25 +1,40 @@
-# NCKH - Computational Reproducibility of Machine Learning Artifacts
+# Computational Reproducibility of sEMG Artifacts
 
-## Working Title
+## Research Title
 
-An Empirical Study of Long-Term Executability and Reproducibility
-of Public Machine-Learning Research Artifacts
+Beyond Code Availability: An Execution-Based Empirical Audit of Reproducibility Barriers and Recovery Effort in sEMG Research Artifacts
 
-## Main Objective
+## Study Scope
 
-This project investigates whether publicly released machine-learning
-research artifacts remain executable over time, what factors cause
-execution failures, and how much effort is required to reconstruct
-their original computational environments.
+- 12 active research artifacts.
+- Publication years: 2013-2025.
+- Retrospective execution-based empirical audit.
+- Five-layer reproducibility framework.
+- Failure taxonomy.
+- Minimal scientific-preserving repair.
+- Recovery effort analysis.
+- Component-level and numerical verification.
 
-## Study Components
+## Current Protocol
 
-1. Artifact preservation audit
-2. Executability testing
-3. Failure taxonomy
-4. Repair-effort analysis
-5. Detailed reproduction cases
+[Study Design](protocol/STUDY_DESIGN_CURRENT.md)
 
-## Current Stage
+[Protocol v1.2](protocol/REPRO_PROTOCOL_v1.2.md)
 
-Day 1 - Research protocol design.
+[Protocol Amendment](protocol/PROTOCOL_AMENDMENT_v1.2.md)
+
+[Final Sample](audit/FINAL_SAMPLE.md)
+
+## Next Experiments
+
+R02: FlexEMG.
+R03: MyoArmbandDataset.
+
+Both cases are pending execution.
+
+## Historical Evidence
+
+[Pre-v1.2 Archive](archive/pre_v1.2/README.md)
+
+Original and revised cohort outcomes must
+be reported separately.

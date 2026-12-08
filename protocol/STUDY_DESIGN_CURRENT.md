@@ -1,136 +1,74 @@
-# Current Study Design
+# Current Study Design v1.2
 
-## Status
+## Research title
 
-This document defines the current interpretation of the study design.
+Beyond Code Availability: An Execution-Based Empirical Audit of Reproducibility Barriers and Recovery Effort in sEMG Research Artifacts
 
-It clarifies terminology introduced during methodology development
-without modifying the historical frozen protocol v1.0.
+## Objective
 
-## Primary Sample
+Investigate whether public computational sEMG
+research artifacts remain executable, what prevents
+their recovery, how much repair effort is required,
+and whether published numerical results can be verified.
 
-R01-R12
+## Study design
 
-All twelve artifacts belong to the primary empirical study sample.
+Retrospective execution-based empirical audit.
 
-The study is a longitudinal execution-based audit of public
-computational sEMG research artifacts spanning 2013-2025.
+The active feasibility cohort includes 12 artifacts
+published between 2013 and 2025.
 
-## Method-Development Subset
+The original cohort is preserved separately.
 
-R01-R10
+This study does not estimate longitudinal decay rates
+without repeated observations of the same artifacts.
 
-During the audit of these artifacts, the study methodology was developed
-and refined, including:
+## Five-layer methodology
 
-- the five-layer reproducibility audit;
-- failure attribution taxonomy;
-- attempt logging;
-- minimal-repair rules;
-- executability classification;
-- separation of executability from numerical reproducibility.
+L1 - Code Identity
+L2 - Execution Environment
+L3 - Data and Model Provenance
+L4 - Experiment Execution
+L5 - Preservation and Verification
 
-R01-R10 remain part of the primary empirical analysis.
+## Research Questions
 
-They are not excluded from the study results.
+RQ1: To what extent are public sEMG research
+artifacts executable under available conditions?
 
-## Prospectively Audited Cases
+RQ2: Which technical and preservation failures
+prevent scientific execution?
 
-R11-R12
+RQ3: Which minimal scientific-preserving repairs
+restore execution, and at what recovery cost?
 
-These artifacts are audited after the methodology became more stable.
+RQ4: Does execution reproduce the corresponding
+published numerical reference?
 
-They may be described as:
+RQ5: How do reproducibility outcomes differ
+between artifact components, software ecosystems
+and preservation characteristics?
 
-"prospectively audited cases under the stabilized protocol"
+## Evidence requirements
 
-They must NOT be described as an independent statistical validation
-cohort.
+- Exact code identity.
+- Environment versions.
+- Dataset and checkpoint provenance.
+- Original execution commands.
+- Raw logs and exit codes.
+- Repair interventions and active repair time.
+- Numerical reference and comparison criterion.
+- Resource and access limitations.
+- Artifact-level and component-level outcomes.
 
-With only two such artifacts, R11-R12 are not used to claim statistical
-validation of the framework.
+## Reporting limitations
 
-## Correct Study Description
+The revised sample is a feasibility cohort,
+not an independent statistical validation cohort.
 
-PRIMARY SAMPLE:
-R01-R12
+Selection bias must be explicitly discussed.
+Original and revised cohort outcomes must be
+reported separately.
 
-METHOD-DEVELOPMENT / FORMATIVE SUBSET:
-R01-R10
-
-PROSPECTIVELY AUDITED UNDER STABILIZED PROTOCOL:
-R11-R12
-
-INDEPENDENT STATISTICAL VALIDATION COHORT:
-NONE
-
-## Research Objective
-
-The study investigates the long-term executability and computational
-reproducibility of public Machine Learning research artifacts.
-
-The study does NOT evaluate whether the scientific conclusions of the
-original papers are correct or incorrect.
-
-Instead, it asks whether publicly released research artifacts remain
-usable over time and what prevents or enables their recovery.
-
-The audit examines:
-
-- repository availability;
-- documentation;
-- runtime compatibility;
-- dependency aging;
-- dataset and checkpoint availability;
-- execution of the original scientific workflow;
-- numerical-result comparison when an eligible reference exists;
-- failure causes;
-- repair interventions;
-- recovery effort;
-- preservation quality.
-
-## Core Distinction
-
-Repository available
-!=
-Code executable
-!=
-Scientific workflow executable
-!=
-Published numerical result reproduced
-!=
-Artifact well preserved
-!=
-Artifact easy to recover
-
-Each claim requires separate evidence.
-
-## Statistical Interpretation
-
-Because the primary sample contains twelve artifacts, the study focuses
-on:
-
-- descriptive empirical analysis;
-- counts and proportions;
-- repair burden;
-- failure mechanisms;
-- artifact-level and component-level case analysis;
-- exploratory longitudinal patterns.
-
-The study does not claim that the sample statistically represents the
-entire Machine Learning literature.
-
-Artifact age may be analyzed as an exploratory factor, but causal claims
-must not be made from this sample alone.
-
-## Official Sampling Source
-
-The official artifact list is:
-
-audit/FINAL_SAMPLE.md
-
-Artifacts must not be removed or replaced merely because they are
-difficult to install, fail to execute, require obsolete dependencies, or
-produce unfavorable reproduction outcomes.
-
-Failure is study data.
+Do not confuse artifact failures with auditor-side
+resource or data-access limitations.
