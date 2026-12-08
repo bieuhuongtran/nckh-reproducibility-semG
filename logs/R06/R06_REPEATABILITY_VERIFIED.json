@@ -1,0 +1,15 @@
+{
+  "artifact": "R06",
+  "execution_count": 2,
+  "same_seed": 42,
+  "exact_result_match": true,
+  "checkpoint_byte_identity": true,
+  "checkpoint_sha256": "e62d8eccc747a72a16257b39d540cd6105c906d1af27869ed2028610a4176a54",
+  "different_fields": [
+    "elapsed_seconds"
+  ],
+  "first_runtime_seconds": 63.058334131000265,
+  "second_runtime_seconds": 53.23457760299971,
+  "scope": "Reduced real EMG diagnostic",
+  "full_paper_reproduction": false
+}
