@@ -1,0 +1,86 @@
+===== A01 NUMERICAL VERIFICATION =====
+{
+  "artifact": "R05",
+  "component": "Divergence-Figures.ipynb",
+  "metrics_compared": 14,
+  "metrics_passed": 14,
+  "absolute_tolerance": 1e-05,
+  "maximum_absolute_error": 4.502258299510231e-07,
+  "stored_reference_shapes_match": true,
+  "figures_generated": 14,
+  "elapsed_seconds": 20.541359149000527,
+  "reference": "Stored notebook outputs",
+  "uses_precomputed_cross_entropy": true,
+  "raw_emg_training_completed": false,
+  "full_paper_reproduction": false,
+  "figure_pixel_equivalence_checked": false
+}
+
+===== A00 STARTUP RESULT =====
+EXIT_CODE: 1
+Traceback (most recent call last):
+  File "/home/bieuhuong/semg-audit/R05_v12/Deep-2SRNN/representation-distance.py", line 1, in <module>
+    import tensorflow as tf
+ModuleNotFoundError: No module named 'tensorflow'
+
+
+===== LEGACY DEPENDENCIES =====
+{
+  "tensorflow": "NOT_INSTALLED",
+  "keras": "NOT_INSTALLED",
+  "numpy": "NOT_INSTALLED",
+  "scipy": "NOT_INSTALLED",
+  "matplotlib": "NOT_INSTALLED",
+  "seaborn": "NOT_INSTALLED"
+}
+
+===== TRACKED ARTIFACTS =====
+CHECKPOINTS: []
+RAW_MAT_FILES: 0
+RESULT_NPY_FILES: 9
+
+===== HARDCODED PATHS =====
+20 baseDrive = '/home/istvan/2019_dec_paper/capgMyo/'
+
+===== LOCAL DATA REQUIREMENTS =====
+/home/istvan/2019_dec_paper/capgMyo/data/dbb NOT_FOUND
+/home/bieuhuong/semg-audit/R05_v12/Deep-2SRNN/data/dbb NOT_FOUND
+/home/bieuhuong/semg-audit/R05_v12/data/dbb NOT_FOUND
+/home/bieuhuong/semg-audit/R02/data/dbb NOT_FOUND
+
+===== A02 SUMMARY =====
+{
+  "artifact": "R05",
+  "attempt": "A02",
+  "scope": "Principal workflow resource preflight",
+  "packages": {
+    "tensorflow": "NOT_INSTALLED",
+    "keras": "NOT_INSTALLED",
+    "numpy": "NOT_INSTALLED",
+    "scipy": "NOT_INSTALLED",
+    "matplotlib": "NOT_INSTALLED",
+    "seaborn": "NOT_INSTALLED"
+  },
+  "tracked_checkpoints": [],
+  "tracked_raw_mat_files": 0,
+  "tracked_result_arrays": 9,
+  "hardcoded_paths": [
+    {
+      "line": 20,
+      "source": "baseDrive = '/home/istvan/2019_dec_paper/capgMyo/'"
+    }
+  ],
+  "local_data_path_status": {
+    "/home/istvan/2019_dec_paper/capgMyo/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R05_v12/Deep-2SRNN/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R05_v12/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R02/data/dbb": false
+  },
+  "external_data_availability_verified": false,
+  "raw_training_attempted_in_A02": false,
+  "notebook_component_reproduced": true,
+  "notebook_metrics_passed": 14,
+  "notebook_maximum_absolute_error": 4.502258299510231e-07,
+  "full_pipeline_reproduction": false
+}
+R05_PREFLIGHT_COMPLETED

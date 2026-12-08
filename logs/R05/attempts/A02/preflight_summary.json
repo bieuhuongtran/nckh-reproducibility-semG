@@ -1,0 +1,34 @@
+{
+  "artifact": "R05",
+  "attempt": "A02",
+  "scope": "Principal workflow resource preflight",
+  "packages": {
+    "tensorflow": "NOT_INSTALLED",
+    "keras": "NOT_INSTALLED",
+    "numpy": "NOT_INSTALLED",
+    "scipy": "NOT_INSTALLED",
+    "matplotlib": "NOT_INSTALLED",
+    "seaborn": "NOT_INSTALLED"
+  },
+  "tracked_checkpoints": [],
+  "tracked_raw_mat_files": 0,
+  "tracked_result_arrays": 9,
+  "hardcoded_paths": [
+    {
+      "line": 20,
+      "source": "baseDrive = '/home/istvan/2019_dec_paper/capgMyo/'"
+    }
+  ],
+  "local_data_path_status": {
+    "/home/istvan/2019_dec_paper/capgMyo/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R05_v12/Deep-2SRNN/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R05_v12/data/dbb": false,
+    "/home/bieuhuong/semg-audit/R02/data/dbb": false
+  },
+  "external_data_availability_verified": false,
+  "raw_training_attempted_in_A02": false,
+  "notebook_component_reproduced": true,
+  "notebook_metrics_passed": 14,
+  "notebook_maximum_absolute_error": 4.502258299510231e-07,
+  "full_pipeline_reproduction": false
+}

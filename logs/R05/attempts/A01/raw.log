@@ -1,0 +1,89 @@
+NUMPY: 2.5.5
+MATPLOTLIB: 3.11.2
+ABS_TOL: 1e-05
+DATA: inter-session_cross-entropy.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-session_cross-entropy_1000.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-session_cross-entropy_31.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-session_cross-entropy_999.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-subject_cross-entropy.npy SHAPE: (46800,) DTYPE: float32
+DATA: inter-subject_cross-entropy_1000.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-subject_cross-entropy_31.npy SHAPE: (10400,) DTYPE: float32
+DATA: inter-subject_cross-entropy_999.npy SHAPE: (10400,) DTYPE: float32
+DATA: intra-session_cross-entropy.npy SHAPE: (5200,) DTYPE: float32
+RUNNING_CELL: 0
+DISPLAY_MAGIC_HANDLED_BY_AGG
+RUNNING_CELL: 1
+CELL_COMPLETED: 1
+RUNNING_CELL: 2
+CELL_COMPLETED: 2
+RUNNING_CELL: 3
+CELL_COMPLETED: 3
+RUNNING_CELL: 4
+{'cell': 4, 'expression': 'intra_session_cross_entropy.mean(), intra_session_cross_entropy.std()', 'metric': 'mean', 'reference': 0.16868027, 'observed': 0.16868026554584503, 'absolute_error': 4.454154961530676e-09, 'pass': True}
+{'cell': 4, 'expression': 'intra_session_cross_entropy.mean(), intra_session_cross_entropy.std()', 'metric': 'std', 'reference': 1.0191177, 'observed': 1.0191177129745483, 'absolute_error': 1.2974548324606872e-08, 'pass': True}
+CELL_COMPLETED: 4
+RUNNING_CELL: 5
+{'cell': 5, 'expression': 'inter_session_cross_entropy.mean(), inter_session_cross_entropy.std()', 'metric': 'mean', 'reference': 3.88, 'observed': 3.880000114440918, 'absolute_error': 1.1444091807533141e-07, 'pass': True}
+{'cell': 5, 'expression': 'inter_session_cross_entropy.mean(), inter_session_cross_entropy.std()', 'metric': 'std', 'reference': 4.4518313, 'observed': 4.451831340789795, 'absolute_error': 4.0789794653051104e-08, 'pass': True}
+CELL_COMPLETED: 5
+RUNNING_CELL: 6
+{'cell': 6, 'expression': 'inter_subject_cross_entropy.mean(), inter_subject_cross_entropy.std()', 'metric': 'mean', 'reference': 6.3620415, 'observed': 6.36204195022583, 'absolute_error': 4.502258299510231e-07, 'pass': True}
+{'cell': 6, 'expression': 'inter_subject_cross_entropy.mean(), inter_subject_cross_entropy.std()', 'metric': 'std', 'reference': 4.991061, 'observed': 4.991061210632324, 'absolute_error': 2.106323240269603e-07, 'pass': True}
+CELL_COMPLETED: 6
+RUNNING_CELL: 7
+{'cell': 7, 'expression': 'inter_session_cross_entropy_1000.mean(), inter_session_cross_entropy_1000.std()', 'metric': 'mean', 'reference': 0.49525166, 'observed': 0.4952516555786133, 'absolute_error': 4.421386701203289e-09, 'pass': True}
+{'cell': 7, 'expression': 'inter_session_cross_entropy_1000.mean(), inter_session_cross_entropy_1000.std()', 'metric': 'std', 'reference': 0.8455143, 'observed': 0.8455142974853516, 'absolute_error': 2.514648489437832e-09, 'pass': True}
+CELL_COMPLETED: 7
+RUNNING_CELL: 8
+{'cell': 8, 'expression': 'inter_session_cross_entropy_31.mean(), inter_session_cross_entropy_31.std()', 'metric': 'mean', 'reference': 0.3318869, 'observed': 0.331886887550354, 'absolute_error': 1.2449645980794344e-08, 'pass': True}
+{'cell': 8, 'expression': 'inter_session_cross_entropy_31.mean(), inter_session_cross_entropy_31.std()', 'metric': 'std', 'reference': 0.69579417, 'observed': 0.6957941651344299, 'absolute_error': 4.86557005796584e-09, 'pass': True}
+CELL_COMPLETED: 8
+RUNNING_CELL: 9
+{'cell': 9, 'expression': 'inter_subject_cross_entropy_1000.mean(), inter_subject_cross_entropy_1000.std()', 'metric': 'mean', 'reference': 0.28034005, 'observed': 0.2803400456905365, 'absolute_error': 4.3094635082674415e-09, 'pass': True}
+{'cell': 9, 'expression': 'inter_subject_cross_entropy_1000.mean(), inter_subject_cross_entropy_1000.std()', 'metric': 'std', 'reference': 0.52693576, 'observed': 0.5269356966018677, 'absolute_error': 6.339813229949698e-08, 'pass': True}
+CELL_COMPLETED: 9
+RUNNING_CELL: 10
+{'cell': 10, 'expression': 'inter_subject_cross_entropy_31.mean(), inter_subject_cross_entropy_31.std()', 'metric': 'mean', 'reference': 0.2182601, 'observed': 0.21826009452342987, 'absolute_error': 5.4765701418268975e-09, 'pass': True}
+{'cell': 10, 'expression': 'inter_subject_cross_entropy_31.mean(), inter_subject_cross_entropy_31.std()', 'metric': 'std', 'reference': 0.47341797, 'observed': 0.4734179675579071, 'absolute_error': 2.4420929167767724e-09, 'pass': True}
+CELL_COMPLETED: 10
+RUNNING_CELL: 11
+REFERENCE_SHAPES=PASS
+CELL_COMPLETED: 11
+RUNNING_CELL: 12
+cell_12:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 12
+RUNNING_CELL: 13
+cell_13:50: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 13
+RUNNING_CELL: 14
+cell_14:15: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 14
+RUNNING_CELL: 15
+cell_15:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 15
+RUNNING_CELL: 16
+cell_16:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 16
+RUNNING_CELL: 17
+cell_17:30: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 17
+RUNNING_CELL: 18
+cell_18:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL_COMPLETED: 18
+{
+  "artifact": "R05",
+  "component": "Divergence-Figures.ipynb",
+  "metrics_compared": 14,
+  "metrics_passed": 14,
+  "absolute_tolerance": 1e-05,
+  "maximum_absolute_error": 4.502258299510231e-07,
+  "stored_reference_shapes_match": true,
+  "figures_generated": 14,
+  "elapsed_seconds": 20.541359149000527,
+  "reference": "Stored notebook outputs",
+  "uses_precomputed_cross_entropy": true,
+  "raw_emg_training_completed": false,
+  "full_paper_reproduction": false,
+  "figure_pixel_equivalence_checked": false
+}
+R05_NOTEBOOK_COMPONENT_SUCCESS

@@ -1,0 +1,11 @@
+ARTIFACT=R05
+PROTOCOL=v1.2
+COMMIT=b52422ec61f5608f7fe640a026e483bc789f6204
+commit b52422ec61f5608f7fe640a026e483bc789f6204
+Author:     Istvan Ketyko <istvan.ketyko@gmail.com>
+AuthorDate: Mon Jun 8 18:56:43 2020 +0200
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Jun 8 18:56:43 2020 +0200
+
+    Update README.md
+SOURCE_STATUS:

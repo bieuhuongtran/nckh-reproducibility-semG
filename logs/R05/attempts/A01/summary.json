@@ -1,0 +1,16 @@
+{
+  "artifact": "R05",
+  "component": "Divergence-Figures.ipynb",
+  "metrics_compared": 14,
+  "metrics_passed": 14,
+  "absolute_tolerance": 1e-05,
+  "maximum_absolute_error": 4.502258299510231e-07,
+  "stored_reference_shapes_match": true,
+  "figures_generated": 14,
+  "elapsed_seconds": 20.541359149000527,
+  "reference": "Stored notebook outputs",
+  "uses_precomputed_cross_entropy": true,
+  "raw_emg_training_completed": false,
+  "full_paper_reproduction": false,
+  "figure_pixel_equivalence_checked": false
+}
