@@ -1,0 +1,11 @@
+{
+  "attempt": "A04",
+  "exit_code": 1,
+  "elapsed_seconds": 15.013621023000042,
+  "scope": "Full evaluation-cohort training loader",
+  "applied_repairs": [
+    "R03-REP001",
+    "R03-REP002"
+  ],
+  "original_source_status": ""
+}

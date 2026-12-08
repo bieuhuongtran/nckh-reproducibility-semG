@@ -1,0 +1,24 @@
+{
+  "device": "cpu",
+  "input_shape": [
+    56,
+    1,
+    8,
+    52
+  ],
+  "output_shape": [
+    56,
+    7
+  ],
+  "parameters": 549091,
+  "forward": "PASS",
+  "backward": "PASS",
+  "optimizer_step": "PASS",
+  "finite_gradients": true,
+  "weights_updated": true,
+  "loss": 159.5968475341797,
+  "auditor_seed": 42,
+  "scope": "Single-minibatch diagnostic",
+  "full_training": false,
+  "paper_metric_comparison": false
+}

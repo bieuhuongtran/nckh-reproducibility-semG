@@ -1,0 +1,20 @@
+--- original/load_pre_training_dataset.py
++++ repaired/load_pre_training_dataset.py
+@@ -13,7 +13,7 @@
+     for value in vector_to_format:
+         emg_vector.append(value)
+         if (len(emg_vector) >= 8):
+-            if (example == []):
++            if len(example) == 0:
+                 example = emg_vector
+             else:
+                 example = np.row_stack((example, emg_vector))
+@@ -58,7 +58,7 @@
+         cwt_add = []
+         for j in range(len(X_example)):
+             if Y_example[j] == classe:
+-                if cwt_add == []:
++                if len(cwt_add) == 0:
+                     cwt_add = np.array(X_example[j][0])
+                 else:
+                     cwt_add += np.array(X_example[j][0])

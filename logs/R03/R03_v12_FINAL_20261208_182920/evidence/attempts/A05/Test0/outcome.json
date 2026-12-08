@@ -1,0 +1,12 @@
+{
+  "attempt": "Test0",
+  "exit_code": 0,
+  "elapsed_seconds": 238.57929968000008,
+  "scope": "Evaluation cohort - Test0",
+  "applied_repairs": [
+    "R03-REP001",
+    "R03-REP002",
+    "R03-REP003"
+  ],
+  "original_source_status": ""
+}

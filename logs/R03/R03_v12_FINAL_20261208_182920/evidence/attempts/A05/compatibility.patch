@@ -1,0 +1,11 @@
+--- A04/load_evaluation_dataset.py
++++ A05/load_evaluation_dataset.py
+@@ -60,7 +60,7 @@
+         cwt_add = []
+         for j in range(len(X_example)):
+             if Y_example[j] == classe:
+-                if cwt_add == []:
++                if len(cwt_add) == 0:
+                     cwt_add = np.array(X_example[j][0])
+                 else:
+                     cwt_add += np.array(X_example[j][0])

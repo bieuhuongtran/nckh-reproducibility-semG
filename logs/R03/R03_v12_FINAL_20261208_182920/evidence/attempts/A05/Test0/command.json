@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "-c",
+    "\nimport sys\nimport numpy as np\nimport json\nimport time\nfrom pathlib import Path\n\nimport load_evaluation_dataset as loader\n\ndataset = Path(sys.argv[1])\nsplit = sys.argv[2]\noutput = Path(sys.argv[3])\n\nsubjects = (\n    [\"Male\" + str(i) for i in range(15)]\n    + [\"Female\" + str(i) for i in range(2)]\n)\n\nstart = time.monotonic()\n\nexamples, labels = loader.read_data(\n    str(dataset),\n    type=split\n)\n\nassert len(examples) == 17\nassert len(labels) == 17\n\ntotal_windows = 0\ntotal_recordings = 0\nsubject_results = []\n\nfor subject, x, y in zip(\n    subjects, examples, labels\n):\n\n    assert len(x) == len(y) == 28\n\n    subject_windows = 0\n\n    for i, (recording, target) in enumerate(\n        zip(x, y)\n    ):\n\n        arr = np.asarray(recording)\n        target = np.asarray(target)\n\n        raw_file = (\n            dataset\n            / subject\n            / split\n            / f\"classe_{i}.dat\"\n        )\n\n        raw_bytes = raw_file.stat().st_size\n\n        assert raw_bytes % 16 == 0\n\n        samples = raw_bytes // 16\n\n        expected = max(\n            0, (samples - 52) // 5 + 1\n        )\n\n        assert arr.ndim == 4\n        assert arr.shape[1:] == (1, 8, 52)\n        assert len(arr) == expected\n        assert len(target) == len(arr)\n        assert np.isfinite(arr).all()\n        assert np.all(target == i % 7)\n\n        subject_windows += len(arr)\n        total_recordings += 1\n\n    total_windows += subject_windows\n\n    subject_results.append({\n        \"subject\": subject,\n        \"windows\": subject_windows\n    })\n\n    print(\n        subject,\n        \"WINDOWS:\", subject_windows,\n        \"PASS\",\n        flush=True\n    )\n\nsummary = {\n    \"split\": split,\n    \"subjects\": len(examples),\n    \"recordings\": total_recordings,\n    \"windows\": total_windows,\n    \"shape_check\": \"PASS\",\n    \"label_check\": \"PASS\",\n    \"window_count_check\": \"PASS\",\n    \"finite_check\": \"PASS\",\n    \"elapsed_seconds\": time.monotonic() - start,\n    \"subject_results\": subject_results\n}\n\noutput.write_text(\n    json.dumps(summary, indent=2)\n)\n\nprint(json.dumps(summary, indent=2))\nprint(\"PREPROCESSING_SUCCESS\")\n",
+    "/kaggle/working/R03/MyoArmbandDataset/EvaluationDataset",
+    "Test0",
+    "/kaggle/working/R03/evidence/attempts/A05/Test0/summary.json"
+  ],
+  "cwd": "/kaggle/working/R03/evidence/attempts/A05/repaired_source"
+}

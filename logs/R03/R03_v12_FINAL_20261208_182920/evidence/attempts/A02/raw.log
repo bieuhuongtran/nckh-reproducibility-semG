@@ -1,0 +1,10 @@
+/kaggle/working/R03/evidence/attempts/A02/repaired_source/load_evaluation_dataset.py:114: SyntaxWarning: invalid escape sequence '\M'
+  data_read_from_file = np.fromfile(path + '\Male' + str(candidate) + '\\' + type + '\\classe_%d.dat' % i,
+NumPy: 2.1.3
+Loader: /kaggle/working/R03/evidence/attempts/A02/repaired_source/load_evaluation_dataset.py
+RAW_SHAPE: (8000,)
+PROCESSED_SHAPE: (190, 1, 8, 52)
+PROCESSED_DTYPE: float64
+FINITE: True
+EXPECTED_WINDOWS: 190
+PREPROCESSING_SUCCESS

@@ -1,0 +1,12 @@
+{
+  "pretraining_epochs": 5,
+  "fine_tuning_epochs": 26,
+  "pretraining_subjects": 19,
+  "evaluation_subject": "Male0",
+  "seed": 42,
+  "training_cycle": 4,
+  "device": "CPU",
+  "scope": "Paired exploratory diagnostic",
+  "full_paper_reproduction": false,
+  "scientific_logic_changed_in_corrected_arm": true
+}

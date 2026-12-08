@@ -1,0 +1,379 @@
+VARIANT: original_logic
+PRETRAINING_LOADER: /kaggle/working/R03/evidence/attempts/A09/original_logic/load_pre_training_dataset.py
+Reading Data
+Finished Reading Data
+PRETRAIN_CLASS_COUNTS: [45419, 9099, 9109, 9105, 9112, 9101, 9103]
+PRETRAINING_START
+(3981, 1, 8, 52)
+Shape training :  (3981, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(3983, 1, 8, 52)
+Shape training :  (3983, 1, 8, 52)
+Shape valid :  (1327, 1, 8, 52)
+(3976, 1, 8, 52)
+Shape training :  (3976, 1, 8, 52)
+Shape valid :  (1328, 1, 8, 52)
+(3981, 1, 8, 52)
+Shape training :  (3981, 1, 8, 52)
+Shape valid :  (1327, 1, 8, 52)
+(3984, 1, 8, 52)
+Shape training :  (3984, 1, 8, 52)
+Shape valid :  (1328, 1, 8, 52)
+(3983, 1, 8, 52)
+Shape training :  (3983, 1, 8, 52)
+Shape valid :  (1325, 1, 8, 52)
+(3985, 1, 8, 52)
+Shape training :  (3985, 1, 8, 52)
+Shape valid :  (1329, 1, 8, 52)
+(3986, 1, 8, 52)
+Shape training :  (3986, 1, 8, 52)
+Shape valid :  (1326, 1, 8, 52)
+(3982, 1, 8, 52)
+Shape training :  (3982, 1, 8, 52)
+Shape valid :  (1329, 1, 8, 52)
+(3983, 1, 8, 52)
+Shape training :  (3983, 1, 8, 52)
+Shape valid :  (1327, 1, 8, 52)
+(3984, 1, 8, 52)
+Shape training :  (3984, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(3991, 1, 8, 52)
+Shape training :  (3991, 1, 8, 52)
+Shape valid :  (1327, 1, 8, 52)
+(3990, 1, 8, 52)
+Shape training :  (3990, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(3969, 1, 8, 52)
+Shape training :  (3969, 1, 8, 52)
+Shape valid :  (1323, 1, 8, 52)
+(3297, 1, 8, 52)
+Shape training :  (3297, 1, 8, 52)
+Shape valid :  (1099, 1, 8, 52)
+(3990, 1, 8, 52)
+Shape training :  (3990, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(3990, 1, 8, 52)
+Shape training :  (3990, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(3990, 1, 8, 52)
+Shape training :  (3990, 1, 8, 52)
+Shape valid :  (1330, 1, 8, 52)
+(4011, 1, 8, 52)
+Shape training :  (4011, 1, 8, 52)
+Shape valid :  (1337, 1, 8, 52)
+SourceNetwork(
+  (_conv1): Conv2d(1, 32, kernel_size=(3, 5), stride=(1, 1))
+  (_pool1): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu1): PReLU(num_parameters=32)
+  (_dropout1): Dropout2d(p=0.35, inplace=False)
+  (_conv2): Conv2d(32, 64, kernel_size=(3, 5), stride=(1, 1))
+  (_pool2): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu2): PReLU(num_parameters=64)
+  (_dropout2): Dropout2d(p=0.35, inplace=False)
+  (_fc1): Linear(in_features=1024, out_features=500, bias=True)
+  (_batch_norm3): BatchNorm1d(500, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu3): PReLU(num_parameters=500)
+  (_dropout3): Dropout(p=0.35, inplace=False)
+  (_output): Linear(in_features=500, out_features=7, bias=True)
+)
+Number Parameters:  549091
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/loss.py:44: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+Epoch 0/4
+----------
+train Loss: 2.05600224 Acc: 0.43670186
+Epoch 1 of 5 took 38.036s
+val Loss: 13.68255957 Acc: 0.43627202
+New best validation loss: 13.682559566446113
+Epoch 1 of 5 took 42.269s
+Epoch 1/4
+----------
+train Loss: 0.83062164 Acc: 0.71243506
+Epoch 2 of 5 took 36.772s
+val Loss: 27.09387381 Acc: 0.48170732
+Epoch 2 of 5 took 40.403s
+Epoch 2/4
+----------
+train Loss: 0.75642990 Acc: 0.75009217
+Epoch 3 of 5 took 36.088s
+val Loss: 8.98484466 Acc: 0.50677507
+New best validation loss: 8.984844661460873
+Epoch 3 of 5 took 39.804s
+Epoch 3/4
+----------
+train Loss: 0.65277105 Acc: 0.77576672
+Epoch 4 of 5 took 35.207s
+val Loss: 6.23930761 Acc: 0.56745427
+New best validation loss: 6.239307607151032
+Epoch 4 of 5 took 39.132s
+Epoch 4/4
+----------
+train Loss: 0.57099434 Acc: 0.81235127
+Epoch 5 of 5 took 31.137s
+val Loss: 2.59190602 Acc: 0.64549458
+New best validation loss: 2.5919060217612193
+Epoch 5 of 5 took 34.738s
+
+Training complete in 3m 16s
+Best val loss: 2.591906
+PRETRAINING_SUCCESS
+FINETUNING_START
+CURRENT DATASET :  0
+(5309, 1, 8, 52)
+/kaggle/working/R03/MyoArmbandDataset/PyTorchImplementation/RawEnhancedConvNet/target_network_raw_emg_enhanced.py:123: FutureWarning: `nn.init.kaiming_normal` is now deprecated in favor of `nn.init.kaiming_normal_`.
+  torch.nn.init.kaiming_normal(m.weight)
+/kaggle/working/R03/MyoArmbandDataset/PyTorchImplementation/RawEnhancedConvNet/target_network_raw_emg_enhanced.py:126: FutureWarning: `nn.init.kaiming_normal` is now deprecated in favor of `nn.init.kaiming_normal_`.
+  torch.nn.init.kaiming_normal(m.weight)
+SourceNetwork(
+  (_conv1): Conv2d(1, 32, kernel_size=(3, 5), stride=(1, 1))
+  (_pool1): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu1): PReLU(num_parameters=32)
+  (_dropout1): Dropout2d(p=0.5, inplace=False)
+  (_conv2): Conv2d(32, 64, kernel_size=(3, 5), stride=(1, 1))
+  (_pool2): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu2): PReLU(num_parameters=64)
+  (_dropout2): Dropout2d(p=0.5, inplace=False)
+  (_fc1): Linear(in_features=1024, out_features=500, bias=True)
+  (_batch_norm3): BatchNorm1d(500, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu3): PReLU(num_parameters=500)
+  (_dropout3): Dropout(p=0.5, inplace=False)
+  (_output): Linear(in_features=500, out_features=7, bias=True)
+)
+Number Parameters:  549091
+Number Parameters:  1098778
+dict_keys(['_conv1', '_pool1', '_batch_norm1', '_prelu1', '_dropout1', '_conv2', '_pool2', '_batch_norm2', '_prelu2', '_dropout2', '_fc1', '_batch_norm3', '_prelu3', '_dropout3', '_output'])
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/loss.py:44: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+Epoch 0/25
+----------
+train Loss: 0.33474882278177476 Acc: 0.8888888888888888
+val Loss: 0.015392720932140946 Acc: 0.994140625
+New best validation loss: 0.015392720932140946
+Epoch 1 of 26 took 3.497s
+Epoch 1/25
+----------
+train Loss: 0.1319534165991677 Acc: 0.9561631944444444
+val Loss: 0.07941443100571632 Acc: 0.962890625
+Epoch 2 of 26 took 3.398s
+Epoch 2/25
+----------
+train Loss: 0.0757570926927858 Acc: 0.9735243055555556
+val Loss: 0.1371500063687563 Acc: 0.947265625
+Epoch 3 of 26 took 3.411s
+Epoch 3/25
+----------
+train Loss: 0.06466841345859899 Acc: 0.9791666666666666
+val Loss: 0.04728768044151366 Acc: 0.98046875
+Epoch 4 of 26 took 3.455s
+Epoch 4/25
+----------
+train Loss: 0.05299199770929085 Acc: 0.9809027777777778
+val Loss: 0.040811801329255104 Acc: 0.982421875
+Epoch 5 of 26 took 3.379s
+Epoch 5/25
+----------
+train Loss: 0.03752154898312357 Acc: 0.9861111111111112
+val Loss: 0.03390326304361224 Acc: 0.98828125
+Epoch 6 of 26 took 3.386s
+Epoch 6/25
+----------
+train Loss: 0.03465634098069535 Acc: 0.9878472222222222
+val Loss: 0.030029874527826905 Acc: 0.98828125
+Epoch 7 of 26 took 3.437s
+Epoch 7/25
+----------
+train Loss: 0.0268077596815096 Acc: 0.9906684027777778
+val Loss: 0.03148121107369661 Acc: 0.986328125
+Epoch 8 of 26 took 3.388s
+Epoch 8/25
+----------
+train Loss: 0.024223599427690107 Acc: 0.9924045138888888
+val Loss: 0.022588927065953612 Acc: 0.990234375
+Epoch 9 of 26 took 3.390s
+Epoch 9/25
+----------
+train Loss: 0.02369864471256733 Acc: 0.9917534722222222
+val Loss: 0.026141273323446512 Acc: 0.98828125
+Epoch 10 of 26 took 3.416s
+Epoch 10/25
+----------
+train Loss: 0.020374446745134063 Acc: 0.9934895833333334
+val Loss: 0.02407231950201094 Acc: 0.98828125
+Epoch 11 of 26 took 3.366s
+Epoch 11/25
+----------
+train Loss: 0.02184488140563998 Acc: 0.9928385416666666
+val Loss: 0.019608066650107503 Acc: 0.98828125
+Epoch 12 of 26 took 3.374s
+
+Training complete in 0m 41s
+Best val loss: 0.015393
+ACCURACY TEST_0 FINAL : 96.774 %
+ACCURACY TEST_1 FINAL : 99.690 %
+AVERAGE ACCURACY TEST 0 96.774
+AVERAGE ACCURACY TEST 1 99.690
+{
+  "variant": "original_logic",
+  "pretraining_class_distribution": [
+    45419,
+    9099,
+    9109,
+    9105,
+    9112,
+    9101,
+    9103
+  ],
+  "pretraining_seconds": 199.51180380499954,
+  "author_test0_accuracy": 96.7741935483871,
+  "author_test1_accuracy": 99.68973006515668,
+  "full_test0": {
+    "correct": 5134,
+    "windows": 5313,
+    "accuracy_percent": 96.6309053265575,
+    "confusion_matrix": [
+      [
+        759,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        759,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        759,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        759,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        647,
+        0,
+        112
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        759,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        67,
+        0,
+        692
+      ]
+    ]
+  },
+  "full_test1": {
+    "correct": 5244,
+    "windows": 5310,
+    "accuracy_percent": 98.75706214689265,
+    "confusion_matrix": [
+      [
+        759,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        760,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        759,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        758,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        730,
+        0,
+        28
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        756,
+        0
+      ],
+      [
+        0,
+        18,
+        0,
+        0,
+        17,
+        0,
+        722
+      ]
+    ]
+  },
+  "mean_full_accuracy": 97.69398373672507,
+  "seed": 42,
+  "pretraining_epochs": 5,
+  "fine_tuning_epoch_cap": 26,
+  "full_paper_benchmark": false
+}
+A09_VARIANT_SUCCESS

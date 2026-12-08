@@ -1,0 +1,12 @@
+{
+  "repair_id": "R03-REP004",
+  "category": "NUMPY_BEHAVIOR_DRIFT",
+  "reused_repair_patterns": [
+    "R03-REP001",
+    "R03-REP003"
+  ],
+  "scientific_algorithm_changed": false,
+  "female_loop_i_zero_preserved": true,
+  "original_sha256": "ad0bad285428285457c1331eecefe33a6ffa83e3549c09e0da1f9ff704139355",
+  "repaired_sha256": "a394bf1357242556df802015e6b619273a245660cde07fc107e483790cd0b4e8"
+}

@@ -1,0 +1,10 @@
+{
+  "attempt": "A06",
+  "exit_code": 0,
+  "elapsed_seconds": 262.41309656,
+  "scope": "Full 19-subject pretraining integrity audit",
+  "applied_repairs": [
+    "R03-REP004"
+  ],
+  "original_source_status": ""
+}

@@ -1,0 +1,18 @@
+
+ARTIFACT=R03
+NAME=MyoArmbandDataset
+PROTOCOL=v1.2
+PLATFORM=Kaggle
+REPOSITORY=https://github.com/UlysseCoteAllard/MyoArmbandDataset.git
+EXACT_COMMIT=4de3efef85356fbf565d96a150f386d99165cfee
+SOURCE_MODIFIED=NO
+
+commit 4de3efef85356fbf565d96a150f386d99165cfee
+Author:     UlysseCoteAllard <ulysse.cote-allard.1@ulaval.ca>
+AuthorDate: Thu Feb 17 09:57:35 2022 +0100
+Commit:     GitHub <noreply@github.com>
+CommitDate: Thu Feb 17 09:57:35 2022 +0100
+
+    Update README.md
+    
+    Fixed a typo

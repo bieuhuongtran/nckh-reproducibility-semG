@@ -1,0 +1,9 @@
+{
+  "total_files": 2128,
+  "total_bytes": 33902000,
+  "total_MB": 33.902,
+  "dataset_counts": {
+    "EvaluationDataset": 1512,
+    "PreTrainingDataset": 616
+  }
+}

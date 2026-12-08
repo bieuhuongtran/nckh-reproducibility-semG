@@ -1,0 +1,10 @@
+/kaggle/working/R03/MyoArmbandDataset/PyTorchImplementation/RawEnhancedConvNet/load_evaluation_dataset.py:114: SyntaxWarning: invalid escape sequence '\M'
+  data_read_from_file = np.fromfile(path + '\Male' + str(candidate) + '\\' + type + '\\classe_%d.dat' % i,
+RAW_SHAPE: (8000,)
+Traceback (most recent call last):
+  File "<string>", line 17, in <module>
+    processed = loader.format_data_to_train(raw)
+  File "/kaggle/working/R03/MyoArmbandDataset/PyTorchImplementation/RawEnhancedConvNet/load_evaluation_dataset.py", line 16, in format_data_to_train
+    if (example == []):
+        ^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (2,8) (0,) 

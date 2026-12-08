@@ -1,0 +1,11 @@
+--- original/load_evaluation_dataset.py
++++ repaired/load_evaluation_dataset.py
+@@ -13,7 +13,7 @@
+     for value in vector_to_format:
+         emg_vector.append(value)
+         if (len(emg_vector) >= 8):
+-            if (example == []):
++            if len(example) == 0:
+                 example = emg_vector
+             else:
+                 example = np.row_stack((example, emg_vector))

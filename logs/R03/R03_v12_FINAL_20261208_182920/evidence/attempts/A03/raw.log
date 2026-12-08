@@ -1,0 +1,20 @@
+/kaggle/working/R03/evidence/attempts/A02/repaired_source/load_evaluation_dataset.py:114: SyntaxWarning: invalid escape sequence '\M'
+  data_read_from_file = np.fromfile(path + '\Male' + str(candidate) + '\\' + type + '\\classe_%d.dat' % i,
+LOADER: /kaggle/working/R03/evidence/attempts/A02/repaired_source/load_evaluation_dataset.py
+Reading Data
+Traceback (most recent call last):
+<unknown>:2: SyntaxWarning: invalid escape sequence '\M'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\M'
+  File "<string>", line 7, in <module>
+    examples, labels = loader.read_data(
+                       ~~~~~~~~~~~~~~~~^
+        sys.argv[1],
+        ^^^^^^^^^^^^
+        type="training0"
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/working/R03/evidence/attempts/A02/repaired_source/load_evaluation_dataset.py", line 114, in read_data
+    data_read_from_file = np.fromfile(path + '\Male' + str(candidate) + '\\' + type + '\\classe_%d.dat' % i,
+                                      dtype=np.int16)
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/R03/MyoArmbandDataset/EvaluationDataset\\Male0\\training0\\classe_0.dat'

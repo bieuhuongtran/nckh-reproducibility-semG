@@ -1,0 +1,12 @@
+{
+  "attempt": "training0",
+  "exit_code": 0,
+  "elapsed_seconds": 237.26619433500002,
+  "scope": "Evaluation cohort - training0",
+  "applied_repairs": [
+    "R03-REP001",
+    "R03-REP002",
+    "R03-REP003"
+  ],
+  "original_source_status": ""
+}

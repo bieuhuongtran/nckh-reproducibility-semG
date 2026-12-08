@@ -1,0 +1,10 @@
+{
+  "attempt": "A08_retry_20261208_175137_736987",
+  "exit_code": 0,
+  "elapsed_seconds": 102.04870072599988,
+  "timeout": false,
+  "interrupted": false,
+  "scope": "Male0 end-to-end source network",
+  "original_source_status": "",
+  "summary_exists": true
+}

@@ -1,0 +1,19 @@
+LOADER: /kaggle/working/R03/evidence/attempts/A04/repaired_source/load_evaluation_dataset.py
+Reading Data
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    examples, labels = loader.read_data(
+                       ~~~~~~~~~~~~~~~~^
+        sys.argv[1],
+        ^^^^^^^^^^^^
+        type="training0"
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/working/R03/evidence/attempts/A04/repaired_source/load_evaluation_dataset.py", line 121, in read_data
+    examples, labels = shift_electrodes(examples, labels)
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/R03/evidence/attempts/A04/repaired_source/load_evaluation_dataset.py", line 63, in shift_electrodes
+    if cwt_add == []:
+       ^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (8,52) (0,) 

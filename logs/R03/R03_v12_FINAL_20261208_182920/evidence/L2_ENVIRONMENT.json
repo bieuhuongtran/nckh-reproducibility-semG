@@ -1,0 +1,19 @@
+{
+  "platform": "Kaggle",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "os": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "torch_version": "2.11.0+cpu",
+  "cuda_available": false,
+  "disk_free_GB": 20.842684416,
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "torch": "2.11.0+cpu",
+    "scikit-learn": "1.6.1",
+    "PyWavelets": "1.10.0",
+    "matplotlib": "3.10.0",
+    "Theano": "NOT_INSTALLED",
+    "Lasagne": "NOT_INSTALLED"
+  }
+}

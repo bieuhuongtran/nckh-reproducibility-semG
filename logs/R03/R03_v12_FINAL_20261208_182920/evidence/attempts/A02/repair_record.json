@@ -1,0 +1,13 @@
+{
+  "repair_id": "R03-REP001",
+  "previous_attempt": "A01",
+  "category": "NUMPY_BEHAVIOR_DRIFT",
+  "original_error": "ValueError: broadcasting",
+  "old_code": "if (example == []):",
+  "new_code": "if len(example) == 0:",
+  "original_sha256": "876f4f1cf6a07b16ec84d62ad8da7247d4fa4be77c36278a6403f91eeba8ce3f",
+  "patched_sha256": "610f7c9d82662cdd62f004a1bcd8034bf0fb37b3d03433ceb6e516d9d1b30bc6",
+  "scientific_algorithm_changed": false,
+  "dataset_changed": false,
+  "original_repository_modified": false
+}

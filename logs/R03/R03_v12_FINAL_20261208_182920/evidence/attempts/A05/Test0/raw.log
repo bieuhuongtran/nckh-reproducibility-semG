@@ -1,0 +1,101 @@
+Reading Data
+Finished Reading Data
+Male0 WINDOWS: 5313 PASS
+Male1 WINDOWS: 5313 PASS
+Male2 WINDOWS: 5315 PASS
+Male3 WINDOWS: 5309 PASS
+Male4 WINDOWS: 5310 PASS
+Male5 WINDOWS: 5309 PASS
+Male6 WINDOWS: 5314 PASS
+Male7 WINDOWS: 5313 PASS
+Male8 WINDOWS: 5312 PASS
+Male9 WINDOWS: 5308 PASS
+Male10 WINDOWS: 5315 PASS
+Male11 WINDOWS: 5307 PASS
+Male12 WINDOWS: 5309 PASS
+Male13 WINDOWS: 5311 PASS
+Male14 WINDOWS: 5309 PASS
+Female0 WINDOWS: 5305 PASS
+Female1 WINDOWS: 5308 PASS
+{
+  "split": "Test0",
+  "subjects": 17,
+  "recordings": 476,
+  "windows": 90280,
+  "shape_check": "PASS",
+  "label_check": "PASS",
+  "window_count_check": "PASS",
+  "finite_check": "PASS",
+  "elapsed_seconds": 237.36771015299996,
+  "subject_results": [
+    {
+      "subject": "Male0",
+      "windows": 5313
+    },
+    {
+      "subject": "Male1",
+      "windows": 5313
+    },
+    {
+      "subject": "Male2",
+      "windows": 5315
+    },
+    {
+      "subject": "Male3",
+      "windows": 5309
+    },
+    {
+      "subject": "Male4",
+      "windows": 5310
+    },
+    {
+      "subject": "Male5",
+      "windows": 5309
+    },
+    {
+      "subject": "Male6",
+      "windows": 5314
+    },
+    {
+      "subject": "Male7",
+      "windows": 5313
+    },
+    {
+      "subject": "Male8",
+      "windows": 5312
+    },
+    {
+      "subject": "Male9",
+      "windows": 5308
+    },
+    {
+      "subject": "Male10",
+      "windows": 5315
+    },
+    {
+      "subject": "Male11",
+      "windows": 5307
+    },
+    {
+      "subject": "Male12",
+      "windows": 5309
+    },
+    {
+      "subject": "Male13",
+      "windows": 5311
+    },
+    {
+      "subject": "Male14",
+      "windows": 5309
+    },
+    {
+      "subject": "Female0",
+      "windows": 5305
+    },
+    {
+      "subject": "Female1",
+      "windows": 5308
+    }
+  ]
+}
+PREPROCESSING_SUCCESS

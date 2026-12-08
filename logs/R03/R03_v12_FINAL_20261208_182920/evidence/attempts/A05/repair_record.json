@@ -1,0 +1,13 @@
+{
+  "repair_id": "R03-REP003",
+  "previous_attempt": "A04",
+  "category": "NUMPY_BEHAVIOR_DRIFT",
+  "old_code": "if cwt_add == []:",
+  "new_code": "if len(cwt_add) == 0:",
+  "scientific_algorithm_changed": false,
+  "dataset_changed": false,
+  "original_repository_modified": false,
+  "before_sha256": "ef1c7e261e92d6c20dbfbdb8eb077ad32dde6cafc78af849fea5017867572af3",
+  "after_sha256": "f44e994a900671c5ff0900a0e52b0c64cd08994bd756c30e00ad952ec410d8c4",
+  "timestamp": "2026-12-08T17:16:21.061060+00:00"
+}

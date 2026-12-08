@@ -1,0 +1,10 @@
+{
+  "artifact": "R03",
+  "attempt": "A00",
+  "implementation": "Original Theano/Lasagne",
+  "exit_code": 1,
+  "elapsed_seconds": 0.15052294500000585,
+  "source_modified": false,
+  "source_status": "",
+  "scope": "Original entry point attempt"
+}

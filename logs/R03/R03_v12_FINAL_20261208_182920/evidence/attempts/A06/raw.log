@@ -1,0 +1,447 @@
+Reading Data
+Finished Reading Data
+Male0 | Windows: 5311 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male1 | Windows: 5310 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male2 | Windows: 5304 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male3 | Windows: 5308 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male4 | Windows: 5312 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male5 | Windows: 5308 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male6 | Windows: 5314 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male7 | Windows: 5312 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male8 | Windows: 5311 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male9 | Windows: 5310 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male10 | Windows: 5314 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Male11 | Windows: 5318 | Unique files: 28 | Classes: [0, 1, 2, 3, 4, 5, 6] | Integrity: PASS
+Female0 | Windows: 5320 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female1 | Windows: 5292 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female2 | Windows: 4396 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female3 | Windows: 5320 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female4 | Windows: 5320 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female5 | Windows: 5320 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+Female6 | Windows: 5348 | Unique files: 1 | Classes: [0] | Integrity: FAIL
+{
+  "execution_status": "SUCCESS",
+  "subjects": 19,
+  "total_windows": 100048,
+  "total_file_reads": 532,
+  "unique_files_read": 343,
+  "expected_unique_files": 532,
+  "missing_unique_files": 189,
+  "integrity_pass_subjects": 12,
+  "integrity_fail_subjects": 7,
+  "subject_results": [
+    {
+      "subject": "Male0",
+      "windows": 5311,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 757,
+        "1": 760,
+        "2": 757,
+        "3": 759,
+        "4": 760,
+        "5": 759,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male1",
+      "windows": 5310,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 760,
+        "1": 758,
+        "2": 759,
+        "3": 759,
+        "4": 760,
+        "5": 758,
+        "6": 756
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male2",
+      "windows": 5304,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 757,
+        "1": 757,
+        "2": 758,
+        "3": 759,
+        "4": 758,
+        "5": 758,
+        "6": 757
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male3",
+      "windows": 5308,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 758,
+        "1": 757,
+        "2": 760,
+        "3": 758,
+        "4": 759,
+        "5": 757,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male4",
+      "windows": 5312,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 760,
+        "1": 757,
+        "2": 759,
+        "3": 759,
+        "4": 759,
+        "5": 760,
+        "6": 758
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male5",
+      "windows": 5308,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 759,
+        "1": 758,
+        "2": 759,
+        "3": 757,
+        "4": 758,
+        "5": 758,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male6",
+      "windows": 5314,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 760,
+        "1": 759,
+        "2": 758,
+        "3": 759,
+        "4": 760,
+        "5": 759,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male7",
+      "windows": 5312,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 760,
+        "1": 759,
+        "2": 757,
+        "3": 760,
+        "4": 759,
+        "5": 758,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male8",
+      "windows": 5311,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 759,
+        "1": 759,
+        "2": 759,
+        "3": 758,
+        "4": 760,
+        "5": 758,
+        "6": 758
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male9",
+      "windows": 5310,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 757,
+        "1": 759,
+        "2": 758,
+        "3": 758,
+        "4": 759,
+        "5": 759,
+        "6": 760
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male10",
+      "windows": 5314,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 759,
+        "1": 759,
+        "2": 759,
+        "3": 759,
+        "4": 760,
+        "5": 758,
+        "6": 760
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Male11",
+      "windows": 5318,
+      "file_reads": 28,
+      "unique_files": 28,
+      "classes_present": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "class_distribution": {
+        "0": 757,
+        "1": 757,
+        "2": 766,
+        "3": 760,
+        "4": 760,
+        "5": 759,
+        "6": 759
+      },
+      "label_mismatch_recordings": 0,
+      "integrity": "PASS"
+    },
+    {
+      "subject": "Female0",
+      "windows": 5320,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5320
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female1",
+      "windows": 5292,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5292
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female2",
+      "windows": 4396,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 4396
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female3",
+      "windows": 5320,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5320
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female4",
+      "windows": 5320,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5320
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female5",
+      "windows": 5320,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5320
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    },
+    {
+      "subject": "Female6",
+      "windows": 5348,
+      "file_reads": 28,
+      "unique_files": 1,
+      "classes_present": [
+        0
+      ],
+      "class_distribution": {
+        "0": 5348
+      },
+      "label_mismatch_recordings": 24,
+      "integrity": "FAIL"
+    }
+  ],
+  "data_integrity": "FAIL"
+}
+PRETRAINING_EXECUTION_SUCCESS
+DATA_INTEGRITY=FAIL

@@ -1,0 +1,12 @@
+{
+  "attempt": "A07",
+  "exit_code": 0,
+  "elapsed_seconds": 21.034798085000148,
+  "scope": "Original CNN forward/backward smoke test",
+  "applied_repairs": [
+    "R03-REP001",
+    "R03-REP002",
+    "R03-REP003"
+  ],
+  "original_source_status": ""
+}

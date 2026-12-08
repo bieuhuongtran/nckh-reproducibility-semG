@@ -1,0 +1,42 @@
+{
+  "attempt": "A08",
+  "device": "CPU",
+  "subject": "Male0",
+  "training_cycle": 4,
+  "training_repetitions": 1,
+  "original_test_recordings": 17,
+  "additional_diagnostic_test_recordings": 28,
+  "auditor_seed": 42,
+  "model_architecture_changed": false,
+  "original_repository_modified": false,
+  "changes": [
+    {
+      "category": "DEVICE_PORTABILITY",
+      "old": ".cuda()",
+      "new": ".to(\"cpu\")",
+      "occurrences": 7
+    },
+    {
+      "old": "verbose=True, eps=precision",
+      "new": "eps=precision",
+      "category": "PYTORCH_API_DRIFT"
+    },
+    {
+      "old": "for j in range(17):",
+      "new": "for j in range(1):",
+      "category": "AUDITOR_SCOPE_REDUCTION"
+    },
+    {
+      "old": "range(len(examples_test0))",
+      "new": "range(17)",
+      "category": "PRESERVE_ORIGINAL_TEST_SCOPE"
+    },
+    {
+      "old": "range(len(examples_test1))",
+      "new": "range(17)",
+      "category": "PRESERVE_ORIGINAL_TEST_SCOPE"
+    }
+  ],
+  "original_sha256": "d912b079646face787b5ed87591abca142e325ea27acfe5ff409630593827117",
+  "patched_sha256": "be641b3127bede4606997f84ab33ec4c6ec3e430cc78026c098c4ff9e989a1a7"
+}

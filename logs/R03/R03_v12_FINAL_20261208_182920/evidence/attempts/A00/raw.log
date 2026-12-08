@@ -1,0 +1,4 @@
+  File "/kaggle/working/R03/MyoArmbandDataset/Spectrogram/evaluate_spectrogram_source_network.py", line 47
+    print "Current dataset test : ", i
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?

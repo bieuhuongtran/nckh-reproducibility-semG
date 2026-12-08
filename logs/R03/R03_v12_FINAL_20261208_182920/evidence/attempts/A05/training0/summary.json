@@ -1,0 +1,81 @@
+{
+  "split": "training0",
+  "subjects": 17,
+  "recordings": 476,
+  "windows": 90271,
+  "shape_check": "PASS",
+  "label_check": "PASS",
+  "window_count_check": "PASS",
+  "finite_check": "PASS",
+  "elapsed_seconds": 236.04733511799998,
+  "subject_results": [
+    {
+      "subject": "Male0",
+      "windows": 5309
+    },
+    {
+      "subject": "Male1",
+      "windows": 5312
+    },
+    {
+      "subject": "Male2",
+      "windows": 5312
+    },
+    {
+      "subject": "Male3",
+      "windows": 5312
+    },
+    {
+      "subject": "Male4",
+      "windows": 5308
+    },
+    {
+      "subject": "Male5",
+      "windows": 5313
+    },
+    {
+      "subject": "Male6",
+      "windows": 5311
+    },
+    {
+      "subject": "Male7",
+      "windows": 5305
+    },
+    {
+      "subject": "Male8",
+      "windows": 5314
+    },
+    {
+      "subject": "Male9",
+      "windows": 5313
+    },
+    {
+      "subject": "Male10",
+      "windows": 5308
+    },
+    {
+      "subject": "Male11",
+      "windows": 5305
+    },
+    {
+      "subject": "Male12",
+      "windows": 5309
+    },
+    {
+      "subject": "Male13",
+      "windows": 5313
+    },
+    {
+      "subject": "Male14",
+      "windows": 5306
+    },
+    {
+      "subject": "Female0",
+      "windows": 5309
+    },
+    {
+      "subject": "Female1",
+      "windows": 5312
+    }
+  ]
+}

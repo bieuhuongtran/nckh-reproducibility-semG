@@ -1,0 +1,731 @@
+{
+  "artifact": "R03",
+  "name": "MyoArmbandDataset",
+  "protocol": "v1.2",
+  "commit": "4de3efef85356fbf565d96a150f386d99165cfee",
+  "original_source_modified": false,
+  "a08": {
+    "subject": "Male0",
+    "device": "CPU",
+    "transfer_learning": false,
+    "training_cycle": 4,
+    "repetitions": 1,
+    "auditor_seed": 42,
+    "author_workflow_completed": true,
+    "author_test0_accuracy": 97.3014888337469,
+    "author_test1_accuracy": 99.72075705864101,
+    "test0_original_scope": {
+      "recordings": 17,
+      "windows": 3224,
+      "correct": 3137,
+      "accuracy_percent": 97.3014888337469,
+      "class_counts": [
+        569,
+        569,
+        569,
+        379,
+        379,
+        379,
+        380
+      ],
+      "confusion_matrix": [
+        [
+          569,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          569,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          568,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          379,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          373,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          379,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          80,
+          0,
+          300
+        ]
+      ]
+    },
+    "test1_original_scope": {
+      "recordings": 17,
+      "windows": 3223,
+      "correct": 3214,
+      "accuracy_percent": 99.72075705864101,
+      "class_counts": [
+        569,
+        570,
+        569,
+        379,
+        378,
+        380,
+        378
+      ],
+      "confusion_matrix": [
+        [
+          569,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          570,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          569,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          379,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          378,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          380,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          8,
+          0,
+          369
+        ]
+      ]
+    },
+    "test0_full_scope": {
+      "recordings": 28,
+      "windows": 5313,
+      "correct": 5179,
+      "accuracy_percent": 97.47788443440618,
+      "class_counts": [
+        759,
+        759,
+        759,
+        759,
+        759,
+        759,
+        759
+      ],
+      "confusion_matrix": [
+        [
+          759,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          759,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          758,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          759,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          753,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          759,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          120,
+          0,
+          632
+        ]
+      ]
+    },
+    "test1_full_scope": {
+      "recordings": 28,
+      "windows": 5310,
+      "correct": 5207,
+      "accuracy_percent": 98.06026365348399,
+      "class_counts": [
+        759,
+        760,
+        759,
+        758,
+        758,
+        759,
+        757
+      ],
+      "confusion_matrix": [
+        [
+          759,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          760,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          759,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          758,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          758,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          759,
+          0
+        ],
+        [
+          0,
+          58,
+          0,
+          0,
+          45,
+          0,
+          654
+        ]
+      ]
+    },
+    "test0_scope_difference_pp": 0.1763956006592764,
+    "test1_scope_difference_pp": -1.6604934051570268,
+    "training_and_author_test_seconds": 54.05176876999985,
+    "full_paper_benchmark": false,
+    "paper_metric_comparison": false
+  },
+  "a09": {
+    "original_logic": {
+      "variant": "original_logic",
+      "pretraining_class_distribution": [
+        45419,
+        9099,
+        9109,
+        9105,
+        9112,
+        9101,
+        9103
+      ],
+      "pretraining_seconds": 199.51180380499954,
+      "author_test0_accuracy": 96.7741935483871,
+      "author_test1_accuracy": 99.68973006515668,
+      "full_test0": {
+        "correct": 5134,
+        "windows": 5313,
+        "accuracy_percent": 96.6309053265575,
+        "confusion_matrix": [
+          [
+            759,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            759,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            759,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            759,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            647,
+            0,
+            112
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            759,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            67,
+            0,
+            692
+          ]
+        ]
+      },
+      "full_test1": {
+        "correct": 5244,
+        "windows": 5310,
+        "accuracy_percent": 98.75706214689265,
+        "confusion_matrix": [
+          [
+            759,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            760,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            759,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            758,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            730,
+            0,
+            28
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            756,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            0,
+            17,
+            0,
+            722
+          ]
+        ]
+      },
+      "mean_full_accuracy": 97.69398373672507,
+      "seed": 42,
+      "pretraining_epochs": 5,
+      "fine_tuning_epoch_cap": 26,
+      "full_paper_benchmark": false
+    },
+    "corrected_logic": {
+      "variant": "corrected_logic",
+      "pretraining_class_distribution": [
+        14269,
+        14277,
+        14231,
+        14278,
+        14296,
+        14323,
+        14295
+      ],
+      "pretraining_seconds": 209.77003484000033,
+      "author_test0_accuracy": 98.66625310173697,
+      "author_test1_accuracy": 99.93794601303134,
+      "full_test0": {
+        "correct": 5244,
+        "windows": 5313,
+        "accuracy_percent": 98.7012987012987,
+        "confusion_matrix": [
+          [
+            759,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            759,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            759,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            759,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            755,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            759,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            59,
+            0,
+            694
+          ]
+        ]
+      },
+      "full_test1": {
+        "correct": 5212,
+        "windows": 5310,
+        "accuracy_percent": 98.15442561205273,
+        "confusion_matrix": [
+          [
+            759,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            760,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            759,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            758,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            758,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            759,
+            0
+          ],
+          [
+            0,
+            76,
+            0,
+            0,
+            22,
+            0,
+            659
+          ]
+        ]
+      },
+      "mean_full_accuracy": 98.42786215667572,
+      "seed": 42,
+      "pretraining_epochs": 5,
+      "fine_tuning_epoch_cap": 26,
+      "full_paper_benchmark": false
+    }
+  },
+  "paired_comparison": {
+    "full_test0": {
+      "original_accuracy": 96.6309053265575,
+      "corrected_accuracy": 98.7012987012987,
+      "difference_pp": 2.070393374741201
+    },
+    "full_test1": {
+      "original_accuracy": 98.75706214689265,
+      "corrected_accuracy": 98.15442561205273,
+      "difference_pp": -0.6026365348399167
+    },
+    "mean_difference_pp": 0.7338784199506421
+  },
+  "pretraining_coverage": {
+    "original_logic": {
+      "train": {
+        "subjects": 19,
+        "subjects_with_batches": 18,
+        "excluded_subject_indices": [
+          14
+        ],
+        "available_windows": 75036
+      },
+      "val": {
+        "subjects": 19,
+        "subjects_with_batches": 18,
+        "excluded_subject_indices": [
+          14
+        ],
+        "available_windows": 25012
+      }
+    },
+    "corrected_logic": {
+      "train": {
+        "subjects": 19,
+        "subjects_with_batches": 19,
+        "excluded_subject_indices": [],
+        "available_windows": 74951
+      },
+      "val": {
+        "subjects": 19,
+        "subjects_with_batches": 18,
+        "excluded_subject_indices": [
+          14
+        ],
+        "available_windows": 25018
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "attempts/A09/original_logic/target_checkpoint.pt": "fcfe9eea5d4f03ad77cf96cce509fcacf9ebd1e2f8f3fca0d3150a027ea40230",
+    "attempts/A09/original_logic/convnet_weights/best_pre_train_weights_target_raw.pt": "249d90daeca014cb4d915be25ad3fe4c50fe275d2826d00edc370afdc05d017f",
+    "attempts/A09/corrected_logic/target_checkpoint.pt": "61515161c900e66fa0b1b267a9b98603de14342d47eca8e693737a50c4a6bcf0",
+    "attempts/A09/corrected_logic/convnet_weights/best_pre_train_weights_target_raw.pt": "86983c55f2c3cb68443acccd0741e9520afe8736ffc764dd1e6f6c88feef49ce"
+  },
+  "proposed_executability_grade": "C",
+  "proposed_full_paper_numerical_grade": "NR1",
+  "full_paper_reproduced": false,
+  "limitations": [
+    "Single evaluation subject",
+    "Single auditor seed",
+    "Reduced pretraining budget",
+    "Different realized early-stopping epochs",
+    "Corrected loader changes scientific logic",
+    "Author label-dependent alignment retained"
+  ]
+}

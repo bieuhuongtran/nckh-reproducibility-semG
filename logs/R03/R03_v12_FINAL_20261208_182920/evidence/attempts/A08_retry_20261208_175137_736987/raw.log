@@ -1,0 +1,522 @@
+DEVICE=CPU
+TORCH_VERSION: 2.11.0+cpu
+LOADER: /kaggle/working/R03/evidence/attempts/A08_retry_20261208_175137_736987/repaired_source/load_evaluation_dataset.py
+EVALUATOR: /kaggle/working/R03/evidence/attempts/A08_retry_20261208_175137_736987/repaired_source/evaluate_source_network_on_evaluation.py
+LOADING: training0
+training0 WINDOWS: 5309
+LOADING: Test0
+Test0 WINDOWS: 5313
+LOADING: Test1
+Test1 WINDOWS: 5310
+DATA_PARITY_WITH_A05=PASS
+TRAINING_START
+CURRENT DATASET :  0
+(5309, 1, 8, 52)
+Net(
+  (_conv1): Conv2d(1, 32, kernel_size=(3, 5), stride=(1, 1))
+  (_pool1): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu1): PReLU(num_parameters=32)
+  (_dropout1): Dropout2d(p=0.5, inplace=False)
+  (_conv2): Conv2d(32, 64, kernel_size=(3, 5), stride=(1, 1))
+  (_pool2): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu2): PReLU(num_parameters=64)
+  (_dropout2): Dropout2d(p=0.5, inplace=False)
+  (_fc1): Linear(in_features=1024, out_features=500, bias=True)
+  (_batch_norm3): BatchNorm1d(500, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu3): PReLU(num_parameters=500)
+  (_dropout3): Dropout(p=0.5, inplace=False)
+  (_output): Linear(in_features=500, out_features=7, bias=True)
+)
+Number Parameters:  549091
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/loss.py:44: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+Epoch 0/499
+----------
+train Loss: 0.7790474444627762 Acc: 0.7059461805555556
+val Loss: 0.11142122931778431 Acc: 0.96875
+New best validation loss: 0.11142122931778431
+Epoch 1 of 500 took 1.967s
+Epoch 1/499
+----------
+train Loss: 0.2137274593114853 Acc: 0.9244791666666666
+val Loss: 0.1650391947478056 Acc: 0.92578125
+Epoch 2 of 500 took 1.935s
+Epoch 2/499
+----------
+train Loss: 0.10296773082680172 Acc: 0.9672309027777778
+val Loss: 0.11196454614400864 Acc: 0.947265625
+Epoch 3 of 500 took 1.924s
+Epoch 3/499
+----------
+train Loss: 0.07505706925359037 Acc: 0.9750434027777778
+val Loss: 0.12357643060386181 Acc: 0.939453125
+Epoch 4 of 500 took 1.920s
+Epoch 4/499
+----------
+train Loss: 0.06157668793780936 Acc: 0.978515625
+val Loss: 0.07800209056586027 Acc: 0.966796875
+New best validation loss: 0.07800209056586027
+Epoch 5 of 500 took 1.948s
+Epoch 5/499
+----------
+train Loss: 0.050268529914319515 Acc: 0.9841579861111112
+val Loss: 0.04452513484284282 Acc: 0.978515625
+New best validation loss: 0.04452513484284282
+Epoch 6 of 500 took 2.115s
+Epoch 6/499
+----------
+train Loss: 0.03830496480481492 Acc: 0.9887152777777778
+val Loss: 0.046787405386567116 Acc: 0.9765625
+Epoch 7 of 500 took 1.894s
+Epoch 7/499
+----------
+train Loss: 0.03772344616138273 Acc: 0.9880642361111112
+val Loss: 0.03633175231516361 Acc: 0.986328125
+New best validation loss: 0.03633175231516361
+Epoch 8 of 500 took 1.887s
+Epoch 8/499
+----------
+train Loss: 0.031336919197605714 Acc: 0.9893663194444444
+val Loss: 0.024772193282842636 Acc: 0.990234375
+New best validation loss: 0.024772193282842636
+Epoch 9 of 500 took 1.938s
+Epoch 9/499
+----------
+train Loss: 0.02686687931418419 Acc: 0.9937065972222222
+val Loss: 0.02227968885563314 Acc: 0.98828125
+New best validation loss: 0.02227968885563314
+Epoch 10 of 500 took 1.986s
+Epoch 10/499
+----------
+train Loss: 0.020780168266759977 Acc: 0.9945746527777778
+val Loss: 0.023893912439234555 Acc: 0.98828125
+Epoch 11 of 500 took 1.916s
+Epoch 11/499
+----------
+train Loss: 0.021071906227411494 Acc: 0.9943576388888888
+val Loss: 0.023428194923326373 Acc: 0.98828125
+Epoch 12 of 500 took 1.908s
+Epoch 12/499
+----------
+train Loss: 0.020334245042047568 Acc: 0.9934895833333334
+val Loss: 0.005601668613962829 Acc: 1.0
+New best validation loss: 0.005601668613962829
+Epoch 13 of 500 took 1.904s
+Epoch 13/499
+----------
+train Loss: 0.023550864464292925 Acc: 0.9932725694444444
+val Loss: 0.021913009230047464 Acc: 0.9921875
+Epoch 14 of 500 took 1.886s
+Epoch 14/499
+----------
+train Loss: 0.017078338656574488 Acc: 0.9958767361111112
+val Loss: 0.016311006620526314 Acc: 0.994140625
+Epoch 15 of 500 took 1.925s
+Epoch 15/499
+----------
+train Loss: 0.016437773799730673 Acc: 0.9950086805555556
+val Loss: 0.007960535120218992 Acc: 1.0
+Epoch 16 of 500 took 1.908s
+Epoch 16/499
+----------
+train Loss: 0.01472739570049776 Acc: 0.9954427083333334
+val Loss: 0.003799468438955955 Acc: 1.0
+New best validation loss: 0.003799468438955955
+Epoch 17 of 500 took 1.936s
+Epoch 17/499
+----------
+train Loss: 0.014324753855665525 Acc: 0.9958767361111112
+val Loss: 0.005519303784240037 Acc: 1.0
+Epoch 18 of 500 took 1.922s
+Epoch 18/499
+----------
+train Loss: 0.012769894829640785 Acc: 0.9973958333333334
+val Loss: 0.003251682486734353 Acc: 1.0
+New best validation loss: 0.003251682486734353
+Epoch 19 of 500 took 1.888s
+Epoch 19/499
+----------
+train Loss: 0.011661645723506808 Acc: 0.9971788194444444
+val Loss: 0.002875876787584275 Acc: 1.0
+New best validation loss: 0.002875876787584275
+Epoch 20 of 500 took 1.957s
+Epoch 20/499
+----------
+train Loss: 0.01157557281355063 Acc: 0.9965277777777778
+val Loss: 0.005464744899654761 Acc: 1.0
+Epoch 21 of 500 took 1.966s
+Epoch 21/499
+----------
+train Loss: 0.01015734763091637 Acc: 0.9973958333333334
+val Loss: 0.00410978015861474 Acc: 1.0
+Epoch 22 of 500 took 1.937s
+Epoch 22/499
+----------
+train Loss: 0.008607454585014947 Acc: 0.9984809027777778
+val Loss: 0.0026990898477379233 Acc: 1.0
+New best validation loss: 0.0026990898477379233
+Epoch 23 of 500 took 1.910s
+Epoch 23/499
+----------
+train Loss: 0.013750515024488172 Acc: 0.99609375
+val Loss: 0.002178854134399444 Acc: 1.0
+New best validation loss: 0.002178854134399444
+Epoch 24 of 500 took 2.000s
+Epoch 24/499
+----------
+train Loss: 0.009556372261916598 Acc: 0.9965277777777778
+val Loss: 0.002337451238417998 Acc: 1.0
+Epoch 25 of 500 took 1.944s
+Epoch 25/499
+----------
+train Loss: 0.007583892826611797 Acc: 0.998046875
+val Loss: 0.002261993067804724 Acc: 1.0
+Epoch 26 of 500 took 1.977s
+
+Training complete in 0m 50s
+Best val loss: 0.002179
+CHECKPOINT_SAVED
+ACCURACY TEST_0 FINAL : 97.301 %
+ACCURACY TEST_1 FINAL : 99.721 %
+AVERAGE ACCURACY TEST 0 97.301
+AVERAGE ACCURACY TEST 1 99.721
+AUTHOR_WORKFLOW_SUCCESS
+{
+  "subject": "Male0",
+  "device": "CPU",
+  "transfer_learning": false,
+  "training_cycle": 4,
+  "repetitions": 1,
+  "auditor_seed": 42,
+  "author_workflow_completed": true,
+  "author_test0_accuracy": 97.3014888337469,
+  "author_test1_accuracy": 99.72075705864101,
+  "test0_original_scope": {
+    "recordings": 17,
+    "windows": 3224,
+    "correct": 3137,
+    "accuracy_percent": 97.3014888337469,
+    "class_counts": [
+      569,
+      569,
+      569,
+      379,
+      379,
+      379,
+      380
+    ],
+    "confusion_matrix": [
+      [
+        569,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        569,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        568,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        379,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        373,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        379,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        80,
+        0,
+        300
+      ]
+    ]
+  },
+  "test1_original_scope": {
+    "recordings": 17,
+    "windows": 3223,
+    "correct": 3214,
+    "accuracy_percent": 99.72075705864101,
+    "class_counts": [
+      569,
+      570,
+      569,
+      379,
+      378,
+      380,
+      378
+    ],
+    "confusion_matrix": [
+      [
+        569,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        570,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        569,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        379,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        378,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        380,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        8,
+        0,
+        369
+      ]
+    ]
+  },
+  "test0_full_scope": {
+    "recordings": 28,
+    "windows": 5313,
+    "correct": 5179,
+    "accuracy_percent": 97.47788443440618,
+    "class_counts": [
+      759,
+      759,
+      759,
+      759,
+      759,
+      759,
+      759
+    ],
+    "confusion_matrix": [
+      [
+        759,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        759,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        758,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        759,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        753,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        759,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        120,
+        0,
+        632
+      ]
+    ]
+  },
+  "test1_full_scope": {
+    "recordings": 28,
+    "windows": 5310,
+    "correct": 5207,
+    "accuracy_percent": 98.06026365348399,
+    "class_counts": [
+      759,
+      760,
+      759,
+      758,
+      758,
+      759,
+      757
+    ],
+    "confusion_matrix": [
+      [
+        759,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        760,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        759,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        758,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        758,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        759,
+        0
+      ],
+      [
+        0,
+        58,
+        0,
+        0,
+        45,
+        0,
+        654
+      ]
+    ]
+  },
+  "test0_scope_difference_pp": 0.1763956006592764,
+  "test1_scope_difference_pp": -1.6604934051570268,
+  "training_and_author_test_seconds": 54.05176876999985,
+  "full_paper_benchmark": false,
+  "paper_metric_comparison": false
+}
+A08_TRAINING_AND_TESTING_SUCCESS

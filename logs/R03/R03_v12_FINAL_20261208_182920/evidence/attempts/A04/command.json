@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-u",
+    "-c",
+    "\nimport sys\nimport numpy as np\nimport load_evaluation_dataset as loader\n\nprint(\"LOADER:\", loader.__file__)\n\nexamples, labels = loader.read_data(\n    sys.argv[1],\n    type=\"training0\"\n)\n\nassert len(examples) == 17\nassert len(labels) == 17\n\ntotal = 0\n\nfor i, (x, y) in enumerate(\n    zip(examples, labels)\n):\n\n    assert len(x) == len(y) == 28\n\n    windows = sum(len(a) for a in x)\n\n    total += windows\n\n    print(\n        \"SUBJECT_INDEX:\", i,\n        \"WINDOWS:\", windows\n    )\n\nprint(\"TOTAL_SUBJECTS:\", len(examples))\nprint(\"TOTAL_WINDOWS:\", total)\nprint(\"FULL_TRAINING_LOADER_SUCCESS\")\n",
+    "/kaggle/working/R03/MyoArmbandDataset/EvaluationDataset"
+  ],
+  "cwd": "/kaggle/working/R03/evidence/attempts/A04/repaired_source"
+}

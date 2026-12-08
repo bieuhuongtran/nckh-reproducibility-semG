@@ -1,0 +1,48 @@
+DEVICE: cpu
+LOADER: /kaggle/working/R03/evidence/attempts/A05/repaired_source/load_evaluation_dataset.py
+Net(
+  (_conv1): Conv2d(1, 32, kernel_size=(3, 5), stride=(1, 1))
+  (_pool1): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu1): PReLU(num_parameters=32)
+  (_dropout1): Dropout2d(p=0.5, inplace=False)
+  (_conv2): Conv2d(32, 64, kernel_size=(3, 5), stride=(1, 1))
+  (_pool2): MaxPool2d(kernel_size=(1, 3), stride=(1, 3), padding=0, dilation=1, ceil_mode=False)
+  (_batch_norm2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu2): PReLU(num_parameters=64)
+  (_dropout2): Dropout2d(p=0.5, inplace=False)
+  (_fc1): Linear(in_features=1024, out_features=500, bias=True)
+  (_batch_norm3): BatchNorm1d(500, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (_prelu3): PReLU(num_parameters=500)
+  (_dropout3): Dropout(p=0.5, inplace=False)
+  (_output): Linear(in_features=500, out_features=7, bias=True)
+)
+Number Parameters:  549091
+FORWARD=PASS
+BACKWARD=PASS
+OPTIMIZER_STEP=PASS
+{
+  "device": "cpu",
+  "input_shape": [
+    56,
+    1,
+    8,
+    52
+  ],
+  "output_shape": [
+    56,
+    7
+  ],
+  "parameters": 549091,
+  "forward": "PASS",
+  "backward": "PASS",
+  "optimizer_step": "PASS",
+  "finite_gradients": true,
+  "weights_updated": true,
+  "loss": 159.5968475341797,
+  "auditor_seed": 42,
+  "scope": "Single-minibatch diagnostic",
+  "full_training": false,
+  "paper_metric_comparison": false
+}
+CNN_SMOKE_SUCCESS
